@@ -1,10 +1,11 @@
 // Pitch Ready service worker.
-// The page itself is fetched from the network first, so a new version shows up
-// straight away; the copy kept here is only for opening the app with no signal.
-// Fonts and icons are served from the cache and refreshed in the background.
+// Pages are fetched from the network first, so a new version shows up straight
+// away; the copies kept here are only for opening with no signal. The front page
+// (/) is the landing page; every other page (/app, /join/<academy>, ...) is the app.
+// Fonts, icons and pictures come from the cache and refresh in the background.
 // Calls to the academy's database are never cached.
-const CACHE = "pitch-ready-v1";
-const SHELL = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"];
+const CACHE = "pitch-ready-v3";
+const SHELL = ["/app", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/media/bolt-300.webp"];
 
 self.addEventListener("install", function (event) {
   event.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
@@ -21,12 +22,14 @@ self.addEventListener("fetch", function (event) {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // every page of the app is the same file: /, /join/<academy>, ...
   if (req.mode === "navigate" && url.origin === self.location.origin) {
+    const key = url.pathname === "/" ? "/" : "/app";
     event.respondWith(fetch(req).then(function (res) {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(function (c) { c.put("/", copy); }); }
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(key, copy); }); }
       return res;
-    }).catch(function () { return caches.match("/"); }));
+    }).catch(function () {
+      return caches.match(key).then(function (hit) { return hit || caches.match("/app"); });
+    }));
     return;
   }
 

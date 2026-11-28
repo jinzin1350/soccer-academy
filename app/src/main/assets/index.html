@@ -360,6 +360,14 @@
   .choice .chev { width: 20px; height: 20px; color: var(--muted); flex: none; margin-left: auto; }
 
   .empty { text-align: center; padding: 28px 20px; }
+  .empty .bolt { margin: 0 auto 6px; }
+  .bolt { display: block; height: auto; max-width: 100%; }
+  .bolt-hello { display: flex; align-items: center; gap: 14px; padding: 2px 4px 0; }
+  .bolt-hello .bolt { flex: none; }
+  .bolt-hello b { display: block; font: 800 26px/1.05 var(--display); }
+  .bolt-hello span { display: block; color: var(--muted); margin-top: 4px; }
+  .bolt-cheer { display: flex; align-items: center; gap: 10px; }
+  .bolt-cheer .bolt { flex: none; }
   .empty svg { width: 40px; height: 40px; color: var(--kit); }
   .empty h2 { margin-top: 10px; }
   .empty p { color: var(--muted); margin-top: 6px; }
@@ -466,6 +474,7 @@
   .att-pill[data-v="L"] { background: var(--late-wash); color: var(--late); }
   .att-pill[data-v="A"] { background: #F7E4E4; color: var(--absent); }
 
+  .about-link { color: var(--kit); font-weight: 700; display: inline-block; padding: 10px 6px; }
   .install .appicon { width: 48px; height: 48px; border-radius: 12px; flex: none; }
   .steps { margin: 2px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
   .steps .inline { width: 17px; height: 17px; vertical-align: -3px; color: var(--kit); }
@@ -775,6 +784,14 @@
   }
   function savedMark(text) { return el("span", { class: "saved" }, [icon("i-check"), el("span", { text: text })]); }
 
+  // Bolt, the Pitch Ready mascot: one small picture (22 KB), drawn at the height asked for.
+  // The site serves it from /media; the Android app loads it next to this page.
+  function bolt(h, cls, alt) {
+    const base = /^https?:$/.test(location.protocol) ? "/" : "";
+    return el("img", { src: base + "media/bolt-300.webp", width: String(Math.round(h * 213 / 300)), height: String(h),
+      alt: alt || "", class: "bolt" + (cls ? " " + cls : ""), decoding: "async" });
+  }
+
   /* ================= the club kit ================= */
 
   function applyKit(id) {
@@ -867,7 +884,7 @@
   function cleanUrl() {
     if (!/^https?:$/.test(location.protocol)) return;
     if (/\/join\//i.test(location.pathname + location.hash)) {
-      try { history.replaceState(null, "", "/"); } catch (e) { /* not on a real site */ }
+      try { history.replaceState(null, "", "/app"); } catch (e) { /* not on a real site */ }
     }
   }
 
@@ -1158,6 +1175,8 @@
     if (S.gate === "new") return body.appendChild(newAcademyCard());
     if (S.gate === "parent") return body.appendChild(pasteLinkCard());
 
+    body.appendChild(el("div", { class: "bolt-hello" }, [bolt(124, "", "Bolt, the Pitch Ready mascot, giving a thumbs up"),
+      el("p", {}, [el("b", { text: "Hey, I'm Bolt!" }), el("span", { text: "Let's get you on the pitch." })])]));
     body.appendChild(el("h2", { class: "section-title", text: "Who's using this phone?" }));
     [["coach", "i-whistle", "I'm a coach", "Take the register at training and follow every player."],
      ["parent", "i-team", "I'm a parent", "Do the evening check-in and see your child's progress."]
@@ -1171,6 +1190,7 @@
       ]));
     });
     body.appendChild(el("p", { class: "small muted center", text: "Parents join with the link their coach sends them." }));
+    if (/^https?:$/.test(location.protocol)) body.appendChild(el("p", { class: "small center" }, [el("a", { href: "/", class: "about-link", text: "What is Pitch Ready?" })]));
     body.appendChild(installCard());
   }
 
@@ -1454,7 +1474,7 @@
     host.textContent = "";
     const list = d.sessions || [];
     if (!list.length) {
-      host.appendChild(el("div", { class: "card empty" }, [icon("i-whistle"), el("h2", { text: "No sessions yet" }),
+      host.appendChild(el("div", { class: "card empty" }, [bolt(96), el("h2", { text: "No sessions yet" }),
         el("p", { text: "After training, tap New session. Pick the date, type, place and team, then mark and grade each player." })]));
       return;
     }
@@ -2872,7 +2892,7 @@
           p_training: state.training, p_play: state.play, p_water: state.water, p_breakfast: state.breakfast
         });
         forget(p.id, monthKey(today));
-        msg.appendChild(savedMark("Saved. See you tomorrow."));
+        msg.appendChild(el("div", { class: "bolt-cheer" }, [bolt(72), savedMark("Saved. See you tomorrow.")]));
         save.textContent = "Saved";
         setTimeout(function () { save.disabled = false; save.textContent = "Save changes"; }, 1500);
         const fresh = await weekCard(p);
@@ -3034,6 +3054,11 @@
       }
     }
     const hit = /^https?:$/.test(location.protocol) ? (location.pathname + location.hash).match(/\/join\/([a-z0-9-]+)/i) : null;
+    // the landing page's "Start your academy" opens the create form straight away
+    if (/^https?:$/.test(location.protocol) && /[?&]start=new\b/.test(location.search)) {
+      if (!S.code) S.gate = "new";
+      try { history.replaceState(null, "", "/app"); } catch (e) { /* not on a real site */ }
+    }
     if (hit) {
       const slug = hit[1].toLowerCase();
       if (S.code && S.slug === slug) cleanUrl();       // already in this academy
