@@ -1,0 +1,9 @@
+// Cloudflare deploy for the web version of Pitch Ready.
+// The site and the Android app ship the same file: app/src/main/assets/index.html
+{
+  "name": "pitch-ready",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./app/src/main/assets"
+  }
+}
