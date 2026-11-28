@@ -404,6 +404,26 @@
   .focus-group { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
   .focus-group .gname { font-size: 13.5px; font-weight: 700; color: var(--muted); }
   .chip:disabled { opacity: .45; }
+  .colchart { display: flex; align-items: flex-end; gap: 6px; height: 112px; padding-top: 4px; border-bottom: 1px solid var(--line); }
+  .colchart .col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+  .colchart .col i { width: 100%; max-width: 30px; border-radius: 6px 6px 2px 2px; background: var(--kit); }
+  .colchart .col .v { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .colaxis { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+  .twin { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .twin .note b { display: block; margin: 3px 0; font-size: 15px; line-height: 1.25; }
+  @media (max-width: 370px) { .twin { grid-template-columns: 1fr; } }
+  .trail-box { margin-top: 2px; }
+  .trail-box summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; font-size: 13.5px; color: var(--muted); font-weight: 700; padding: 4px 0; }
+  .trail-box summary::-webkit-details-marker { display: none; }
+  .trail-box summary::after { content: "Show"; margin-left: auto; color: var(--kit); }
+  .trail-box[open] summary::after { content: "Hide"; }
+  .trail { display: inline-flex; align-items: flex-end; gap: 3px; height: 22px; }
+  .trail i { width: 7px; border-radius: 2px; background: var(--kit); }
+  .trail i[data-l="0"] { background: var(--soft); }
+  .trail-list { list-style: none; margin: 4px 0 6px; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
+  .trail-list li { display: flex; justify-content: space-between; gap: 10px; }
+  .skill + .trail-box { margin: -4px 0 6px 28px; }
+
   .panes { position: sticky; top: 8px; z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px;
     background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 6px 18px -12px rgba(0,0,0,.35); }
   .panes button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 6px; border: 0;
@@ -900,8 +920,14 @@
     }
     return S.cache[key];
   }
+  // every session grade for one player, per technique, oldest first
+  async function skillHistory(playerId) {
+    const key = "hist|" + playerId;
+    if (!(key in S.cache)) S.cache[key] = await rpc("pr_skill_history", { p_code: S.code, p_player: playerId }) || {};
+    return S.cache[key];
+  }
   function forget(playerId, mk) {
-    if (playerId && mk) delete S.cache[playerId + "|" + mk];
+    if (playerId && mk) { delete S.cache[playerId + "|" + mk]; delete S.cache["hist|" + playerId]; }
     else S.cache = {};
   }
 
@@ -1923,12 +1949,15 @@
     body.appendChild(host);
     host.appendChild(el("p", { class: "loading", text: "Loading…" }));
     const y = Number(mk.slice(0, 4)), m = Number(mk.slice(5));
-    let cur, prev;
-    try { [cur, prev] = await Promise.all([monthData(p.id, mk), monthData(p.id, monthKey(new Date(y, m - 2, 1)))]); }
+    let cur, prev, hist;
+    try {
+      [cur, prev, hist] = await Promise.all([monthData(p.id, mk), monthData(p.id, monthKey(new Date(y, m - 2, 1))),
+        S.sub === "skills" ? skillHistory(p.id) : null]);
+    }
     catch (e) { if (alive(R)) { host.textContent = ""; host.appendChild(msgBox("warn", friendly(e))); } return; }
     if (!alive(R)) return;
     host.textContent = "";
-    if (S.sub === "skills") return host.appendChild(skillsPanel(p, cur.earned));
+    if (S.sub === "skills") return host.appendChild(skillsPanel(p, cur.earned, hist || {}));
     if (S.sub === "notes") return host.appendChild(notesPanel(p, cur));
     host.appendChild(monthPanel(p, mk, cur, prev));
   }
@@ -2061,10 +2090,12 @@
   }
 
   // one list: every technique with its four levels, one tap to set
-  function skillsPanel(p, earned) {
+  function skillsPanel(p, earned, hist) {
     const coach = isCoach();
     const list = skillList();
     const out = el("div", { class: "stack" });
+    const summary = historyCard(p, hist, list);
+    if (summary) out.appendChild(summary);
 
     const next = list.filter(function (sk) { return lvlOf(earned, sk.id) < 3; })[0];
     if (next) {
@@ -2091,9 +2122,13 @@
       card.appendChild(el("div", { class: "band-hd" }, [el("b", { text: g })]));
       const wrap = el("div");
       list.filter(function (sk) { return (sk.group || "Other") === g; }).forEach(function (sk) {
-        wrap.appendChild(coach ? coachSkillRow(p, earned, sk) : el("div", { class: "skill" }, [
-          levelBar(lvlOf(earned, sk.id)), el("div", { class: "nm", text: sk.name }), el("div", { class: "lv", text: LEVELS[lvlOf(earned, sk.id)] })
-        ]));
+        if (coach) wrap.appendChild(coachSkillRow(p, earned, sk, hist[sk.id]));
+        else {
+          wrap.appendChild(el("div", { class: "skill" }, [
+            levelBar(lvlOf(earned, sk.id)), el("div", { class: "nm", text: sk.name }), el("div", { class: "lv", text: LEVELS[lvlOf(earned, sk.id)] })
+          ]));
+          if (hist[sk.id]) wrap.appendChild(gradeTrail(hist[sk.id], sk.name));
+        }
       });
       card.appendChild(wrap);
     });
@@ -2101,7 +2136,80 @@
     return out;
   }
 
-  function coachSkillRow(p, earned, sk) {
+  function meanOf(list) { return list.length ? list.reduce(function (a, b) { return a + b; }, 0) / list.length : 0; }
+  function avgText(a) { return (Math.round(a * 10) / 10).toFixed(1); }
+  function shortDate(iso) { const d = new Date(iso + "T12:00:00"); return d.getDate() + " " + MON3[d.getMonth()]; }
+
+  // the grades from every session, added up: per session over time, and the strongest and weakest techniques
+  function historyCard(p, hist, list) {
+    const all = [];
+    Object.keys(hist).forEach(function (k) { hist[k].forEach(function (g) { all.push({ skill: k, t: g.t, d: g.d, lvl: g.lvl }); }); });
+    if (!all.length) return null;
+    const avg = meanOf(all.map(function (g) { return g.lvl; }));
+    // one point per session: the average of that session's grades
+    const byS = {};
+    all.forEach(function (g) { (byS[g.t] = byS[g.t] || { d: g.d, v: [] }).v.push(g.lvl); });
+    const sessions = Object.keys(byS).map(function (k) { return { d: byS[k].d, a: meanOf(byS[k].v) }; })
+      .sort(function (a, b) { return a.d.localeCompare(b.d); });
+    const card = el("div", { class: "card stack", id: "historyTotals" });
+    card.appendChild(el("div", {}, [el("h3", { text: "Across all sessions" }),
+      el("p", { class: "lede", text: "Every grade " + (isCoach() ? "you've" : "the coach has") + " given " + firstName(p.name) + ", added up. Grades run from 0 (not yet) to 3 (confident)." })]));
+    const names = Object.keys(hist).length;
+    card.appendChild(el("div", { class: "stats" }, [
+      stat(avgText(avg), "/3", "Average grade", LEVELS[Math.round(avg)]),
+      stat(String(sessions.length), "", sessions.length === 1 ? "Session graded" : "Sessions graded", all.length + (all.length === 1 ? " grade" : " grades")),
+      stat(String(names), "/" + list.length, "Techniques graded", null)
+    ]));
+
+    const shown = sessions.slice(-12);
+    if (shown.length > 1) {
+      const chart = el("div", { class: "colchart", role: "img",
+        "aria-label": "Average grade per session: " + shown.map(function (x) { return shortDate(x.d) + " " + avgText(x.a); }).join(", ") });
+      shown.forEach(function (x) {
+        chart.appendChild(el("div", { class: "col" }, [
+          el("span", { class: "v", text: avgText(x.a) }),
+          el("i", { style: "height:" + Math.max(4, Math.round(x.a / 3 * 100)) + "%" })
+        ]));
+      });
+      card.appendChild(el("div", { class: "stack tight" }, [
+        el("b", { class: "small", text: "Average grade each session" }), chart,
+        el("div", { class: "colaxis" }, [el("span", { text: shortDate(shown[0].d) }), el("span", { text: shortDate(shown[shown.length - 1].d) })])
+      ]));
+    }
+
+    // per technique: the average of all its grades
+    const per = Object.keys(hist).map(function (k) {
+      const sk = list.find(function (x) { return x.id === k; });
+      return { id: k, label: sk ? sk.name : k, a: meanOf(hist[k].map(function (g) { return g.lvl; })), n: hist[k].length };
+    }).sort(function (a, b) { return b.a - a.a; });
+    if (per.length > 1) {
+      const best = per[0], worst = per[per.length - 1];
+      if (best.a > worst.a) {
+        card.appendChild(el("div", { class: "twin" }, [
+          el("div", { class: "note" }, [el("div", { class: "small muted", text: "Strongest" }), el("b", { text: best.label }), el("div", { class: "small", text: "Average " + avgText(best.a) + " over " + best.n + (best.n === 1 ? " session" : " sessions") })]),
+          el("div", { class: "note" }, [el("div", { class: "small muted", text: "Needs the most work" }), el("b", { text: worst.label }), el("div", { class: "small", text: "Average " + avgText(worst.a) + " over " + worst.n + (worst.n === 1 ? " session" : " sessions") })])
+        ]));
+      }
+    }
+    return card;
+  }
+
+  // one technique's grades, session by session, with the dates behind a tap
+  function gradeTrail(trail, name) {
+    const a = meanOf(trail.map(function (g) { return g.lvl; }));
+    const strip = el("span", { class: "trail", "aria-hidden": "true" });
+    trail.slice(-10).forEach(function (g) {
+      strip.appendChild(el("i", { "data-l": String(g.lvl), style: "height:" + (6 + g.lvl * 5) + "px" }));
+    });
+    const sum = el("summary", {}, [strip, el("span", { text: trail.length + (trail.length === 1 ? " session" : " sessions") + ", average " + avgText(a) })]);
+    const listEl = el("ul", { class: "trail-list" });
+    trail.slice().reverse().forEach(function (g) {
+      listEl.appendChild(el("li", {}, [el("span", { text: longDate(g.d) + ", " + kindLabel(g.kind).toLowerCase() }), el("b", { text: LEVELS[g.lvl] })]));
+    });
+    return el("details", { class: "trail-box", "aria-label": name + " grades by session" }, [sum, listEl]);
+  }
+
+  function coachSkillRow(p, earned, sk, trail) {
     const row = el("div", { class: "skill-row", "data-skill": sk.id });
     const status = el("span", { class: "rowstatus", "aria-live": "polite" });
     row.appendChild(el("div", { class: "top" }, [el("div", { class: "nm", text: sk.name }), status]));
@@ -2111,6 +2219,7 @@
         onclick: function () { save(i); } }));
     });
     row.appendChild(seg);
+    if (trail) row.appendChild(gradeTrail(trail, sk.name));
     async function save(lvl) {
       if (lvlOf(earned, sk.id) === lvl) return;
       const before = lvlOf(earned, sk.id);
