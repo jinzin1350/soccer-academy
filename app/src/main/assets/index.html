@@ -928,7 +928,8 @@
   /* ================= state ================= */
 
   const S = {
-    ready: false, coachAllowed: false, code: "", familyCode: "", gate: "", justCreated: null,
+    ready: false, coachAllowed: false, code: "", slug: "", gate: "", justCreated: null,
+    waiting: [], declined: [], requests: 0, join: null,
     role: "parent", tab: "tonight", sub: "overview",
     players: [], settings: { academy: "", habit: "bed", kit: "pitch", cover: "" }, assets: null,
     myPlayer: lsGet("pr.player") || "",
@@ -943,8 +944,34 @@
     key: "sb_publishable_oT5pYRHhOP98QzbHu7fCsw_CyRCTKMC"
   };
 
-  // Every call carries the academy code. The server checks it before doing
-  // anything, so this key alone opens nothing.
+  // Where academy links point. Inside the Android app the page is a local
+  // file, so its links fall back to the public site.
+  const SITE = "https://pitch-ready.engi-alireza.workers.dev";
+  function siteBase() { return /^https?:$/.test(location.protocol) ? location.origin : SITE; }
+  function academyLink(slug) { return siteBase() + "/join/" + (slug || S.slug); }
+
+  // a pasted link, a /join/ path, or just the name at the end of the link
+  function slugFrom(text) {
+    const t = String(text || "").trim();
+    const m = t.match(/\/join\/([a-z0-9-]+)/i) || t.match(/^join\/([a-z0-9-]+)/i) || t.match(/^([a-z0-9][a-z0-9-]{0,60})$/i);
+    return m ? m[1].toLowerCase() : "";
+  }
+
+  // once a link has done its job, put the address back to the plain site
+  function cleanUrl() {
+    if (!/^https?:$/.test(location.protocol)) return;
+    if (/\/join\//i.test(location.pathname + location.hash)) {
+      try { history.replaceState(null, "", "/"); } catch (e) { /* not on a real site */ }
+    }
+  }
+
+  function listNames(a) {
+    if (a.length < 2) return a.join("");
+    return a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+  }
+
+  // Every call carries the coach code or the family's private token. The
+  // server checks it before doing anything, so this key alone opens nothing.
   async function rpc(fn, args) {
     let res;
     try {
@@ -974,6 +1001,10 @@
     if (m === "unknown_code") return "That code is not recognised. Check it with your coach.";
     if (m === "coach_only") return "Only the coach can do that.";
     if (m === "wrong_player") return "That player is not in this academy.";
+    if (m === "unknown_academy") return "This link does not match an academy. Check it with your coach.";
+    if (m === "too_many_requests") return "This academy has too many open requests right now. Ask your coach to review them.";
+    if (m === "request_not_found") return "That request was already handled.";
+    if (m === "empty_name") return "Write your child's name first.";
     return "Something went wrong. Try again.";
   }
 
@@ -1006,7 +1037,15 @@
     S.code = code;
     S.role = d.role;
     S.coachAllowed = d.role === "coach";
-    S.familyCode = d.family_code || "";
+    S.slug = d.slug || "";
+    S.waiting = d.waiting || []; S.declined = d.declined || []; S.requests = d.requests || 0;
+    if (d.role === "parent") {
+      // a family only ever sees its own children: with one, skip the picker
+      const list = d.players || [];
+      if (!list.some(function (p) { return p.id === S.myPlayer; })) S.myPlayer = "";
+      if (!S.myPlayer && list.length === 1) S.myPlayer = list[0].id;
+      lsSet("pr.player", S.myPlayer);
+    }
     S.settings = { academy: d.name || "", habit: d.habit || "bed", kit: d.kit || "pitch", cover: d.cover || "" };
     S.players = (d.players || []).slice().sort(function (a, b) {
       return String(a.name || "").localeCompare(String(b.name || ""));
@@ -1050,8 +1089,16 @@
         onclick: function () { S.bootError = ""; location.reload(); } }));
       return;
     }
+    if (S.gate === "join") return renderJoin();
     if (!S.code) return renderGate();
-    if (!S.players.length) return view.appendChild(S.role === "coach" ? coachEmpty() : parentEmpty());
+    if (!S.players.length) {
+      if (S.role !== "coach") return renderWaiting();
+      // a brand-new academy: the link is the first thing the coach needs
+      view.appendChild(coachEmpty());
+      view.appendChild(codesCard());
+      view.appendChild(familiesCard());
+      return;
+    }
 
     if (S.tab === "team") return renderTeam();
     if (S.tab === "squad") return renderSquad();
@@ -1060,8 +1107,8 @@
   }
 
   /* ---------- the way in ----------
-     The app asks who you are, then takes a code. The coach's code and the
-     families' code are different, and the server decides what each one can do. */
+     The coach signs in with the coach code. Families come in through the
+     academy's link, and the coach approves each family once. */
 
   function renderGate() {
     const hero = el("div", { class: "hero bleed" });
@@ -1073,7 +1120,8 @@
     hero.appendChild(el("p", { class: "kicker", text: "Habits at home and progress at training, in one place. Ages 7 to 12." }));
     view.appendChild(hero);
 
-    if (S.gate === "coach" || S.gate === "parent") return view.appendChild(codeCard(S.gate));
+    if (S.gate === "coach") return view.appendChild(codeCard("coach"));
+    if (S.gate === "parent") return view.appendChild(pasteLinkCard());
     if (S.gate === "new") return view.appendChild(newAcademyCard());
 
     const pick = el("div", { class: "stack" });
@@ -1091,7 +1139,7 @@
       ]));
     });
     pick.appendChild(el("p", { class: "tiny muted", style: "margin:4px 0 0;text-align:center",
-      text: "Your coach gives you a six-letter code." }));
+      text: "Families join with the link their coach sends them." }));
     view.appendChild(pick);
   }
 
@@ -1101,8 +1149,8 @@
       el("div", { class: "eyebrow", text: role === "coach" ? "Coach" : "Parent" }),
       el("h3", { text: "Enter your code", style: "margin-top:7px" }),
       el("p", { class: "small muted", style: "margin:7px 0 0", text: role === "coach"
-        ? "The coach code is the one only you have. It is different from the code you give families."
-        : "The six letters your coach gave you. It is the same code for every family in the academy." })
+        ? "The six-letter coach code you got when you created the academy. Families never need it."
+        : "" })
     ]));
     const f = el("div", { class: "field" });
     const inp = el("input", {
@@ -1125,7 +1173,7 @@
           go.disabled = false; go.textContent = "Continue";
           S.code = ""; lsSet("pr.code", "");
           msg.appendChild(el("div", { class: "banner warn" }, [icon("i-info"),
-            el("div", { text: "That is the families' code, not the coach code." })]));
+            el("div", { text: "That is not a coach code." })]));
           return;
         }
         S.gate = "";
@@ -1153,13 +1201,200 @@
     return card;
   }
 
+  // a parent who opened the app rather than the link pastes the link here
+  function pasteLinkCard() {
+    const card = el("div", { class: "card stack" });
+    card.appendChild(el("div", {}, [
+      el("div", { class: "eyebrow", text: "Parent" }),
+      el("h3", { text: "Open your academy's link", style: "margin-top:7px" }),
+      el("p", { class: "small muted", style: "margin:7px 0 0",
+        text: "Your coach sends the families a link to the academy. Tap it on this phone, or paste it here." })
+    ]));
+    const f = el("div", { class: "field" });
+    f.appendChild(el("label", { for: "linkIn", text: "Academy link" }));
+    const inp = el("input", { id: "linkIn", type: "text", inputmode: "url", autocomplete: "off",
+      spellcheck: "false", autocapitalize: "none", placeholder: SITE.replace(/^https:\/\//, "") + "/join/…" });
+    f.appendChild(inp);
+    card.appendChild(f);
+    const msg = el("div");
+    const go = el("button", { class: "btn primary big block", text: "Continue" });
+    function submit() {
+      const slug = slugFrom(inp.value);
+      msg.textContent = "";
+      if (!slug) {
+        msg.appendChild(el("div", { class: "banner warn" }, [icon("i-info"),
+          el("div", { text: "Paste the whole link your coach sent you." })]));
+        inp.focus();
+        return;
+      }
+      S.join = { slug: slug }; S.gate = "join";
+      render(); window.scrollTo(0, 0);
+    }
+    go.addEventListener("click", submit);
+    inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") submit(); });
+    card.appendChild(go);
+    card.appendChild(msg);
+    card.appendChild(el("button", { class: "btn ghost block", text: "Back", onclick: function () { S.gate = ""; render(); } }));
+    setTimeout(function () { inp.focus(); }, 60);
+    return card;
+  }
+
+  function leaveJoin() {
+    S.join = null; S.gate = "";
+    applyKit(S.settings.kit || "pitch");
+    cleanUrl();
+    render(); window.scrollTo(0, 0);
+  }
+
+  // a family arrives through the academy's link
+  async function renderJoin() {
+    const J = S.join || (S.join = { slug: S.slug });
+    if (!J.info && !J.error) {
+      view.appendChild(el("div", { class: "card", style: "margin-top:24px" }, [
+        el("p", { class: "muted", style: "margin:0", text: "Opening the academy…" })
+      ]));
+      try { J.info = await rpc("pr_academy", { p_slug: J.slug }); }
+      catch (e) { J.error = friendly(e); }
+      if (S.join === J && S.gate === "join") render();
+      return;
+    }
+
+    const info = J.info || {};
+    const hero = coverPhoto(el("div", { class: "hero bleed" }), info.cover || "");
+    if (!info.cover) hero.appendChild(icon("i-ball", "ball"));
+    hero.appendChild(el("div", { class: "toprow" }, [logo()]));
+    hero.appendChild(el("h1", {}, J.info
+      ? [el("span", { text: info.name || "Your academy" }), el("em", { text: "Join the team." })]
+      : [el("span", { text: "Small habits." }), el("em", { text: "Big game days." })]));
+    if (J.info) hero.appendChild(el("p", { class: "kicker", text: "Habits at home and progress at training, in one place. Ages 7 to 12." }));
+    view.appendChild(hero);
+
+    if (J.error) {
+      view.appendChild(el("div", { class: "banner warn" }, [icon("i-info"), el("div", { text: J.error })]));
+      view.appendChild(el("button", { class: "btn ghost block", text: "Back", onclick: leaveJoin }));
+      return;
+    }
+    applyKit(info.kit || "pitch");
+
+    // the same family adding another child keeps its token
+    const mine = !!S.code && S.role === "parent" && S.slug === info.slug;
+    const card = el("div", { class: "card stack" });
+    card.appendChild(el("div", {}, [
+      el("div", { class: "eyebrow", text: mine ? "Add another child" : "Join " + (info.name || "the academy") }),
+      el("h3", { text: "Who is your child?", style: "margin-top:7px" }),
+      el("p", { class: "small muted", style: "margin:7px 0 0",
+        text: "The coach approves each family once. After that, this phone sees only your own child." })
+    ]));
+    const f1 = el("div", { class: "field" });
+    f1.appendChild(el("label", { for: "childIn", text: "Your child's name" }));
+    const child = el("input", { id: "childIn", type: "text", autocomplete: "off", maxlength: "60", placeholder: "First and last name" });
+    f1.appendChild(child);
+    card.appendChild(f1);
+    const f2 = el("div", { class: "field" });
+    f2.appendChild(el("label", { for: "parentIn", text: "Your name (so the coach knows who is asking)" }));
+    const parent = el("input", { id: "parentIn", type: "text", autocomplete: "name", maxlength: "60", placeholder: "Optional" });
+    f2.appendChild(parent);
+    card.appendChild(f2);
+    if (S.code && !mine) card.appendChild(el("p", { class: "tiny muted", style: "margin:0",
+      text: "This phone is signed in somewhere else. Sending this request moves it to " + (info.name || "this academy") + "." }));
+
+    const msg = el("div");
+    const go = el("button", { class: "btn primary big block", text: "Send to the coach" });
+    async function submit() {
+      const name = child.value.trim();
+      if (!name) { child.focus(); return; }
+      go.disabled = true; go.textContent = "Sending…"; msg.textContent = "";
+      try {
+        const d = await rpc("pr_request_join", {
+          p_slug: info.slug, p_child: name, p_parent: parent.value.trim(), p_token: mine ? S.code : null
+        });
+        forget();
+        await joinAcademy(d.token);
+        S.join = null; S.gate = ""; S.tab = "tonight";
+        cleanUrl();
+        render(); window.scrollTo(0, 0);
+      } catch (e) {
+        go.disabled = false; go.textContent = "Send to the coach";
+        msg.textContent = "";
+        msg.appendChild(el("div", { class: "banner warn" }, [icon("i-info"), el("div", { text: friendly(e) })]));
+      }
+    }
+    go.addEventListener("click", submit);
+    child.addEventListener("keydown", function (ev) { if (ev.key === "Enter") parent.focus(); });
+    parent.addEventListener("keydown", function (ev) { if (ev.key === "Enter") submit(); });
+    card.appendChild(go);
+    card.appendChild(msg);
+    card.appendChild(el("button", { class: "btn ghost block", text: mine ? "Cancel" : "Back", onclick: leaveJoin }));
+    view.appendChild(card);
+    setTimeout(function () { child.focus(); }, 60);
+  }
+
+  // signed in, but the coach has not let this phone see a child yet
+  function renderWaiting() {
+    const hero = coverPhoto(el("div", { class: "hero bleed" }), S.settings.cover);
+    if (!S.settings.cover) hero.appendChild(icon("i-ball", "ball"));
+    hero.appendChild(heroTop());
+    hero.appendChild(el("h1", {}, [el("span", { text: S.settings.academy || "Your academy" }), el("em", { text: "Almost there." })]));
+    view.appendChild(hero);
+
+    const c = el("div", { class: "card stack" });
+    if (S.waiting.length) {
+      c.appendChild(el("h3", { text: "Waiting for the coach" }));
+      c.appendChild(el("p", { class: "small muted", style: "margin:0",
+        text: "You asked to join for " + listNames(S.waiting) + ". Once the coach approves, tonight's check-in appears here." }));
+    } else if (S.declined.length) {
+      c.appendChild(el("h3", { text: "Not approved" }));
+      c.appendChild(el("p", { class: "small muted", style: "margin:0",
+        text: "The coach did not approve the request for " + listNames(S.declined) + ". If that is a mistake, talk to your coach and send it again." }));
+    } else {
+      c.appendChild(el("h3", { text: "No child on this phone yet" }));
+      c.appendChild(el("p", { class: "small muted", style: "margin:0", text: "Send a request for your child and the coach will approve it." }));
+    }
+    const msg = el("div");
+    const again = el("button", { class: "btn primary big block", text: "Check again" });
+    again.addEventListener("click", async function () {
+      again.disabled = true; again.textContent = "Checking…"; msg.textContent = "";
+      try { await refresh(); render(); window.scrollTo(0, 0); }
+      catch (e) {
+        again.disabled = false; again.textContent = "Check again";
+        msg.appendChild(el("div", { class: "banner warn" }, [icon("i-info"), el("div", { text: friendly(e) })]));
+      }
+    });
+    c.appendChild(again);
+    c.appendChild(msg);
+    c.appendChild(el("button", { class: "btn block", text: S.waiting.length ? "Add another child" : "Send a new request",
+      onclick: function () { S.join = { slug: S.slug }; S.gate = "join"; render(); window.scrollTo(0, 0); } }));
+    c.appendChild(signOutButton(true));
+    view.appendChild(c);
+  }
+
+  // a parent's token cannot be typed back in, so signing out takes two taps
+  function signOutButton(careful) {
+    const b = el("button", { class: "btn ghost block", text: "Sign this phone out" });
+    let armed = false;
+    b.addEventListener("click", function () {
+      if (careful && !armed) {
+        armed = true;
+        b.textContent = "Tap again to sign out. The coach will need to approve this phone again.";
+        setTimeout(function () { armed = false; b.textContent = "Sign this phone out"; }, 5000);
+        return;
+      }
+      S.code = ""; S.role = "parent"; S.coachAllowed = false; S.players = [];
+      S.myPlayer = ""; S.gate = ""; S.slug = ""; S.waiting = []; S.declined = []; S.requests = 0;
+      forget();
+      lsSet("pr.code", ""); lsSet("pr.player", "");
+      render(); window.scrollTo(0, 0);
+    });
+    return b;
+  }
+
   function newAcademyCard() {
     const card = el("div", { class: "card stack" });
     card.appendChild(el("div", {}, [
       el("div", { class: "eyebrow", text: "New academy" }),
       el("h3", { text: "Name your academy", style: "margin-top:7px" }),
       el("p", { class: "small muted", style: "margin:7px 0 0",
-        text: "You will get two codes: one you keep, and one you hand to the families." })
+        text: "You will get a coach code to keep, and a link to send to the families." })
     ]));
     const f = el("div", { class: "field" });
     f.appendChild(el("label", { for: "acNew", text: "Academy name" }));
@@ -1176,7 +1411,7 @@
         const d = await rpc("pr_create_academy", { p_name: name });
         await joinAcademy(d.coach_code);
         S.gate = ""; S.tab = "team";
-        S.justCreated = { coach: d.coach_code, family: d.family_code };
+        S.justCreated = { coach: d.coach_code };
         render(); window.scrollTo(0, 0);
       } catch (e) {
         go.disabled = false; go.textContent = "Create it";
@@ -1191,56 +1426,163 @@
   }
 
   // the coach's card of codes: one to keep, one to hand out
+  // the coach's card: the link the families use, and the code only the coach keeps
   function codesCard() {
-    const card = el("div", { class: "card stack" });
+    const card = el("div", { class: "card stack", id: "linkCard" });
+    const link = academyLink();
     card.appendChild(el("div", {}, [
-      el("div", { class: "eyebrow", text: "Codes" }),
+      el("div", { class: "eyebrow", text: "Academy link" }),
       el("p", { class: "tiny muted", style: "margin:7px 0 0",
-        text: "Give families the family code only. The coach code is yours — anyone who has it can mark attendance and write notes." })
+        text: "Send this link to the families. Each family asks to join, you approve them once, and they see only their own child." })
     ]));
-    [["Family code — give this out", S.familyCode, true], ["Coach code — keep this", S.code, false]].forEach(function (r) {
-      if (!r[1]) return;
-      const row = el("div", { class: "row", style: "justify-content:space-between;gap:10px" });
-      row.appendChild(el("div", { class: "grow" }, [
-        el("div", { class: "tiny muted", text: r[0] }),
-        el("div", { style: "font-family:var(--disp);font-size:27px;font-weight:800;letter-spacing:.18em", text: r[1] })
-      ]));
-      if (r[2]) {
-        const btn = el("button", { class: "btn ghost tiny", style: "padding:8px 13px", text: "Copy" });
-        btn.addEventListener("click", async function () {
-          try { await navigator.clipboard.writeText(r[1]); btn.textContent = "Copied"; }
-          catch (e) { btn.textContent = "Select it above"; }
-          setTimeout(function () { btn.textContent = "Copy"; }, 1600);
-        });
-        row.appendChild(btn);
-      }
-      card.appendChild(row);
+    card.appendChild(el("div", { style: "font-weight:700;font-size:15px;line-height:1.35;word-break:break-all;user-select:all", text: link }));
+    const row = el("div", { class: "row", style: "gap:8px" });
+    const copy = el("button", { class: "btn grow", text: "Copy link" });
+    copy.addEventListener("click", async function () {
+      try { await navigator.clipboard.writeText(link); copy.textContent = "Copied"; }
+      catch (e) { copy.textContent = "Select it above"; }
+      setTimeout(function () { copy.textContent = "Copy link"; }, 1600);
     });
-    card.appendChild(el("button", {
-      class: "btn ghost block", text: "Sign this phone out",
-      onclick: function () {
-        S.code = ""; S.role = "parent"; S.coachAllowed = false; S.players = [];
-        S.myPlayer = ""; S.gate = ""; forget();
-        lsSet("pr.code", ""); lsSet("pr.player", "");
-        render(); window.scrollTo(0, 0);
-      }
-    }));
+    row.appendChild(copy);
+    if (navigator.share) {
+      const share = el("button", { class: "btn primary grow", text: "Share" });
+      share.addEventListener("click", function () {
+        const nm = S.settings.academy || "our academy";
+        navigator.share({ title: nm, text: "Join " + nm + " on Pitch Ready", url: link }).catch(function () { /* closed */ });
+      });
+      row.appendChild(share);
+    }
+    card.appendChild(row);
+    card.appendChild(el("div", { style: "margin-top:4px" }, [
+      el("div", { class: "tiny muted", text: "Coach code — keep this to yourself" }),
+      el("div", { style: "font-family:var(--disp);font-size:27px;font-weight:800;letter-spacing:.18em", text: S.code })
+    ]));
+    card.appendChild(signOutButton(false));
     return card;
   }
 
-  function parentEmpty() {
-    const c = el("div", { class: "card empty" });
-    c.appendChild(icon("i-ball", "ball"));
-    c.appendChild(el("h2", { text: "No players yet" }));
-    c.appendChild(el("p", { text: "Your coach adds the players. Once your child is on the team sheet, tonight's check-in appears here." }));
-    return c;
+  // families asking to join, and the ones already let in
+  function familiesCard() {
+    const card = el("div", { class: "card stack", id: "familiesCard" });
+    card.appendChild(el("div", {}, [
+      el("div", { class: "eyebrow", text: "Families" }),
+      el("p", { class: "tiny muted", style: "margin:7px 0 0",
+        text: "Match each request to the right player. A family only ever sees the children you approve for it." })
+    ]));
+    const body = el("div", { class: "stack", style: "gap:10px" });
+    body.appendChild(el("p", { class: "small muted", style: "margin:0", text: "Loading…" }));
+    card.appendChild(body);
+
+    function playerName(id) {
+      const p = S.players.find(function (x) { return x.id === id; });
+      return p ? (p.name || "Player") : "Player";
+    }
+    function boxed(kids) {
+      return el("div", { class: "stack", style: "gap:9px;padding:12px;border:1.5px solid var(--line);border-radius:14px" }, kids);
+    }
+    function requestRow(r) {
+      const sel = el("select", { "aria-label": "Match " + r.child + " to a player" });
+      sel.appendChild(el("option", { value: "", text: "New player: " + r.child }));
+      const want = String(r.child || "").trim().toLowerCase();
+      let picked = "";
+      S.players.forEach(function (p) {
+        sel.appendChild(el("option", { value: p.id, text: p.name || "Player" }));
+        if (!picked && String(p.name || "").trim().toLowerCase() === want) picked = p.id;
+      });
+      sel.value = picked;
+      const yes = el("button", { class: "btn primary grow", text: "Approve" });
+      const no = el("button", { class: "btn ghost grow", text: "Decline" });
+      const msg = el("div");
+      yes.addEventListener("click", async function () {
+        yes.disabled = no.disabled = true; yes.textContent = "Approving…"; msg.textContent = "";
+        try {
+          await rpc("pr_approve", { p_code: S.code, p_request: r.id, p_player: sel.value || null });
+          if (!sel.value) { await refresh(); render(); scrollToId("familiesCard"); }
+          else load();
+        } catch (e) {
+          yes.disabled = no.disabled = false; yes.textContent = "Approve";
+          msg.appendChild(el("div", { class: "banner warn" }, [icon("i-info"), el("div", { text: friendly(e) })]));
+        }
+      });
+      no.addEventListener("click", async function () {
+        yes.disabled = no.disabled = true; no.textContent = "Declining…"; msg.textContent = "";
+        try { await rpc("pr_decline", { p_code: S.code, p_request: r.id }); load(); }
+        catch (e) {
+          yes.disabled = no.disabled = false; no.textContent = "Decline";
+          msg.appendChild(el("div", { class: "banner warn" }, [icon("i-info"), el("div", { text: friendly(e) })]));
+        }
+      });
+      return boxed([
+        el("div", {}, [
+          el("b", { text: r.child }),
+          el("div", { class: "tiny muted", text: (r.parent ? "From " + r.parent + " · " : "") + "asked " + r.d })
+        ]),
+        el("div", { class: "field" }, [el("label", { text: "This is" }), sel]),
+        el("div", { class: "row", style: "gap:8px" }, [yes, no]),
+        msg
+      ]);
+    }
+    function accessRow(a) {
+      const rm = el("button", { class: "btn ghost tiny", style: "padding:7px 11px;white-space:nowrap", text: "Remove" });
+      let armed = false;
+      rm.addEventListener("click", async function () {
+        if (!armed) {
+          armed = true; rm.textContent = "Tap to confirm";
+          setTimeout(function () { if (armed) { armed = false; rm.textContent = "Remove"; } }, 4000);
+          return;
+        }
+        rm.disabled = true; rm.textContent = "Removing…";
+        try { await rpc("pr_remove_access", { p_code: S.code, p_request: a.id }); load(); }
+        catch (e) { rm.disabled = false; armed = false; rm.textContent = "Remove"; }
+      });
+      return el("div", { class: "row", style: "justify-content:space-between;gap:10px" }, [
+        el("div", { class: "grow" }, [
+          el("div", { style: "font-weight:600", text: playerName(a.player) }),
+          el("div", { class: "tiny muted", text: (a.parent || "A family") + " · since " + a.d })
+        ]),
+        rm
+      ]);
+    }
+    async function load() {
+      let F;
+      try { F = await rpc("pr_families", { p_code: S.code }); }
+      catch (e) {
+        body.textContent = "";
+        body.appendChild(el("div", { class: "banner warn" }, [icon("i-info"), el("div", { text: friendly(e) })]));
+        return;
+      }
+      S.requests = F.pending.length;
+      const top = $("#reqBanner");
+      if (top && !F.pending.length) top.remove();
+      body.textContent = "";
+      if (!F.pending.length && !F.approved.length) {
+        body.appendChild(el("p", { class: "small muted", style: "margin:0", text: "No families yet. Send them the academy link above." }));
+      }
+      F.pending.forEach(function (r) { body.appendChild(requestRow(r)); });
+      if (F.approved.length) {
+        body.appendChild(el("div", { class: "tiny muted", style: "margin-top:4px;font-weight:700", text: "Families with access" }));
+        F.approved.forEach(function (a) { body.appendChild(accessRow(a)); });
+      }
+    }
+    load();
+    return card;
+  }
+
+  // the team view draws in steps, so wait for the card before scrolling to it
+  function scrollToId(id) {
+    let n = 0;
+    (function tick() {
+      const c = document.getElementById(id);
+      if (c) c.scrollIntoView({ behavior: "smooth", block: "start" });
+      else if (n++ < 60) setTimeout(tick, 50);
+    })();
   }
 
   function coachEmpty() {
     const c = el("div", { class: "card empty" });
     c.appendChild(icon("i-ball", "ball"));
     c.appendChild(el("h2", { text: "Build your team sheet" }));
-    c.appendChild(el("p", { text: "Add each player once. Families then check in from their own phone every evening, and you track attendance and skills from here." }));
+    c.appendChild(el("p", { text: "Add each player once, or send the academy link below and approve each family as they ask. Families then check in from their own phone every evening." }));
     c.appendChild(el("button", { class: "btn primary big block", text: "Add your first player", onclick: function () { S.tab = "team"; render(); setTimeout(openAddPlayer, 0); } }));
     return c;
   }
@@ -1307,6 +1649,19 @@
     ]));
     hero.appendChild(el("p", { class: "kicker", text: "Tonight's check-in for " + (p.name || "your player") + " — about 20 seconds." }));
     view.appendChild(hero);
+    if (S.waiting.length) view.appendChild(el("div", { class: "banner good" }, [icon("i-info"),
+      el("div", { text: "Waiting for the coach to approve " + listNames(S.waiting) + "." })]));
+    if (S.players.length > 1) {
+      // more than one child on this phone: switch between them here
+      const kids = el("div", { class: "chips", "aria-label": "Checking in for" });
+      S.players.forEach(function (x) {
+        kids.appendChild(el("button", {
+          type: "button", class: "chip", text: x.name || "Player", "aria-pressed": x.id === p.id ? "true" : "false",
+          onclick: function () { S.myPlayer = x.id; lsSet("pr.player", x.id); render(); window.scrollTo(0, 0); }
+        }));
+      });
+      view.appendChild(kids);
+    }
 
     const card = el("div", { class: "card" });
     card.appendChild(el("div", { class: "hd" }, [
@@ -1383,15 +1738,9 @@
     const weekSlot = el("div");
     view.appendChild(weekSlot);
     view.appendChild(habitOfMonthCard());
-    view.appendChild(el("button", {
-      class: "btn ghost block", text: "Sign this phone out",
-      onclick: function () {
-        S.code = ""; S.role = "parent"; S.coachAllowed = false; S.players = [];
-        S.myPlayer = ""; S.gate = ""; forget();
-        lsSet("pr.code", ""); lsSet("pr.player", "");
-        render(); window.scrollTo(0, 0);
-      }
-    }));
+    view.appendChild(el("button", { class: "btn block", text: "Add another child",
+      onclick: function () { S.join = { slug: S.slug }; S.gate = "join"; render(); window.scrollTo(0, 0); } }));
+    view.appendChild(signOutButton(true));
     weekStrip(p).then(function (n) { weekSlot.replaceWith(n); });
   }
 
@@ -2098,6 +2447,12 @@
     hero.appendChild(tabs);
     view.appendChild(hero);
 
+    if (S.requests > 0) {
+      const go = el("button", { class: "btn ghost tiny", style: "padding:7px 11px;white-space:nowrap", text: "Review",
+        onclick: function () { scrollToId("familiesCard"); } });
+      view.appendChild(el("div", { class: "banner good", id: "reqBanner", style: "align-items:center" }, [icon("i-team"),
+        el("div", { class: "grow", text: S.requests === 1 ? "1 family is waiting to join." : S.requests + " families are waiting to join." }), go]));
+    }
     if (S.players.length < 3) view.appendChild(startHere());
 
     view.appendChild(el("h3", { text: "Attendance & Effort", style: "margin-top:4px" }));
@@ -2138,10 +2493,11 @@
     if (S.justCreated) {
       view.appendChild(el("div", { class: "banner good" }, [icon("i-check"), el("div", {}, [
         el("b", { text: "Academy created. " }),
-        el("span", { text: "Hand the family code below to your parents — that is all they need." })
+        el("span", { text: "Send the academy link below to your families. They ask to join, and you approve each one." })
       ])]));
     }
     view.appendChild(codesCard());
+    view.appendChild(familiesCard());
     view.appendChild(kitCard());
     view.appendChild(settingsCard());
   }
@@ -2253,7 +2609,7 @@
     [
       "Add every player once, with their birth month.",
       "At each training, tap P, L or A beside each name. Add an effort score and a tag when something stands out.",
-      "Share this page with the families so they can do the evening check-in from home.",
+      "Send the academy link to the families. You approve each family once, and they see only their own child.",
       "End of the month, open a player to see their charts and write the note home."
     ].forEach(function (t) { ol.appendChild(el("li", { text: t })); });
     c.appendChild(ol);
@@ -2667,6 +3023,13 @@
         if ((e && e.message) === "unknown_code") { S.code = ""; lsSet("pr.code", ""); }
         else S.bootError = friendly(e);
       }
+    }
+    // arriving through an academy link
+    const hit = /^https?:$/.test(location.protocol) ? (location.pathname + location.hash).match(/\/join\/([a-z0-9-]+)/i) : null;
+    if (hit) {
+      const slug = hit[1].toLowerCase();
+      if (S.code && S.slug === slug) cleanUrl();       // already in this academy
+      else { S.join = { slug: slug }; S.gate = "join"; }
     }
     S.tab = S.role === "coach" ? "team" : "tonight";
     S.ready = true;
