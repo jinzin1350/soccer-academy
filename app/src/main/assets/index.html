@@ -404,11 +404,23 @@
   .focus-group { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
   .focus-group .gname { font-size: 13.5px; font-weight: 700; color: var(--muted); }
   .chip:disabled { opacity: .45; }
-  .colchart { display: flex; align-items: flex-end; gap: 6px; height: 112px; padding-top: 4px; border-bottom: 1px solid var(--line); }
-  .colchart .col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
-  .colchart .col i { width: 100%; max-width: 30px; border-radius: 6px 6px 2px 2px; background: var(--kit); }
-  .colchart .col .v { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .cc { position: relative; display: grid; grid-template-columns: 1fr; height: 124px; }
+  .cc.with-axis { grid-template-columns: 46px 1fr; }
+  .cc-axis { position: relative; }
+  .cc-axis span { position: absolute; right: 8px; transform: translateY(50%); font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .cc-plot { position: relative; border-bottom: 1px solid var(--line); }
+  .cc-grid { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--line); }
+  .cc-cols { position: absolute; inset: 18px 0 0 0; display: flex; align-items: flex-end; gap: 2px; }
+  .cc.with-axis .cc-cols { top: 0; }
+  .cc-col { position: relative; flex: 1; min-width: 0; height: 100%; display: flex; justify-content: center; align-items: flex-end; }
+  .cc-col i { width: 72%; max-width: 30px; border-radius: 4px 4px 0 0; background: var(--kit); }
+  .cc-col .v { position: absolute; left: 0; right: 0; text-align: center; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .cc-col .miss { font-size: 10.5px; font-weight: 700; color: var(--muted); padding-bottom: 3px; }
   .colaxis { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+  .colaxis.indent { padding-left: 46px; }
+  .tech { border-top: 1px solid var(--line); }
+  .tech .skill { border-top: 0; }
+  .tech .trail-box { margin: -4px 0 8px 28px; }
   .twin { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .twin .note b { display: block; margin: 3px 0; font-size: 15px; line-height: 1.25; }
   @media (max-width: 370px) { .twin { grid-template-columns: 1fr; } }
@@ -422,7 +434,6 @@
   .trail i[data-l="0"] { background: var(--soft); }
   .trail-list { list-style: none; margin: 4px 0 6px; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
   .trail-list li { display: flex; justify-content: space-between; gap: 10px; }
-  .skill + .trail-box { margin: -4px 0 6px 28px; }
 
   .panes { position: sticky; top: 8px; z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px;
     background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 6px 18px -12px rgba(0,0,0,.35); }
@@ -920,14 +931,14 @@
     }
     return S.cache[key];
   }
-  // every session grade for one player, per technique, oldest first
-  async function skillHistory(playerId) {
-    const key = "hist|" + playerId;
-    if (!(key in S.cache)) S.cache[key] = await rpc("pr_skill_history", { p_code: S.code, p_player: playerId }) || {};
+  // a player's whole season: every session they were marked in, and every technique grade
+  async function playerReport(playerId) {
+    const key = "rep|" + playerId;
+    if (!(key in S.cache)) S.cache[key] = await rpc("pr_player_report", { p_code: S.code, p_player: playerId }) || {};
     return S.cache[key];
   }
   function forget(playerId, mk) {
-    if (playerId && mk) { delete S.cache[playerId + "|" + mk]; delete S.cache["hist|" + playerId]; }
+    if (playerId && mk) { delete S.cache[playerId + "|" + mk]; delete S.cache["rep|" + playerId]; }
     else S.cache = {};
   }
 
@@ -1952,12 +1963,12 @@
     let cur, prev, hist;
     try {
       [cur, prev, hist] = await Promise.all([monthData(p.id, mk), monthData(p.id, monthKey(new Date(y, m - 2, 1))),
-        S.sub === "skills" ? skillHistory(p.id) : null]);
+        S.sub === "skills" ? playerReport(p.id) : null]);
     }
     catch (e) { if (alive(R)) { host.textContent = ""; host.appendChild(msgBox("warn", friendly(e))); } return; }
     if (!alive(R)) return;
     host.textContent = "";
-    if (S.sub === "skills") return host.appendChild(skillsPanel(p, cur.earned, hist || {}));
+    if (S.sub === "skills") return host.appendChild(skillsPanel(p, cur.earned, hist || {}));   // hist: the season report
     if (S.sub === "notes") return host.appendChild(notesPanel(p, cur));
     host.appendChild(monthPanel(p, mk, cur, prev));
   }
@@ -2089,13 +2100,53 @@
     return w;
   }
 
-  // one list: every technique with its four levels, one tap to set
-  function skillsPanel(p, earned, hist) {
+  function meanOf(list) { return list.length ? list.reduce(function (a, b) { return a + b; }, 0) / list.length : 0; }
+  function avgText(a) { return (Math.round(a * 10) / 10).toFixed(1); }
+  function shortDate(iso) { const d = new Date(iso + "T12:00:00"); return d.getDate() + " " + MON3[d.getMonth()]; }
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+  // "Up 0.8 since the first sessions": the last three against the first three
+  function trendText(values, since) {
+    if (values.length < 4) return "";
+    const k = Math.min(3, Math.floor(values.length / 2));
+    const d = meanOf(values.slice(-k)) - meanOf(values.slice(0, k));
+    if (Math.abs(d) < 0.25) return "About the same as " + since + ".";
+    return (d > 0 ? "Up " : "Down ") + avgText(Math.abs(d)) + " since " + since + ".";
+  }
+
+  // columns on one scale, oldest left; ticks label the scale, values sit on top when asked
+  function columnChart(points, o) {
+    const plot = el("div", { class: "cc-plot" });
+    (o.ticks || []).forEach(function (t) {
+      plot.appendChild(el("span", { class: "cc-grid", style: "bottom:" + (t.v / o.max * 100) + "%" }));
+    });
+    const cols = el("div", { class: "cc-cols" });
+    points.forEach(function (x) {
+      const h = x.v === null ? 0 : Math.max(3, Math.round(x.v / o.max * 100));
+      cols.appendChild(el("div", { class: "cc-col" + (x.v === null ? " gap" : "") }, [
+        o.values && x.v !== null ? el("span", { class: "v", style: "bottom:calc(" + h + "% + 4px)", text: o.values(x.v) }) : null,
+        x.v === null ? el("span", { class: "miss", text: x.miss || "" }) : el("i", { style: "height:" + h + "%" })
+      ]));
+    });
+    plot.appendChild(cols);
+    const wrap = el("div", { class: "cc" + (o.ticks ? " with-axis" : ""), role: "img", "aria-label": o.label });
+    if (o.ticks) {
+      const ax = el("div", { class: "cc-axis", "aria-hidden": "true" });
+      o.ticks.forEach(function (t) { ax.appendChild(el("span", { style: "bottom:" + (t.v / o.max * 100) + "%", text: t.label })); });
+      wrap.appendChild(ax);
+    }
+    wrap.appendChild(plot);
+    return el("div", { class: "stack tight" }, [wrap,
+      points.length > 1 ? el("div", { class: "colaxis" + (o.ticks ? " indent" : "") }, [el("span", { text: shortDate(points[0].d) }), el("span", { text: shortDate(points[points.length - 1].d) })]) : null]);
+  }
+
+  // The Skills tab is a report: the coach grades in sessions, this page adds it all up.
+  function skillsPanel(p, earned, report) {
     const coach = isCoach();
     const list = skillList();
+    const hist = report.grades || {};
+    const sess = report.sessions || [];
     const out = el("div", { class: "stack" });
-    const summary = historyCard(p, hist, list);
-    if (summary) out.appendChild(summary);
+    out.appendChild(totalsCard(p, hist, list));
 
     const next = list.filter(function (sk) { return lvlOf(earned, sk.id) < 3; })[0];
     if (next) {
@@ -2105,100 +2156,134 @@
       out.appendChild(el("div", { class: "card stack tight" }, kids));
     }
 
+    const areas = areaCard(hist, list);
+    if (areas) out.appendChild(areas);
+    const effort = effortCard(sess);
+    if (effort) out.appendChild(effort);
+
+    // every technique: where it stands now and how it got there
     const card = el("div", { class: "card stack tight", id: "skillsCard" });
-    const head = el("div", { class: "row" }, [el("h3", { class: "grow", text: "All techniques" })]);
+    const head = el("div", { class: "row" }, [el("h3", { class: "grow", text: "Every technique" })]);
     if (coach) head.appendChild(el("button", { class: "btn small", type: "button", text: "Edit list",
       onclick: function () { S.tab = "academy"; S.academyView = "skills"; render(); window.scrollTo(0, 0); } }));
     card.appendChild(head);
     const started = list.filter(function (sk) { return lvlOf(earned, sk.id) > 0; }).length;
     const confident = list.filter(function (sk) { return lvlOf(earned, sk.id) === 3; }).length;
-    card.appendChild(el("p", { class: "lede", text: coach
-      ? "Tap the level that fits " + firstName(p.name) + " now. It saves straight away and the family sees it."
-      : confident + " confident, " + started + " of " + list.length + " started. This is what the coach sees over the season, not a test." }));
-    if (!list.length) {
-      card.appendChild(el("p", { class: "lede", text: coach ? "Your list is empty. Use Edit list to add techniques." : "The coach hasn't set up techniques yet." }));
-    }
-    groupsOf(list).forEach(function (g) {
+    card.appendChild(el("p", { class: "lede", text: confident + " confident, " + started + " of " + list.length + " started. " +
+      (coach ? "The level is the newest grade from a session. Grade in Sessions, under Effort & grades." : "The level is the coach's newest grade.") }));
+    if (!list.length) card.appendChild(el("p", { class: "lede", text: coach ? "Your list is empty. Use Edit list to add techniques." : "The coach hasn't set up techniques yet." }));
+    // techniques with a level or a grade, by group; the rest in one short list at the end
+    const touched = function (sk) { return lvlOf(earned, sk.id) > 0 || !!hist[sk.id]; };
+    groupsOf(list.filter(touched)).forEach(function (g) {
       card.appendChild(el("div", { class: "band-hd" }, [el("b", { text: g })]));
       const wrap = el("div");
-      list.filter(function (sk) { return (sk.group || "Other") === g; }).forEach(function (sk) {
-        if (coach) wrap.appendChild(coachSkillRow(p, earned, sk, hist[sk.id]));
-        else {
-          wrap.appendChild(el("div", { class: "skill" }, [
-            levelBar(lvlOf(earned, sk.id)), el("div", { class: "nm", text: sk.name }), el("div", { class: "lv", text: LEVELS[lvlOf(earned, sk.id)] })
-          ]));
-          if (hist[sk.id]) wrap.appendChild(gradeTrail(hist[sk.id], sk.name));
-        }
+      list.filter(function (sk) { return touched(sk) && (sk.group || "Other") === g; }).forEach(function (sk) {
+        const lv = lvlOf(earned, sk.id);
+        const item = el("div", { class: "tech", "data-skill": sk.id });
+        item.appendChild(el("div", { class: "skill" }, [levelBar(lv), el("div", { class: "nm", text: sk.name }), el("div", { class: "lv", text: LEVELS[lv] })]));
+        if (hist[sk.id]) item.appendChild(gradeTrail(hist[sk.id], sk.name));
+        wrap.appendChild(item);
       });
       card.appendChild(wrap);
     });
+    const rest = list.filter(function (sk) { return !touched(sk); });
+    if (rest.length) {
+      card.appendChild(el("div", { class: "stack tight", id: "notGraded", style: "margin-top:10px" }, [
+        el("b", { class: "small", text: "Not graded yet (" + rest.length + ")" }),
+        el("p", { class: "small muted", text: rest.map(function (sk) { return sk.name; }).join(", ") + "." })
+      ]));
+    }
     out.appendChild(card);
     return out;
   }
 
-  function meanOf(list) { return list.length ? list.reduce(function (a, b) { return a + b; }, 0) / list.length : 0; }
-  function avgText(a) { return (Math.round(a * 10) / 10).toFixed(1); }
-  function shortDate(iso) { const d = new Date(iso + "T12:00:00"); return d.getDate() + " " + MON3[d.getMonth()]; }
-
-  // the grades from every session, added up: per session over time, and the strongest and weakest techniques
-  function historyCard(p, hist, list) {
+  // the grades from every session, added up
+  function totalsCard(p, hist, list) {
     const all = [];
     Object.keys(hist).forEach(function (k) { hist[k].forEach(function (g) { all.push({ skill: k, t: g.t, d: g.d, lvl: g.lvl }); }); });
+    const card = el("div", { class: "card stack", id: "historyTotals" });
+    card.appendChild(el("h3", { text: "Across all sessions" }));
     if (!all.length) {
-      const empty = el("div", { class: "card stack tight", id: "historyTotals" }, [
-        el("h3", { text: "Across all sessions" }),
-        el("p", { class: "lede", text: isCoach()
-          ? "No technique grades from sessions yet. In a session, open Effort & grades and tap a level for each technique. Every grade adds up here: the average, each session over time, and the strongest and weakest techniques."
-          : "The coach hasn't graded any techniques in a session yet. After each session the grades add up here." })
-      ]);
-      if (isCoach()) empty.appendChild(el("button", { class: "btn block", type: "button", text: "Go to sessions", onclick: function () { go("sessions"); } }));
-      return empty;
+      card.appendChild(el("p", { class: "lede", text: isCoach()
+        ? "No technique grades from sessions yet. In a session, open Effort & grades and tap a level for each technique. Every grade adds up here."
+        : "The coach hasn't graded any techniques in a session yet. After each session the grades add up here." }));
+      if (isCoach()) card.appendChild(el("button", { class: "btn block", type: "button", text: "Go to sessions", onclick: function () { go("sessions"); } }));
+      return card;
     }
+    card.appendChild(el("p", { class: "lede", text: "Every grade " + (isCoach() ? "you've" : "the coach has") + " given " + firstName(p.name) + ", added up. Grades run from 0 (not yet) to 3 (confident)." }));
     const avg = meanOf(all.map(function (g) { return g.lvl; }));
-    // one point per session: the average of that session's grades
     const byS = {};
     all.forEach(function (g) { (byS[g.t] = byS[g.t] || { d: g.d, v: [] }).v.push(g.lvl); });
-    const sessions = Object.keys(byS).map(function (k) { return { d: byS[k].d, a: meanOf(byS[k].v) }; })
+    const sessions = Object.keys(byS).map(function (k) { return { d: byS[k].d, v: meanOf(byS[k].v) }; })
       .sort(function (a, b) { return a.d.localeCompare(b.d); });
-    const card = el("div", { class: "card stack", id: "historyTotals" });
-    card.appendChild(el("div", {}, [el("h3", { text: "Across all sessions" }),
-      el("p", { class: "lede", text: "Every grade " + (isCoach() ? "you've" : "the coach has") + " given " + firstName(p.name) + ", added up. Grades run from 0 (not yet) to 3 (confident)." })]));
-    const names = Object.keys(hist).length;
     card.appendChild(el("div", { class: "stats" }, [
-      stat(avgText(avg), "/3", "Average grade", LEVELS[Math.round(avg)]),
-      stat(String(sessions.length), "", sessions.length === 1 ? "Session graded" : "Sessions graded", all.length + (all.length === 1 ? " grade" : " grades")),
-      stat(String(names), "/" + list.length, "Techniques graded", null)
+      stat(avgText(avg), "/3", "Average grade", LEVELS[Math.round(Number(avgText(avg)))]),
+      stat(String(sessions.length), "", sessions.length === 1 ? "Session graded" : "Sessions graded", plural(all.length, "grade", "grades")),
+      stat(String(Object.keys(hist).length), "/" + list.length, "Techniques graded", null)
     ]));
-
-    const shown = sessions.slice(-12);
-    if (shown.length > 1) {
-      const chart = el("div", { class: "colchart", role: "img",
-        "aria-label": "Average grade per session: " + shown.map(function (x) { return shortDate(x.d) + " " + avgText(x.a); }).join(", ") });
-      shown.forEach(function (x) {
-        chart.appendChild(el("div", { class: "col" }, [
-          el("span", { class: "v", text: avgText(x.a) }),
-          el("i", { style: "height:" + Math.max(4, Math.round(x.a / 3 * 100)) + "%" })
-        ]));
-      });
-      card.appendChild(el("div", { class: "stack tight" }, [
-        el("b", { class: "small", text: "Average grade each session" }), chart,
-        el("div", { class: "colaxis" }, [el("span", { text: shortDate(shown[0].d) }), el("span", { text: shortDate(shown[shown.length - 1].d) })])
+    if (sessions.length > 1) {
+      const shown = sessions.slice(-12);
+      const trend = trendText(sessions.map(function (x) { return x.v; }), "the first sessions");
+      card.appendChild(el("div", { class: "stack tight", id: "progressChart" }, [
+        el("div", {}, [el("b", { text: "Average grade each session" }), trend ? el("p", { class: "small muted", text: trend }) : null]),
+        columnChart(shown, { max: 3, values: avgText,
+          label: "Average grade per session: " + shown.map(function (x) { return shortDate(x.d) + " " + avgText(x.v); }).join(", ") })
       ]));
     }
-
-    // per technique: the average of all its grades
     const per = Object.keys(hist).map(function (k) {
       const sk = list.find(function (x) { return x.id === k; });
-      return { id: k, label: sk ? sk.name : k, a: meanOf(hist[k].map(function (g) { return g.lvl; })), n: hist[k].length };
+      return { label: sk ? sk.name : k, a: meanOf(hist[k].map(function (g) { return g.lvl; })), n: hist[k].length };
     }).sort(function (a, b) { return b.a - a.a; });
-    if (per.length > 1) {
+    if (per.length > 1 && per[0].a > per[per.length - 1].a) {
       const best = per[0], worst = per[per.length - 1];
-      if (best.a > worst.a) {
-        card.appendChild(el("div", { class: "twin" }, [
-          el("div", { class: "note" }, [el("div", { class: "small muted", text: "Strongest" }), el("b", { text: best.label }), el("div", { class: "small", text: "Average " + avgText(best.a) + " over " + best.n + (best.n === 1 ? " session" : " sessions") })]),
-          el("div", { class: "note" }, [el("div", { class: "small muted", text: "Needs the most work" }), el("b", { text: worst.label }), el("div", { class: "small", text: "Average " + avgText(worst.a) + " over " + worst.n + (worst.n === 1 ? " session" : " sessions") })])
-        ]));
-      }
+      card.appendChild(el("div", { class: "twin" }, [
+        el("div", { class: "note" }, [el("div", { class: "small muted", text: "Strongest" }), el("b", { text: best.label }), el("div", { class: "small", text: "Average " + avgText(best.a) + " over " + plural(best.n, "session", "sessions") })]),
+        el("div", { class: "note" }, [el("div", { class: "small muted", text: "Needs the most work" }), el("b", { text: worst.label }), el("div", { class: "small", text: "Average " + avgText(worst.a) + " over " + plural(worst.n, "session", "sessions") })])
+      ]));
+    }
+    return card;
+  }
+
+  // average grade per area (dribbling, passing...), so a family sees the shape of the game
+  function areaCard(hist, list) {
+    const by = {};
+    Object.keys(hist).forEach(function (k) {
+      const sk = list.find(function (x) { return x.id === k; });
+      const area = sk ? (sk.note || sk.group || "Other") : "Other";
+      (by[area] = by[area] || []).push.apply(by[area], hist[k].map(function (g) { return g.lvl; }));
+    });
+    const rows = Object.keys(by).map(function (a) { const m = meanOf(by[a]); return { label: a, v: m, max: 3, note: avgText(m) }; })
+      .sort(function (a, b) { return b.v - a.v; });
+    if (rows.length < 2) return null;
+    return el("div", { class: "card stack", id: "areaCard" }, [
+      el("div", {}, [el("h3", { text: "By area" }), el("p", { class: "lede", text: "Average grade in each part of the game, out of 3." })]),
+      hbars(rows, 3)
+    ]);
+  }
+
+  // effort and attendance across the season
+  function effortCard(sess) {
+    if (!sess.length) return null;
+    const came = sess.filter(function (x) { return x.att === "P" || x.att === "L"; });
+    const rated = came.filter(function (x) { return x.eff > 0; });
+    const card = el("div", { class: "card stack", id: "effortCard" });
+    card.appendChild(el("h3", { text: "Effort and attendance" }));
+    const ea = rated.length ? meanOf(rated.map(function (x) { return x.eff; })) : null;
+    card.appendChild(el("div", { class: "stats" }, [
+      stat(String(came.length), "/" + sess.length, "Sessions attended", Math.round(came.length / sess.length * 100) + "%"),
+      stat(String(sess.filter(function (x) { return x.att === "L"; }).length), "", "Late", null),
+      stat(ea === null ? "—" : EFFORT[Math.max(1, Math.round(Number(avgText(ea))))], "", "Usual effort", ea === null ? "Not rated yet" : "Average " + avgText(ea) + " of 3")
+    ]));
+    const shown = sess.slice(-12);
+    if (shown.length > 1 && rated.length) {
+      const trend = trendText(rated.map(function (x) { return x.eff; }), "the first sessions");
+      card.appendChild(el("div", { class: "stack tight", id: "effortChart" }, [
+        el("div", {}, [el("b", { text: "Effort each session" }), trend ? el("p", { class: "small muted", text: trend }) : null]),
+        columnChart(shown.map(function (x) {
+          return { d: x.d, v: (x.att === "P" || x.att === "L") && x.eff > 0 ? x.eff : null, miss: x.att === "A" ? "Away" : "" };
+        }), { max: 3, ticks: [{ v: 1, label: "Okay" }, { v: 2, label: "Good" }, { v: 3, label: "Great" }],
+          label: "Effort per session: " + shown.map(function (x) { return shortDate(x.d) + " " + (x.att === "A" ? "absent" : (EFFORT[x.eff] || "not rated")); }).join(", ") })
+      ]));
     }
     return card;
   }
@@ -2210,45 +2295,17 @@
     trail.slice(-10).forEach(function (g) {
       strip.appendChild(el("i", { "data-l": String(g.lvl), style: "height:" + (6 + g.lvl * 5) + "px" }));
     });
-    const sum = el("summary", {}, [strip, el("span", { text: trail.length + (trail.length === 1 ? " session" : " sessions") + ", average " + avgText(a) })]);
+    let change = "";
+    if (trail.length > 1) {
+      const d = trail[trail.length - 1].lvl - trail[0].lvl;
+      change = d > 0 ? ", up " + d + " since " + shortDate(trail[0].d) : d < 0 ? ", down " + (-d) + " since " + shortDate(trail[0].d) : "";
+    }
+    const sum = el("summary", {}, [strip, el("span", { text: plural(trail.length, "session", "sessions") + ", average " + avgText(a) + change })]);
     const listEl = el("ul", { class: "trail-list" });
     trail.slice().reverse().forEach(function (g) {
       listEl.appendChild(el("li", {}, [el("span", { text: longDate(g.d) + ", " + kindLabel(g.kind).toLowerCase() }), el("b", { text: LEVELS[g.lvl] })]));
     });
     return el("details", { class: "trail-box", "aria-label": name + " grades by session" }, [sum, listEl]);
-  }
-
-  function coachSkillRow(p, earned, sk, trail) {
-    const row = el("div", { class: "skill-row", "data-skill": sk.id });
-    const status = el("span", { class: "rowstatus", "aria-live": "polite" });
-    row.appendChild(el("div", { class: "top" }, [el("div", { class: "nm", text: sk.name }), status]));
-    const seg = el("div", { class: "seg lv4", role: "group", "aria-label": "Level for " + sk.name });
-    LEVELS.forEach(function (label, i) {
-      seg.appendChild(el("button", { type: "button", text: label, "data-l": String(i), "aria-pressed": lvlOf(earned, sk.id) === i ? "true" : "false",
-        onclick: function () { save(i); } }));
-    });
-    row.appendChild(seg);
-    if (trail) row.appendChild(gradeTrail(trail, sk.name));
-    async function save(lvl) {
-      if (lvlOf(earned, sk.id) === lvl) return;
-      const before = lvlOf(earned, sk.id);
-      paint(lvl);
-      status.className = "rowstatus"; status.textContent = "Saving…";
-      try {
-        await rpc("pr_set_skill", { p_code: S.code, p_player: p.id, p_skill: sk.id, p_level: lvl });
-        if (lvl) earned[sk.id] = { lvl: lvl, d: ymd(new Date()) }; else delete earned[sk.id];
-        forget();
-        status.className = "rowstatus ok"; status.textContent = "Saved";
-      } catch (e) {
-        paint(before);
-        status.className = "rowstatus err"; status.textContent = "Not saved";
-        status.title = friendly(e);
-      }
-    }
-    function paint(lvl) {
-      Array.prototype.forEach.call(seg.children, function (b) { b.setAttribute("aria-pressed", Number(b.dataset.l) === lvl ? "true" : "false"); });
-    }
-    return row;
   }
 
   // the coach writes the month's note right above the notes the family reads
