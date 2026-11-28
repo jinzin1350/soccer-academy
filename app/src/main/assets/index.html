@@ -301,6 +301,16 @@
   .skill:first-child { border-top: 0; }
   .skill .nm { flex: 1; min-width: 0; font-size: 15px; }
   .skill .lv { font-size: 13px; color: var(--muted); white-space: nowrap; min-width: 74px; text-align: right; }
+  .skill-row { padding: 12px 0 13px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+  .skill-row:first-child { border-top: 0; }
+  .skill-row .top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .skill-row .nm { font-size: 15.5px; font-weight: 700; }
+  .rowstatus { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .rowstatus.ok { color: var(--good); }
+  .rowstatus.err { color: var(--absent); }
+  .seg.lv4 button { min-height: 42px; font-size: 13.5px; padding: 4px 2px; }
+  @media (max-width: 370px) { .seg.lv4 { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } }
+  .edit-li { padding-left: 0; padding-right: 0; }
   .band-hd { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; }
   .band-hd b { font: 800 20px/1 var(--display); }
 
@@ -602,7 +612,20 @@
   function firstName(n) { return String(n || "").trim().split(/\s+/)[0] || "your child"; }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private window */ } }
-  function skillsOfBand(b) { return SKILLS.filter(function (s) { return s.band === b; }); }
+  // the standard list, in the shape an academy's own list is stored in
+  function standardList() {
+    return SKILLS.map(function (sk) {
+      const b = BANDS.find(function (x) { return x.id === sk.band; });
+      return { id: sk.id, name: sk.name, group: b.short, drill: sk.drill, note: sk.strand };
+    });
+  }
+  // the academy's own list if the coach has edited it, otherwise the standard one
+  function skillList() { return S.skills || standardList(); }
+  function groupsOf(list) {
+    const out = [];
+    list.forEach(function (sk) { const g = sk.group || "Other"; if (out.indexOf(g) < 0) out.push(g); });
+    return out;
+  }
   function lvlOf(earned, id) {
     const v = earned[id];
     if (!v) return 0;
@@ -705,7 +728,7 @@
     ready: false, bootError: "",
     code: "", role: "parent", slug: "", gate: "", join: null, justCreated: null,
     waiting: [], declined: [], requests: 0,
-    players: [], settings: { academy: "", habit: "bed", kit: "pitch" },
+    players: [], settings: { academy: "", habit: "bed", kit: "pitch" }, skills: null, academyView: "",
     tab: "", sub: "month",
     child: lsGet("pr.player") || "",     // the child a family is looking at
     open: "",                            // the player a coach has open
@@ -803,6 +826,7 @@
     S.slug = d.slug || "";
     S.waiting = d.waiting || []; S.declined = d.declined || []; S.requests = d.requests || 0;
     S.settings = { academy: d.name || "", habit: d.habit || "bed", kit: d.kit || "pitch" };
+    S.skills = Array.isArray(d.skills) ? d.skills : null;
     S.players = (d.players || []).slice().sort(function (a, b) {
       return String(a.name || "").localeCompare(String(b.name || ""));
     });
@@ -821,6 +845,7 @@
   function signOut() {
     S.code = ""; S.role = "parent"; S.players = []; S.child = ""; S.open = ""; S.gate = "";
     S.slug = ""; S.waiting = []; S.declined = []; S.requests = 0; S.tab = ""; S.justCreated = null;
+    S.skills = null; S.academyView = "";
     forget();
     lsSet("pr.code", ""); lsSet("pr.player", "");
     applyKit("pitch");
@@ -888,7 +913,7 @@
 
   function go(tab) {
     if (tab === "players") S.open = "";
-    S.tab = tab; S.sub = "month";
+    S.tab = tab; S.sub = "month"; S.academyView = "";
     forget();   // a tab is always opened with fresh data: the coach or a family may have changed something
     render(); window.scrollTo(0, 0);
     recheck(tab);
@@ -897,7 +922,7 @@
   // re-read the academy in the background; redraw only if something changed
   // and nobody is in the middle of typing
   async function recheck(tab) {
-    const snap = function () { return JSON.stringify([S.players, S.waiting, S.declined, S.requests, S.settings, S.role]); };
+    const snap = function () { return JSON.stringify([S.players, S.waiting, S.declined, S.requests, S.settings, S.role, S.skills]); };
     const before = snap();
     try { await joinAcademy(S.code); } catch (e) { return; }
     const typing = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
@@ -1398,7 +1423,6 @@
     if (!coach && S.players.length > 1) body.appendChild(childSwitch(p));
 
     const SUBS = [["month", "This month"], ["skills", "Skills"], ["notes", "Notes"]];
-    if (coach) SUBS.push(["update", "Update"]);
     if (!SUBS.some(function (s) { return s[0] === S.sub; })) S.sub = "month";
     const subnav = el("div", { class: "tabsrow", role: "tablist" });
     SUBS.forEach(function (s) {
@@ -1407,7 +1431,6 @@
     });
     body.appendChild(subnav);
 
-    if (S.sub === "update") { body.appendChild(updatePanel(p)); return; }
 
     const mk = S.month;
     if (S.sub === "month") body.appendChild(monthNav());
@@ -1421,7 +1444,7 @@
     if (!alive(R)) return;
     host.textContent = "";
     if (S.sub === "skills") return host.appendChild(skillsPanel(p, cur.earned));
-    if (S.sub === "notes") return host.appendChild(notesPanel(cur));
+    if (S.sub === "notes") return host.appendChild(notesPanel(p, cur));
     host.appendChild(monthPanel(p, mk, cur, prev));
   }
 
@@ -1474,7 +1497,8 @@
         el("div", { class: "note" }, [el("p", { text: notes[0].t }), el("div", { class: "when", text: prettyDate(notes[0].d) })])
       ]));
     }
-    if (p.goal) {
+    if (isCoach()) out.appendChild(goalCard(p));
+    else if (p.goal) {
       out.appendChild(el("div", { class: "card tip-card" }, [icon("i-target"),
         el("div", {}, [el("h3", { text: "Goal for this month" }), el("p", { text: p.goal, style: "margin-top:3px" })])]));
     }
@@ -1517,166 +1541,160 @@
     return w;
   }
 
+  // one list: every technique with its four levels, one tap to set
   function skillsPanel(p, earned) {
+    const coach = isCoach();
+    const list = skillList();
     const out = el("div", { class: "stack" });
-    const next = SKILLS.filter(function (s) { return lvlOf(earned, s.id) < 3; })[0];
+
+    const next = list.filter(function (sk) { return lvlOf(earned, sk.id) < 3; })[0];
     if (next) {
-      out.appendChild(el("div", { class: "card stack tight" }, [
-        el("h3", { text: "Working on now" }),
-        el("h2", { text: next.name }),
-        el("p", { class: "lede", text: next.strand + ", " + BANDS.find(function (b) { return b.id === next.band; }).short + ". Right now: " + LEVELS[lvlOf(earned, next.id)].toLowerCase() + "." }),
-        el("div", { class: "note", style: "margin-top:6px" }, [el("p", {}, [el("b", { text: "Try at home: " }), el("span", { text: next.drill })])])
-      ]));
+      const kids = [el("h3", { text: "Working on now" }), el("h2", { text: next.name }),
+        el("p", { class: "lede", text: (next.note ? next.note + ", " : "") + (next.group || "Other") + ". Right now: " + LEVELS[lvlOf(earned, next.id)].toLowerCase() + "." })];
+      if (next.drill) kids.push(el("div", { class: "note", style: "margin-top:6px" }, [el("p", {}, [el("b", { text: "Try at home: " }), el("span", { text: next.drill })])]));
+      out.appendChild(el("div", { class: "card stack tight" }, kids));
     }
-    const card = el("div", { class: "card stack tight" });
-    const started = SKILLS.filter(function (s) { return lvlOf(earned, s.id) > 0; }).length;
-    const confident = SKILLS.filter(function (s) { return lvlOf(earned, s.id) === 3; }).length;
-    card.appendChild(el("h3", { text: "All techniques" }));
-    card.appendChild(el("p", { class: "lede", text: confident + " confident, " + started + " of " + SKILLS.length + " started. This is what the coach sees over the season, not a test." }));
-    BANDS.forEach(function (b) {
-      card.appendChild(el("div", { class: "band-hd" }, [el("b", { text: b.short }), el("span", { class: "small muted", text: b.format })]));
-      const list = el("div");
-      skillsOfBand(b.id).forEach(function (s) {
-        const lv = lvlOf(earned, s.id);
-        list.appendChild(el("div", { class: "skill" }, [levelBar(lv), el("div", { class: "nm", text: s.name }), el("div", { class: "lv", text: LEVELS[lv] })]));
+
+    const card = el("div", { class: "card stack tight", id: "skillsCard" });
+    const head = el("div", { class: "row" }, [el("h3", { class: "grow", text: "All techniques" })]);
+    if (coach) head.appendChild(el("button", { class: "btn small", type: "button", text: "Edit list",
+      onclick: function () { S.tab = "academy"; S.academyView = "skills"; render(); window.scrollTo(0, 0); } }));
+    card.appendChild(head);
+    const started = list.filter(function (sk) { return lvlOf(earned, sk.id) > 0; }).length;
+    const confident = list.filter(function (sk) { return lvlOf(earned, sk.id) === 3; }).length;
+    card.appendChild(el("p", { class: "lede", text: coach
+      ? "Tap the level that fits " + firstName(p.name) + " now. It saves straight away and the family sees it."
+      : confident + " confident, " + started + " of " + list.length + " started. This is what the coach sees over the season, not a test." }));
+    if (!list.length) {
+      card.appendChild(el("p", { class: "lede", text: coach ? "Your list is empty. Use Edit list to add techniques." : "The coach hasn't set up techniques yet." }));
+    }
+    groupsOf(list).forEach(function (g) {
+      card.appendChild(el("div", { class: "band-hd" }, [el("b", { text: g })]));
+      const wrap = el("div");
+      list.filter(function (sk) { return (sk.group || "Other") === g; }).forEach(function (sk) {
+        wrap.appendChild(coach ? coachSkillRow(p, earned, sk) : el("div", { class: "skill" }, [
+          levelBar(lvlOf(earned, sk.id)), el("div", { class: "nm", text: sk.name }), el("div", { class: "lv", text: LEVELS[lvlOf(earned, sk.id)] })
+        ]));
       });
-      card.appendChild(list);
+      card.appendChild(wrap);
     });
     out.appendChild(card);
     return out;
   }
 
-  function notesPanel(cur) {
+  function coachSkillRow(p, earned, sk) {
+    const row = el("div", { class: "skill-row", "data-skill": sk.id });
+    const status = el("span", { class: "rowstatus", "aria-live": "polite" });
+    row.appendChild(el("div", { class: "top" }, [el("div", { class: "nm", text: sk.name }), status]));
+    const seg = el("div", { class: "seg lv4", role: "group", "aria-label": "Level for " + sk.name });
+    LEVELS.forEach(function (label, i) {
+      seg.appendChild(el("button", { type: "button", text: label, "data-l": String(i), "aria-pressed": lvlOf(earned, sk.id) === i ? "true" : "false",
+        onclick: function () { save(i); } }));
+    });
+    row.appendChild(seg);
+    async function save(lvl) {
+      if (lvlOf(earned, sk.id) === lvl) return;
+      const before = lvlOf(earned, sk.id);
+      paint(lvl);
+      status.className = "rowstatus"; status.textContent = "Saving…";
+      try {
+        await rpc("pr_set_skill", { p_code: S.code, p_player: p.id, p_skill: sk.id, p_level: lvl });
+        if (lvl) earned[sk.id] = { lvl: lvl, d: ymd(new Date()) }; else delete earned[sk.id];
+        forget();
+        status.className = "rowstatus ok"; status.textContent = "Saved";
+      } catch (e) {
+        paint(before);
+        status.className = "rowstatus err"; status.textContent = "Not saved";
+        status.title = friendly(e);
+      }
+    }
+    function paint(lvl) {
+      Array.prototype.forEach.call(seg.children, function (b) { b.setAttribute("aria-pressed", Number(b.dataset.l) === lvl ? "true" : "false"); });
+    }
+    return row;
+  }
+
+  // the coach writes the month's note right above the notes the family reads
+  function notesPanel(p, cur) {
     const out = el("div", { class: "stack" });
-    const notes = cur.notes.slice().sort(function (a, b) { return String(b.d).localeCompare(String(a.d)); });
-    if (notes.length) {
-      const c = el("div", { class: "card stack" }, [el("h3", { text: "From the coach" })]);
-      notes.forEach(function (n) { c.appendChild(el("div", { class: "note" }, [el("p", { text: n.t }), el("div", { class: "when", text: prettyDate(n.d) })])); });
-      out.appendChild(c);
+    let flash = "";
+
+    function paint() {
+      out.textContent = "";
+      if (isCoach()) {
+        const c = el("div", { class: "card stack" });
+        c.appendChild(el("h3", { text: "Write a note for the family" }));
+        c.appendChild(el("p", { class: "lede", text: "One thing you noticed about " + firstName(p.name) + ". The family sees it first on their Progress page." }));
+        const nf = el("div", { class: "field" });
+        const ta = el("textarea", { id: "noteBox", "aria-label": "Note for the family", placeholder: "Much better at listening this month. When he loses the ball he chases it back." });
+        nf.appendChild(ta);
+        c.appendChild(nf);
+        const msg = el("div", { "aria-live": "polite" });
+        if (flash) msg.appendChild(savedMark(flash));
+        const send = el("button", { class: "btn primary block", type: "button", text: "Send note" });
+        send.addEventListener("click", async function () {
+          const t = ta.value.trim(); if (!t) { ta.focus(); return; }
+          send.disabled = true; send.textContent = "Sending…"; msg.textContent = "";
+          try {
+            await rpc("pr_add_note", { p_code: S.code, p_player: p.id, p_body: t });
+            cur.notes.push({ d: ymd(new Date()), t: t });
+            forget();
+            flash = "Note sent to the family";
+            paint();
+          } catch (e) {
+            send.disabled = false; send.textContent = "Send note";
+            msg.appendChild(msgBox("warn", friendly(e)));
+          }
+        });
+        c.appendChild(send);
+        c.appendChild(msg);
+        out.appendChild(c);
+      }
+      const notes = cur.notes.slice().sort(function (a, b) { return String(b.d).localeCompare(String(a.d)); });
+      if (notes.length) {
+        const c = el("div", { class: "card stack" }, [el("h3", { text: isCoach() ? "Notes sent" : "From the coach" })]);
+        notes.forEach(function (n) { c.appendChild(el("div", { class: "note" }, [el("p", { text: n.t }), el("div", { class: "when", text: prettyDate(n.d) })])); });
+        out.appendChild(c);
+      }
+      const counts = {};
+      Object.keys(cur.sdays).forEach(function (k) { (cur.sdays[k].tags || []).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
+      const keys = Object.keys(counts);
+      if (keys.length) {
+        out.appendChild(el("div", { class: "card stack tight" }, [
+          el("h3", { text: "Mentioned at training this month" }),
+          el("div", { class: "chips" }, keys.map(function (k) {
+            const t = TAGS.find(function (x) { return x.k === k; });
+            return el("span", { class: "chip", text: (t ? t.label : k) + (counts[k] > 1 ? ", " + counts[k] + " times" : "") });
+          }))
+        ]));
+      }
+      if (!out.children.length) out.appendChild(el("div", { class: "card empty" }, [icon("i-chat"), el("h2", { text: "No notes yet" }),
+        el("p", { text: "The coach writes a short note each month. It shows up here." })]));
     }
-    const counts = {};
-    Object.keys(cur.sdays).forEach(function (k) { (cur.sdays[k].tags || []).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
-    const keys = Object.keys(counts);
-    if (keys.length) {
-      out.appendChild(el("div", { class: "card stack tight" }, [
-        el("h3", { text: "Mentioned at training this month" }),
-        el("div", { class: "chips" }, keys.map(function (k) {
-          const t = TAGS.find(function (x) { return x.k === k; });
-          return el("span", { class: "chip", text: (t ? t.label : k) + (counts[k] > 1 ? ", " + counts[k] + " times" : "") });
-        }))
-      ]));
-    }
-    if (!out.children.length) out.appendChild(el("div", { class: "card empty" }, [icon("i-chat"), el("h2", { text: "No notes yet" }),
-      el("p", { text: "The coach writes a short note each month. It shows up here." })]));
+    paint();
     return out;
   }
 
-  // the coach's own input for one player
-  function updatePanel(p) {
-    const out = el("div", { class: "stack" });
-    const status = el("div");
-
-    // note home
-    const nc = el("div", { class: "card stack" });
-    nc.appendChild(el("h3", { text: "Note for the family" }));
-    nc.appendChild(el("p", { class: "lede", text: "One thing you noticed this month. It's the first thing the family reads." }));
-    const nf = el("div", { class: "field" });
-    const ta = el("textarea", { id: "noteBox", "aria-label": "Note for the family", placeholder: "Much better at listening this month. When he loses the ball he chases it back." });
-    nf.appendChild(ta);
-    nc.appendChild(nf);
-    const nmsg = el("div");
-    const nbtn = el("button", { class: "btn primary block", type: "button", text: "Send note" });
-    nbtn.addEventListener("click", async function () {
-      const t = ta.value.trim(); if (!t) { ta.focus(); return; }
-      nbtn.disabled = true; nbtn.textContent = "Sending…"; nmsg.textContent = "";
-      try {
-        await rpc("pr_add_note", { p_code: S.code, p_player: p.id, p_body: t });
-        forget(); ta.value = "";
-        nmsg.appendChild(savedMark("Note sent to the family"));
-      } catch (e) { nmsg.appendChild(msgBox("warn", friendly(e))); }
-      nbtn.disabled = false; nbtn.textContent = "Send note";
-    });
-    nc.appendChild(nbtn);
-    nc.appendChild(nmsg);
-    out.appendChild(nc);
-
-    // skill levels
-    const sc = el("div", { class: "card stack" });
-    sc.appendChild(el("h3", { text: "Skills" }));
-    sc.appendChild(el("p", { class: "lede", text: "Choose a technique, then tap where they are now. Change it whenever you see progress." }));
-    const sf = el("div", { class: "field" });
-    sf.appendChild(el("label", { for: "skillPick", text: "Technique" }));
-    const sel = el("select", { id: "skillPick" });
-    sel.appendChild(el("option", { value: "", text: "Choose a technique" }));
-    BANDS.forEach(function (b) {
-      const og = el("optgroup", { label: b.short });
-      skillsOfBand(b.id).forEach(function (s) { og.appendChild(el("option", { value: s.id, text: s.name })); });
-      sel.appendChild(og);
-    });
-    sf.appendChild(sel);
-    sc.appendChild(sf);
-    const lv = el("div", { class: "seg", role: "group", "aria-label": "Level" });
-    const smsg = el("div");
-    sc.appendChild(lv);
-    sc.appendChild(smsg);
-    let earned = null;
-    async function paintLevels() {
-      lv.textContent = ""; smsg.textContent = "";
-      if (!sel.value) { lv.hidden = true; return; }
-      lv.hidden = false;
-      if (!earned) {
-        try { earned = (await monthData(p.id, monthKey(new Date()))).earned; }
-        catch (e) { smsg.appendChild(msgBox("warn", friendly(e))); return; }
-      }
-      const cur = lvlOf(earned, sel.value);
-      LEVELS.forEach(function (label, i) {
-        lv.appendChild(el("button", { type: "button", text: label, "aria-pressed": cur === i ? "true" : "false", onclick: function () { setLevel(i); } }));
-      });
-    }
-    async function setLevel(i) {
-      const id = sel.value;
-      Array.prototype.forEach.call(lv.children, function (b) { b.disabled = true; });
-      smsg.textContent = "";
-      try {
-        await rpc("pr_set_skill", { p_code: S.code, p_player: p.id, p_skill: id, p_level: i });
-        forget();
-        earned[id] = i ? { lvl: i, d: ymd(new Date()) } : undefined;
-        if (!i) delete earned[id];
-        await paintLevels();
-        smsg.appendChild(savedMark("Saved: " + LEVELS[i]));
-      } catch (e) {
-        Array.prototype.forEach.call(lv.children, function (b) { b.disabled = false; });
-        smsg.appendChild(msgBox("warn", friendly(e)));
-      }
-    }
-    sel.addEventListener("change", paintLevels);
-    lv.hidden = true;
-    out.appendChild(sc);
-
-    // goal
-    const gc = el("div", { class: "card stack" });
-    gc.appendChild(el("h3", { text: "Goal for this month" }));
-    const gf = el("div", { class: "field" });
-    gf.appendChild(el("label", { for: "goalBox", class: "sr", text: "Goal for this month" }));
-    const gi = el("input", { id: "goalBox", type: "text", value: p.goal || "", placeholder: "Home practice 4 days a week", maxlength: "120" });
-    gf.appendChild(gi);
-    gc.appendChild(gf);
-    const gmsg = el("div");
-    const gbtn = el("button", { class: "btn block", type: "button", text: "Save goal" });
-    gbtn.addEventListener("click", async function () {
-      gbtn.disabled = true; gbtn.textContent = "Saving…"; gmsg.textContent = "";
+  function goalCard(p) {
+    const c = el("div", { class: "card stack tight" });
+    c.appendChild(el("h3", { text: "Goal for this month" }));
+    c.appendChild(el("p", { class: "lede", text: "Families see it on their Progress page." }));
+    const gi = el("input", { id: "goalBox", type: "text", value: p.goal || "", placeholder: "Home practice 4 days a week", maxlength: "120", "aria-label": "Goal for this month" });
+    const gb = el("button", { class: "btn", type: "button", text: "Save" });
+    c.appendChild(el("div", { class: "row" }, [el("div", { class: "field grow" }, [gi]), gb]));
+    const msg = el("div", { "aria-live": "polite" });
+    c.appendChild(msg);
+    gb.addEventListener("click", async function () {
+      gb.disabled = true; msg.textContent = "";
       try {
         await rpc("pr_update_player", { p_code: S.code, p_player: p.id, p_goal: gi.value.trim(), p_photo: null });
         p.goal = gi.value.trim();
-        gmsg.appendChild(savedMark("Goal saved"));
-      } catch (e) { gmsg.appendChild(msgBox("warn", friendly(e))); }
-      gbtn.disabled = false; gbtn.textContent = "Save goal";
+        msg.appendChild(savedMark("Goal saved"));
+      } catch (e) { msg.appendChild(msgBox("warn", friendly(e))); }
+      gb.disabled = false;
     });
-    gc.appendChild(gbtn);
-    gc.appendChild(gmsg);
-    out.appendChild(gc);
-    out.appendChild(status);
-    return out;
+    gi.addEventListener("keydown", function (ev) { if (ev.key === "Enter") gb.click(); });
+    return c;
   }
 
   /* ================= coach: the team's month ================= */
@@ -1734,6 +1752,7 @@
   /* ================= coach: academy ================= */
 
   function renderAcademy() {
+    if (S.academyView === "skills") return renderSkillEditor();
     view.appendChild(header({ title: S.settings.academy || "Your academy", sub: "Families, club colours and your coach code", role: "Coach" }));
     const body = el("div", { class: "pad stack" });
     view.appendChild(body);
@@ -1743,6 +1762,7 @@
     body.appendChild(linkCard());
     body.appendChild(familiesCard());
     body.appendChild(clubCard());
+    body.appendChild(techniquesCard());
     body.appendChild(codeCard());
   }
 
@@ -1931,6 +1951,159 @@
     f3.appendChild(kmsg);
     card.appendChild(f3);
     return card;
+  }
+
+  function techniquesCard() {
+    const list = skillList();
+    const groups = groupsOf(list).length;
+    return el("div", { class: "card stack", id: "techCard" }, [
+      el("h2", { text: "Techniques" }),
+      el("p", { class: "lede", text: list.length + (list.length === 1 ? " technique" : " techniques") + " in " + groups + (groups === 1 ? " group" : " groups") + ". " +
+        (S.skills ? "This is your academy's own list." : "This is the standard list, based on Canada Soccer's age groups.") +
+        " Changes only apply to " + (S.settings.academy || "your academy") + "." }),
+      el("button", { class: "btn block", type: "button", text: "Edit the list", onclick: function () { S.academyView = "skills"; render(); window.scrollTo(0, 0); } })
+    ]);
+  }
+
+  // add or remove techniques for this academy only
+  function renderSkillEditor() {
+    view.appendChild(header({
+      title: "Techniques", role: "Coach",
+      sub: "Only for " + (S.settings.academy || "your academy") + ". Other academies keep their own list.",
+      back: function () { S.academyView = ""; render(); window.scrollTo(0, 0); }, backLabel: "Back to academy"
+    }));
+    const body = el("div", { class: "pad stack" });
+    view.appendChild(body);
+    const msg = el("div", { "aria-live": "polite" });
+    body.appendChild(msg);
+    let list = skillList().map(function (sk) { return { id: sk.id, name: sk.name, group: sk.group || "", drill: sk.drill || "" }; });
+
+    async function store(next, done) {
+      msg.textContent = "";
+      try {
+        const saved = await rpc("pr_save_skills", { p_code: S.code, p_skills: next });
+        S.skills = Array.isArray(saved) ? saved : null;
+        forget();
+        paint();
+        msg.appendChild(savedMark(done));
+        return true;
+      } catch (e) {
+        msg.appendChild(msgBox("warn", friendly(e)));
+        return false;
+      }
+    }
+
+    const listHost = el("div", { class: "stack" });
+    body.appendChild(listHost);
+
+    function paint() {
+      list = skillList().map(function (sk) { return { id: sk.id, name: sk.name, group: sk.group || "", drill: sk.drill || "" }; });
+      listHost.textContent = "";
+      if (!list.length) listHost.appendChild(el("div", { class: "card" }, [el("p", { class: "lede", text: "The list is empty. Add a technique below." })]));
+      groupsOf(list).forEach(function (g) {
+        const card = el("div", { class: "card stack tight" }, [el("h3", { text: g })]);
+        const rows = el("div");
+        list.forEach(function (sk, idx) {
+          if ((sk.group || "Other") !== g) return;
+          const rm = el("button", { class: "btn small", type: "button", text: "Remove", "aria-label": "Remove " + sk.name });
+          let armed = false;
+          rm.addEventListener("click", async function () {
+            if (!armed) {
+              armed = true; rm.textContent = "Tap to confirm"; rm.classList.add("danger");
+              rm.setAttribute("aria-label", "Tap to confirm removing " + sk.name);
+              setTimeout(function () {
+                if (armed) { armed = false; rm.textContent = "Remove"; rm.classList.remove("danger"); rm.setAttribute("aria-label", "Remove " + sk.name); }
+              }, 4000);
+              return;
+            }
+            rm.disabled = true;
+            const next = list.filter(function (_, j) { return j !== idx; });
+            await store(next, "Removed " + sk.name);
+          });
+          rows.appendChild(el("div", { class: "li edit-li", "data-skill": sk.id }, [
+            el("div", { class: "grow" }, [el("b", { text: sk.name }), sk.drill ? el("span", { text: "At home: " + clip(sk.drill, 70) }) : null]),
+            rm
+          ]));
+        });
+        card.appendChild(rows);
+        listHost.appendChild(card);
+      });
+      paintAdd();
+      paintReset();
+    }
+
+    // add a technique
+    const addCard = el("div", { class: "card stack", id: "addSkill" });
+    body.appendChild(addCard);
+    function paintAdd() {
+      addCard.textContent = "";
+      addCard.appendChild(el("h2", { text: "Add a technique" }));
+      const f1 = el("div", { class: "field" });
+      f1.appendChild(el("label", { for: "skName", text: "Technique" }));
+      const nm = el("input", { id: "skName", type: "text", maxlength: "80", placeholder: "Throw-in with both feet down" });
+      f1.appendChild(nm);
+      addCard.appendChild(f1);
+      const f2 = el("div", { class: "field" });
+      f2.appendChild(el("label", { for: "skGroup", text: "Group" }));
+      const sel = el("select", { id: "skGroup" });
+      groupsOf(list).forEach(function (g) { sel.appendChild(el("option", { value: g, text: g })); });
+      sel.appendChild(el("option", { value: "__new", text: "New group…" }));
+      f2.appendChild(sel);
+      const ng = el("input", { id: "skNewGroup", type: "text", maxlength: "30", placeholder: "Name of the new group", "aria-label": "Name of the new group" });
+      ng.hidden = list.length > 0;
+      if (!list.length) sel.value = "__new";
+      f2.appendChild(ng);
+      sel.addEventListener("change", function () { ng.hidden = sel.value !== "__new"; if (!ng.hidden) ng.focus(); });
+      addCard.appendChild(f2);
+      const f3 = el("div", { class: "field" });
+      f3.appendChild(el("label", { for: "skDrill", text: "Tip for practising at home" }));
+      f3.appendChild(el("span", { class: "hint", text: "Optional. Families see it under Working on now." }));
+      const dr = el("textarea", { id: "skDrill", maxlength: "300", style: "min-height:76px" });
+      f3.appendChild(dr);
+      addCard.appendChild(f3);
+      const add = el("button", { class: "btn primary big block", type: "button", text: "Add technique" });
+      add.addEventListener("click", async function () {
+        const name = nm.value.trim();
+        if (!name) { nm.focus(); return; }
+        const group = sel.value === "__new" ? ng.value.trim() : sel.value;
+        if (!group) { ng.hidden = false; ng.focus(); return; }
+        let id;
+        do { id = "x" + Math.random().toString(36).slice(2, 8); } while (list.some(function (sk) { return sk.id === id; }));
+        add.disabled = true; add.textContent = "Adding…";
+        // a new item goes at the end of its group
+        let at = -1;
+        list.forEach(function (sk, i) { if ((sk.group || "Other") === group) at = i; });
+        const next = list.slice();
+        next.splice(at < 0 ? next.length : at + 1, 0, { id: id, name: name, group: group, drill: dr.value.trim() });
+        const ok = await store(next, "Added " + name);
+        if (!ok) { add.disabled = false; add.textContent = "Add technique"; }
+      });
+      addCard.appendChild(add);
+    }
+
+    // back to the standard list
+    const resetHost = el("div");
+    body.appendChild(resetHost);
+    function paintReset() {
+      resetHost.textContent = "";
+      if (!S.skills) return;
+      const b = el("button", { class: "btn quiet block", type: "button", text: "Go back to the standard list" });
+      let armed = false;
+      b.addEventListener("click", async function () {
+        if (!armed) {
+          armed = true; b.classList.add("danger");
+          b.textContent = "Tap again to replace your list with the standard one";
+          setTimeout(function () { if (armed) { armed = false; b.classList.remove("danger"); b.textContent = "Go back to the standard list"; } }, 5000);
+          return;
+        }
+        b.disabled = true;
+        await store(null, "Back on the standard list");
+      });
+      resetHost.appendChild(b);
+      resetHost.appendChild(el("p", { class: "small muted center", text: "Levels already recorded for players are kept." }));
+    }
+
+    paint();
   }
 
   function codeCard() {
