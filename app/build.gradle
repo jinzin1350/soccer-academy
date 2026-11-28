@@ -22,7 +22,7 @@ android {
     // The web landing page and its photos live in the same assets folder for the
     // website; the app itself only needs index.html and the small Bolt picture.
     androidResources {
-        ignoreAssetsPattern "!.svn:!.git:!.ds_store:!*.scc:.*:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:!landing.html:!hero.webp:!hero-m.webp:!closing.webp:!closing-m.webp:!card-*.webp:!bolt-660.webp:!bolt-880.webp:!og.jpg"
+        ignoreAssetsPattern "!.svn:!.git:!.ds_store:!*.scc:.*:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:!landing.html:!hero.webp:!hero-m.webp:!closing.webp:!closing-m.webp:!card-coaches.webp:!card-families.webp:!card-players.webp:!bolt-660.webp:!bolt-880.webp:!og.jpg"
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
