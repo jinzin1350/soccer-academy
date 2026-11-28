@@ -404,8 +404,27 @@
   .focus-group { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
   .focus-group .gname { font-size: 13.5px; font-weight: 700; color: var(--muted); }
   .chip:disabled { opacity: .45; }
-  .grades { display: flex; flex-direction: column; gap: 12px; }
-  .grade .nm { font-weight: 700; font-size: 14.5px; margin-bottom: 6px; }
+  .panes { position: sticky; top: 8px; z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 6px 18px -12px rgba(0,0,0,.35); }
+  .panes button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 6px; border: 0;
+    border-radius: 12px; background: transparent; color: var(--muted); font: inherit; cursor: pointer; }
+  .panes button b { font-size: 16px; }
+  .panes button small { font-size: 12.5px; font-weight: 700; }
+  .panes button[aria-selected="true"] { background: var(--kit); color: #fff; }
+  .panes button:focus-visible { outline: 3px solid var(--kit); outline-offset: 2px; }
+  .stepper { display: flex; align-items: center; gap: 10px; padding: 14px 12px; }
+  .stepper h2 { font-size: 21px; margin: 3px 0 4px; }
+  .stepper .done { color: var(--muted); font-weight: 700; }
+  .stepper .done.all { color: var(--good); }
+  .stepbtn { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 12px;
+    border: 1.5px solid var(--line); background: var(--kit-wash); color: var(--kit); cursor: pointer; }
+  .stepbtn svg { width: 20px; height: 20px; }
+  .stepbtn.flip svg { transform: scaleX(-1); }
+  .stepbtn:disabled { opacity: .3; cursor: default; }
+  .grade-row { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); }
+  .grade-row:first-child { border-top: 0; }
+  .grade-row .top { display: flex; align-items: center; gap: 10px; }
+  .grade-row .top b { font-size: 16px; }
   .hist { padding: 12px 0 4px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
   .hist .top { display: flex; align-items: flex-start; gap: 10px; }
   .hist .top b { display: block; font-size: 15.5px; }
@@ -793,7 +812,7 @@
     tab: "", sub: "month",
     child: lsGet("pr.player") || "",     // the child a family is looking at
     open: "",                            // the player a coach has open
-    session: ssGet("pr.session") || "", sessionView: "",   // the session a coach has open (kept through a reload); "new" or "edit" for its form
+    session: ssGet("pr.session") || "", sessionView: "", pane: "att", paneFor: "", gradeAt: 0,   // the session a coach has open (kept through a reload); "new" or "edit" for its form
     places: [],                          // places used before, offered when creating a session
     month: monthKey(new Date()),
     cache: {}, rid: 0
@@ -1537,7 +1556,42 @@
     }
   }
 
-  // one session: mark and grade every player in it
+  // One player's marks in one session. The Attendance and Grades tabs edit the
+  // same marks, and every change saves on its own shortly after the last tap.
+  function sessionMark(p, sess) {
+    const m = {
+      p: p, status: "", cls: "", title: "", els: [],
+      state: { att: p.att || "", eff: p.eff || 0, tags: (p.tags || []).slice(), grades: Object.assign({}, p.grades || {}) }
+    };
+    let timer = null;
+    m.here = function () { return m.state.att === "P" || m.state.att === "L"; };
+    m.push = function () { clearTimeout(timer); m.show("Saving…", ""); timer = setTimeout(write, 450); };
+    m.show = function (text, cls, title) {
+      m.status = text; m.cls = cls; m.title = title || "";
+      m.els = m.els.filter(function (e) { return e.isConnected; });
+      m.els.forEach(paint);
+    };
+    m.statusEl = function (cls) { const e = el("span", { class: cls, "aria-live": "polite" }); m.els.push(e); paint(e); return e; };
+    function paint(e) {
+      e.textContent = m.status;
+      e.classList.toggle("ok", m.cls === "ok");
+      e.classList.toggle("err", m.cls === "err");
+      e.title = m.title;
+    }
+    async function write() {
+      try {
+        await rpc("pr_mark", { p_code: S.code, p_session: sess.id, p_player: p.id, p_att: m.state.att || null,
+          p_effort: m.state.eff, p_tags: m.state.tags, p_grades: m.state.grades });
+        forget();   // grades also change the player's Skills page
+        m.show("Saved", "ok");
+      } catch (e) {
+        m.show("Not saved", "err", friendly(e));
+      }
+    }
+    return m;
+  }
+
+  // one session: who came, then a grade on each technique
   async function renderSession(R, id) {
     const hd = header({ title: "Session", back: closeSession, backLabel: "Back to sessions", role: "Coach" });
     view.appendChild(hd);
@@ -1559,10 +1613,11 @@
     hd.replaceWith(header({ title: longDate(x.day), sub: sessionLine(x), back: closeSession, backLabel: "Back to sessions", role: "Coach" }));
     body.textContent = "";
 
-    const names = (x.focus || []).map(function (f) { return skillName(f) || f; });
+    const focus = x.focus || [];
     body.appendChild(el("div", { class: "card row", id: "sessionInfo" }, [
-      el("p", { class: "grow lede", text: names.length ? "Grading: " + names.join(", ") + "."
-        : "No techniques picked. Use Edit details to add the ones you worked on, then grade each player." }),
+      el("p", { class: "grow lede", text: focus.length
+        ? (focus.length === 1 ? "1 technique to grade." : focus.length + " techniques to grade.")
+        : "No techniques picked. You can still mark attendance and effort. Use Edit details to add techniques to grade." }),
       el("button", { class: "btn small", type: "button", id: "editSession", text: "Edit details",
         onclick: function () { S.sessionView = "edit"; render(); window.scrollTo(0, 0); } })
     ]));
@@ -1573,125 +1628,187 @@
         el("p", { text: "Change the team in Edit details, or give players this group." })]));
       return;
     }
-    const headRow = el("div", { class: "register-head" });
-    const count = el("div", { class: "count" });
-    headRow.appendChild(count);
-    const allBtn = el("button", { class: "btn small", type: "button", text: "Mark everyone present" });
-    headRow.appendChild(allBtn);
-    body.appendChild(headRow);
-    const list = el("div", { class: "stack tight", id: "register" });
-    body.appendChild(list);
-    const rows = roster.map(function (r) { return registerRow(r, x, paintCount); });
-    rows.forEach(function (r) { list.appendChild(r.node); });
-    body.appendChild(el("p", { class: "small muted center", text: "Everything saves as you tap. Families see attendance, effort and grades on their Progress page." }));
+    const marks = roster.map(function (r) { return sessionMark(r, x); });
+    if (S.paneFor !== x.id) { S.paneFor = x.id; S.pane = "att"; S.gradeAt = 0; }
 
-    function paintCount() {
-      const marked = rows.filter(function (r) { return r.state.att; }).length;
-      count.textContent = marked + " of " + rows.length;
-      count.appendChild(el("small", { text: "marked" }));
-      allBtn.hidden = marked === rows.length;
+    // the grading steps: effort, each technique, then the optional mentions
+    const steps = [{ k: "eff", title: "Effort" }]
+      .concat(focus.map(function (f) { return { k: "skill", id: f, title: skillName(f) || f }; }))
+      .concat([{ k: "tags", title: "Worth a mention" }]);
+    function given(m, st) { return st.k === "eff" ? m.state.eff > 0 : st.k === "skill" ? st.id in m.state.grades : m.state.tags.length > 0; }
+    const tAtt = el("button", { type: "button", role: "tab", id: "paneAtt", onclick: function () { show("att"); } });
+    const tGr = el("button", { type: "button", role: "tab", id: "paneGrades", onclick: function () { show("grades"); } });
+    const tabs = el("div", { class: "panes", role: "tablist", "aria-label": "Session" }, [tAtt, tGr]);
+    body.appendChild(tabs);
+    const host = el("div", { class: "stack tight" });
+    body.appendChild(host);
+
+    function paintTabs() {
+      const here = marks.filter(function (m) { return m.here(); });
+      const marked = marks.filter(function (m) { return m.state.att; }).length;
+      const graded = steps.filter(function (st) { return st.k !== "tags"; });
+      const cells = here.length * graded.length;
+      const done = here.reduce(function (a, m) { return a + graded.filter(function (st) { return given(m, st); }).length; }, 0);
+      tAtt.textContent = ""; tGr.textContent = "";
+      tAtt.appendChild(el("b", { text: "Attendance" }));
+      tAtt.appendChild(el("small", { text: marked + " of " + marks.length + " marked" }));
+      tGr.appendChild(el("b", { text: "Effort & grades" }));
+      tGr.appendChild(el("small", { text: cells ? done + " of " + cells + " given" : "Mark attendance first" }));
+      tAtt.setAttribute("aria-selected", S.pane === "att" ? "true" : "false");
+      tGr.setAttribute("aria-selected", S.pane === "grades" ? "true" : "false");
     }
-    allBtn.addEventListener("click", function () {
-      rows.forEach(function (r) { if (!r.state.att) r.set("P"); });
-    });
-    paintCount();
+    function show(which) {
+      S.pane = which;
+      host.textContent = "";
+      if (which === "grades") gradesPane(); else attendancePane();
+      paintTabs();
+      const top = tabs.getBoundingClientRect().top + window.scrollY - 8;
+      if (window.scrollY > top) window.scrollTo(0, top);
+    }
+
+    function attendancePane() {
+      const headRow = el("div", { class: "register-head" });
+      const count = el("div", { class: "count" });
+      headRow.appendChild(count);
+      const allBtn = el("button", { class: "btn small", type: "button", text: "Mark everyone present" });
+      headRow.appendChild(allBtn);
+      host.appendChild(headRow);
+      const list = el("div", { class: "stack tight", id: "register" });
+      host.appendChild(list);
+      const rows = marks.map(function (m) { return attendanceRow(m, function () { paintCount(); paintTabs(); }); });
+      rows.forEach(function (r) { list.appendChild(r.node); });
+      host.appendChild(el("button", { class: "btn primary big block", type: "button", id: "toGrades", text: "Next: effort and grades",
+        onclick: function () { show("grades"); } }));
+      host.appendChild(el("p", { class: "small muted center", text: "Everything saves as you tap. Families see attendance, effort and grades on their Progress page." }));
+      function paintCount() {
+        const marked = marks.filter(function (m) { return m.state.att; }).length;
+        count.textContent = marked + " of " + marks.length;
+        count.appendChild(el("small", { text: "marked" }));
+        allBtn.hidden = marked === marks.length;
+      }
+      allBtn.addEventListener("click", function () {
+        rows.forEach(function (r) { if (!r.mark.state.att) r.set("P"); });
+      });
+      paintCount();
+    }
+
+    // one step at a time (effort, a technique, mentions), everyone who came in one short list
+    function gradesPane() {
+      const here = marks.filter(function (m) { return m.here(); });
+      if (!here.length) {
+        host.appendChild(el("div", { class: "card empty" }, [icon("i-team"), el("h2", { text: "Mark attendance first" }),
+          el("p", { text: "Effort and grades are for the players who came. Mark them on the Attendance tab." }),
+          el("button", { class: "btn primary block", type: "button", style: "margin-top:16px", text: "Go to attendance", onclick: function () { show("att"); } })]));
+        return;
+      }
+      let i = Math.max(0, Math.min(S.gradeAt || 0, steps.length - 1));
+      const step = el("div", { class: "card stepper", id: "gradeStep" });
+      const list = el("div", { class: "card flush", id: "gradeList" });
+      const nextBtn = el("button", { class: "btn primary big block", type: "button", id: "nextStep" });
+      host.appendChild(step);
+      host.appendChild(list);
+      host.appendChild(nextBtn);
+      host.appendChild(el("p", { class: "small muted center", text: "Tap a choice again to clear it. A technique's newest grade also updates the player's Skills page." }));
+
+      function move(n) {
+        i = n; S.gradeAt = i; paintStep();
+        const t = step.getBoundingClientRect().top + window.scrollY - 90;
+        if (window.scrollY > t) window.scrollTo(0, t);
+      }
+      function paintStep() {
+        const st = steps[i];
+        step.textContent = "";
+        const prev = el("button", { class: "stepbtn", type: "button", "aria-label": "Previous step", disabled: i === 0, onclick: function () { move(i - 1); } }, [icon("i-back")]);
+        const next = el("button", { class: "stepbtn flip", type: "button", "aria-label": "Next step", disabled: i === steps.length - 1, onclick: function () { move(i + 1); } }, [icon("i-back")]);
+        const done = el("div", { class: "small done" });
+        step.appendChild(prev);
+        step.appendChild(el("div", { class: "grow" }, [
+          el("div", { class: "small muted", text: "Step " + (i + 1) + " of " + steps.length + (st.k === "skill" ? ", technique" : st.k === "tags" ? ", optional" : "") }),
+          el("h2", { text: st.title }), done]));
+        step.appendChild(next);
+        function paintDone() {
+          const n = here.filter(function (m) { return given(m, st); }).length;
+          if (st.k === "tags") { done.textContent = n ? n + " of " + here.length + " mentioned" : "Tap any that fit, or skip"; done.classList.remove("all"); return; }
+          done.textContent = n === here.length ? "Everyone done" : n + " of " + here.length + " done";
+          done.classList.toggle("all", n === here.length);
+        }
+        paintDone();
+        list.textContent = "";
+        here.forEach(function (m) { list.appendChild(gradeRow(m, st, function () { paintDone(); paintTabs(); })); });
+        nextBtn.textContent = i < steps.length - 1 ? "Next: " + steps[i + 1].title : "Done";
+        nextBtn.onclick = function () { if (i < steps.length - 1) move(i + 1); else closeSession(); };
+      }
+      paintStep();
+    }
+
+    show(S.pane);
   }
 
-  function registerRow(p, sess, onChange) {
-    const state = { att: p.att || "", eff: p.eff || 0, tags: (p.tags || []).slice(), grades: Object.assign({}, p.grades || {}) };
+  function attendanceRow(m, onChange) {
+    const p = m.p, state = m.state;
     const row = el("div", { class: "prow", "data-state": state.att, "data-player": p.id });
     const top = el("div", { class: "row" });
     top.appendChild(el("button", {
       class: "who grow", type: "button", onclick: function () { S.tab = "players"; S.open = p.id; S.sub = "month"; render(); window.scrollTo(0, 0); }
     }, [shirt(p, 44), el("div", { class: "grow" }, [el("b", { text: p.name || "Player" }), el("span", { text: playerMeta(p) || "Tap to open" })])]));
-    const status = el("span", { class: "status", "aria-live": "polite" });
-    top.appendChild(status);
+    top.appendChild(m.statusEl("status"));
     row.appendChild(top);
 
     const att = el("div", { class: "seg att", role: "group", "aria-label": "Attendance for " + p.name });
     ATT.forEach(function (o) {
-      att.appendChild(el("button", { type: "button", "data-v": o.v, text: o.label, "aria-pressed": state.att === o.v ? "true" : "false",
+      att.appendChild(el("button", { type: "button", "data-v": o.v, text: o.label,
         onclick: function () { set(state.att === o.v ? "" : o.v); } }));
     });
     row.appendChild(att);
 
-    const more = el("div", { class: "more" });
-    const eff = el("div", { class: "seg eff", role: "group", "aria-label": "Effort for " + p.name });
-    [1, 2, 3].forEach(function (n) {
-      eff.appendChild(el("button", { type: "button", "data-n": String(n), text: EFFORT[n], "aria-pressed": state.eff === n ? "true" : "false",
-        onclick: function () { state.eff = state.eff === n ? 0 : n; paint(); push(); } }));
-    });
-    more.appendChild(el("div", { class: "lbl", text: "Effort" }));
-    more.appendChild(eff);
-
-    // a grade on each technique the session worked on
-    const segs = [];
-    if ((sess.focus || []).length) {
-      const gw = el("div", { class: "grades" });
-      sess.focus.forEach(function (id) {
-        const name = skillName(id) || id;
-        const seg = el("div", { class: "seg lv4", role: "group", "aria-label": name + " for " + p.name });
-        LEVELS.forEach(function (label, i) {
-          seg.appendChild(el("button", { type: "button", "data-l": String(i), text: label,
-            onclick: function () {
-              if (state.grades[id] === i) delete state.grades[id]; else state.grades[id] = i;
-              paint(); push();
-            } }));
-        });
-        segs.push({ id: id, seg: seg });
-        gw.appendChild(el("div", { class: "grade", "data-skill": id }, [el("div", { class: "nm", text: name }), seg]));
-      });
-      more.appendChild(el("div", { class: "lbl", text: "Techniques" }));
-      more.appendChild(gw);
-    }
-
-    const tags = el("div", { class: "chips" });
-    TAGS.forEach(function (t) {
-      tags.appendChild(el("button", { type: "button", class: "chip", "data-k": t.k, text: t.label, "aria-pressed": state.tags.indexOf(t.k) >= 0 ? "true" : "false",
-        onclick: function () {
-          const i = state.tags.indexOf(t.k);
-          if (i >= 0) state.tags.splice(i, 1); else state.tags.push(t.k);
-          paint(); push();
-        } }));
-    });
-    more.appendChild(el("div", { class: "lbl", text: "Worth a mention (optional)" }));
-    more.appendChild(tags);
-    row.appendChild(more);
-
     function paint() {
       row.setAttribute("data-state", state.att);
       Array.prototype.forEach.call(att.children, function (b) { b.setAttribute("aria-pressed", b.dataset.v === state.att ? "true" : "false"); });
-      Array.prototype.forEach.call(eff.children, function (b) { b.setAttribute("aria-pressed", Number(b.dataset.n) === state.eff ? "true" : "false"); });
-      Array.prototype.forEach.call(tags.children, function (b) { b.setAttribute("aria-pressed", state.tags.indexOf(b.dataset.k) >= 0 ? "true" : "false"); });
-      segs.forEach(function (g) {
-        Array.prototype.forEach.call(g.seg.children, function (b) { b.setAttribute("aria-pressed", state.grades[g.id] === Number(b.dataset.l) ? "true" : "false"); });
-      });
-      more.hidden = !(state.att === "P" || state.att === "L");
     }
     function set(v) {
       state.att = v;
-      if (!(v === "P" || v === "L")) { state.eff = 0; state.tags = []; state.grades = {}; }
-      paint(); push(); onChange();
-    }
-    let timer = null;
-    function push() {
-      clearTimeout(timer);
-      status.className = "status"; status.textContent = "Saving…";
-      timer = setTimeout(write, 450);
-    }
-    async function write() {
-      try {
-        await rpc("pr_mark", { p_code: S.code, p_session: sess.id, p_player: p.id, p_att: state.att || null,
-          p_effort: state.eff, p_tags: state.tags, p_grades: state.grades });
-        forget();   // grades also change the player's Skills page
-        status.className = "status ok"; status.textContent = "Saved";
-      } catch (e) {
-        status.className = "status err"; status.textContent = "Not saved";
-        status.title = friendly(e);
-      }
+      if (!m.here()) { state.eff = 0; state.tags = []; state.grades = {}; }
+      paint(); m.push(); onChange();
     }
     paint();
-    return { node: row, state: state, set: set };
+    return { node: row, set: set, mark: m };
+  }
+
+  // one player's row in a grading step
+  function gradeRow(m, st, onChange) {
+    const p = m.p, state = m.state;
+    const row = el("div", { class: "grade-row", "data-player": p.id });
+    row.appendChild(el("div", { class: "top" }, [shirt(p, 34), el("b", { class: "grow", text: p.name || "Player" }), m.statusEl("rowstatus")]));
+    let box;
+    if (st.k === "eff") {
+      box = el("div", { class: "seg eff", role: "group", "aria-label": "Effort for " + p.name });
+      [1, 2, 3].forEach(function (n) {
+        box.appendChild(el("button", { type: "button", "data-v": String(n), text: EFFORT[n],
+          onclick: function () { state.eff = state.eff === n ? 0 : n; changed(); } }));
+      });
+    } else if (st.k === "skill") {
+      box = el("div", { class: "seg lv4", role: "group", "aria-label": st.title + " for " + p.name });
+      LEVELS.forEach(function (label, i) {
+        box.appendChild(el("button", { type: "button", "data-v": String(i), text: label,
+          onclick: function () { if (state.grades[st.id] === i) delete state.grades[st.id]; else state.grades[st.id] = i; changed(); } }));
+      });
+    } else {
+      box = el("div", { class: "chips", role: "group", "aria-label": "Mentions for " + p.name });
+      TAGS.forEach(function (t) {
+        box.appendChild(el("button", { type: "button", class: "chip", "data-v": t.k, text: t.label,
+          onclick: function () { const i = state.tags.indexOf(t.k); if (i >= 0) state.tags.splice(i, 1); else state.tags.push(t.k); changed(); } }));
+      });
+    }
+    row.appendChild(box);
+    function on(v) {
+      return st.k === "eff" ? state.eff === Number(v) : st.k === "skill" ? state.grades[st.id] === Number(v) : state.tags.indexOf(v) >= 0;
+    }
+    function paint() {
+      Array.prototype.forEach.call(box.children, function (b) { b.setAttribute("aria-pressed", on(b.dataset.v) ? "true" : "false"); });
+    }
+    function changed() { paint(); m.push(); onChange(); }
+    paint();
+    return row;
   }
 
   /* ================= coach: players ================= */
