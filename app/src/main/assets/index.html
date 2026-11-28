@@ -383,6 +383,39 @@
 
   .loading { padding: 18px; color: var(--muted); }
 
+  .field .flabel { font-weight: 700; font-size: 14.5px; }
+  .card.flush { padding: 0; overflow: hidden; }
+  .sess { display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 16px; background: none; border: 0;
+    border-top: 1px solid var(--line); text-align: left; font: inherit; color: inherit; cursor: pointer; }
+  .sess:first-child { border-top: 0; }
+  .sess:focus-visible { outline: 3px solid var(--kit); outline-offset: -3px; }
+  .sess .date { width: 50px; height: 54px; border-radius: 12px; flex: none; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 3px; background: var(--kit-wash); color: var(--kit); }
+  .sess .date b { font: 800 23px/1 var(--display); }
+  .sess .date span { font-size: 12px; font-weight: 700; }
+  .sess[data-kind="match"] .date { background: var(--kit); color: #fff; }
+  .sess .grow { min-width: 0; }
+  .sess .grow b { display: block; font-size: 16.5px; }
+  .sess .grow span { display: block; color: var(--muted); font-size: 13.5px; }
+  .seg.kind button { min-height: 46px; }
+  .sess .prog { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .sess .prog.done { color: var(--good); }
+  .sess .prog svg { width: 16px; height: 16px; }
+  .focus-group { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+  .focus-group .gname { font-size: 13.5px; font-weight: 700; color: var(--muted); }
+  .chip:disabled { opacity: .45; }
+  .grades { display: flex; flex-direction: column; gap: 12px; }
+  .grade .nm { font-weight: 700; font-size: 14.5px; margin-bottom: 6px; }
+  .hist { padding: 12px 0 4px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+  .hist .top { display: flex; align-items: flex-start; gap: 10px; }
+  .hist .top b { display: block; font-size: 15.5px; }
+  .hist .top .grow span { display: block; color: var(--muted); font-size: 13.5px; }
+  .hist .skill { padding: 7px 0; }
+  .att-pill { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+    background: var(--kit-wash); color: var(--kit); }
+  .att-pill[data-v="L"] { background: var(--late-wash); color: var(--late); }
+  .att-pill[data-v="A"] { background: #F7E4E4; color: var(--absent); }
+
   .install .appicon { width: 48px; height: 48px; border-radius: 12px; flex: none; }
   .steps { margin: 2px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
   .steps .inline { width: 17px; height: 17px; vertical-align: -3px; color: var(--kit); }
@@ -623,6 +656,8 @@
   function firstName(n) { return String(n || "").trim().split(/\s+/)[0] || "your child"; }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private window */ } }
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) { /* storage off */ } }
   function cookieGet(k) {
     try { const m = document.cookie.match(new RegExp("(?:^|; )" + k + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; }
     catch (e) { return ""; }
@@ -758,6 +793,8 @@
     tab: "", sub: "month",
     child: lsGet("pr.player") || "",     // the child a family is looking at
     open: "",                            // the player a coach has open
+    session: ssGet("pr.session") || "", sessionView: "",   // the session a coach has open (kept through a reload); "new" or "edit" for its form
+    places: [],                          // places used before, offered when creating a session
     month: monthKey(new Date()),
     cache: {}, rid: 0
   };
@@ -824,6 +861,11 @@
     if (m === "too_many_requests") return "This academy has too many open requests. Ask your coach to review them.";
     if (m === "request_not_found") return "That request was already handled.";
     if (m === "empty_name") return "Write your child's name first.";
+    if (m === "session_not_found") return "That session was deleted.";
+    if (m === "bad_date") return "Pick a date for the session.";
+    if (m === "place_too_long") return "Keep the place under 80 characters.";
+    if (m === "focus_too_long") return "Pick up to 12 techniques.";
+    if (m === "too_many_sessions") return "That's a lot of new sessions in one day. Try again tomorrow.";
     return "That didn't work. Try again in a moment.";
   }
 
@@ -831,12 +873,11 @@
     const key = playerId + "|" + mk;
     if (!(key in S.cache)) {
       const d = await rpc("pr_month", { p_code: S.code, p_player: playerId, p_month: mk });
-      const days = {}, sdays = {};
+      const days = {};
       (d.checkins || []).forEach(function (c) {
         days[c.day] = { bed: c.bed, training: c.training, play: c.play, water: c.water, breakfast: c.breakfast, source: c.source };
       });
-      (d.sessions || []).forEach(function (x) { sdays[x.day] = { att: x.att, eff: x.eff, tags: x.tags || [] }; });
-      S.cache[key] = { days: days, sdays: sdays, earned: d.skills || {}, notes: d.notes || [] };
+      S.cache[key] = { days: days, sessions: d.sessions || [], earned: d.skills || {}, notes: d.notes || [] };
     }
     return S.cache[key];
   }
@@ -871,7 +912,7 @@
   function signOut() {
     S.code = ""; S.role = "parent"; S.players = []; S.child = ""; S.open = ""; S.gate = "";
     S.slug = ""; S.waiting = []; S.declined = []; S.requests = 0; S.tab = ""; S.justCreated = null;
-    S.skills = null; S.academyView = "";
+    S.skills = null; S.academyView = ""; setSession(""); S.sessionView = "";
     forget();
     saveCode(""); lsSet("pr.player", "");
     applyKit("pitch");
@@ -976,7 +1017,7 @@
     return h;
   }
 
-  const COACH_TABS = [["today", "Today", "i-whistle"], ["players", "Players", "i-team"], ["team", "Team", "i-chart"], ["academy", "Academy", "i-gear"]];
+  const COACH_TABS = [["sessions", "Sessions", "i-whistle"], ["players", "Players", "i-team"], ["team", "Team", "i-chart"], ["academy", "Academy", "i-gear"]];
   const PARENT_TABS = [["tonight", "Tonight", "i-moon"], ["progress", "Progress", "i-trend"]];
 
   function paintTabs(list) {
@@ -998,6 +1039,8 @@
 
   function go(tab) {
     if (tab === "players") S.open = "";
+    // tapping Sessions again goes back to the list; coming back from a player keeps the session open
+    if (tab === "sessions" && S.tab === "sessions") { setSession(""); S.sessionView = ""; }
     S.tab = tab; S.sub = "month"; S.academyView = "";
     forget();   // a tab is always opened with fresh data: the coach or a family may have changed something
     render(); window.scrollTo(0, 0);
@@ -1035,7 +1078,7 @@
     if (!isCoach() && !S.players.length) { hideTabs(); return renderWaiting(); }
     paintTabs(list);
     if (isCoach()) {
-      if (S.tab === "today") return renderToday(R);
+      if (S.tab === "sessions") return renderSessions(R);
       if (S.tab === "players") return S.open ? renderPlayer(R, S.open) : renderPlayers();
       if (S.tab === "team") return renderTeam(R);
       return renderAcademy();
@@ -1101,7 +1144,7 @@
           S.code = ""; saveCode("");
           throw new Error("unknown_code");
         }
-        S.gate = ""; S.tab = "today";
+        S.gate = ""; S.tab = "sessions";
         render(); window.scrollTo(0, 0);
       } catch (e) {
         go.disabled = false; go.textContent = "Sign in";
@@ -1286,16 +1329,47 @@
 
   /* ================= coach: today's register ================= */
 
-  async function renderToday(R) {
-    view.appendChild(header({ title: "Training today", sub: longToday(), role: "Coach" }));
-    const body = el("div", { class: "pad stack" });
-    view.appendChild(body);
-
+  const KIND = { training: "Training", match: "Match" };
+  function kindLabel(k) { return KIND[k] || "Training"; }
+  function longDate(iso) {
+    const d = new Date(iso + "T12:00:00");
+    return DAYNAMES[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()];
+  }
+  // "Training at Central Park, U10"
+  function sessionLine(x) {
+    return kindLabel(x.kind) + (x.place ? " at " + x.place : "") + ", " + (x.team || "whole academy");
+  }
+  function teamsOf() {
+    const out = [];
+    S.players.forEach(function (p) { const g = String(p.group || "").trim(); if (g && out.indexOf(g) < 0) out.push(g); });
+    return out.sort();
+  }
+  function skillName(id) {
+    const sk = skillList().find(function (x) { return x.id === id; });
+    return sk ? sk.name : null;
+  }
+  function setSession(id) { S.session = id || ""; ssSet("pr.session", S.session); }
+  function openSession(id) { setSession(id); S.sessionView = ""; render(); window.scrollTo(0, 0); }
+  function closeSession() { setSession(""); S.sessionView = ""; render(); window.scrollTo(0, 0); }
+  function requestBanner(body) {
     if (S.requests > 0) {
       body.appendChild(el("div", { class: "banner info", id: "reqBanner" }, [icon("i-team"),
         el("div", { class: "grow", text: S.requests === 1 ? "1 family wants to join." : S.requests + " families want to join." }),
         el("button", { class: "btn small", type: "button", text: "Review", onclick: function () { go("academy"); } })]));
     }
+  }
+
+  function renderSessions(R) {
+    if (S.sessionView === "new") return renderSessionForm(R, null);
+    if (S.session) return renderSession(R, S.session);
+    return renderSessionList(R);
+  }
+
+  async function renderSessionList(R) {
+    view.appendChild(header({ title: "Sessions", sub: "Create one after each training or match, then mark and grade your players.", role: "Coach" }));
+    const body = el("div", { class: "pad stack" });
+    view.appendChild(body);
+    requestBanner(body);
 
     if (!S.players.length) {
       body.appendChild(el("div", { class: "card empty" }, [
@@ -1309,6 +1383,196 @@
       return;
     }
 
+    body.appendChild(el("button", { class: "btn primary big block", type: "button", id: "newSession",
+      onclick: function () { setSession(""); S.sessionView = "new"; render(); window.scrollTo(0, 0); } },
+      [icon("i-plus"), el("span", { text: "New session" })]));
+    const host = el("div", { class: "stack", id: "sessionList" });
+    body.appendChild(host);
+    host.appendChild(el("p", { class: "loading", text: "Loading sessions…" }));
+
+    let d;
+    try { d = await rpc("pr_sessions", { p_code: S.code }); }
+    catch (e) { if (alive(R)) { host.textContent = ""; host.appendChild(msgBox("warn", friendly(e))); } return; }
+    if (!alive(R)) return;
+    S.places = d.places || [];
+    host.textContent = "";
+    const list = d.sessions || [];
+    if (!list.length) {
+      host.appendChild(el("div", { class: "card empty" }, [icon("i-whistle"), el("h2", { text: "No sessions yet" }),
+        el("p", { text: "After training, tap New session. Pick the date, type, place and team, then mark and grade each player." })]));
+      return;
+    }
+    let mk = "", card = null;
+    list.forEach(function (x) {
+      const k = x.day.slice(0, 7);
+      if (k !== mk) {
+        mk = k;
+        host.appendChild(el("div", { class: "band-hd" }, [el("b", { text: monthName(k) })]));
+        card = el("div", { class: "card flush" });
+        host.appendChild(card);
+      }
+      card.appendChild(sessionItem(x));
+    });
+  }
+
+  function sessionItem(x) {
+    const d = new Date(x.day + "T12:00:00");
+    const isToday = x.day === ymd(new Date());
+    const done = x.total > 0 && x.marked >= x.total;
+    return el("button", { class: "sess", type: "button", "data-id": x.id, "data-kind": x.kind, onclick: function () { openSession(x.id); } }, [
+      el("div", { class: "date", "aria-hidden": "true" }, [el("b", { text: String(d.getDate()) }), el("span", { text: DOW[(d.getDay() + 6) % 7] })]),
+      el("div", { class: "grow" }, [
+        el("b", { text: kindLabel(x.kind) + (isToday ? ", today" : "") }),
+        el("span", { text: [x.place, x.team || "Whole academy"].filter(Boolean).join(", ") })
+      ]),
+      el("span", { class: "prog" + (done ? " done" : "") }, done ? [icon("i-check"), el("span", { text: "Done" })]
+        : [el("span", { text: x.marked + " of " + x.total + " marked" })])
+    ]);
+  }
+
+  // create a session, or edit one (x)
+  function renderSessionForm(R, x) {
+    const editing = !!x;
+    view.appendChild(header({ title: editing ? "Session details" : "New session", role: "Coach",
+      back: function () { S.sessionView = ""; if (!editing) setSession(""); render(); window.scrollTo(0, 0); },
+      backLabel: editing ? "Back to the session" : "Back to sessions" }));
+    const body = el("div", { class: "pad stack" });
+    view.appendChild(body);
+    const st = {
+      day: x ? x.day : ymd(new Date()), kind: x ? x.kind : "training",
+      place: x ? x.place : (S.places[0] || ""), team: x ? x.team : "", focus: x ? (x.focus || []).slice() : []
+    };
+    const card = el("div", { class: "card stack", id: "sessionForm" });
+    body.appendChild(card);
+
+    const date = el("input", { id: "sDate", type: "date", value: st.day });
+    card.appendChild(el("div", { class: "field" }, [el("label", { for: "sDate", text: "Date" }), date]));
+    const kind = el("div", { class: "seg kind", role: "group", "aria-labelledby": "sKindLbl" });
+    ["training", "match"].forEach(function (k) {
+      kind.appendChild(el("button", { type: "button", "data-k": k, text: KIND[k], "aria-pressed": st.kind === k ? "true" : "false",
+        onclick: function () { st.kind = k; Array.prototype.forEach.call(kind.children, function (b) { b.setAttribute("aria-pressed", b.dataset.k === k ? "true" : "false"); }); } }));
+    });
+    card.appendChild(el("div", { class: "field" }, [el("span", { class: "flabel", id: "sKindLbl", text: "Type" }), kind]));
+
+    const place = el("input", { id: "sPlace", type: "text", maxlength: "80", value: st.place, list: "sPlaces", placeholder: "For example Central Park, field 2", autocomplete: "off" });
+    const dl = el("datalist", { id: "sPlaces" });
+    S.places.forEach(function (pl) { dl.appendChild(el("option", { value: pl })); });
+    card.appendChild(el("div", { class: "field" }, [el("label", { for: "sPlace", text: "Place" }), place, dl]));
+
+    const teams = teamsOf();
+    if (st.team && teams.indexOf(st.team) < 0) teams.push(st.team);
+    const team = el("select", { id: "sTeam" });
+    team.appendChild(el("option", { value: "", text: "Whole academy" }));
+    teams.forEach(function (t) { team.appendChild(el("option", { value: t, text: t })); });
+    team.value = st.team;
+    const tf = el("div", { class: "field" }, [el("label", { for: "sTeam", text: "Team" })]);
+    if (!teams.length) tf.appendChild(el("span", { class: "hint", text: "To run a session for one team, give players a group like U10 when you add them." }));
+    tf.appendChild(team);
+    card.appendChild(tf);
+
+    // the techniques this session worked on: each player gets a grade on these
+    const fcard = el("div", { class: "card stack tight", id: "focusCard" });
+    body.appendChild(fcard);
+    const picked = el("span", { class: "small muted" });
+    fcard.appendChild(el("div", { class: "row" }, [el("h3", { class: "grow", text: "Techniques to grade" }), picked]));
+    fcard.appendChild(el("p", { class: "lede", text: "Pick what you worked on. After the session you grade each player on these, and the grade updates their Skills page." }));
+    const list = skillList().slice();
+    st.focus.forEach(function (id) { if (!skillName(id)) list.push({ id: id, name: id, group: "No longer in your list" }); });
+    const chips = [];
+    if (!list.length) fcard.appendChild(el("p", { class: "lede", text: "Your techniques list is empty. Add techniques on the Academy tab." }));
+    groupsOf(list).forEach(function (g) {
+      const wrap = el("div", { class: "chips" });
+      list.filter(function (sk) { return (sk.group || "Other") === g; }).forEach(function (sk) {
+        const b = el("button", { type: "button", class: "chip", "data-skill": sk.id, text: sk.name, "aria-pressed": st.focus.indexOf(sk.id) >= 0 ? "true" : "false",
+          onclick: function () {
+            const i = st.focus.indexOf(sk.id);
+            if (i >= 0) st.focus.splice(i, 1); else if (st.focus.length < 12) st.focus.push(sk.id);
+            paintFocus();
+          } });
+        chips.push(b);
+        wrap.appendChild(b);
+      });
+      fcard.appendChild(el("div", { class: "focus-group" }, [el("div", { class: "gname", text: g }), wrap]));
+    });
+    function paintFocus() {
+      chips.forEach(function (b) {
+        const on = st.focus.indexOf(b.dataset.skill) >= 0;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.disabled = !on && st.focus.length >= 12;
+      });
+      picked.textContent = st.focus.length ? st.focus.length + " picked" : "None picked";
+    }
+    paintFocus();
+
+    const msg = el("div");
+    const save = el("button", { class: "btn primary big block", type: "button", id: "saveSession", text: editing ? "Save details" : "Create session" });
+    save.addEventListener("click", async function () {
+      if (!date.value) { msg.textContent = ""; msg.appendChild(msgBox("warn", "Pick a date for the session.")); date.focus(); return; }
+      const args = { p_code: S.code, p_day: date.value, p_kind: st.kind, p_place: place.value.trim(), p_team: team.value, p_focus: st.focus };
+      save.disabled = true; save.textContent = editing ? "Saving…" : "Creating…"; msg.textContent = "";
+      try {
+        if (editing) await rpc("pr_update_session", Object.assign({ p_id: x.id }, args));
+        else setSession((await rpc("pr_create_session", args)).id);
+        forget();
+        S.sessionView = "";
+        render(); window.scrollTo(0, 0);
+      } catch (e) {
+        save.disabled = false; save.textContent = editing ? "Save details" : "Create session";
+        msg.appendChild(msgBox("warn", friendly(e)));
+      }
+    });
+    body.appendChild(save);
+    body.appendChild(msg);
+
+    if (editing) {
+      let armed = false;
+      const del = el("button", { class: "btn quiet danger block", type: "button", id: "deleteSession", text: "Delete this session" });
+      del.addEventListener("click", async function () {
+        if (!armed) { armed = true; del.textContent = "Tap again to delete it and its marks"; return; }
+        del.disabled = true; del.textContent = "Deleting…";
+        try { await rpc("pr_delete_session", { p_code: S.code, p_id: x.id }); forget(); closeSession(); }
+        catch (e) { del.disabled = false; armed = false; del.textContent = "Delete this session"; msg.textContent = ""; msg.appendChild(msgBox("warn", friendly(e))); }
+      });
+      body.appendChild(del);
+    }
+  }
+
+  // one session: mark and grade every player in it
+  async function renderSession(R, id) {
+    const hd = header({ title: "Session", back: closeSession, backLabel: "Back to sessions", role: "Coach" });
+    view.appendChild(hd);
+    const body = el("div", { class: "pad stack" });
+    view.appendChild(body);
+    body.appendChild(el("p", { class: "loading", text: "Loading the session…" }));
+    let d;
+    try { d = await rpc("pr_session", { p_code: S.code, p_id: id }); }
+    catch (e) {
+      if (!alive(R)) return;
+      body.textContent = "";
+      body.appendChild(msgBox("warn", friendly(e)));
+      body.appendChild(el("button", { class: "btn block", type: "button", text: "Back to sessions", onclick: closeSession }));
+      return;
+    }
+    if (!alive(R)) return;
+    const x = d.session;
+    if (S.sessionView === "edit") { view.textContent = ""; return renderSessionForm(R, x); }
+    hd.replaceWith(header({ title: longDate(x.day), sub: sessionLine(x), back: closeSession, backLabel: "Back to sessions", role: "Coach" }));
+    body.textContent = "";
+
+    const names = (x.focus || []).map(function (f) { return skillName(f) || f; });
+    body.appendChild(el("div", { class: "card row", id: "sessionInfo" }, [
+      el("p", { class: "grow lede", text: names.length ? "Grading: " + names.join(", ") + "."
+        : "No techniques picked. Use Edit details to add the ones you worked on, then grade each player." }),
+      el("button", { class: "btn small", type: "button", id: "editSession", text: "Edit details",
+        onclick: function () { S.sessionView = "edit"; render(); window.scrollTo(0, 0); } })
+    ]));
+
+    const roster = d.roster || [];
+    if (!roster.length) {
+      body.appendChild(el("div", { class: "card empty" }, [icon("i-team"), el("h2", { text: "No players in " + (x.team || "this session") }),
+        el("p", { text: "Change the team in Edit details, or give players this group." })]));
+      return;
+    }
     const headRow = el("div", { class: "register-head" });
     const count = el("div", { class: "count" });
     headRow.appendChild(count);
@@ -1317,33 +1581,25 @@
     body.appendChild(headRow);
     const list = el("div", { class: "stack tight", id: "register" });
     body.appendChild(list);
-    list.appendChild(el("p", { class: "loading", text: "Loading the register…" }));
-
-    const dk = ymd(new Date());
-    let roster;
-    try { roster = await rpc("pr_today", { p_code: S.code, p_day: dk }); }
-    catch (e) { if (alive(R)) { list.textContent = ""; list.appendChild(msgBox("warn", friendly(e))); } return; }
-    if (!alive(R)) return;
-    list.textContent = "";
-    const rows = roster.map(function (r) { return registerRow(r, dk, paintCount); });
-    rows.forEach(function (x) { list.appendChild(x.node); });
-    body.appendChild(el("p", { class: "small muted center", text: "Everything saves as you tap. Tap a name to open the player." }));
+    const rows = roster.map(function (r) { return registerRow(r, x, paintCount); });
+    rows.forEach(function (r) { list.appendChild(r.node); });
+    body.appendChild(el("p", { class: "small muted center", text: "Everything saves as you tap. Families see attendance, effort and grades on their Progress page." }));
 
     function paintCount() {
-      const marked = rows.filter(function (x) { return x.state.att; }).length;
+      const marked = rows.filter(function (r) { return r.state.att; }).length;
       count.textContent = marked + " of " + rows.length;
       count.appendChild(el("small", { text: "marked" }));
       allBtn.hidden = marked === rows.length;
     }
     allBtn.addEventListener("click", function () {
-      rows.forEach(function (x) { if (!x.state.att) x.set("P"); });
+      rows.forEach(function (r) { if (!r.state.att) r.set("P"); });
     });
     paintCount();
   }
 
-  function registerRow(p, dk, onChange) {
-    const state = { att: p.att || "", eff: p.eff || 0, tags: (p.tags || []).slice() };
-    const row = el("div", { class: "prow", "data-state": state.att });
+  function registerRow(p, sess, onChange) {
+    const state = { att: p.att || "", eff: p.eff || 0, tags: (p.tags || []).slice(), grades: Object.assign({}, p.grades || {}) };
+    const row = el("div", { class: "prow", "data-state": state.att, "data-player": p.id });
     const top = el("div", { class: "row" });
     top.appendChild(el("button", {
       class: "who grow", type: "button", onclick: function () { S.tab = "players"; S.open = p.id; S.sub = "month"; render(); window.scrollTo(0, 0); }
@@ -1365,6 +1621,30 @@
       eff.appendChild(el("button", { type: "button", "data-n": String(n), text: EFFORT[n], "aria-pressed": state.eff === n ? "true" : "false",
         onclick: function () { state.eff = state.eff === n ? 0 : n; paint(); push(); } }));
     });
+    more.appendChild(el("div", { class: "lbl", text: "Effort" }));
+    more.appendChild(eff);
+
+    // a grade on each technique the session worked on
+    const segs = [];
+    if ((sess.focus || []).length) {
+      const gw = el("div", { class: "grades" });
+      sess.focus.forEach(function (id) {
+        const name = skillName(id) || id;
+        const seg = el("div", { class: "seg lv4", role: "group", "aria-label": name + " for " + p.name });
+        LEVELS.forEach(function (label, i) {
+          seg.appendChild(el("button", { type: "button", "data-l": String(i), text: label,
+            onclick: function () {
+              if (state.grades[id] === i) delete state.grades[id]; else state.grades[id] = i;
+              paint(); push();
+            } }));
+        });
+        segs.push({ id: id, seg: seg });
+        gw.appendChild(el("div", { class: "grade", "data-skill": id }, [el("div", { class: "nm", text: name }), seg]));
+      });
+      more.appendChild(el("div", { class: "lbl", text: "Techniques" }));
+      more.appendChild(gw);
+    }
+
     const tags = el("div", { class: "chips" });
     TAGS.forEach(function (t) {
       tags.appendChild(el("button", { type: "button", class: "chip", "data-k": t.k, text: t.label, "aria-pressed": state.tags.indexOf(t.k) >= 0 ? "true" : "false",
@@ -1374,8 +1654,6 @@
           paint(); push();
         } }));
     });
-    more.appendChild(el("div", { class: "lbl", text: "Effort" }));
-    more.appendChild(eff);
     more.appendChild(el("div", { class: "lbl", text: "Worth a mention (optional)" }));
     more.appendChild(tags);
     row.appendChild(more);
@@ -1385,11 +1663,14 @@
       Array.prototype.forEach.call(att.children, function (b) { b.setAttribute("aria-pressed", b.dataset.v === state.att ? "true" : "false"); });
       Array.prototype.forEach.call(eff.children, function (b) { b.setAttribute("aria-pressed", Number(b.dataset.n) === state.eff ? "true" : "false"); });
       Array.prototype.forEach.call(tags.children, function (b) { b.setAttribute("aria-pressed", state.tags.indexOf(b.dataset.k) >= 0 ? "true" : "false"); });
+      segs.forEach(function (g) {
+        Array.prototype.forEach.call(g.seg.children, function (b) { b.setAttribute("aria-pressed", state.grades[g.id] === Number(b.dataset.l) ? "true" : "false"); });
+      });
       more.hidden = !(state.att === "P" || state.att === "L");
     }
     function set(v) {
       state.att = v;
-      if (!(v === "P" || v === "L")) { state.eff = 0; state.tags = []; }
+      if (!(v === "P" || v === "L")) { state.eff = 0; state.tags = []; state.grades = {}; }
       paint(); push(); onChange();
     }
     let timer = null;
@@ -1400,8 +1681,9 @@
     }
     async function write() {
       try {
-        await rpc("pr_save_session", { p_code: S.code, p_player: p.id, p_day: dk, p_att: state.att || null, p_effort: state.eff, p_tags: state.tags });
-        forget(p.id, dk.slice(0, 7));
+        await rpc("pr_mark", { p_code: S.code, p_session: sess.id, p_player: p.id, p_att: state.att || null,
+          p_effort: state.eff, p_tags: state.tags, p_grades: state.grades });
+        forget();   // grades also change the player's Skills page
         status.className = "status ok"; status.textContent = "Saved";
       } catch (e) {
         status.className = "status err"; status.textContent = "Not saved";
@@ -1554,8 +1836,7 @@
 
   function monthPanel(p, mk, cur, prev) {
     const out = el("div", { class: "stack" });
-    const sessions = Object.keys(cur.sdays).map(function (k) { return cur.sdays[k]; });
-    const marked = sessions.filter(function (s) { return s.att; });
+    const marked = cur.sessions.filter(function (s) { return s.att; });
     const present = marked.filter(function (s) { return s.att === "P" || s.att === "L"; }).length;
     const points = Object.keys(cur.days).sort().filter(function (k) { return typeof cur.days[k].bed === "number"; })
       .map(function (k) { return { day: Number(k), bed: cur.days[k].bed }; });
@@ -1572,7 +1853,7 @@
     } else if (avgBed !== null) bedNote = "From " + points.length + (points.length === 1 ? " evening" : " evenings");
 
     out.appendChild(el("div", { class: "stats" }, [
-      stat(marked.length ? present + "" : "—", marked.length ? "/" + marked.length : "", "Trainings attended", marked.length ? Math.round(present / marked.length * 100) + "% this month" : "None marked yet"),
+      stat(marked.length ? present + "" : "—", marked.length ? "/" + marked.length : "", "Sessions attended", marked.length ? Math.round(present / marked.length * 100) + "% this month" : "None marked yet"),
       stat(avgBed === null ? "—" : fmtBed(avgBed).replace(" pm", ""), avgBed === null || avgBed >= 645 ? "" : "pm", "Average bedtime", bedNote),
       stat(String(logged), "/" + inMonth, "Evenings checked in", logged ? "Days with a check-in" : "No check-ins yet")
     ]));
@@ -1583,6 +1864,8 @@
         el("div", { class: "note" }, [el("p", { text: notes[0].t }), el("div", { class: "when", text: prettyDate(notes[0].d) })])
       ]));
     }
+    const hist = sessionHistory(cur);
+    if (hist) out.appendChild(hist);
     if (isCoach()) out.appendChild(goalCard(p));
     else if (p.goal) {
       out.appendChild(el("div", { class: "card tip-card" }, [icon("i-target"),
@@ -1610,9 +1893,42 @@
     }
     if (!marked.length && !logged && !notes.length) {
       out.appendChild(el("div", { class: "card empty" }, [icon("i-cal"), el("h2", { text: "Nothing yet for " + MONTHS[Number(mk.slice(5)) - 1] }),
-        el("p", { text: isCoach() ? "Take the register on the Today tab. The family's evening check-ins show up here too." : "Do tonight's check-in on the Tonight tab and this page fills up." })]));
+        el("p", { text: isCoach() ? "Create a session on the Sessions tab after training. The family's evening check-ins show up here too." : "Do tonight's check-in on the Tonight tab and this page fills up." })]));
     }
     return out;
+  }
+
+  // what the coach marked after each session this month, newest first
+  function sessionHistory(cur) {
+    const list = cur.sessions.filter(function (x) { return x.att; })
+      .sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+    if (!list.length) return null;
+    const c = el("div", { class: "card stack tight", id: "historyCard" }, [
+      el("h3", { text: "Sessions this month" }),
+      el("p", { class: "lede", text: isCoach() ? "What you marked after each session." : "What the coach marked after each session." })
+    ]);
+    list.forEach(function (x) {
+      const att = ATT.find(function (o) { return o.v === x.att; });
+      const item = el("div", { class: "hist" });
+      item.appendChild(el("div", { class: "top" }, [
+        el("div", { class: "grow" }, [el("b", { text: longDate(x.date) }), el("span", { text: sessionLine(x) })]),
+        el("span", { class: "att-pill", "data-v": x.att, text: att ? att.label : "" })
+      ]));
+      if (x.att === "P" || x.att === "L") {
+        const bits = [];
+        if (x.eff) bits.push("Effort: " + EFFORT[x.eff].toLowerCase());
+        (x.tags || []).forEach(function (k) { const t = TAGS.find(function (y) { return y.k === k; }); if (t) bits.push(t.label.toLowerCase()); });
+        if (bits.length) item.appendChild(el("p", { class: "small", text: bits.join(", ").replace(/^./, function (c0) { return c0.toUpperCase(); }) + "." }));
+        const g = x.grades || {};
+        const order = (x.focus || []).filter(function (id) { return id in g; })
+          .concat(Object.keys(g).filter(function (id) { return (x.focus || []).indexOf(id) < 0; }));
+        order.forEach(function (id) {
+          item.appendChild(el("div", { class: "skill" }, [levelBar(g[id]), el("div", { class: "nm", text: skillName(id) || id }), el("div", { class: "lv", text: LEVELS[g[id]] })]));
+        });
+      }
+      c.appendChild(item);
+    });
+    return c;
   }
 
   function stat(v, unit, k, n) {
@@ -1743,11 +2059,11 @@
         out.appendChild(c);
       }
       const counts = {};
-      Object.keys(cur.sdays).forEach(function (k) { (cur.sdays[k].tags || []).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
+      cur.sessions.forEach(function (x) { (x.tags || []).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
       const keys = Object.keys(counts);
       if (keys.length) {
         out.appendChild(el("div", { class: "card stack tight" }, [
-          el("h3", { text: "Mentioned at training this month" }),
+          el("h3", { text: "Mentioned at sessions this month" }),
           el("div", { class: "chips" }, keys.map(function (k) {
             const t = TAGS.find(function (x) { return x.k === k; });
             return el("span", { class: "chip", text: (t ? t.label : k) + (counts[k] > 1 ? ", " + counts[k] + " times" : "") });
@@ -1809,7 +2125,7 @@
     const att = [], logs = [];
     S.players.forEach(function (p) {
       const m = month[p.id];
-      const s = Object.keys(m.sdays).map(function (k) { return m.sdays[k]; }).filter(function (x) { return x.att; });
+      const s = m.sessions.filter(function (x) { return x.att; });
       const pr = s.filter(function (x) { return x.att === "P" || x.att === "L"; }).length;
       marked += s.length; present += pr;
       const c = Object.keys(m.days).length;
@@ -1826,7 +2142,7 @@
       stat(S.players.length ? Math.round(evenings / (S.players.length * inMonth) * 100) + "%" : "—", "", "Evenings checked in", "Across all families")
     ]));
     host.appendChild(el("div", { class: "card stack" }, [
-      el("div", {}, [el("h3", { text: "Attendance by player" }), el("p", { class: "lede", text: "Trainings each player came to. Tap a name to open the player." })]),
+      el("div", {}, [el("h3", { text: "Attendance by player" }), el("p", { class: "lede", text: "Sessions each player came to. Tap a name to open the player." })]),
       hbars(att, maxHeld, true)
     ]));
     host.appendChild(el("div", { class: "card stack" }, [
