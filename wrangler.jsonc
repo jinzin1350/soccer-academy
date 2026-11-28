@@ -4,6 +4,8 @@
   "name": "pitch-ready",
   "compatibility_date": "2025-06-01",
   "assets": {
-    "directory": "./app/src/main/assets"
+    "directory": "./app/src/main/assets",
+    // academy links like /join/northside-fc are opened by the page itself
+    "not_found_handling": "single-page-application"
   }
 }
