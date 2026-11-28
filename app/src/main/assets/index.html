@@ -4,6 +4,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C5A3E">
 <title>Pitch Ready</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/favicon-64.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Pitch Ready">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Lexend:wght@400;700&display=swap">
@@ -376,6 +383,10 @@
 
   .loading { padding: 18px; color: var(--muted); }
 
+  .install .appicon { width: 48px; height: 48px; border-radius: 12px; flex: none; }
+  .steps { margin: 2px 0 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+  .steps .inline { width: 17px; height: 17px; vertical-align: -3px; color: var(--kit); }
+
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
   }
@@ -612,6 +623,21 @@
   function firstName(n) { return String(n || "").trim().split(/\s+/)[0] || "your child"; }
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private window */ } }
+  function cookieGet(k) {
+    try { const m = document.cookie.match(new RegExp("(?:^|; )" + k + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; }
+    catch (e) { return ""; }
+  }
+  function cookieSet(k, v) {
+    if (!/^https?:$/.test(location.protocol)) return;
+    try {
+      document.cookie = k + "=" + encodeURIComponent(v || "") + "; Path=/; SameSite=Lax" +
+        (location.protocol === "https:" ? "; Secure" : "") + (v ? "; Max-Age=31536000" : "; Max-Age=0");
+    } catch (e) { /* cookies off */ }
+  }
+  // An iPhone gives a home-screen app its own storage but copies the site's
+  // cookies into it, so the sign-in is kept in both and the app opens signed in.
+  function saveCode(v) { lsSet("pr.code", v); cookieSet("pr_code", v); }
+  function savedCode() { return lsGet("pr.code") || cookieGet("pr_code"); }
   // the standard list, in the shape an academy's own list is stored in
   function standardList() {
     return SKILLS.map(function (sk) {
@@ -837,7 +863,7 @@
       lsSet("pr.player", S.child);
     }
     applyKit(S.settings.kit);
-    lsSet("pr.code", code);
+    saveCode(code);
     return d;
   }
   async function refresh() { forget(); await joinAcademy(S.code); }
@@ -847,7 +873,7 @@
     S.slug = ""; S.waiting = []; S.declined = []; S.requests = 0; S.tab = ""; S.justCreated = null;
     S.skills = null; S.academyView = "";
     forget();
-    lsSet("pr.code", ""); lsSet("pr.player", "");
+    saveCode(""); lsSet("pr.player", "");
     applyKit("pitch");
     render(); window.scrollTo(0, 0);
   }
@@ -867,6 +893,65 @@
       signOut();
     });
     return b;
+  }
+
+  /* ================= install on the home screen ================= */
+
+  let installPrompt = null;
+  const installSlots = [];
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installPrompt = e; paintInstall(); });
+  window.addEventListener("appinstalled", function () { installPrompt = null; lsSet("pr.installHide", String(Date.now())); paintInstall(); });
+  function standalone() {
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  }
+  function isIOS() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function installSnoozed() {
+    const t = Number(lsGet("pr.installHide") || 0);
+    return t > 0 && Date.now() - t < 14 * 86400000;
+  }
+  // an empty slot unless this phone can put the app on its home screen
+  function installCard() {
+    const slot = el("div", { class: "install-slot" });
+    installSlots.push(slot);
+    paintSlot(slot);
+    return slot;
+  }
+  function paintInstall() { installSlots.forEach(function (s) { if (s.isConnected) paintSlot(s); }); }
+  function paintSlot(slot) {
+    slot.textContent = "";
+    if (standalone() || installSnoozed() || !/^https?:$/.test(location.protocol)) return;
+    const ios = isIOS();
+    if (!installPrompt && !ios) return;
+    const later = el("button", { class: "btn quiet", type: "button", text: ios ? "Got it" : "Not now",
+      onclick: function () { lsSet("pr.installHide", String(Date.now())); paintInstall(); } });
+    const card = el("div", { class: "card stack tight install", id: "installCard" });
+    card.appendChild(el("div", { class: "row" }, [
+      el("img", { src: "/icon-192.png", alt: "", width: "48", height: "48", class: "appicon" }),
+      el("div", { class: "grow" }, [el("h3", { text: "Put Pitch Ready on your home screen" }),
+        el("p", { class: "lede", text: "It opens like an app, and you stay signed in." })])
+    ]));
+    if (installPrompt) {
+      const go = el("button", { class: "btn primary", type: "button", text: "Install" });
+      go.addEventListener("click", async function () {
+        const ev = installPrompt;
+        if (!ev) return;
+        ev.prompt();
+        try { await ev.userChoice; } catch (e) { /* closed */ }
+        installPrompt = null;
+        paintInstall();
+      });
+      card.appendChild(el("div", { class: "two" }, [go, later]));
+    } else {
+      const steps = el("ol", { class: "steps" });
+      steps.appendChild(el("li", {}, ["Tap the Share button ", icon("i-share", "inline"), " in Safari's toolbar."]));
+      steps.appendChild(el("li", { text: "Choose Add to Home Screen." }));
+      steps.appendChild(el("li", { text: "Tap Add, then open Pitch Ready from your home screen." }));
+      card.appendChild(steps);
+      card.appendChild(later);
+    }
+    slot.appendChild(card);
   }
 
   /* ================= chrome: header and tabs ================= */
@@ -987,6 +1072,7 @@
       ]));
     });
     body.appendChild(el("p", { class: "small muted center", text: "Parents join with the link their coach sends them." }));
+    body.appendChild(installCard());
   }
 
   function backToGate() { S.gate = ""; render(); window.scrollTo(0, 0); }
@@ -1012,7 +1098,7 @@
       try {
         const d = await joinAcademy(code);
         if (d.role !== "coach") {
-          S.code = ""; lsSet("pr.code", "");
+          S.code = ""; saveCode("");
           throw new Error("unknown_code");
         }
         S.gate = ""; S.tab = "today";
@@ -1763,6 +1849,7 @@
     body.appendChild(familiesCard());
     body.appendChild(clubCard());
     body.appendChild(techniquesCard());
+    body.appendChild(installCard());
     body.appendChild(codeCard());
   }
 
@@ -2198,6 +2285,7 @@
     body.appendChild(el("div", { class: "card tip-card" }, [icon("i-trophy"),
       el("div", {}, [el("h3", { text: "This month's habit: " + h.label }), el("p", { class: "lede", text: h.tip })])]));
 
+    body.appendChild(installCard());
     body.appendChild(el("div", { class: "stack tight", style: "margin-top:6px" }, [
       el("button", { class: "btn block", type: "button", text: "Add another child", onclick: function () { S.join = { slug: S.slug }; S.gate = "join"; render(); window.scrollTo(0, 0); } }),
       signOutButton(true)
@@ -2325,12 +2413,15 @@
 
   (async function boot() {
     applyKit("pitch");
-    const saved = lsGet("pr.code");
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+      navigator.serviceWorker.register("/sw.js").catch(function () { /* the app works without it */ });
+    }
+    const saved = savedCode();
     if (saved) {
       try { await joinAcademy(saved); }
       catch (e) {
         // a code that no longer works should not strand the app on a blank screen
-        if ((e && e.message) === "unknown_code") { S.code = ""; lsSet("pr.code", ""); }
+        if ((e && e.message) === "unknown_code") { S.code = ""; saveCode(""); }
         else S.bootError = friendly(e);
       }
     }
