@@ -2144,7 +2144,16 @@
   function historyCard(p, hist, list) {
     const all = [];
     Object.keys(hist).forEach(function (k) { hist[k].forEach(function (g) { all.push({ skill: k, t: g.t, d: g.d, lvl: g.lvl }); }); });
-    if (!all.length) return null;
+    if (!all.length) {
+      const empty = el("div", { class: "card stack tight", id: "historyTotals" }, [
+        el("h3", { text: "Across all sessions" }),
+        el("p", { class: "lede", text: isCoach()
+          ? "No technique grades from sessions yet. In a session, open Effort & grades and tap a level for each technique. Every grade adds up here: the average, each session over time, and the strongest and weakest techniques."
+          : "The coach hasn't graded any techniques in a session yet. After each session the grades add up here." })
+      ]);
+      if (isCoach()) empty.appendChild(el("button", { class: "btn block", type: "button", text: "Go to sessions", onclick: function () { go("sessions"); } }));
+      return empty;
+    }
     const avg = meanOf(all.map(function (g) { return g.lvl; }));
     // one point per session: the average of that session's grades
     const byS = {};
