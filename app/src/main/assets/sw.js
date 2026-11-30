@@ -4,7 +4,7 @@
 // (/) is the landing page; every other page (/app, /join/<academy>, ...) is the app.
 // Fonts, icons and pictures come from the cache and refresh in the background.
 // Calls to the academy's database are never cached.
-const CACHE = "pitch-ready-v5";
+const CACHE = "pitch-ready-v6";
 const SHELL = ["/app", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png",
   "/media/bolt-300.webp", "/media/logo.webp", "/media/app-coach.webp", "/media/app-family.webp"];
 

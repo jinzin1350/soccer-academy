@@ -905,7 +905,7 @@
   }
   function savedMark(text) { return el("span", { class: "saved" }, [icon("i-check"), el("span", { text: text })]); }
 
-  // Bolt, the Kickademy mascot: one small picture (22 KB), drawn at the height asked for.
+  // Bolt, the Kickademy mascot: one small picture (about 25 KB), drawn at the height asked for.
   // The site serves it from /media; the Android app loads it next to this page.
   function bolt(h, cls, alt) {
     return el("img", { src: asset("media/bolt-300.webp"), width: String(Math.round(h * 213 / 300)), height: String(h),
