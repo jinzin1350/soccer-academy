@@ -12,14 +12,14 @@ PART=10485760   # 10 MiB, the site's part size
 
 get_token() {
   if [ -n "${TEST_OIDC_TOKEN:-}" ]; then TOKEN="$TEST_OIDC_TOKEN"; return 0; fi
-  TOKEN="$(curl -fsS --retry 3 -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
-    "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=kickademy-videos" | jq -r .value)" || return 1
+  TOKEN="$(curl -fs --retry 3 -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+    "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=kickademy-videos" 2>/dev/null | jq -r .value)" || return 1
   echo "::add-mask::$TOKEN"
 }
 
 api() {   # api METHOD PATH [curl args...]
   local method="$1" path="$2"; shift 2
-  curl -fsS --retry 3 --retry-delay 2 -X "$method" -H "Authorization: Bearer $TOKEN" "$@" "$SITE$path"
+  curl -fs --retry 3 --retry-delay 2 -X "$method" -H "Authorization: Bearer $TOKEN" "$@" "$SITE$path" 2>/dev/null
 }
 
 finish() {   # finish ID JSON
@@ -52,18 +52,24 @@ process() {
   rm -f "$dir/source"
 
   local duration width height at
-  duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$dir/video.mp4")"
-  width="$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$dir/video.mp4")"
-  height="$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$dir/video.mp4")"
+  duration="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$dir/video.mp4" 2>/dev/null)"
+  width="$(ffprobe -v error -select_streams v:0 -show_entries stream=width -of csv=p=0 "$dir/video.mp4" 2>/dev/null)"
+  height="$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$dir/video.mp4" 2>/dev/null)"
+  [[ "$duration" =~ ^[0-9]+(\.[0-9]+)?$ ]] || duration=0
+  [[ "$width" =~ ^[0-9]+$ ]] || width=0
+  [[ "$height" =~ ^[0-9]+$ ]] || height=0
+  # the poster: a frame a little way in, else the first frame, else a plain dark card
+  # (ffmpeg can finish without error yet write nothing, so check for the file each time)
   at="$(awk -v d="$duration" 'BEGIN { t = d / 3; if (t > 2) t = 2; printf "%.2f", t }')"
-  ffmpeg -nostdin -v error -y -ss "$at" -i "$dir/video.mp4" -frames:v 1 -vf "scale=640:-2" -q:v 4 "$dir/poster.jpg" \
-    || ffmpeg -nostdin -v error -y -i "$dir/video.mp4" -frames:v 1 -vf "scale=640:-2" -q:v 4 "$dir/poster.jpg" \
-    || { ERR="could not make a poster"; return 1; }
+  ffmpeg -nostdin -v error -y -ss "$at" -i "$dir/video.mp4" -frames:v 1 -vf "scale=640:-2" -q:v 4 "$dir/poster.jpg" 2>/dev/null
+  [ -s "$dir/poster.jpg" ] || ffmpeg -nostdin -v error -y -i "$dir/video.mp4" -frames:v 1 -vf "scale=640:-2" -q:v 4 "$dir/poster.jpg" 2>/dev/null
+  [ -s "$dir/poster.jpg" ] || ffmpeg -nostdin -v error -y -f lavfi -i "color=c=0x14231B:s=640x360" -frames:v 1 -q:v 4 "$dir/poster.jpg" 2>/dev/null
+  [ -s "$dir/poster.jpg" ] || { ERR="could not make a poster"; return 1; }
 
   get_token || return 1
   local upload parts n etag
   upload="$(api POST "/api/jobs/$id/video/start" | jq -r .uploadId)" || { ERR="could not start saving"; return 1; }
-  split -b "$PART" -d -a 4 "$dir/video.mp4" "$dir/part."
+  split -b "$PART" -d -a 4 "$dir/video.mp4" "$dir/part." 2>/dev/null || { ERR="could not split the video"; return 1; }
   parts="[]"; n=0
   for f in "$dir"/part.*; do
     n=$((n + 1))
@@ -78,7 +84,7 @@ process() {
   finish "$id" "$(jq -cn --argjson d "$duration" --argjson w "$width" --argjson h "$height" '{ok: true, duration: $d, width: $w, height: $h}')" \
     || { ERR="could not mark it ready"; return 1; }
   rm -rf "$dir"
-  echo "Video $n part(s), ${duration%.*}s, ${width}x${height}: ready."
+  echo "A video is ready: $n part(s), ${duration%.*}s, ${width}x${height}."
 }
 
 command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }

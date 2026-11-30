@@ -12,6 +12,7 @@
 const SUPABASE_URL = "https://pklgynkyabqfyazmzuvu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_oT5pYRHhOP98QzbHu7fCsw_CyRCTKMC";   // public by design
 const PART_SIZE = 10 * 1024 * 1024;
+const GIVE_UP_MS = 6 * 60 * 60 * 1000;   // a queued video still failing after 6 hours is marked failed
 const GITHUB_REPO = "jinzin1350/soccer-academy";
 const WORKFLOW = "compress-video.yml";
 const OIDC_ISSUER = "https://token.actions.githubusercontent.com";
@@ -127,7 +128,14 @@ async function route(request, env, ctx, url) {
     await checkGitHub(env, request);
     if (p.length === 3 && p[2] === "next" && m === "POST") {
       const list = await env.VIDEOS.list({ prefix: "queue/", limit: 20 });
-      return json({ jobs: list.objects.map(o => o.key.slice(6, -5)).filter(x => UUID.test(x)) });
+      const giveUpAfter = Number(env.JOB_GIVE_UP_MS) || GIVE_UP_MS, jobs = [];
+      for (const o of list.objects) {
+        const id = o.key.slice(6, -5);
+        if (!UUID.test(id)) continue;
+        if (Date.now() - new Date(o.uploaded).getTime() < giveUpAfter) jobs.push(id);
+        else await giveUp(env, id);
+      }
+      return json({ jobs });
     }
     const id = p[2];
     if (!UUID.test(id || "")) fail(404, "not_found");
@@ -176,6 +184,25 @@ async function route(request, env, ctx, url) {
     }
   }
   fail(404, "not_found");
+}
+
+// A video that keeps failing to convert is not tried forever: after GIVE_UP_MS the
+// coach sees "could not be converted" and the files are removed. If the database is
+// down, nothing is removed and it is tried again on the next run.
+async function giveUp(env, id) {
+  const k = keys(id);
+  const job = await env.VIDEOS.get(k.job);
+  const info = job ? await job.json().catch(() => null) : null;
+  if (info && info.token) {
+    try {
+      await rpc(env, "pr_video_done", { p_id: id, p_token: info.token, p_ok: false, p_duration: null,
+        p_width: null, p_height: null, p_error: "this video could not be converted" });
+    } catch (e) {
+      if (!(e instanceof HttpError) || e.status >= 500) return;   // try again next run
+      // otherwise the coach deleted it meanwhile, or it is already finished
+    }
+  }
+  await env.VIDEOS.delete([k.raw, k.job, k.video, k.poster]);
 }
 
 async function body(request) {
