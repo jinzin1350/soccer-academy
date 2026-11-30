@@ -1,0 +1,30 @@
+name: Compress training videos
+
+# The site starts this run as soon as a coach finishes an upload. The schedule is a
+# safety net that picks up anything still waiting.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+
+permissions:
+  contents: read
+  id-token: write     # GitHub's signed token is how the site knows this run is really us
+
+concurrency:
+  group: compress-video
+  cancel-in-progress: false
+
+jobs:
+  compress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/compress-video.sh
+          sparse-checkout-cone-mode: false
+      - name: Compress waiting videos
+        env:
+          SITE: https://kickademy.ca
+        run: bash scripts/compress-video.sh

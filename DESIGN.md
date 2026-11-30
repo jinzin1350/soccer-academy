@@ -1,4 +1,4 @@
-# Pitch Ready design
+# Kickademy design
 
 Two surfaces, one brand:
 

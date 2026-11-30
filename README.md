@@ -1,6 +1,6 @@
-# Pitch Ready — Android wrapper
+# Kickademy (formerly Pitch Ready) — Android wrapper
 
-The Pitch Ready standalone demo (`app/src/main/assets/index.html`) in a WebView.
+The Kickademy app (`app/src/main/assets/index.html`) in a WebView.
 
 * One HTML file in a WebView, talking to a Supabase backend over HTTPS.
 * Internet is the only permission.
