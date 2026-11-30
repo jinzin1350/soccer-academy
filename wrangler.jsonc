@@ -5,6 +5,12 @@
   "name": "pitch-ready",
   "compatibility_date": "2025-06-01",
   "main": "./worker/index.js",
+  // the site's own domain; the old workers.dev address keeps working for links already shared
+  "routes": [
+    { "pattern": "kickademy.ca", "custom_domain": true },
+    { "pattern": "www.kickademy.ca", "custom_domain": true }
+  ],
+  "workers_dev": true,
   "assets": {
     "directory": "./app/src/main/assets",
     "binding": "ASSETS",
