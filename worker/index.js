@@ -1,7 +1,9 @@
 // Kickademy site router.
-// The front page (/) is the landing page, kept in landing.html. /api/* and /v/*
-// are the training videos. Every other path is served as before: files by name,
-// and anything else (/app, /join/<academy>) gets the app.
+// The front page (/) is the landing page, kept in landing.html. /a/<academy>/ and
+// /join/<academy> are the app wearing that academy's name and logo, so adding it to a
+// home screen gives the academy's own app. /api/* and /v/* are the training videos and
+// the academy logo upload. Every other path is served as before: files by name, and
+// anything else (/app) gets the app.
 //
 // Videos live in a private bucket (env.VIDEOS) that only this worker can reach.
 // The database decides who may upload and who may watch; this worker moves bytes.
@@ -32,6 +34,10 @@ export default {
     if (url.pathname === "/") {
       url.pathname = "/landing";            // landing.html, without the .html redirect
       return env.ASSETS.fetch(new Request(url, request));
+    }
+    if (url.pathname.startsWith("/a/") || url.pathname.startsWith("/join/")) {
+      try { return await academyPage(request, env, url); }
+      catch (e) { console.log("academy page error", e && e.stack || e); return env.ASSETS.fetch(request); }
     }
     if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/v/")) {
       if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
@@ -69,6 +75,37 @@ async function route(request, env, ctx, url) {
     if (!mm || !UUID.test(mm[1]) || !/^[0-9a-f]{64}$/.test(pass)) fail(404, "not_found");
     await checkPass(env, pass, mm[1]);
     return serveObject(request, env, mm[2] === "mp4" ? keys(mm[1]).video : keys(mm[1]).poster, mm[2] === "mp4" ? "video/mp4" : "image/jpeg");
+  }
+
+  // ---- an academy's own logo for its app on the home screen
+  if (p[0] === "api" && p[1] === "brand" && p.length === 3 && m === "POST") {
+    if (p[2] === "logo") {
+      if (Number(request.headers.get("content-length") || 0) > 3 * 1024 * 1024) fail(413, "file_too_big");
+      let form;
+      try { form = await request.formData(); } catch (e) { fail(400, "bad_form"); }
+      const files = {};
+      for (const [name, [w, h]] of Object.entries(ICONS)) {
+        const f = form.get(name);
+        if (!f || typeof f === "string") fail(400, "missing_" + name);
+        const bytes = new Uint8Array(await f.arrayBuffer());
+        if (bytes.length > 600 * 1024) fail(413, "file_too_big");
+        if (!isPng(bytes, w, h)) fail(400, "bad_picture");
+        files[name] = bytes;
+      }
+      const L = await rpc(env, "pr_set_logo", { p_code: String(form.get("code") || ""), p_on: true });
+      await Promise.all(Object.keys(ICONS).map(name => env.VIDEOS.put(`brand/${L.slug}/${L.v}/${name}`, files[name],
+        { httpMetadata: { contentType: "image/png" } })));
+      if (L.hadLogo) await env.VIDEOS.delete(Object.keys(ICONS).map(name => `brand/${L.slug}/${L.oldV}/${name}`));
+      brandCache.delete(L.slug);
+      return json({ brand: L.brand });
+    }
+    if (p[2] === "remove") {
+      const b = await body(request);
+      const L = await rpc(env, "pr_set_logo", { p_code: String(b.code || ""), p_on: false });
+      if (L.hadLogo) await env.VIDEOS.delete(Object.keys(ICONS).map(name => `brand/${L.slug}/${L.oldV}/${name}`));
+      brandCache.delete(L.slug);
+      return json({ brand: L.brand });
+    }
   }
 
   // ---- coach upload
@@ -184,6 +221,91 @@ async function route(request, env, ctx, url) {
     }
   }
   fail(404, "not_found");
+}
+
+// ---- each academy's own app
+// /a/<slug>/ is the app with the academy's name and icon in the page head, so adding
+// it to the home screen gives that name and icon. /join/<slug> (the link coaches send)
+// gets the same head. The academy's install file and icons live next to it.
+const SLUG = /^[a-z0-9][a-z0-9-]{0,60}$/;
+const ICONS = { "icon-192.png": [192, 192], "icon-512.png": [512, 512], "icon-maskable-512.png": [512, 512], "apple-touch-icon.png": [180, 180] };
+const brandCache = new Map();
+
+// wantTag: the version a phone asked for (?v=); a different cached one is fetched again
+async function brandInfo(env, slug, wantTag) {
+  const hit = brandCache.get(slug);
+  if (hit && hit.until > Date.now() && !(wantTag && hit.info && hit.info.brand.tag !== wantTag)) return hit.info;
+  let info = null;
+  try { info = await rpc(env, "pr_academy", { p_slug: slug }); }
+  catch (e) { if (!(e instanceof HttpError && /unknown_academy/.test(e.message))) throw e; }
+  brandCache.set(slug, { info, until: Date.now() + (env.BRAND_CACHE_MS !== undefined ? Number(env.BRAND_CACHE_MS) : 60 * 1000) });
+  if (brandCache.size > 500) brandCache.delete(brandCache.keys().next().value);
+  return info;
+}
+
+async function academyPage(request, env, url) {
+  const p = url.pathname.split("/").filter(Boolean);
+  const slug = decodeURIComponent(p[1] || "").toLowerCase();
+  if (!SLUG.test(slug) || !(request.method === "GET" || request.method === "HEAD")) return env.ASSETS.fetch(request);
+  const base = `/a/${slug}/`;
+  if (p[0] === "a") {
+    if (p.length === 2 && !url.pathname.endsWith("/")) return Response.redirect(`${url.origin}${base}${url.search}`, 301);
+    const file = p.length === 3 ? p[2] : "";
+    const wantTag = url.searchParams.get("v") || "";
+    if (file === "manifest.webmanifest") {
+      const info = await brandInfo(env, slug, wantTag);
+      if (!info) return new Response("Not found", { status: 404 });
+      const v = info.brand.tag;
+      // on an iPhone the page adds a one-time code (k) so the installed app can sign in
+      // by itself; it is personal, so that version of the file is never shared or kept
+      const k = url.searchParams.get("k") || "";
+      const handed = /^[A-Za-z0-9]{8}$/.test(k) ? k.toUpperCase() : "";
+      return new Response(JSON.stringify({
+        id: base, name: info.name, short_name: info.brand.appName,
+        description: `${info.name}: the training register for coaches and the evening check-in for families.`,
+        start_url: handed ? `${base}?k=${handed}` : base, scope: "/", display: "standalone", orientation: "portrait",
+        background_color: "#071B16", theme_color: "#071B16", lang: "en", categories: ["sports", "education", "lifestyle"],
+        icons: [
+          { src: `${base}icon-192.png?v=${v}`, sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: `${base}icon-512.png?v=${v}`, sizes: "512x512", type: "image/png", purpose: "any" },
+          { src: `${base}icon-maskable-512.png?v=${v}`, sizes: "512x512", type: "image/png", purpose: "maskable" }
+        ]
+      }), { headers: { "content-type": "application/manifest+json", "cache-control": handed ? "private, no-store" : "public, max-age=300" } });
+    }
+    if (ICONS[file]) {
+      const info = await brandInfo(env, slug, wantTag);
+      if (info && info.brand.logo && env.VIDEOS) {
+        const obj = await env.VIDEOS.get(`brand/${slug}/${info.brand.v}/${file}`);
+        if (obj) return new Response(obj.body, { headers: { "content-type": "image/png", "cache-control": "public, max-age=86400" } });
+      }
+      const std = await env.ASSETS.fetch(new Request(`${url.origin}/${file}`));   // the standard Bolt icon
+      return new Response(std.body, { status: std.status, headers: { "content-type": "image/png", "cache-control": "public, max-age=3600" } });
+    }
+    if (file.includes(".") || p.length > 3) return new Response("Not found", { status: 404 });
+  }
+  const info = await brandInfo(env, slug);
+  if (!info) {
+    if (p[0] === "a") return Response.redirect(`${url.origin}/app`, 302);
+    return env.ASSETS.fetch(request);        // the app says the link is not right
+  }
+  const page = await env.ASSETS.fetch(new Request(`${url.origin}/app`));
+  const v = info.brand.tag;
+  const out = new Response(page.body, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
+  return new HTMLRewriter()
+    .on('link[rel="manifest"]', { element(e) { e.setAttribute("href", `${base}manifest.webmanifest?v=${v}`); } })
+    .on('link[rel="apple-touch-icon"]', { element(e) { e.setAttribute("href", `${base}apple-touch-icon.png?v=${v}`); } })
+    .on('link[rel="icon"]', { element(e) { e.setAttribute("href", `${base}icon-192.png?v=${v}`); } })
+    .on('meta[name="apple-mobile-web-app-title"]', { element(e) { e.setAttribute("content", info.brand.appName); } })
+    .on("title", { element(e) { e.setInnerContent(info.name); } })
+    .transform(out);
+}
+
+function isPng(b, w, h) {
+  const sig = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+  if (b.length < 33 || sig.some((x, i) => b[i] !== x)) return false;
+  if (String.fromCharCode(b[12], b[13], b[14], b[15]) !== "IHDR") return false;
+  const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  return dv.getUint32(16) === w && dv.getUint32(20) === h;
 }
 
 // A video that keeps failing to convert is not tried forever: after GIVE_UP_MS the

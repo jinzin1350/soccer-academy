@@ -16,8 +16,9 @@
     "binding": "ASSETS",
     // academy links like /join/northside-fc and /app are opened by the app itself
     "not_found_handling": "single-page-application",
-    // the front page and the training videos go through the router; everything else is served directly
-    "run_worker_first": ["/", "/api/*", "/v/*"]
+    // the front page, each academy's own app (/a/<academy>/ and its /join/ link) and the
+    // training videos go through the router; everything else is served directly
+    "run_worker_first": ["/", "/a/*", "/join/*", "/api/*", "/v/*"]
   },
   // training videos: a private bucket only this worker can reach
   "r2_buckets": [

@@ -405,8 +405,28 @@
   .searchbox input::placeholder { color: var(--muted); }
   .chips.filter .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
+  /* ---------- the academy's own app ---------- */
+  .homescreen {
+    display: flex; justify-content: center; padding: 22px 12px 16px; border-radius: 16px;
+    background: radial-gradient(120% 140% at 20% 0%, #3B4C7A 0%, #1E2540 55%, #121628 100%);
+  }
+  .hs-app { width: 92px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .hs-icon { width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 4px 14px rgba(0,0,0,.35); background: #fff; object-fit: cover; }
+  .hs-name { max-width: 84px; color: #fff; font-size: 12.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+  .label-sm { font-weight: 700; font-size: 14.5px; }
+  .warn-text { color: #FFC56B !important; }
+  .bgchips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bgchip {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 8px; border-radius: 999px;
+    border: 1.5px solid var(--line); background: var(--raised); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .bgchip .dot { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.35); flex: none; }
+  .bgchip[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .coachlink { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; padding: 12px 8px; min-height: 44px; }
+
   /* ---------- videos ---------- */
-  .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; min-height: 0 !important; padding: 0 !important; margin: -1px !important; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0 !important; }
   label.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
   input[type=file]:focus-visible + label.btn { outline: 3px solid var(--accent); outline-offset: 3px; }
   .checkline { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.4; min-height: 44px; }
@@ -1000,11 +1020,111 @@
     const m = t.match(/\/join\/([a-z0-9-]+)/i) || t.match(/^join\/([a-z0-9-]+)/i) || t.match(/^([a-z0-9][a-z0-9-]{0,60})$/i);
     return m ? m[1].toLowerCase() : "";
   }
-  function cleanUrl() {
-    if (!/^https?:$/.test(location.protocol)) return;
-    if (/\/join\//i.test(location.pathname + location.hash)) {
-      try { history.replaceState(null, "", "/app"); } catch (e) { /* not on a real site */ }
+  function cleanUrl() { syncAddress(); }
+
+  // ---- each academy's own app on the home screen
+  // On the site, a signed-in phone sits at /a/<academy>/ and the page head points at
+  // that academy's install file, icon and name, so "Add to Home Screen" gives the
+  // academy's own app. The join page does the same for the academy being joined.
+  function onSite() { return /^https?:$/.test(location.protocol); }
+  function brandBase(slug) { return "/a/" + slug + "/"; }
+  function appIconUrl(slug, brand) { return onSite() && slug && brand ? brandBase(slug) + "icon-192.png?v=" + brand.tag : asset("icon-192.png"); }
+  function appNameOf(brand) { return brand && brand.appName ? brand.appName : "Kickademy"; }
+  function setHead(sel, attr, value) {
+    const e = document.head && document.head.querySelector(sel);
+    if (e && e.getAttribute(attr) !== value) e.setAttribute(attr, value);
+  }
+  function brandHead(slug, brand, name) {
+    const b = slug && brand ? brand : null, base = b ? brandBase(slug) : "/", v = b ? "?v=" + b.tag : "";
+    const k = b && S.handoff && iosBrowser() ? "&k=" + S.handoff : "";
+    setHead('link[rel="manifest"]', "href", b ? base + "manifest.webmanifest" + v + k : "/manifest.webmanifest");
+    setHead('link[rel="apple-touch-icon"]', "href", b ? base + "apple-touch-icon.png" + v : "/apple-touch-icon.png");
+    setHead('link[rel="icon"]', "href", b ? base + "icon-192.png" + v : "/favicon-64.png");
+    setHead('meta[name="apple-mobile-web-app-title"]', "content", b ? b.appName : "Kickademy");
+    const title = b ? (name || b.appName) : "Kickademy";
+    if (document.title !== title) document.title = title;
+  }
+  // the address and the page head follow who is signed in and what is on screen
+  function syncAddress() {
+    if (!onSite()) return;
+    const J = S.gate === "join" ? S.join : null;
+    const path = location.pathname;
+    let want = path;
+    if (J) {
+      if (J.info && J.info.slug) brandHead(J.info.slug, J.info.brand, J.info.name);
+      return;                                   // stay on the link the family opened
     }
+    if (S.code && S.slug) { want = brandBase(S.slug); brandHead(S.slug, S.brand, S.settings.academy); }
+    else { if (/^\/(a|join)\//i.test(path)) want = "/app"; brandHead("", null, ""); }
+    if (want !== path && (path === "/app" || /^\/(a|join)\//i.test(path))) {
+      try { history.replaceState(null, "", want); } catch (e) { /* not on a real site */ }
+    }
+  }
+
+  // ---- the app on an iPhone home screen starts with its own empty storage. Safari
+  // asks for a one-time code; it rides along in the installed app's start address and
+  // is shown in the install steps, so the new app signs in by itself or by typing it.
+  function iosBrowser() { return onSite() && isIOS() && !standalone(); }
+  function prettyHandoff(c) { return c ? c.slice(0, 4) + "-" + c.slice(4) : ""; }
+  function setHandoff(c) {
+    if (S.handoff === c) return;
+    S.handoff = c;
+    syncAddress(); paintInstall();
+    document.querySelectorAll(".handoff-note").forEach(function (n) { n.replaceWith(handoffNote()); });
+  }
+  async function ensureHandoff() {
+    if (!iosBrowser() || !S.code) return;
+    const who = String(S.code).slice(0, 8);
+    let h = null;
+    try { h = JSON.parse(lsGet("pr.handoff") || "null"); } catch (e) { h = null; }
+    if (h && h.who === who && h.code && h.exp * 1000 - Date.now() > 7 * 86400e3) return setHandoff(h.code);
+    try {
+      const r = await rpc("pr_handoff", { p_code: S.code });
+      if (String(S.code).slice(0, 8) !== who) return;          // signed out meanwhile
+      lsSet("pr.handoff", JSON.stringify({ code: r.code, exp: r.expires, who: who }));
+      setHandoff(r.code);
+    } catch (e) { /* the app works without it */ }
+  }
+  function handoffNote() {
+    if (!iosBrowser() || !S.handoff) return el("span", { class: "handoff-note", hidden: "" });
+    return el("p", { class: "small muted center handoff-note" }, ["Adding the app to your home screen? If it asks for a code, type ",
+      el("b", { class: "handoff-code", text: prettyHandoff(S.handoff) }), "."]);
+  }
+  // the installed app, not signed in: type the code from Safari, or a coach code
+  function phoneCodeCard() {
+    const card = el("div", { class: "card stack", id: "phoneCodeCard" });
+    card.appendChild(el("h2", { text: "Joined in Safari already?" }));
+    card.appendChild(el("p", { class: "lede", text: "Type the code from the steps under “Put the app on your home screen” in Safari. Coaches can type their coach code." }));
+    const f = el("div", { class: "field" });
+    f.appendChild(el("label", { for: "phoneCode", text: "Code" }));
+    const inp = el("input", { id: "phoneCode", type: "text", class: "codeinput", autocapitalize: "characters", autocomplete: "off",
+      spellcheck: "false", maxlength: "12", placeholder: "ABCD-EFGH" });
+    f.appendChild(inp);
+    card.appendChild(f);
+    const msg = el("div");
+    const go = el("button", { class: "btn primary big block", type: "button", text: "Continue" });
+    async function submit() {
+      const v = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      msg.textContent = "";
+      if (v.length < 6) { inp.focus(); return; }
+      go.disabled = true; go.textContent = "Checking…";
+      try {
+        const code = v.length === 8 ? (await rpc("pr_handoff_use", { p_code: v })).code : v;
+        forget();
+        await joinAcademy(code);
+        S.join = null; S.gate = ""; S.tab = "home";
+        render(); window.scrollTo(0, 0);
+      } catch (e) {
+        go.disabled = false; go.textContent = "Continue";
+        const m = e && e.message;
+        msg.appendChild(msgBox("warn", m === "bad_handoff" ? "That code doesn't work. Each code works once: open the app in Safari to see a new one." : friendly(e)));
+      }
+    }
+    go.addEventListener("click", submit);
+    inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") submit(); });
+    card.appendChild(go);
+    card.appendChild(msg);
+    return card;
   }
 
   const SUPA = {
@@ -1091,6 +1211,7 @@
     S.code = code;
     S.role = d.role;
     S.slug = d.slug || "";
+    S.brand = d.brand || null;
     S.waiting = d.waiting || []; S.declined = d.declined || []; S.requests = d.requests || 0;
     S.settings = { academy: d.name || "", habit: d.habit || "bed", kit: d.kit || "pitch" };
     S.skills = Array.isArray(d.skills) ? d.skills : null;
@@ -1105,6 +1226,7 @@
     }
     applyKit(S.settings.kit);
     saveCode(code);
+    ensureHandoff();
     return d;
   }
   async function refresh() { forget(); await joinAcademy(S.code); }
@@ -1116,11 +1238,12 @@
     UP.jobs = []; UP.loaded = false;
     paintUploads();
     S.code = ""; S.role = "parent"; S.players = []; S.child = ""; S.open = ""; S.gate = "";
-    S.slug = ""; S.waiting = []; S.declined = []; S.requests = 0; S.tab = ""; S.justCreated = null;
+    S.slug = ""; S.brand = null; S.handoff = ""; lsSet("pr.handoff", ""); S.waiting = []; S.declined = []; S.requests = 0; S.tab = ""; S.justCreated = null;
     S.skills = null; S.academyView = ""; setSession(""); S.sessionView = "";
     forget();
     saveCode(""); lsSet("pr.player", "");
     applyKit("pitch");
+    if (onSite() && location.pathname !== "/app") { try { history.replaceState(null, "", "/app"); } catch (e) { /* not on a real site */ } }
     render(); window.scrollTo(0, 0);
   }
 
@@ -1173,9 +1296,10 @@
     const later = el("button", { class: "btn quiet", type: "button", text: ios ? "Got it" : "Not now",
       onclick: function () { lsSet("pr.installHide", String(Date.now())); paintInstall(); } });
     const card = el("div", { class: "card stack tight install", id: "installCard" });
+    const mineApp = S.code && S.slug ? S.brand : null;
     card.appendChild(el("div", { class: "row" }, [
-      el("img", { src: "/icon-192.png", alt: "", width: "48", height: "48", class: "appicon" }),
-      el("div", { class: "grow" }, [el("h3", { text: "Put Kickademy on your home screen" }),
+      el("img", { src: appIconUrl(S.code ? S.slug : "", mineApp), alt: "", width: "48", height: "48", class: "appicon" }),
+      el("div", { class: "grow" }, [el("h3", { text: "Put " + appNameOf(mineApp) + " on your home screen" }),
         el("p", { class: "lede", text: "It opens like an app, and you stay signed in." })])
     ]));
     if (installPrompt) {
@@ -1193,7 +1317,8 @@
       const steps = el("ol", { class: "steps" });
       steps.appendChild(el("li", {}, ["Tap the Share button ", icon("i-share", "inline"), " in Safari's toolbar."]));
       steps.appendChild(el("li", { text: "Choose Add to Home Screen." }));
-      steps.appendChild(el("li", { text: "Tap Add, then open Kickademy from your home screen." }));
+      steps.appendChild(el("li", { text: "Tap Add, then open " + appNameOf(mineApp) + " from your home screen." }));
+      if (S.code && S.handoff) steps.appendChild(el("li", {}, ["If it asks for a code, type ", el("b", { class: "handoff-code", text: prettyHandoff(S.handoff) }), "."]));
       card.appendChild(steps);
       card.appendChild(later);
     }
@@ -1269,6 +1394,7 @@
     const R = ++S.rid;
     view.textContent = "";
     if (!S.ready) return;
+    syncAddress();
     if (S.bootError) {
       hideTabs();
       view.appendChild(header({ brand: true, title: "Can't reach the academy" }));
@@ -1967,6 +2093,7 @@
     if (S.gate === "coach") return body.appendChild(coachCodeCard());
     if (S.gate === "new") return body.appendChild(newAcademyCard());
     if (S.gate === "parent") return body.appendChild(pasteLinkCard());
+    if (standalone()) body.appendChild(phoneCodeCard());
 
     body.appendChild(el("div", { class: "bolt-hello" }, [bolt(124, "", "Bolt, the Kickademy mascot, giving a thumbs up"),
       el("p", {}, [el("b", { text: "Hey, I'm Bolt!" }), el("span", { text: "Let's get you on the pitch." })])]));
@@ -2096,6 +2223,7 @@
   function leaveJoin() {
     S.join = null; S.gate = "";
     applyKit(S.settings.kit || "pitch");
+    if (onSite() && !S.code && location.pathname !== "/app") { try { history.replaceState(null, "", "/app"); } catch (e) { /* not on a real site */ } }
     cleanUrl();
     render(); window.scrollTo(0, 0);
   }
@@ -2163,7 +2291,9 @@
     card.appendChild(go);
     card.appendChild(msg);
     card.appendChild(el("button", { class: "btn quiet block", type: "button", text: mine ? "Cancel" : "Back", onclick: leaveJoin }));
-    view.appendChild(el("div", { class: "pad" }, [card]));
+    view.appendChild(el("div", { class: "pad stack" }, standalone() && !S.code ? [phoneCodeCard(), card] : [card]));
+    if (!S.code) view.appendChild(el("p", { class: "center small" }, [el("button", { class: "linklike coachlink", type: "button", text: "I'm a coach here: sign in",
+      onclick: function () { S.join = null; S.gate = "coach"; render(); window.scrollTo(0, 0); } })]));
     setTimeout(function () { child.focus(); }, 60);
   }
 
@@ -2192,6 +2322,7 @@
     c.appendChild(msg);
     c.appendChild(el("button", { class: "btn block", type: "button", text: S.waiting.length ? "Add another child" : "Send a new request",
       onclick: function () { S.join = { slug: S.slug }; S.gate = "join"; render(); window.scrollTo(0, 0); } }));
+    c.appendChild(handoffNote());
     c.appendChild(signOutButton(true));
     view.appendChild(el("div", { class: "pad" }, [c]));
   }
@@ -3299,6 +3430,7 @@
     body.appendChild(linkCard());
     body.appendChild(familiesCard());
     body.appendChild(clubCard());
+    body.appendChild(appCard());
     body.appendChild(techniquesCard());
     body.appendChild(installCard());
     body.appendChild(codeCard());
@@ -3488,6 +3620,189 @@
     f3.appendChild(kits);
     f3.appendChild(kmsg);
     card.appendChild(f3);
+    return card;
+  }
+
+  /* ---------- the academy's own app on phones ---------- */
+
+  // a picture drawn smaller in halves, so a big photo stays sharp at icon size
+  function shrinkTo(src, side) {
+    let c = src, w = src.naturalWidth || src.width || 512, h = src.naturalHeight || src.height || 512;
+    while (Math.max(w, h) > side * 2) {
+      const n = document.createElement("canvas");
+      n.width = Math.max(1, Math.round(w / 2)); n.height = Math.max(1, Math.round(h / 2));
+      const g = n.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(c, 0, 0, n.width, n.height);
+      c = n; w = n.width; h = n.height;
+    }
+    return { c: c, w: w, h: h };
+  }
+  // the logo centred on a square of colour; frac is how much of the square it fills
+  function drawIcon(img, size, bg, frac) {
+    const c = document.createElement("canvas"); c.width = c.height = size;
+    const g = c.getContext("2d");
+    g.fillStyle = bg; g.fillRect(0, 0, size, size);
+    const s = shrinkTo(img, size), k = frac * size / Math.max(s.w, s.h);
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+    g.drawImage(s.c, (size - s.w * k) / 2, (size - s.h * k) / 2, s.w * k, s.h * k);
+    return c;
+  }
+  // a logo drawn on a plain colour (a JPG, say) keeps that colour around it
+  function cornerColour(img) {
+    const c = document.createElement("canvas"); c.width = c.height = 32;
+    const g = c.getContext("2d"); g.drawImage(img, 0, 0, 32, 32);
+    let d;
+    try { d = g.getImageData(0, 0, 32, 32).data; } catch (e) { return ""; }
+    const at = function (x, y) { const i = (y * 32 + x) * 4; return [d[i], d[i + 1], d[i + 2], d[i + 3]]; };
+    const cs = [at(0, 0), at(31, 0), at(0, 31), at(31, 31)];
+    if (cs.some(function (p) { return p[3] < 240; })) return "";
+    for (let i = 1; i < 4; i++) if (Math.abs(cs[i][0] - cs[0][0]) + Math.abs(cs[i][1] - cs[0][1]) + Math.abs(cs[i][2] - cs[0][2]) > 45) return "";
+    const avg = [0, 1, 2].map(function (k) { return Math.round((cs[0][k] + cs[1][k] + cs[2][k] + cs[3][k]) / 4); });
+    return "#" + avg.map(function (v) { return v.toString(16).padStart(2, "0"); }).join("").toUpperCase();
+  }
+  function loadPicture(file) {
+    return new Promise(function (ok, no) {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () { ok(img); setTimeout(function () { URL.revokeObjectURL(url); }, 60000); };
+      img.onerror = function () { URL.revokeObjectURL(url); no(new Error("bad_picture")); };
+      img.src = url;
+    });
+  }
+  function canvasPng(c) {
+    return new Promise(function (ok, no) { c.toBlob(function (b) { if (b) ok(b); else no(new Error("bad_picture")); }, "image/png"); });
+  }
+  const LOGO_FILES = [["icon-192.png", 192, 0.78], ["icon-512.png", 512, 0.78], ["icon-maskable-512.png", 512, 0.58], ["apple-touch-icon.png", 180, 0.78]];
+
+  function appCard() {
+    const card = el("div", { class: "card stack", id: "appCard" });
+    card.appendChild(el("h2", { text: "Your app on phones" }));
+    card.appendChild(el("p", { class: "lede", text: "When families add the app to their home screen from your link, they see your logo and this name. So do your coaches." }));
+    const P = { img: null, bg: "", auto: "" };
+
+    // how it looks on a home screen
+    const icoImg = el("img", { class: "hs-icon", width: "64", height: "64", alt: "" });
+    const icoName = el("span", { class: "hs-name" });
+    card.appendChild(el("div", { class: "homescreen", role: "img", "aria-label": "Preview of the app icon on a phone" },
+      [el("div", { class: "hs-app" }, [icoImg, icoName])]));
+
+    // the name under the icon
+    const f1 = el("div", { class: "field" });
+    f1.appendChild(el("label", { for: "appName", text: "Name under the icon" }));
+    const count = el("span", { class: "hint", id: "appNameHint" });
+    f1.appendChild(count);
+    const nameRow = el("div", { class: "row" });
+    const nameIn = el("input", { id: "appName", type: "text", maxlength: "30", class: "grow", autocomplete: "off",
+      value: S.brand && S.brand.custom ? S.brand.appName : "", placeholder: S.settings.academy || "", "aria-describedby": "appNameHint" });
+    const nameSave = el("button", { class: "btn", type: "button", text: "Save" });
+    nameRow.appendChild(nameIn); nameRow.appendChild(nameSave);
+    f1.appendChild(nameRow);
+    const nmsg = el("div");
+    f1.appendChild(nmsg);
+    card.appendChild(f1);
+
+    // the logo
+    const f2 = el("div", { class: "field" });
+    f2.appendChild(el("label", { for: "logoFile", text: "Logo" }));
+    f2.appendChild(el("span", { class: "hint", text: "A square logo works best. PNG or JPG." }));
+    const file = el("input", { id: "logoFile", type: "file", accept: "image/png,image/jpeg,image/webp,image/svg+xml", class: "visually-hidden" });
+    const has = !!(S.brand && S.brand.logo);
+    const pick = el("label", { class: "btn", for: "logoFile" }, [icon("i-upload"), el("span", { text: has ? "Change the logo" : "Choose your logo" })]);
+    const tools = el("div", { class: "two" }, [pick]);
+    const remove = has ? el("button", { class: "btn quiet", type: "button", text: "Use Bolt instead" }) : null;
+    if (remove) tools.appendChild(remove);
+    f2.appendChild(file);
+    f2.appendChild(tools);
+    const chooser = el("div", { class: "stack", hidden: "" });
+    chooser.appendChild(el("span", { class: "label-sm", text: "Background" }));
+    const chips = el("div", { class: "bgchips", role: "group", "aria-label": "Background colour" });
+    chooser.appendChild(chips);
+    const saveLogo = el("button", { class: "btn primary", type: "button", text: "Save logo" });
+    const cancel = el("button", { class: "btn", type: "button", text: "Cancel" });
+    chooser.appendChild(el("div", { class: "two" }, [saveLogo, cancel]));
+    f2.appendChild(chooser);
+    const lmsg = el("div");
+    f2.appendChild(lmsg);
+    card.appendChild(f2);
+
+    function shownName() { return nameIn.value.trim().replace(/\s+/g, " ") || S.settings.academy || "Kickademy"; }
+    function paint() {
+      icoName.textContent = shownName();
+      const n = shownName().length;
+      count.textContent = n <= 12 ? "Up to 12 letters fits under the icon on an iPhone." : n + " letters: an iPhone shows the first 12 or so, then “…”.";
+      count.classList.toggle("warn-text", n > 12);
+      icoImg.src = P.img ? drawIcon(P.img, 128, P.bg, 0.78).toDataURL("image/png") : appIconUrl(S.slug, S.brand);
+    }
+    function paintChips() {
+      chips.textContent = "";
+      const opts = [];
+      if (P.auto && P.auto !== "#FFFFFF") opts.push(["Like your logo", P.auto]);
+      opts.push(["White", "#FFFFFF"], ["Club colour", kitOf(S.settings.kit).p], ["Black", "#111111"]);
+      opts.forEach(function (o) {
+        const b = el("button", { type: "button", class: "bgchip", "aria-pressed": P.bg === o[1] ? "true" : "false" },
+          [el("span", { class: "dot", style: "background:" + o[1] }), el("span", { text: o[0] })]);
+        b.addEventListener("click", function () { P.bg = o[1]; paintChips(); paint(); });
+        chips.appendChild(b);
+      });
+    }
+    function reset() { P.img = null; chooser.hidden = true; tools.hidden = false; paint(); }
+
+    nameIn.addEventListener("input", function () { nmsg.textContent = ""; paint(); });
+    nameIn.addEventListener("keydown", function (ev) { if (ev.key === "Enter") nameSave.click(); });
+    nameSave.addEventListener("click", async function () {
+      nameSave.disabled = true; nmsg.textContent = "";
+      try {
+        S.brand = await rpc("pr_save_app_name", { p_code: S.code, p_name: nameIn.value });
+        syncAddress(); paint();
+        nmsg.appendChild(savedMark("Saved. New installs show “" + S.brand.appName + "”."));
+      } catch (e) { nmsg.appendChild(msgBox("warn", (e && e.message) === "name_too_long" ? "Keep the name to 30 letters or fewer." : friendly(e))); }
+      nameSave.disabled = false;
+    });
+
+    file.addEventListener("change", async function () {
+      const f = file.files && file.files[0];
+      file.value = "";
+      lmsg.textContent = "";
+      if (!f) return;
+      if (f.size > 15 * 1024 * 1024) { lmsg.appendChild(msgBox("warn", "That picture is very large. Choose one under 15 MB.")); return; }
+      let img;
+      try { img = await loadPicture(f); }
+      catch (e) { lmsg.appendChild(msgBox("warn", "This picture can't be opened here. Try a PNG or JPG.")); return; }
+      const w = img.naturalWidth, h = img.naturalHeight;
+      if (w && h && Math.max(w, h) < 128) { lmsg.appendChild(msgBox("warn", "This picture is too small to look sharp. Use one at least 512 pixels wide.")); return; }
+      P.img = img; P.auto = cornerColour(img); P.bg = P.auto || "#FFFFFF";
+      chooser.hidden = false; tools.hidden = true;
+      paintChips(); paint();
+      icoImg.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    cancel.addEventListener("click", reset);
+    saveLogo.addEventListener("click", async function () {
+      saveLogo.disabled = cancel.disabled = true; saveLogo.textContent = "Saving…"; lmsg.textContent = "";
+      try {
+        const fd = new FormData();
+        fd.append("code", S.code);
+        for (const [name, size, frac] of LOGO_FILES) fd.append(name, await canvasPng(drawIcon(P.img, size, P.bg, frac)), name);
+        let r;
+        try { r = await fetch(siteBase() + "/api/brand/logo", { method: "POST", body: fd }); }
+        catch (e) { throw new Error("offline"); }
+        const j = await r.json().catch(function () { return {}; });
+        if (!r.ok) throw new Error(j.error || "http_" + r.status);
+        S.brand = j.brand; syncAddress();
+        card.replaceWith(appCard());
+        toast("Logo saved. New installs show it.");
+      } catch (e) {
+        saveLogo.disabled = cancel.disabled = false; saveLogo.textContent = "Save logo";
+        lmsg.appendChild(msgBox("warn", (e && e.message) === "file_too_big" ? "That logo is too detailed to save. Try a simpler picture." : friendly(e)));
+      }
+    });
+    if (remove) remove.addEventListener("click", async function () {
+      remove.disabled = true; lmsg.textContent = "";
+      try {
+        const j = await siteApi("/api/brand/remove", { code: S.code });
+        S.brand = j.brand; syncAddress();
+        card.replaceWith(appCard());
+        toast("Back to the Bolt icon.");
+      } catch (e) { remove.disabled = false; lmsg.appendChild(msgBox("warn", friendly(e))); }
+    });
+    paint();
     return card;
   }
 
@@ -3738,6 +4053,7 @@
 
     body.appendChild(el("div", { class: "stack tight", style: "margin-top:6px" }, [
       el("button", { class: "btn block", type: "button", text: "Add another child", onclick: function () { S.join = { slug: S.slug }; S.gate = "join"; render(); window.scrollTo(0, 0); } }),
+      handoffNote(),
       signOutButton(true)
     ]));
   }
@@ -3867,6 +4183,14 @@
       navigator.serviceWorker.register("/sw.js").catch(function () { /* the app works without it */ });
     }
     const saved = savedCode();
+    const handed = onSite() ? (location.search.match(/[?&]k=([A-Za-z0-9]{8})(?:&|$)/) || [])[1] : "";
+    if (handed) {
+      if (!saved) {
+        try { forget(); await joinAcademy((await rpc("pr_handoff_use", { p_code: handed })).code); }
+        catch (e) { /* used already or out of date: the code card still works */ }
+      }
+      try { history.replaceState(null, "", location.pathname); } catch (e) { /* not on a real site */ }
+    }
     if (saved) {
       try { await joinAcademy(saved); }
       catch (e) {
@@ -3875,7 +4199,7 @@
         else S.bootError = friendly(e);
       }
     }
-    const hit = /^https?:$/.test(location.protocol) ? (location.pathname + location.hash).match(/\/join\/([a-z0-9-]+)/i) : null;
+    const hit = /^https?:$/.test(location.protocol) ? (location.pathname + location.hash).match(/\/join\/([a-z0-9-]+)/i) || location.pathname.match(/^\/a\/([a-z0-9-]+)/i) : null;
     // the landing page's "Start your academy" opens the create form straight away
     if (/^https?:$/.test(location.protocol) && /[?&]start=new\b/.test(location.search)) {
       if (!S.code) S.gate = "new";
