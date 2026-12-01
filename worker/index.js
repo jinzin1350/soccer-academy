@@ -140,8 +140,9 @@ async function route(request, env, ctx, url) {
       const v = await rpc(env, "pr_video_uploaded", { p_id: id, p_token: token });
       forget("u:" + id + ":");
       await env.VIDEOS.put(keys(id).job, JSON.stringify({ id, token, at: Date.now() }), { httpMetadata: { contentType: "application/json" } });
-      ctx.waitUntil(startCompressor(env));
-      return json(v);
+      // say whether the compressor was started, so a missing or wrong GitHub key shows up
+      const compressor = await startCompressor(env);
+      return json(Object.assign({}, v, { compressor }));
     }
     if (p.length === 4 && p[3] === "abort" && m === "POST") {
       const b = await body(request);
@@ -395,15 +396,23 @@ async function serveObject(request, env, key, type) {
 }
 
 // ---- GitHub: start the compressor, and check that a job call really comes from it
+// starts the compressor on GitHub now; answers "started", "no_key" or what GitHub said
 async function startCompressor(env) {
-  if (!env.GITHUB_TOKEN) return;          // without it, the scheduled run picks the job up
+  if (!env.GITHUB_TOKEN) return "no_key";          // without it, the scheduled run picks the job up
   try {
     const r = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/actions/workflows/${WORKFLOW}/dispatches`, {
       method: "POST", body: JSON.stringify({ ref: "main" }),
-      headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: "application/vnd.github+json",
+      headers: { authorization: `Bearer ${String(env.GITHUB_TOKEN).trim()}`, accept: "application/vnd.github+json",
         "x-github-api-version": "2022-11-28", "user-agent": "kickademy-site", "content-type": "application/json" } });
-    if (!r.ok) console.log("compressor start failed", r.status);
-  } catch (e) { console.log("compressor start failed", e && e.message); }
+    if (r.ok) return "started";
+    let why = "";
+    try { why = String((await r.json()).message || ""); } catch (e) { /* no message */ }
+    console.log("compressor start failed", r.status, why);
+    return `github_${r.status}${why ? ": " + why.slice(0, 120) : ""}`;
+  } catch (e) {
+    console.log("compressor start failed", e && e.message);
+    return "github_unreachable";
+  }
 }
 
 let jwks = null, jwksAt = 0;
