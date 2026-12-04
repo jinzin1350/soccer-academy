@@ -46,3 +46,31 @@ self.addEventListener("fetch", function (event) {
     return hit || fresh;
   }));
 });
+
+// ---- push notifications: reminders for families, news for coaches
+self.addEventListener("push", function (event) {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch (e) { d = { body: event.data ? event.data.text() : "" }; }
+  event.waitUntil(self.registration.showNotification(d.title || "Kickademy", {
+    body: d.body || "",
+    icon: "/icon-192.png",
+    badge: "/favicon-64.png",
+    tag: d.tag || undefined,
+    renotify: !!d.tag,
+    data: { url: d.url || "/app" }
+  }));
+});
+
+// a tap opens the page it points to, in the app if it is already open
+self.addEventListener("notificationclick", function (event) {
+  event.notification.close();
+  const target = new URL((event.notification.data && event.notification.data.url) || "/app", self.location.origin).href;
+  event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+    for (const c of list) {
+      if (new URL(c.url).origin === self.location.origin && "navigate" in c) {
+        return c.navigate(target).then(function (w) { return (w || c).focus(); }).catch(function () { return self.clients.openWindow(target); });
+      }
+    }
+    return self.clients.openWindow(target);
+  }));
+});

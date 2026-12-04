@@ -21,6 +21,8 @@
     "run_worker_first": ["/", "/a/*", "/join/*", "/api/*", "/v/*"]
   },
   // training videos: a private bucket only this worker can reach
+  // push notifications: each minute the worker sends the reminders that are due
+  "triggers": { "crons": ["* * * * *"] },
   "r2_buckets": [
     { "binding": "VIDEOS", "bucket_name": "kickademy-videos" }
   ]

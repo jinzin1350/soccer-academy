@@ -11,6 +11,8 @@
 //   compressor:    /api/jobs/* (a GitHub Actions run, proven by GitHub's own signed token)
 //   watching:      GET /v/<pass>/<id>.mp4 and /v/<pass>/<id>.jpg
 
+import { runPush, dbKey, VAPID_PUBLIC_KEY } from "./push.js";
+
 const SUPABASE_URL = "https://pklgynkyabqfyazmzuvu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_oT5pYRHhOP98QzbHu7fCsw_CyRCTKMC";   // public by design
 const PART_SIZE = 10 * 1024 * 1024;
@@ -52,6 +54,13 @@ export default {
       }
     }
     return env.ASSETS.fetch(request);
+  },
+
+  // every minute: the reminders and coach news that are due go out as push notifications
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runPush(env, rpc).then(
+      (r) => { if (r && (r.sent || r.gone || r.failed)) console.log("push", JSON.stringify(r)); },
+      (e) => console.log("push run failed", e && e.message)));
   }
 };
 
@@ -66,6 +75,14 @@ const keys = (id) => ({ raw: `raw/${id}`, video: `v/${id}/video.mp4`, poster: `v
 async function route(request, env, ctx, url) {
   const p = url.pathname.split("/").filter(Boolean);
   const m = request.method;
+  // ---- push: is the sending key in place and known to the database? (sends nothing)
+  if (p[0] === "api" && p[1] === "push" && p[2] === "check" && p.length === 3 && m === "GET") {
+    if (!env.VAPID_PRIVATE_KEY) return json({ key: false, database: false, publicKey: VAPID_PUBLIC_KEY });
+    let database = true;
+    try { await rpc(env, "pr_push_result", { p_key: await dbKey(env.VAPID_PRIVATE_KEY), p_gone: [], p_failed: [], p_ok: [] }); }
+    catch (e) { database = false; }
+    return json({ key: true, database, publicKey: VAPID_PUBLIC_KEY });
+  }
   if (!env.VIDEOS) fail(503, "videos_not_set_up");
 
   // ---- watching
