@@ -687,6 +687,9 @@
   .admin-add input { min-width: 0; height: 40px; border-radius: 12px; padding: 0 10px; background: var(--raised); color: var(--ink); border: 1px solid var(--line); font: inherit; font-size: 15px; }
   @media (max-width: 420px) { .admin-add { grid-template-columns: 1fr; } }
 
+
+.admin-del[hidden] { display: none; }
+.admin-del { border-top: 1px solid rgba(255, 255, 255, .14); padding-top: 12px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1284,6 +1287,7 @@
     if (m === "coach_only") return "Only the coach can do that.";
     if (m === "wrong_player") return "That player isn't in this academy.";
     if (m === "unknown_academy") return "This link doesn't match an academy. Ask your coach to send it again.";
+    if (m === "name_mismatch") return "The name doesn't match. Type the academy's name exactly to delete it.";
     if (m === "too_many_requests") return "This academy has too many open requests. Ask your coach to review them.";
     if (m === "request_not_found") return "That request was already handled.";
     if (m === "empty_name") return "Write your child's name first.";
@@ -2416,7 +2420,31 @@
         try { await rpc("pr_admin_set_status", { p_token: token, p_academy: a.id, p_status: a.status === "active" ? "suspended" : "active" }); render(); }
         catch (e) { tog.disabled = false; toast(friendly(e)); }
       });
-      card.appendChild(el("div", { class: "row" }, [tog]));
+      const del = el("button", { class: "btn small danger", type: "button", text: "Delete academy" });
+      const delBox = el("div", { class: "stack tight admin-del", hidden: "" });
+      card.appendChild(el("div", { class: "row" }, [tog, del]));
+      card.appendChild(delBox);
+      del.addEventListener("click", function () {
+        if (!delBox.hidden) { delBox.hidden = true; delBox.textContent = ""; return; }
+        delBox.hidden = false;
+        const typed = el("input", { type: "text", maxlength: "80", autocomplete: "off", placeholder: a.name, "aria-label": "Type " + a.name + " to confirm" });
+        const go = el("button", { class: "btn small danger", type: "button", text: "Delete forever", disabled: "" });
+        const cancel = el("button", { class: "btn small quiet", type: "button", text: "Cancel" });
+        typed.addEventListener("input", function () { go.disabled = typed.value.trim().toLowerCase() !== a.name.trim().toLowerCase(); });
+        cancel.addEventListener("click", function () { delBox.hidden = true; delBox.textContent = ""; });
+        go.addEventListener("click", async function () {
+          go.disabled = true; cancel.disabled = true; go.textContent = "Deleting…";
+          try {
+            await siteApi("/api/admin/delete-academy", { token: token, academy: a.id, confirm: typed.value.trim() });
+            toast(a.name + " deleted"); render();
+          } catch (e) { go.disabled = false; cancel.disabled = false; go.textContent = "Delete forever"; toast(friendly(e)); }
+        });
+        delBox.appendChild(msgBox("warn", "This deletes " + a.name + " for good: " + a.players + " players, " + a.families + " families, every session, check-in, chat message and video. It can't be undone."));
+        delBox.appendChild(el("label", { class: "small", text: "Type the academy's name to confirm" }));
+        delBox.appendChild(el("div", { class: "field" }, [typed]));
+        delBox.appendChild(el("div", { class: "row" }, [go, cancel]));
+        typed.focus();
+      });
       return card;
     }
     search.addEventListener("input", paint);

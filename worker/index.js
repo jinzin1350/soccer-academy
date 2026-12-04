@@ -89,6 +89,20 @@ async function route(request, env, ctx, url) {
     const out = await sendCode(env, rpc, await body(request));
     return json(out.body, out.status);
   }
+  // the admin deletes an academy for good, with its videos' files
+  if (p[0] === "api" && p[1] === "admin" && p[2] === "delete-academy" && p.length === 3 && m === "POST") {
+    const b = await body(request);
+    const out = await rpc(env, "pr_admin_delete_academy", { p_token: b.token, p_academy: b.academy, p_confirm: b.confirm });
+    const ids = (out && Array.isArray(out.videos) ? out.videos : []).filter((id) => UUID.test(String(id)));
+    if (env.VIDEOS && ids.length) {
+      const all = [];
+      for (const id of ids) { const k = keys(id); all.push(k.raw, k.video, k.poster, k.job); forget("u:" + id + ":"); }
+      for (let i = 0; i < all.length; i += 1000) {
+        try { await env.VIDEOS.delete(all.slice(i, i + 1000)); } catch (e) { /* the academy is gone either way */ }
+      }
+    }
+    return json({ ok: true, name: out && out.name, videos: ids.length });
+  }
   // the phone saying what happened to a message (shown, or why not)
   if (p[0] === "api" && p[1] === "push" && p[2] === "ack" && p.length === 3 && m === "POST") {
     const b = await body(request);
