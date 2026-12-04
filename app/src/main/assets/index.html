@@ -690,6 +690,24 @@
 
 .admin-del[hidden] { display: none; }
 .admin-del { border-top: 1px solid rgba(255, 255, 255, .14); padding-top: 12px; }
+
+/* video notes and who watched */
+.vstate.good { color: var(--good); display: inline-flex; align-items: center; gap: 4px; }
+.vstate.good svg { width: 15px; height: 15px; }
+.vnotes { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid rgba(255, 255, 255, .1); padding-top: 10px; }
+.vnotes .linklike { color: var(--accent); font-weight: 600; align-self: flex-start; min-height: 32px; }
+.notes-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; font-size: 15px; }
+.notes-text.clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.notes-left.low { color: var(--late); }
+.vview-btn { justify-content: flex-start; gap: 8px; text-align: left; }
+.vview-btn .chev { transition: transform .15s; }
+.vview-btn[aria-expanded="true"] .chev { transform: rotate(90deg); }
+.vview-list[hidden] { display: none; }
+.vview-list { padding: 4px 2px 0; }
+.vview-row { min-height: 36px; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.player-notes { background: #040d0a; max-height: 34vh; overflow-y: auto; padding: 12px 18px 20px; color: var(--ink); border-top: 1px solid var(--line); }
+.player-notes b { display: block; margin-bottom: 6px; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .vview-btn .chev { transition: none; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1299,6 +1317,7 @@
     if (m === "bad_grades") return "That grade couldn't be saved. Try again.";
     if (m === "too_many_sessions") return "That's a lot of new sessions in one day. Try again tomorrow.";
     if (m === "title_required") return "Give the video a title.";
+    if (m === "notes_too_long") return "The notes are too long. Keep them under 5000 characters.";
     if (m === "unknown_group") return "That group no longer exists. Pick another.";
     if (m === "file_too_big") return "That video is too big. Trim it on your phone first.";
     if (m === "video_limit") return "You've reached 100 videos. Delete old ones to add more.";
@@ -1929,8 +1948,8 @@
     catch (e) { return false; }   // not enough room on the phone: it still uploads while the app is open
   }
 
-  async function startUpload(file, title, team) {
-    const s = await siteApi("/api/videos/start", { code: S.code, title: title, team: team, size: file.size, type: file.type || "video/quicktime" });
+  async function startUpload(file, title, team, notes) {
+    const s = await siteApi("/api/videos/start", { code: S.code, title: title, team: team, notes: notes || "", size: file.size, type: file.type || "video/quicktime" });
     const j = { id: s.id, token: s.token, uploadId: s.uploadId, partSize: s.partSize, parts: s.parts, size: file.size,
       title: title, team: team, name: file.name, code: S.code, done: {}, file: file, state: "uploading", sent: 0 };
     UP.jobs.push(j);
@@ -2153,6 +2172,19 @@
     loadVideoList(list, R);
   }
 
+  // the coach's teaching notes for a video, with a count of what's left
+  const NOTES_MAX = 5000;
+  function notesField(id, value) {
+    const ta = el("textarea", { id: id, maxlength: String(NOTES_MAX), rows: "5",
+      placeholder: "What should players watch for? For example: keep the ankle locked, strike with the inside of the foot, look up before you pass." });
+    ta.value = value || "";
+    const left = el("span", { class: "small muted notes-left" });
+    function count() { const n = NOTES_MAX - ta.value.length; left.textContent = n + " characters left"; left.classList.toggle("low", n < 200); }
+    ta.addEventListener("input", count); count();
+    return { node: el("div", { class: "field" }, [el("label", { for: id, text: "Teaching notes (optional)" }), ta,
+      el("div", { class: "row" }, [el("span", { class: "small muted grow", text: "Families read these under the video." }), left])]), input: ta };
+  }
+
   function videoForm(close) {
     const card = el("div", { class: "card stack", id: "videoForm" });
     card.appendChild(el("h3", { text: "Add a video" }));
@@ -2166,6 +2198,8 @@
     const team = el("select", { id: "vTeam" }, [el("option", { value: "", text: "Everyone" })]);
     teamsOf().forEach(function (t) { team.appendChild(el("option", { value: t, text: t + " only" })); });
     card.appendChild(el("div", { class: "field" }, [el("label", { for: "vTeam", text: "Who can watch" }), team]));
+    const notes = notesField("vNotes", "");
+    card.appendChild(notes.node);
     const consent = el("input", { type: "checkbox", id: "vConsent" });
     card.appendChild(el("label", { class: "checkline", for: "vConsent" }, [consent,
       el("span", { text: "Everyone in this video has their parents' permission to be filmed." })]));
@@ -2191,7 +2225,7 @@
       if (!consent.checked) { msg.appendChild(msgBox("warn", "Tick the permission box first.")); return; }
       go.disabled = true; go.textContent = "Starting…";
       try {
-        await startUpload(st.file, title.value.trim(), team.value);
+        await startUpload(st.file, title.value.trim(), team.value, notes.input.value.trim());
         close();
         toast("Uploading. You can keep using the app.");
       } catch (e) {
@@ -2245,6 +2279,12 @@
     if (v.status === "uploading") words.appendChild(el("span", { class: "vstate wait", text: "Upload not finished" }));
     if (v.status === "failed") words.appendChild(el("span", { class: "vstate bad", text: "Couldn't use this file: " + (v.error || "unknown problem") }));
     card.appendChild(el("div", { class: "vrow" }, [thumb, words]));
+    if (!coach && ready) {
+      if (v.done) words.appendChild(el("span", { class: "vstate good" }, [icon("i-check"), el("span", { text: "Watched to the end" })]));
+      else if (v.pct > 0) words.appendChild(el("span", { class: "vstate wait", text: "Watched " + v.pct + "%" }));
+    }
+    if (v.notes) card.appendChild(notesBlock(v.notes));
+    if (coach && ready) card.appendChild(viewersBlock(v));
     if (coach) {
       const tools = el("div", { class: "row wrap vtools" });
       const del = el("button", { type: "button", class: "btn small", "aria-label": "Delete " + v.title }, [icon("i-trash"), el("span", { text: "Delete" })]);
@@ -2275,17 +2315,18 @@
     const team = el("select", { id: "eTeam-" + v.id }, [el("option", { value: "", text: "Everyone" })]);
     teamsOf().forEach(function (t) { team.appendChild(el("option", { value: t, text: t + " only" })); });
     team.value = v.team || "";
+    const notes = notesField("eNotes-" + v.id, v.notes);
     const msg = el("div");
     const save = el("button", { type: "button", class: "btn primary small", text: "Save" });
     save.onclick = async function () {
       save.disabled = true;
-      try { await rpc("pr_video_update", { p_code: S.code, p_id: v.id, p_title: title.value, p_team: team.value }); loadVideoList(box, R); }
+      try { await rpc("pr_video_update", { p_code: S.code, p_id: v.id, p_title: title.value, p_team: team.value, p_notes: notes.input.value }); loadVideoList(box, R); }
       catch (e) { msg.appendChild(msgBox("warn", friendly(e))); save.disabled = false; }
     };
     card.appendChild(el("div", { class: "stack tight" }, [
       el("div", { class: "field" }, [el("label", { for: "eTitle-" + v.id, text: "Title" }), title]),
       el("div", { class: "field" }, [el("label", { for: "eTeam-" + v.id, text: "Who can watch" }), team]),
-      msg, el("div", { class: "row" }, [save, el("button", { type: "button", class: "btn small", text: "Cancel", onclick: function () { loadVideoList(box, R); } })])]));
+      notes.node, msg, el("div", { class: "row" }, [save, el("button", { type: "button", class: "btn small", text: "Cancel", onclick: function () { loadVideoList(box, R); } })])]));
     title.focus();
   }
 
@@ -2296,12 +2337,93 @@
       poster: videoUrl(pass, v.id, "jpg"), src: videoUrl(pass, v.id, "mp4") });
     const box = el("div", { class: "player", role: "dialog", "aria-modal": "true", "aria-label": v.title }, [
       el("div", { class: "player-top" }, [el("b", { class: "grow", text: v.title }), close]), video]);
-    function shut() { video.pause(); video.removeAttribute("src"); video.load(); box.remove(); document.removeEventListener("keydown", key); if (back && back.focus) back.focus(); }
+    if (v.notes) box.appendChild(el("div", { class: "player-notes" }, [el("b", { text: "Coach's notes" }), el("p", { class: "notes-text", text: v.notes })]));
+    const track = isCoach() ? null : watchTracker(v, video);
+    function shut() { if (track) track.stop(); video.pause(); video.removeAttribute("src"); video.load(); box.remove(); document.removeEventListener("keydown", key); if (back && back.focus) back.focus(); }
     function key(e) { if (e.key === "Escape") shut(); }
     close.onclick = shut;
     document.addEventListener("keydown", key);
     document.body.appendChild(box);
     close.focus();
+  }
+
+  // the notes under a video: a few lines, then "Read more"
+  function notesBlock(text) {
+    const p = el("p", { class: "notes-text clamp", text: text });
+    const wrap = el("div", { class: "vnotes" }, [el("b", { class: "small", text: "Coach's notes" }), p]);
+    if (text.length > 220 || text.split("\n").length > 4) {
+      const more = el("button", { type: "button", class: "linklike small", text: "Read more" });
+      more.onclick = function () { const open = p.classList.toggle("clamp"); more.textContent = open ? "Read more" : "Show less"; };
+      wrap.appendChild(more);
+    }
+    return wrap;
+  }
+
+  // for the coach: how many families watched to the end, and who
+  function viewersBlock(v) {
+    const wrap = el("div", { class: "vviewers" });
+    const n = Number(v.audience) || 0;
+    const btn = el("button", { type: "button", class: "btn small block vview-btn", "aria-expanded": "false" }, [icon("i-team"),
+      el("span", { class: "grow", text: n ? v.done + " of " + n + " families watched to the end" : "No families can see it yet" }), icon("i-chev", "chev")]);
+    const list = el("div", { class: "stack tight vview-list", hidden: "" });
+    if (!n) btn.disabled = true;
+    btn.onclick = async function () {
+      if (!list.hidden) { list.hidden = true; btn.setAttribute("aria-expanded", "false"); return; }
+      list.hidden = false; btn.setAttribute("aria-expanded", "true");
+      list.textContent = ""; list.appendChild(el("p", { class: "loading", text: "Loading…" }));
+      let d;
+      try { d = await rpc("pr_video_viewers", { p_code: S.code, p_id: v.id }); }
+      catch (e) { list.textContent = ""; list.appendChild(msgBox("warn", friendly(e))); return; }
+      list.textContent = "";
+      (d.families || []).forEach(function (f) {
+        const who = (f.kids || "") + (f.parent ? " · " + f.parent : "");
+        const state = f.done ? el("span", { class: "vstate good" }, [icon("i-check"), el("span", { text: "To the end" })])
+          : f.pct > 0 ? el("span", { class: "vstate wait", text: f.pct + "%" })
+          : el("span", { class: "small muted", text: "Not yet" });
+        list.appendChild(el("div", { class: "row vview-row" }, [el("span", { class: "grow small", text: who }), state]));
+      });
+    };
+    wrap.appendChild(btn);
+    wrap.appendChild(list);
+    return wrap;
+  }
+
+  // counts the seconds a family really played (skipping ahead doesn't count), kept on
+  // the phone between viewings, and tells the database how much of the video that is
+  function watchTracker(v, video) {
+    const key = "pr.vw." + v.id;
+    let marks = lsGet(key) || "", last = null, sent = Number(v.pct) || 0, timer = 0;
+    function length() { return Math.max(1, Math.ceil(Number(video.duration) || Number(v.duration) || 0)); }
+    function pct() {
+      const len = length(); let n = 0;
+      for (let i = 0; i < len; i++) if (marks.charCodeAt(i) === 49) n++;
+      return Math.min(100, Math.round(n * 100 / len));
+    }
+    function mark(a, b) {
+      const len = length();
+      if (marks.length < len) marks = marks + "0".repeat(len - marks.length);
+      const arr = marks.split("");
+      for (let i = Math.floor(a); i <= Math.min(len - 1, Math.floor(b)); i++) arr[i] = "1";
+      marks = arr.join("");
+    }
+    async function report(force) {
+      const p = pct();
+      if (!(p > sent && (force || p - sent >= 5 || p >= 90))) return;
+      lsSet(key, marks);
+      const was = sent; sent = p;
+      try { await rpc("pr_video_progress", { p_code: S.code, p_id: v.id, p_pct: p }); }
+      catch (e) { sent = was; }
+    }
+    video.addEventListener("timeupdate", function () {
+      const t = video.currentTime;
+      if (last !== null && !video.seeking && t > last && t - last < 1.6) { mark(last, t); report(false); }
+      last = t;
+    });
+    video.addEventListener("seeking", function () { last = null; });
+    video.addEventListener("pause", function () { lsSet(key, marks); report(true); });
+    video.addEventListener("ended", function () { lsSet(key, marks); report(true); });
+    timer = setInterval(function () { report(true); }, 15000);
+    return { stop: function () { clearInterval(timer); lsSet(key, marks); report(true); }, pct: pct };
   }
 
   /* ================= the way in ================= */

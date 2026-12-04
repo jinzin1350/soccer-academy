@@ -167,7 +167,8 @@ async function route(request, env, ctx, url) {
     if (p.length === 3 && p[2] === "start" && m === "POST") {
       const b = await body(request);
       const size = Number(b.size) || 0;
-      const v = await rpc(env, "pr_video_create", { p_code: b.code, p_title: b.title, p_team: b.team || "", p_size: size });
+      const v = await rpc(env, "pr_video_create", { p_code: b.code, p_title: b.title, p_team: b.team || "", p_size: size,
+        p_notes: typeof b.notes === "string" ? b.notes.slice(0, 5000) : "" });
       const up = await env.VIDEOS.createMultipartUpload(keys(v.id).raw, {
         httpMetadata: { contentType: String(b.type || "application/octet-stream").slice(0, 80) } });
       return json({ id: v.id, token: v.token, uploadId: up.uploadId, partSize: PART_SIZE, parts: Math.max(1, Math.ceil(size / PART_SIZE)) });
