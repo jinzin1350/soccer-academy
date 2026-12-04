@@ -645,7 +645,10 @@
     padding: 9px 13px 7px; cursor: default; }
   .msg[role="button"] { cursor: pointer; }
   .msg.coach { border-color: rgba(210, 250, 57, .45); background: color-mix(in srgb, var(--accent) 9%, var(--card)); }
-  .msg.me { align-self: flex-end; background: var(--raised); border-radius: 18px 18px 6px 18px; }
+  .msg.me { align-self: flex-end; background: var(--accent); border-color: var(--accent); color: var(--on-accent); border-radius: 18px 18px 6px 18px; }
+  .msg.me .time { color: rgba(11, 42, 31, .72); }
+  .msg.me .msg-acts .btn { background: rgba(11, 42, 31, .12); border-color: rgba(11, 42, 31, .3); color: var(--on-accent); }
+  .msg[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--ink); }
   .msg .who { display: flex; align-items: center; gap: 6px; font-size: 13.5px; margin-bottom: 2px; }
   .msg .who b { color: var(--ink); }
   .coach-tag { font-size: 11px; font-weight: 800; color: #0B2A1F; background: var(--accent); border-radius: 999px; padding: 1px 7px; }
@@ -712,6 +715,26 @@
 .player-notes { background: #040d0a; max-height: 34vh; overflow-y: auto; padding: 12px 18px 20px; color: var(--ink); border-top: 1px solid var(--line); }
 .player-notes b { display: block; margin-bottom: 6px; font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .vview-btn .chev { transition: none; } }
+
+/* chat: two tabs, one line saying who sees it */
+.chat-tabs { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px;
+  border-radius: 16px; background: var(--raised); border: 1px solid var(--line); }
+.chat-tabs button { min-height: 46px; border: 0; border-radius: 12px; background: none; color: var(--muted); font: inherit; font-size: 16px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.chat-tabs button[aria-selected="true"] { background: rgba(210, 250, 57, .12); color: var(--accent); box-shadow: inset 0 0 0 1.5px rgba(210, 250, 57, .6); }
+.chat-tabs .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.chat-who { font-size: 14px; color: var(--muted); margin: 0; }
+.chat-setting { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 14.5px; }
+.switch { position: relative; width: 52px; height: 32px; flex: none; border-radius: 999px; border: 1px solid var(--line); background: var(--raised); cursor: pointer; padding: 0; }
+.switch .knob { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--muted); transition: transform .15s, background .15s; }
+.switch[aria-checked="true"] { background: var(--accent); border-color: var(--accent); }
+.switch[aria-checked="true"] .knob { transform: translateX(20px); background: var(--on-accent); }
+.backlink { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; min-height: 40px; padding: 0 6px 0 0; border: 0; background: none;
+  color: var(--accent); font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
+.backlink svg { width: 20px; height: 20px; }
+.chat-head { display: flex; flex-direction: column; gap: 2px; }
+.chat-head b { font-size: 18px; }
+@media (prefers-reduced-motion: reduce) { .switch .knob { transition: none; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -4879,26 +4902,38 @@
   }
   function kidsLine(k) { return (k && k.length) ? listNames(k.map(function (n) { return n; })) : ""; }
 
+  // which chat has something new, for the dots on the two tabs
+  function chatFresh() {
+    const o = S.chatOverview || {}, seen = chatSeen();
+    const group = !!(o.group_at && (!seen.group || seen.group < o.group_at));
+    const priv = isCoach() ? (o.threads || []).some(function (t) { return t.family_at && (!seen[t.family] || seen[t.family] < t.family_at); })
+      : !!(o.private_at && (!seen.private || seen.private < o.private_at));
+    return { group: group, priv: priv };
+  }
+
   async function renderChat(R) {
     const coach = isCoach();
-    view.appendChild(header({ title: "Chat", sub: coach ? "Your academy's group, and private messages with families" : "The academy group, and a private line to the coach", role: coach ? "Coach" : "Parent" }));
+    view.appendChild(header({ title: "Chat", role: coach ? "Coach" : "Parent" }));
     const body = el("div", { class: "pad stack", id: "chatPage" });
     view.appendChild(body);
-    const privateLabel = coach ? "Private" : "Message the coach";
+    if (!S.chatOverview) { try { S.chatOverview = await rpc("pr_chat_overview", { p_code: S.code }); } catch (e) { /* the dots are a bonus */ } if (!alive(R)) return; }
     const onPrivate = S.chat !== "group";
-    const switcher = el("div", { class: "chips", role: "group", "aria-label": "Which chat", id: "chatSwitch" });
-    [["group", "Academy group"], [coach ? "" : "private", privateLabel]].forEach(function (o) {
-      const on = o[0] === "group" ? !onPrivate : onPrivate;
-      switcher.appendChild(el("button", { type: "button", class: "chip", text: o[1], "aria-pressed": on ? "true" : "false",
-        onclick: function () { if (!on || (coach && S.chat !== "" && o[0] === "")) { S.chat = o[0]; S.chatOpen = ""; render(); window.scrollTo(0, 0); } } }));
+    const fresh = chatFresh();
+    // two tabs: the group everyone sees, and the private messages
+    const tabs = el("div", { class: "chat-tabs", role: "tablist", "aria-label": "Which chat", id: "chatSwitch" });
+    [["group", "Group", !onPrivate, fresh.group], [coach ? "" : "private", coach ? "Families" : "Coach", onPrivate, fresh.priv]].forEach(function (o) {
+      tabs.appendChild(el("button", { type: "button", role: "tab", "aria-selected": o[2] ? "true" : "false",
+        onclick: function () { if (!o[2] || (coach && o[0] === "" && S.chat !== "")) { S.chat = o[0]; S.chatOpen = ""; render(); window.scrollTo(0, 0); } } },
+        [el("span", { text: o[1] }), o[3] && !o[2] ? el("span", { class: "dot", "aria-label": "new messages" }) : null]));
     });
-    body.appendChild(switcher);
+    body.appendChild(tabs);
     if (coach && S.chat === "") return chatThreads(R, body);
     return chatThread(R, body, S.chat);
   }
 
-  // the coach's private messages: one row per family that has written or been written to
+  // the coach's private messages: everyone who has written, newest first, then a way to start one
   async function chatThreads(R, body) {
+    body.appendChild(el("p", { class: "chat-who", text: "Private messages. Only you and that family see them." }));
     const host = el("div", { class: "stack", id: "threadList" }, [el("p", { class: "loading", text: "Loading…" })]);
     body.appendChild(host);
     let o;
@@ -4908,30 +4943,32 @@
     S.chatOverview = o;
     host.textContent = "";
     const seen = chatSeen();
-    const card = el("div", { class: "card stack tight" });
-    card.appendChild(el("h3", { text: "Private messages" }));
-    if (!(o.threads || []).length) card.appendChild(el("p", { class: "lede", text: "No private messages yet. When a family messages you, it shows up here. You can also start one below." }));
-    (o.threads || []).forEach(function (t) {
-      const fresh = t.family_at && (!seen[t.family] || seen[t.family] < t.family_at);
-      card.appendChild(el("button", { type: "button", class: "thread-row" + (fresh ? " fresh" : ""), onclick: function () { S.chat = t.family; render(); window.scrollTo(0, 0); } }, [
-        el("div", { class: "grow" }, [
-          el("div", { class: "row" }, [el("b", { class: "grow", text: t.parent + (t.kids && t.kids.length ? " · " + kidsLine(t.kids) : "") }), el("span", { class: "small muted", text: chatTime(t.at) })]),
-          el("span", { class: "small muted one-line", text: (t.from === "coach" ? "You: " : "") + t.body })
-        ]),
-        fresh ? el("span", { class: "dot", "aria-label": "new" }) : null
-      ]));
-    });
-    host.appendChild(card);
-    const fams = o.families || [];
+    function open(fam) { S.chat = fam; render(); window.scrollTo(0, 0); }
+    const threads = o.threads || [];
+    if (threads.length) {
+      const list = el("div", { class: "stack tight" });
+      threads.forEach(function (t) {
+        const fresh = t.family_at && (!seen[t.family] || seen[t.family] < t.family_at);
+        list.appendChild(el("button", { type: "button", class: "thread-row" + (fresh ? " fresh" : ""), onclick: function () { open(t.family); } }, [
+          el("div", { class: "grow" }, [
+            el("div", { class: "row" }, [el("b", { class: "grow one-line", text: t.parent + (t.kids && t.kids.length ? " · " + kidsLine(t.kids) : "") }), el("span", { class: "small muted", text: chatTime(t.at) })]),
+            el("span", { class: "small muted one-line", text: (t.from === "coach" ? "You: " : "") + t.body })
+          ]),
+          fresh ? el("span", { class: "dot", "aria-label": "new" }) : null
+        ]));
+      });
+      host.appendChild(list);
+    } else {
+      host.appendChild(el("div", { class: "card empty" }, [icon("i-chat"), el("h2", { text: "No private messages yet" }),
+        el("p", { text: "When a family messages you, it shows up here." })]));
+    }
+    const fams = (o.families || []).filter(function (f) { return !threads.some(function (t) { return t.family === f.family; }); });
     if (fams.length) {
-      const start = el("div", { class: "card stack tight" });
-      start.appendChild(el("h3", { text: "Message a family" }));
-      const sel = el("select", { id: "newThread", "aria-label": "Family" });
-      sel.appendChild(el("option", { value: "", text: "Choose a family" }));
+      const sel = el("select", { id: "newThread", "aria-label": "Message a family" });
+      sel.appendChild(el("option", { value: "", text: "Choose a family…" }));
       fams.forEach(function (f) { sel.appendChild(el("option", { value: f.family, text: f.parent + (f.kids && f.kids.length ? " · " + kidsLine(f.kids) : "") })); });
-      start.appendChild(el("div", { class: "field" }, [sel]));
-      start.appendChild(el("button", { class: "btn block", type: "button", text: "Open", onclick: function () { if (sel.value) { S.chat = sel.value; render(); window.scrollTo(0, 0); } } }));
-      host.appendChild(start);
+      sel.addEventListener("change", function () { if (sel.value) open(sel.value); });
+      host.appendChild(el("div", { class: "field" }, [el("label", { for: "newThread", text: "Message a family" }), sel]));
     }
   }
 
@@ -4954,28 +4991,30 @@
       top.textContent = "";
       if (coach && !isGroup) {
         const f = family();
-        top.appendChild(el("div", { class: "row" }, [
-          el("button", { class: "btn small", type: "button", text: "All private messages", onclick: function () { S.chat = ""; render(); window.scrollTo(0, 0); } })]));
-        top.appendChild(el("div", { class: "card stack tight" }, [
-          el("h3", { text: f ? f.parent : "Family" }),
-          f && f.kids && f.kids.length ? el("p", { class: "small muted", text: "Parent of " + kidsLine(f.kids) + ". Only you and this family see these messages." }) : null,
-          muteRow(thread, f && f.muted_until)
-        ]));
+        top.appendChild(el("button", { class: "backlink", type: "button", onclick: function () { S.chat = ""; render(); window.scrollTo(0, 0); } },
+          [icon("i-back"), el("span", { text: "All families" })]));
+        top.appendChild(el("div", { class: "chat-head" }, [
+          el("b", { text: f ? f.parent : "Family" }),
+          el("span", { class: "small muted", text: (f && f.kids && f.kids.length ? "Parent of " + kidsLine(f.kids) + ". " : "") + "Only you and this family see this." })]));
+        top.appendChild(muteRow(thread, f && f.muted_until));
       }
-      if (isGroup && coach && data) {
-        const mode = data.mode;
-        const seg = el("div", { class: "seg two-way", role: "group", "aria-label": "Who can post" });
-        [["open", "Everyone posts"], ["coach_only", "Only I post"]].forEach(function (o) {
-          seg.appendChild(el("button", { type: "button", text: o[1], "aria-pressed": mode === o[0] ? "true" : "false", onclick: async function () {
-            if (mode === o[0]) return;
-            try { await rpc("pr_chat_mode", { p_code: S.code, p_mode: o[0] }); data.mode = o[0]; paintTop(); toast(o[0] === "open" ? "Families can post in the group" : "Only you can post in the group"); }
-            catch (e) { toast(friendly(e)); }
-          } }));
-        });
-        top.appendChild(el("div", { class: "card stack tight", id: "chatMode" }, [el("p", { class: "small muted", text: "Who can post in the academy group" }), seg]));
+      if (isGroup) {
+        const who = coach ? "Every family in the academy sees this." : "Everyone in the academy sees this, with your name. For your own child, use Coach.";
+        top.appendChild(el("p", { class: "chat-who", id: "chatRules", text: who }));
+        if (coach && data) {
+          const open = data.mode !== "coach_only";
+          const sw = el("button", { type: "button", class: "switch", role: "switch", "aria-checked": open ? "true" : "false", "aria-label": "Families can post in the group" }, [el("span", { class: "knob" })]);
+          sw.addEventListener("click", async function () {
+            const next = open ? "coach_only" : "open";
+            sw.disabled = true;
+            try { await rpc("pr_chat_mode", { p_code: S.code, p_mode: next }); data.mode = next; paintTop(); paintComposer(); toast(next === "open" ? "Families can post in the group" : "Only you can post in the group"); }
+            catch (e) { sw.disabled = false; toast(friendly(e)); }
+          });
+          top.appendChild(el("div", { class: "chat-setting", id: "chatMode" }, [
+            el("span", { class: "grow", text: open ? "Families can post here" : "Only you post here. Families can read and message you privately." }), sw]));
+        }
       }
-      if (isGroup && !coach) top.appendChild(el("p", { class: "small muted", id: "chatRules", text: "Every family in the academy sees this group, by your name. Keep it friendly. For anything about your own child, message the coach privately." }));
-      if (!isGroup && !coach) top.appendChild(el("p", { class: "small muted", text: "Only you and the coach see these messages." }));
+      if (!isGroup && !coach) top.appendChild(el("p", { class: "chat-who", text: "Only you and the coach see this." }));
       if (data && data.pinned && data.pinned.length) {
         const pins = el("div", { class: "pins", id: "chatPins" });
         data.pinned.forEach(function (m) {
@@ -5014,7 +5053,7 @@
       const nearBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 160;
       list.textContent = "";
       const msgs = data.messages || [];
-      if (!msgs.length) list.appendChild(el("div", { class: "card empty" }, [icon("i-chat"), el("h2", { text: isGroup ? "No messages yet" : "No messages yet" }),
+      if (!msgs.length) list.appendChild(el("div", { class: "card empty" }, [icon("i-chat"), el("h2", { text: "No messages yet" }),
         el("p", { text: isGroup ? (coach ? "Say hello to your families. Everyone in the academy sees the group." : "Messages from the coach and other families show up here.") : (coach ? "Write the first message below." : "Ask the coach anything about your child. Only the coach sees it.") })]));
       let lastDay = "";
       msgs.forEach(function (m) {
@@ -5022,7 +5061,7 @@
         if (day !== lastDay) { lastDay = day; list.appendChild(el("div", { class: "chat-day", text: ymd(new Date()) === day ? "Today" : prettyDate(day) })); }
         const cls = "msg" + (m.mine ? " me" : "") + (m.role === "coach" ? " coach" : "");
         const b = el("div", { class: cls, "data-id": m.id });
-        if (!m.mine) b.appendChild(el("div", { class: "who" }, m.role === "coach" ? [el("span", { class: "coach-tag", text: "Coach" })] : [el("b", { text: m.name })]));
+        if (!m.mine && (isGroup || !coach)) b.appendChild(el("div", { class: "who" }, m.role === "coach" ? [el("span", { class: "coach-tag", text: "Coach" })] : [el("b", { text: m.name })]));
         b.appendChild(el("p", { class: "text", text: m.body }));
         b.appendChild(el("span", { class: "time", text: chatTime(m.at) + (m.pinned ? " · pinned" : "") }));
         const canDelete = m.mine || coach;
@@ -5030,6 +5069,7 @@
         const canMute = coach && m.role === "parent" && m.family;
         if (canDelete || canPin || canMute) {
           b.setAttribute("role", "button"); b.setAttribute("tabindex", "0"); b.setAttribute("aria-label", "Message options");
+          b.setAttribute("aria-expanded", S.chatOpen === m.id ? "true" : "false");
           b.addEventListener("click", function () { S.chatOpen = S.chatOpen === m.id ? "" : m.id; paintList(); });
           if (S.chatOpen === m.id) {
             const acts = el("div", { class: "msg-acts" });
@@ -5053,10 +5093,10 @@
         : isGroup && data.mode === "coach_only" ? "Only the coach posts in the group. You can message the coach privately." : "");
       if (blocked) {
         bar.appendChild(el("p", { class: "small muted grow", text: blocked }));
-        if (isGroup && !data.muted_until) bar.appendChild(el("button", { class: "btn small", type: "button", text: "Message the coach", onclick: function () { S.chat = "private"; render(); } }));
+        if (isGroup && !data.muted_until) bar.appendChild(el("button", { class: "btn small", type: "button", text: "Message the coach", onclick: function () { S.chat = "private"; render(); window.scrollTo(0, 0); } }));
         return;
       }
-      const ta = el("textarea", { id: "chatInput", rows: "1", maxlength: "1000", "aria-label": "Message", placeholder: isGroup ? "Message the academy" : coach ? "Message this family" : "Message the coach" });
+      const ta = el("textarea", { id: "chatInput", rows: "1", maxlength: "1000", "aria-label": "Message", placeholder: isGroup ? "Message everyone" : coach ? "Message " + ((family() && family().parent) || "this family") : "Message the coach" });
       const send = el("button", { class: "btn primary", type: "button", id: "chatSend", "aria-label": "Send" }, [icon("i-send")]);
       ta.addEventListener("input", function () { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 140) + "px"; });
       async function go() {
