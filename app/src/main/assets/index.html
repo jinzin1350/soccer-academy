@@ -679,6 +679,13 @@
     .tabs .in:has(> :nth-child(7)) button span:not(.badge) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .tabs .in:has(> :nth-child(7)) button svg { width: 24px; height: 24px; }
   }
+  /* admin */
+  .pill.off { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(241, 154, 153, .16); color: var(--absent); }
+  .admin-ac h3 { font-size: 18px; }
+  .admin-ac a.small { color: var(--accent); }
+  .admin-add { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 6px; align-items: center; }
+  .admin-add input { min-width: 0; height: 40px; border-radius: 12px; padding: 0 10px; background: var(--raised); color: var(--ink); border: 1px solid var(--line); font: inherit; font-size: 15px; }
+  @media (max-width: 420px) { .admin-add { grid-template-columns: 1fr; } }
 
 </style>
 
@@ -1295,6 +1302,13 @@
     if (m === "not_approved") return "Your coach hasn't approved your family yet.";
     if (m === "bad_time") return "Pick a time from the list.";
     if (m === "bad_email") return "Enter your email, for example name@example.com.";
+    if (m === "no_coach") return "No academy has a coach with this email. Ask your academy, or create a new academy.";
+    if (m === "not_admin") return "This email isn't a Kickademy admin.";
+    if (m === "academy_suspended") return "This academy is paused. Contact Kickademy to restart it.";
+    if (m === "last_coach") return "An academy needs at least one coach.";
+    if (m === "email_first") return "Switch to signing in with your email first.";
+    if (m === "too_many_coaches") return "That's the most coaches an academy can have.";
+    if (m === "coach_not_found") return "That coach was already removed.";
     if (m === "wrong_code") return "That code isn't right. Check the email and try again.";
     if (m === "code_expired") return "That code has expired. Tap Send a new code.";
     if (m === "too_many_tries") return "Too many wrong tries. Tap Send a new code.";
@@ -1608,6 +1622,7 @@
       return;
     }
     if (S.gate === "join") { hideTabs(); return renderJoin(R); }
+    if (S.gate === "admin") return renderAdmin(R);
     if (!S.code) { hideTabs(); return renderGate(); }
     const list = isCoach() ? COACH_TABS : PARENT_TABS;
     if (!list.some(function (t) { return t[0] === S.tab; })) S.tab = list[0][0];
@@ -2321,10 +2336,205 @@
 
   function backToGate() { S.gate = ""; render(); window.scrollTo(0, 0); }
 
+  /* ================= admin: every academy ================= */
+
+  async function renderAdmin(R) {
+    hideTabs();
+    const token = lsGet("pr.admin");
+    view.appendChild(header({ brand: true, title: "Admin", sub: "Every academy on Kickademy" }));
+    const body = el("div", { class: "pad stack", id: "adminPage" });
+    view.appendChild(body);
+    if (!token) {
+      body.appendChild(emailFlow({ id: "adminLogin", title: "Admin sign in", lede: "Only the Kickademy admin email gets a code.", purpose: "admin_login", button: "Sign in",
+        finish: function (email, code) { return rpc("pr_admin_login", { p_email: email, p_code: code }); },
+        done: async function (d) { lsSet("pr.admin", d.token); render(); } }));
+      return;
+    }
+    body.appendChild(el("p", { class: "loading", text: "Loading…" }));
+    let d;
+    try { d = await rpc("pr_admin_academies", { p_token: token }); }
+    catch (e) {
+      if ((e && e.message) === "not_admin") { lsSet("pr.admin", ""); return render(); }
+      if (alive(R)) { body.textContent = ""; body.appendChild(msgBox("warn", friendly(e))); }
+      return;
+    }
+    if (!alive(R)) return;
+    body.textContent = "";
+    const list = d.academies || [];
+    const tot = function (k) { return list.reduce(function (n, a) { return n + (Number(a[k]) || 0); }, 0); };
+    body.appendChild(el("div", { class: "metrics", id: "adminTotals" }, [
+      ["Academies", list.length], ["Players", tot("players")], ["Families", tot("families")]
+    ].map(function (m) { return el("div", { class: "metric" }, [el("div", { class: "mk", text: m[0] }), el("div", { class: "mv" }, [el("span", { text: String(m[1]) })])]); })));
+    const search = el("input", { id: "adminSearch", type: "search", placeholder: "Search academies or coach emails", "aria-label": "Search" });
+    body.appendChild(el("div", { class: "field" }, [search]));
+    const host = el("div", { class: "stack", id: "adminList" });
+    body.appendChild(host);
+    function fmtDay(iso) { return iso ? prettyDate(String(iso).slice(0, 10)) : "never"; }
+    function paint() {
+      const q = search.value.trim().toLowerCase();
+      host.textContent = "";
+      list.filter(function (a) {
+        return !q || a.name.toLowerCase().indexOf(q) >= 0 || a.slug.indexOf(q) >= 0 || a.coaches.some(function (c) { return c.email.indexOf(q) >= 0; });
+      }).forEach(function (a) { host.appendChild(academyRow(a)); });
+      if (!host.children.length) host.appendChild(el("p", { class: "lede", text: "No academy matches." }));
+    }
+    function academyRow(a) {
+      const card = el("div", { class: "card stack tight admin-ac", "data-slug": a.slug });
+      card.appendChild(el("div", { class: "row" }, [
+        el("div", { class: "grow" }, [el("h3", { text: a.name }), el("a", { class: "small", href: "/a/" + a.slug + "/", target: "_blank", rel: "noopener", text: "kickademy.ca/a/" + a.slug })]),
+        el("span", { class: "pill " + (a.status === "active" ? "ok" : "off"), text: a.status === "active" ? "Active" : "Paused" })]));
+      card.appendChild(el("p", { class: "small muted", text: "Started " + fmtDay(a.created) + " · last activity " + fmtDay(a.last) }));
+      card.appendChild(el("p", { class: "small", text: a.players + " players, " + a.families + " families" + (a.pending ? ", " + a.pending + " waiting" : "") + ", " + a.sessions + " sessions" }));
+      const coaches = el("div", { class: "stack tight" });
+      if (a.by_code && !a.coaches.length) coaches.appendChild(el("p", { class: "small muted", text: "Signs in with the old coach code. Add the coach's email to move it to email sign-in." }));
+      a.coaches.forEach(function (c) {
+        const rm = el("button", { class: "btn small", type: "button", text: "Remove" });
+        let armed = false;
+        rm.addEventListener("click", async function () {
+          if (!armed) { armed = true; rm.textContent = "Tap to confirm"; rm.classList.add("danger"); setTimeout(function () { if (armed) { armed = false; rm.textContent = "Remove"; rm.classList.remove("danger"); } }, 4000); return; }
+          rm.disabled = true;
+          try { await rpc("pr_admin_remove_coach", { p_token: token, p_coach: c.id }); render(); } catch (e) { rm.disabled = false; toast(friendly(e)); }
+        });
+        coaches.appendChild(el("div", { class: "row" }, [el("span", { class: "grow small", text: (c.name ? c.name + " · " : "") + c.email }), rm]));
+      });
+      card.appendChild(coaches);
+      const em = el("input", { type: "email", inputmode: "email", maxlength: "200", placeholder: "coach@example.com", "aria-label": "Coach email for " + a.name });
+      const nm = el("input", { type: "text", maxlength: "60", placeholder: "Name", "aria-label": "Coach name for " + a.name });
+      const addBtn = el("button", { class: "btn small", type: "button", text: "Add coach email" });
+      addBtn.addEventListener("click", async function () {
+        if (!emailOk(em.value)) { toast(friendly(new Error("bad_email"))); em.focus(); return; }
+        addBtn.disabled = true;
+        try { await rpc("pr_admin_add_coach", { p_token: token, p_academy: a.id, p_email: em.value.trim(), p_name: nm.value.trim() }); toast("Coach added"); render(); }
+        catch (e) { addBtn.disabled = false; toast(friendly(e)); }
+      });
+      card.appendChild(el("div", { class: "admin-add" }, [nm, em, addBtn]));
+      const tog = el("button", { class: "btn small" + (a.status === "active" ? " danger" : ""), type: "button", text: a.status === "active" ? "Pause academy" : "Restart academy" });
+      let armed = false;
+      tog.addEventListener("click", async function () {
+        if (a.status === "active" && !armed) { armed = true; tog.textContent = "Tap again: everyone in it is locked out"; setTimeout(function () { armed = false; tog.textContent = "Pause academy"; }, 4000); return; }
+        tog.disabled = true;
+        try { await rpc("pr_admin_set_status", { p_token: token, p_academy: a.id, p_status: a.status === "active" ? "suspended" : "active" }); render(); }
+        catch (e) { tog.disabled = false; toast(friendly(e)); }
+      });
+      card.appendChild(el("div", { class: "row" }, [tog]));
+      return card;
+    }
+    search.addEventListener("input", paint);
+    paint();
+    body.appendChild(el("p", { class: "small muted center", text: "Signed in as " + d.me }));
+    body.appendChild(el("button", { class: "btn quiet block", type: "button", text: "Sign out of admin", onclick: async function () {
+      try { await rpc("pr_admin_logout", { p_token: token }); } catch (e) { /* signed out here anyway */ }
+      lsSet("pr.admin", ""); render();
+    } }));
+  }
+
+  // one card for every "email, then a 6-digit code" sign-in.
+  // o: { id, title, lede, fields: [{ id, label, hint, attrs, required }], purpose, slug, token, button,
+  //      finish(email, code, values) -> result (throws or returns {error}), done(result), extra: [nodes] }
+  function emailFlow(o) {
+    const card = el("div", { class: "card stack", id: o.id });
+    const st = { step: "", email: "", values: {} };
+    function paint() {
+      card.textContent = "";
+      const msg = el("div");
+      if (st.step === "code") {
+        card.appendChild(el("h2", { text: "Check your email" }));
+        card.appendChild(el("p", { class: "lede" }, ["We sent a 6-digit code to ", el("b", { text: st.email }), ". It works for 10 minutes. Can't see it? Look in your spam folder."]));
+        const input = el("input", { id: o.id + "Code", type: "text", inputmode: "numeric", autocomplete: "one-time-code", maxlength: "7", class: "codeinput", placeholder: "123 456", "aria-label": "Code" });
+        card.appendChild(el("div", { class: "field" }, [el("label", { for: o.id + "Code", text: "Code" }), input]));
+        const go = el("button", { class: "btn primary big block", type: "button", id: o.id + "Go2", text: o.button || "Sign in" });
+        async function check() {
+          msg.textContent = "";
+          const v = input.value.replace(/\D/g, "");
+          if (v.length !== 6) { msg.appendChild(msgBox("warn", "Enter the 6 digits from the email.")); input.focus(); return; }
+          go.disabled = true; go.textContent = "Checking…";
+          try {
+            const d = await o.finish(st.email, v, st.values);
+            if (d && d.error) throw new Error(d.error);
+            await o.done(d);
+          } catch (e) { go.disabled = false; go.textContent = o.button || "Sign in"; msg.appendChild(msgBox("warn", friendly(e))); }
+        }
+        go.addEventListener("click", check);
+        input.addEventListener("input", function () { if (input.value.replace(/\D/g, "").length === 6) check(); });
+        input.addEventListener("keydown", function (ev) { if (ev.key === "Enter") check(); });
+        card.appendChild(go);
+        card.appendChild(msg);
+        const again = el("button", { class: "btn block", type: "button", text: "Send a new code" });
+        again.addEventListener("click", async function () {
+          again.disabled = true; msg.textContent = "";
+          try { await siteApi("/api/email/code", { slug: o.slug, email: st.email, purpose: o.purpose, token: o.token }); msg.appendChild(msgBox("ok", "A new code is on its way.")); }
+          catch (e) { msg.appendChild(msgBox("warn", friendly(e))); }
+          again.disabled = false;
+        });
+        card.appendChild(again);
+        card.appendChild(el("button", { class: "btn quiet block", type: "button", text: "Change email", onclick: function () { st.step = ""; paint(); } }));
+        setTimeout(function () { input.focus(); }, 60);
+        return;
+      }
+      card.appendChild(el("h2", { text: o.title }));
+      if (o.lede) card.appendChild(el("p", { class: "lede", text: o.lede }));
+      const inputs = {};
+      (o.fields || []).forEach(function (fd) {
+        const i = el("input", Object.assign({ id: fd.id, value: st.values[fd.id] || "" }, fd.attrs || { type: "text", maxlength: "60" }));
+        inputs[fd.id] = i;
+        card.appendChild(el("div", { class: "field" }, [el("label", { for: fd.id, text: fd.label }), fd.hint ? el("span", { class: "hint", text: fd.hint }) : null, i]));
+      });
+      const email = el("input", { id: o.id + "Email", type: "email", inputmode: "email", autocomplete: "email", maxlength: "200", placeholder: "name@example.com", value: st.email });
+      card.appendChild(el("div", { class: "field" }, [el("label", { for: o.id + "Email", text: o.emailLabel || "Your email" }), email]));
+      const go = el("button", { class: "btn primary big block", type: "button", id: o.id + "Go", text: "Email me a code" });
+      async function send() {
+        msg.textContent = "";
+        for (const fd of o.fields || []) {
+          st.values[fd.id] = inputs[fd.id].value;
+          if (fd.required && !inputs[fd.id].value.trim()) { inputs[fd.id].focus(); return; }
+        }
+        if (!emailOk(email.value)) { msg.appendChild(msgBox("warn", friendly(new Error("bad_email")))); email.focus(); return; }
+        st.email = email.value.trim();
+        go.disabled = true; go.textContent = "Sending the code…";
+        try {
+          await siteApi("/api/email/code", { slug: o.slug, email: st.email, purpose: o.purpose, token: o.token });
+          st.step = "code"; paint();
+        } catch (e) { go.disabled = false; go.textContent = "Email me a code"; msg.appendChild(msgBox("warn", friendly(e))); }
+      }
+      go.addEventListener("click", send);
+      email.addEventListener("keydown", function (ev) { if (ev.key === "Enter") send(); });
+      card.appendChild(go);
+      card.appendChild(msg);
+      (o.extra || []).forEach(function (n) { card.appendChild(typeof n === "function" ? n() : n); });
+      setTimeout(function () { ((o.fields && o.fields.length) ? inputs[o.fields[0].id] : email).focus(); }, 60);
+    }
+    paint();
+    return card;
+  }
+
   function coachCodeCard() {
+    if (S.gate === "coach" && !S.coachByCode) return emailFlow({
+      id: "coachLogin", title: "Coach sign in", lede: "Use the email your academy has for you. We'll send you a code.",
+      purpose: "coach_login", button: "Sign in",
+      finish: function (email, code) { return rpc("pr_coach_login", { p_email: email, p_code: code }); },
+      done: async function (d) {
+        const list = (d.academies || []);
+        if (!list.length) throw new Error("no_coach");
+        list.slice().reverse().forEach(function (a) { rememberAccount(a.token, "coach", a.slug, a.name); });
+        const first = list.find(function (a) { return a.status !== "suspended"; });
+        if (!first) throw new Error("academy_suspended");
+        await joinAcademy(first.token);
+        S.gate = ""; S.tab = "home";
+        render(); window.scrollTo(0, 0);
+        if (list.length > 1) toast("Signed in to " + list.length + " academies. Tap Coach at the top to switch.");
+      },
+      extra: [
+        el("div", { class: "divider" }),
+        el("p", { class: "small muted", text: "Starting out? Create your academy with your email, and get a link for families." }),
+        el("button", { class: "btn block", type: "button", text: "Create a new academy", onclick: function () { S.gate = "new"; render(); } }),
+        el("p", { class: "center small" }, [el("button", { class: "linklike", type: "button", id: "useCode", text: "Sign in with a coach code instead",
+          onclick: function () { S.coachByCode = true; render(); } })]),
+        el("button", { class: "btn quiet block", type: "button", text: "Back", onclick: backToGate })
+      ]
+    });
     const card = el("div", { class: "card stack" });
     card.appendChild(el("h2", { text: "Coach sign in" }));
-    card.appendChild(el("p", { class: "lede", text: "Enter the six-letter coach code you got when you created your academy." }));
+    card.appendChild(el("p", { class: "lede", text: "Academies that haven't moved to email yet sign in with the six-letter coach code." }));
     const f = el("div", { class: "field" });
     f.appendChild(el("label", { for: "codeIn", text: "Coach code" }));
     const inp = el("input", {
@@ -2356,44 +2566,27 @@
     inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") submit(); });
     card.appendChild(go);
     card.appendChild(msg);
-    card.appendChild(el("div", { class: "divider" }));
-    card.appendChild(el("p", { class: "small muted", text: "Starting out? Create your academy and you'll get a code and a link for families." }));
-    card.appendChild(el("button", { class: "btn block", type: "button", text: "Create a new academy", onclick: function () { S.gate = "new"; render(); } }));
-    card.appendChild(el("button", { class: "btn quiet block", type: "button", text: "Back", onclick: backToGate }));
+    card.appendChild(el("button", { class: "btn quiet block", type: "button", text: "Sign in with my email", onclick: function () { S.coachByCode = false; render(); } }));
     setTimeout(function () { inp.focus(); }, 60);
     return card;
   }
 
   function newAcademyCard() {
-    const card = el("div", { class: "card stack" });
-    card.appendChild(el("h2", { text: "Create your academy" }));
-    card.appendChild(el("p", { class: "lede", text: "You'll get a coach code to keep, and a link to send to families." }));
-    const f = el("div", { class: "field" });
-    f.appendChild(el("label", { for: "acNew", text: "Academy name" }));
-    const inp = el("input", { id: "acNew", type: "text", placeholder: "Northside FC Academy", maxlength: "60" });
-    f.appendChild(inp);
-    card.appendChild(f);
-    const msg = el("div");
-    const go = el("button", { class: "btn primary big block", type: "button", text: "Create academy" });
-    go.addEventListener("click", async function () {
-      const name = inp.value.trim();
-      if (!name) { inp.focus(); return; }
-      go.disabled = true; go.textContent = "Creating…"; msg.textContent = "";
-      try {
-        const d = await rpc("pr_create_academy", { p_name: name });
-        await joinAcademy(d.coach_code);
-        S.gate = ""; S.tab = "academy"; S.justCreated = { coach: d.coach_code };
+    return emailFlow({
+      id: "newAcademy", title: "Create your academy", lede: "You sign in with your email on any phone, and get a link to send to families.",
+      fields: [
+        { id: "acNew", label: "Academy name", required: true, attrs: { type: "text", placeholder: "Northside FC Academy", maxlength: "60" } },
+        { id: "acCoach", label: "Your name", attrs: { type: "text", autocomplete: "name", maxlength: "60" } }
+      ],
+      purpose: "coach_signup", button: "Create academy",
+      finish: function (email, code, v) { return rpc("pr_academy_signup", { p_email: email, p_code: code, p_academy: v.acNew.trim(), p_name: (v.acCoach || "").trim() }); },
+      done: async function (d) {
+        await joinAcademy(d.token);
+        S.gate = ""; S.tab = "academy"; S.justCreated = { email: true };
         render(); window.scrollTo(0, 0);
-      } catch (e) {
-        go.disabled = false; go.textContent = "Create academy";
-        msg.appendChild(msgBox("warn", friendly(e)));
-      }
+      },
+      extra: [el("button", { class: "btn quiet block", type: "button", text: "Back", onclick: function () { S.gate = "coach"; render(); } })]
     });
-    card.appendChild(go);
-    card.appendChild(msg);
-    card.appendChild(el("button", { class: "btn quiet block", type: "button", text: "Back", onclick: function () { S.gate = "coach"; render(); } }));
-    setTimeout(function () { inp.focus(); }, 60);
-    return card;
   }
 
   // a parent who opened the app rather than the link pastes the link here
@@ -3772,7 +3965,8 @@
     const body = el("div", { class: "pad stack" });
     view.appendChild(body);
     if (S.justCreated) {
-      body.appendChild(msgBox("ok", "Your academy is ready. Send the link below to your families. Keep your coach code safe: it's how you sign in."));
+      body.appendChild(msgBox("ok", S.justCreated.email ? "Your academy is ready. Send the link below to your families. You sign in with your email on any phone."
+        : "Your academy is ready. Send the link below to your families. Keep your coach code safe: it's how you sign in."));
     }
     body.appendChild(linkCard());
     body.appendChild(familiesCard());
@@ -3782,7 +3976,7 @@
     body.appendChild(appCard());
     body.appendChild(techniquesCard());
     body.appendChild(installCard());
-    body.appendChild(codeCard());
+    body.appendChild(coachesCard());
   }
 
   function linkCard() {
@@ -4366,12 +4560,74 @@
     paint();
   }
 
+  // the academy's coaches, each signing in with their own email; an academy still on its code moves over here
+  function coachesCard() {
+    const wrap = el("div", { class: "stack", id: "coachesCard" }, [el("div", { class: "card" }, [el("p", { class: "loading", text: "Loading…" })])]);
+    const code = S.code;
+    rpc("pr_coaches", { p_code: code }).then(function (d) {
+      if (S.code !== code) return;
+      wrap.textContent = "";
+      if (d.by_code) {
+        wrap.appendChild(codeCard());
+        wrap.appendChild(emailFlow({
+          id: "coachEmail", title: "Sign in with your email",
+          lede: "Instead of the coach code, sign in with your email on any phone, and add your other coaches. Once you do, the code above stops working.",
+          fields: [{ id: "ceName", label: "Your name", attrs: { type: "text", autocomplete: "name", maxlength: "60" } }],
+          purpose: "coach_add", token: code, button: "Switch to email",
+          finish: function (email, c, v) { return rpc("pr_coach_add_email", { p_code: code, p_email: email, p_email_code: c, p_name: (v.ceName || "").trim() }); },
+          done: async function (r) {
+            dropAccount(code);
+            await joinAcademy(r.token);
+            toast("Done. You sign in with your email now.");
+            render();
+          }
+        }));
+        return;
+      }
+      const card = el("div", { class: "card stack tight" });
+      card.appendChild(el("h2", { text: "Coaches" }));
+      card.appendChild(el("p", { class: "lede", text: "Each coach signs in with their own email at kickademy.ca/app." }));
+      d.coaches.forEach(function (c) {
+        const rm = el("button", { class: "btn small", type: "button", text: "Remove" });
+        let armed = false;
+        rm.addEventListener("click", async function () {
+          if (!armed) { armed = true; rm.textContent = "Tap to confirm"; rm.classList.add("danger"); setTimeout(function () { if (armed) { armed = false; rm.textContent = "Remove"; rm.classList.remove("danger"); } }, 4000); return; }
+          rm.disabled = true;
+          try { await rpc("pr_coach_remove", { p_code: code, p_coach: c.id }); wrap.replaceWith(coachesCard()); }
+          catch (e) { rm.disabled = false; toast(friendly(e)); }
+        });
+        card.appendChild(el("div", { class: "li", style: "padding-left:0;padding-right:0" }, [
+          el("div", { class: "grow" }, [el("b", { text: (c.name || c.email) + (c.me ? " (you)" : "") }), el("span", { text: c.email })]),
+          d.coaches.length > 1 ? rm : null]));
+      });
+      const add = el("div", { class: "stack tight", style: "margin-top:8px" });
+      const nm = el("input", { id: "newCoachName", type: "text", maxlength: "60", placeholder: "Name", "aria-label": "Coach's name" });
+      const em = el("input", { id: "newCoachEmail", type: "email", inputmode: "email", maxlength: "200", placeholder: "coach@example.com", "aria-label": "Coach's email" });
+      const msg = el("div");
+      const go = el("button", { class: "btn block", type: "button", text: "Add coach" });
+      go.addEventListener("click", async function () {
+        msg.textContent = "";
+        if (!emailOk(em.value)) { msg.appendChild(msgBox("warn", friendly(new Error("bad_email")))); em.focus(); return; }
+        go.disabled = true;
+        try { await rpc("pr_coach_invite", { p_code: code, p_email: em.value.trim(), p_name: nm.value.trim() }); toast("Added. They can sign in with that email."); wrap.replaceWith(coachesCard()); }
+        catch (e) { go.disabled = false; msg.appendChild(msgBox("warn", friendly(e))); }
+      });
+      add.appendChild(el("h3", { text: "Add a coach" }));
+      add.appendChild(el("div", { class: "field" }, [nm]));
+      add.appendChild(el("div", { class: "field" }, [em]));
+      add.appendChild(go); add.appendChild(msg);
+      card.appendChild(add);
+      wrap.appendChild(card);
+      wrap.appendChild(el("div", { class: "card" }, [signOutButton(false)]));
+    }).catch(function (e) { wrap.textContent = ""; wrap.appendChild(msgBox("warn", friendly(e))); });
+    return wrap;
+  }
+
   function codeCard() {
     const card = el("div", { class: "card stack" });
     card.appendChild(el("h2", { text: "Your coach code" }));
     card.appendChild(el("div", { class: "codebig", text: S.code }));
     card.appendChild(el("p", { class: "lede", text: "Use it to sign in on another phone. Keep it to yourself: anyone with it can take the register and write notes. Families never need it." }));
-    card.appendChild(signOutButton(false));
     return card;
   }
 
@@ -5032,6 +5288,7 @@
     if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
       navigator.serviceWorker.register("/sw.js").catch(function () { /* the app works without it */ });
     }
+    if (/^https?:$/.test(location.protocol) && /^\/admin\/?$/.test(location.pathname)) { S.gate = "admin"; S.ready = true; render(); return; }
     const saved = savedCode();
     const handed = onSite() ? (location.search.match(/[?&]k=([A-Za-z0-9]{8})(?:&|$)/) || [])[1] : "";
     if (handed) {
@@ -5058,7 +5315,7 @@
     if (hit) {
       const slug = hit[1].toLowerCase();
       if (S.code && S.slug === slug) cleanUrl();       // already in this academy
-      else { S.join = { slug: slug }; S.gate = "join"; S.bootError = ""; }
+      else if (!S.bootError) { S.join = { slug: slug }; S.gate = "join"; }   // a paused academy shows why instead
     }
     if (S.code && isCoach() && S.session && !S.tab) S.tab = "sessions";   // a reload mid-register goes back to it
     // a notification opens ?tab=tonight (&day=yesterday's date) or ?tab=academy

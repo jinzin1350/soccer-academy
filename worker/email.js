@@ -9,7 +9,12 @@ const WHAT = {
   join: "to join",
   login: "to sign in",
   add: "to add your email",
+  coach_login: "to sign in as a coach",
+  coach_signup: "to start your academy",
+  coach_add: "to sign in with your email",
+  admin_login: "to open the admin panel",
 };
+const NEEDS_ACADEMY = { join: true, login: true, add: true };
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -36,8 +41,10 @@ export function emailBody(code, academy, purpose) {
 export async function sendCode(env, rpc, b, fetchImpl = fetch) {
   if (!env.RESEND_API_KEY) return { status: 503, body: { error: "email_not_set_up" } };
   if (!env.VAPID_PRIVATE_KEY) return { status: 503, body: { error: "email_not_set_up" } };
-  if (typeof b.slug !== "string" || typeof b.email !== "string" || !WHAT[b.purpose]) return { status: 400, body: { error: "bad_request" } };
-  const made = await rpc(env, "pr_email_code", { p_key: await dbKey(env.VAPID_PRIVATE_KEY), p_slug: b.slug, p_email: b.email,
+  if (typeof b.email !== "string" || !WHAT[b.purpose] || (NEEDS_ACADEMY[b.purpose] && typeof b.slug !== "string")) {
+    return { status: 400, body: { error: "bad_request" } };
+  }
+  const made = await rpc(env, "pr_email_code", { p_key: await dbKey(env.VAPID_PRIVATE_KEY), p_slug: typeof b.slug === "string" ? b.slug : null, p_email: b.email,
     p_purpose: b.purpose, p_token: typeof b.token === "string" ? b.token : null });
   const mail = emailBody(made.code, made.academy, b.purpose);
   let r;
