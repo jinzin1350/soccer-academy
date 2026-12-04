@@ -58,7 +58,7 @@ self.addEventListener("push", function (event) {
       await self.registration.showNotification(d.title || "Kickademy", {
         body: d.body || "",
         icon: "/icon-192.png",
-        badge: "/favicon-64.png",
+        badge: "/badge-96.png",
         tag: d.tag || undefined,
         renotify: !!d.tag,
         data: { url: d.url || "/app" }
