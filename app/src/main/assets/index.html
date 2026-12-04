@@ -434,6 +434,10 @@
     display: flex; justify-content: center; padding: 22px 12px 16px; border-radius: 16px;
     background: radial-gradient(120% 140% at 20% 0%, #3B4C7A 0%, #1E2540 55%, #121628 100%);
   }
+  .homescreen { gap: 28px; }
+  .hs-icon.round { border-radius: 50%; }
+  .hs-os { color: rgba(255,255,255,.6); font-size: 11.5px; margin-top: -3px; }
+  #logoSize { width: 100%; accent-color: var(--accent); min-height: 32px; }
   .hs-app { width: 92px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
   .hs-icon { width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 4px 14px rgba(0,0,0,.35); background: #fff; object-fit: cover; }
   .hs-name { max-width: 84px; color: #fff; font-size: 12.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -4410,6 +4414,37 @@
     const avg = [0, 1, 2].map(function (k) { return Math.round((cs[0][k] + cs[1][k] + cs[2][k] + cs[3][k]) / 4); });
     return "#" + avg.map(function (v) { return v.toString(16).padStart(2, "0"); }).join("").toUpperCase();
   }
+  // cuts away the empty edges around a logo (see-through, or the plain colour it sits on),
+  // so the logo itself fills the icon and not the space around it
+  function trimLogo(img) {
+    const w0 = img.naturalWidth || img.width || 512, h0 = img.naturalHeight || img.height || 512;
+    const k = Math.min(1, 1024 / Math.max(w0, h0));
+    const w = Math.max(1, Math.round(w0 * k)), h = Math.max(1, Math.round(h0 * k));
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, w, h);
+    let d;
+    try { d = g.getImageData(0, 0, w, h).data; } catch (e) { return c; }
+    const px = function (x, y) { const i = (y * w + x) * 4; return [d[i], d[i + 1], d[i + 2], d[i + 3]]; };
+    const corners = [px(0, 0), px(w - 1, 0), px(0, h - 1), px(w - 1, h - 1)];
+    const clear = corners.some(function (q) { return q[3] < 240; });
+    const bg = [0, 1, 2].map(function (i) { return (corners[0][i] + corners[1][i] + corners[2][i] + corners[3][i]) / 4; });
+    let x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        const ink = clear ? d[i + 3] > 24
+          : d[i + 3] > 24 && Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 54;
+        if (ink) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      }
+    }
+    if (x1 < 0) return c;
+    const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.03);
+    x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
+    if (x0 === 0 && y0 === 0 && x1 === w - 1 && y1 === h - 1) return c;
+    const out = document.createElement("canvas"); out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
+    out.getContext("2d").drawImage(c, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+    return out;
+  }
   function loadPicture(file) {
     return new Promise(function (ok, no) {
       const url = URL.createObjectURL(file), img = new Image();
@@ -4421,19 +4456,24 @@
   function canvasPng(c) {
     return new Promise(function (ok, no) { c.toBlob(function (b) { if (b) ok(b); else no(new Error("bad_picture")); }, "image/png"); });
   }
-  const LOGO_FILES = [["icon-192.png", 192, 0.78], ["icon-512.png", 512, 0.78], ["icon-maskable-512.png", 512, 0.58], ["apple-touch-icon.png", 180, 0.78]];
+  // [file, size, share of the chosen logo size]; Android cuts its icon round, so that one is a little smaller
+  const LOGO_FILES = [["icon-192.png", 192, 1], ["icon-512.png", 512, 1], ["icon-maskable-512.png", 512, 0.8], ["apple-touch-icon.png", 180, 1]];
+  const LOGO_SIZE = 92;     // how much of the icon the logo fills, in %, unless the coach changes it
 
   function appCard() {
     const card = el("div", { class: "card stack", id: "appCard" });
     card.appendChild(el("h2", { text: "Your app on phones" }));
     card.appendChild(el("p", { class: "lede", text: "When families add the app to their home screen from your link, they see your logo and this name. So do your coaches." }));
-    const P = { img: null, bg: "", auto: "" };
+    const P = { img: null, bg: "", auto: "", size: LOGO_SIZE };
 
-    // how it looks on a home screen
+    // how it looks on a home screen: an iPhone's rounded square, and Android's round icon
     const icoImg = el("img", { class: "hs-icon", width: "64", height: "64", alt: "" });
+    const icoRound = el("img", { class: "hs-icon round", width: "64", height: "64", alt: "" });
     const icoName = el("span", { class: "hs-name" });
-    card.appendChild(el("div", { class: "homescreen", role: "img", "aria-label": "Preview of the app icon on a phone" },
-      [el("div", { class: "hs-app" }, [icoImg, icoName])]));
+    const icoName2 = el("span", { class: "hs-name" });
+    card.appendChild(el("div", { class: "homescreen", role: "img", "aria-label": "Preview of the app icon on an iPhone and on Android" }, [
+      el("div", { class: "hs-app" }, [icoImg, icoName, el("span", { class: "hs-os", text: "iPhone" })]),
+      el("div", { class: "hs-app" }, [icoRound, icoName2, el("span", { class: "hs-os", text: "Android" })])]));
 
     // the name under the icon
     const f1 = el("div", { class: "field" });
@@ -4466,6 +4506,10 @@
     chooser.appendChild(el("span", { class: "label-sm", text: "Background" }));
     const chips = el("div", { class: "bgchips", role: "group", "aria-label": "Background colour" });
     chooser.appendChild(chips);
+    const sizeIn = el("input", { id: "logoSize", type: "range", min: "60", max: "120", step: "2", value: String(LOGO_SIZE) });
+    const sizeOut = el("span", { class: "hint", id: "logoSizeHint" });
+    chooser.appendChild(el("div", { class: "field" }, [el("label", { for: "logoSize", text: "Logo size" }), sizeIn, sizeOut]));
+    sizeIn.addEventListener("input", function () { P.size = Number(sizeIn.value) || LOGO_SIZE; paint(); });
     const saveLogo = el("button", { class: "btn primary", type: "button", text: "Save logo" });
     const cancel = el("button", { class: "btn", type: "button", text: "Cancel" });
     chooser.appendChild(el("div", { class: "two" }, [saveLogo, cancel]));
@@ -4480,7 +4524,15 @@
       const n = shownName().length;
       count.textContent = n <= 12 ? "Up to 12 letters fits under the icon on an iPhone." : n + " letters: an iPhone shows the first 12 or so, then “…”.";
       count.classList.toggle("warn-text", n > 12);
-      icoImg.src = P.img ? drawIcon(P.img, 128, P.bg, 0.78).toDataURL("image/png") : appIconUrl(S.slug, S.brand);
+      icoName2.textContent = icoName.textContent;
+      if (P.img) {
+        icoImg.src = drawIcon(P.img, 128, P.bg, P.size / 100).toDataURL("image/png");
+        icoRound.src = drawIcon(P.img, 128, P.bg, P.size / 100 * 0.8).toDataURL("image/png");
+        sizeOut.textContent = P.size > 100 ? "Bigger than the icon: the edges of the logo are cut off." : "The logo fills " + P.size + "% of the icon.";
+      } else {
+        icoImg.src = appIconUrl(S.slug, S.brand);
+        icoRound.src = appIconUrl(S.slug, S.brand).replace("icon-192.png", "icon-maskable-512.png");
+      }
     }
     function paintChips() {
       chips.textContent = "";
@@ -4519,7 +4571,8 @@
       catch (e) { lmsg.appendChild(msgBox("warn", "This picture can't be opened here. Try a PNG or JPG.")); return; }
       const w = img.naturalWidth, h = img.naturalHeight;
       if (w && h && Math.max(w, h) < 128) { lmsg.appendChild(msgBox("warn", "This picture is too small to look sharp. Use one at least 512 pixels wide.")); return; }
-      P.img = img; P.auto = cornerColour(img); P.bg = P.auto || "#FFFFFF";
+      P.auto = cornerColour(img); P.bg = P.auto || "#FFFFFF";
+      P.img = trimLogo(img); P.size = LOGO_SIZE; sizeIn.value = String(LOGO_SIZE);
       chooser.hidden = false; tools.hidden = true;
       paintChips(); paint();
       icoImg.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -4530,7 +4583,7 @@
       try {
         const fd = new FormData();
         fd.append("code", S.code);
-        for (const [name, size, frac] of LOGO_FILES) fd.append(name, await canvasPng(drawIcon(P.img, size, P.bg, frac)), name);
+        for (const [name, size, frac] of LOGO_FILES) fd.append(name, await canvasPng(drawIcon(P.img, size, P.bg, P.size / 100 * frac)), name);
         let r;
         try { r = await fetch(siteBase() + "/api/brand/logo", { method: "POST", body: fd }); }
         catch (e) { throw new Error("offline"); }
