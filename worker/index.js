@@ -83,6 +83,18 @@ async function route(request, env, ctx, url) {
     catch (e) { database = false; }
     return json({ key: true, database, publicKey: VAPID_PUBLIC_KEY });
   }
+  // the phone saying what happened to a message (shown, or why not)
+  if (p[0] === "api" && p[1] === "push" && p[2] === "ack" && p.length === 3 && m === "POST") {
+    const b = await body(request);
+    const ep = typeof b.endpoint === "string" ? b.endpoint : "";
+    if (env.VAPID_PRIVATE_KEY) {
+      try {
+        await rpc(env, "pr_push_log", { p_key: await dbKey(env.VAPID_PRIVATE_KEY), p_rows: [{ id: null, service: "phone " + ep.slice(-12),
+          status: null, kind: "ack:" + String(b.tag || "").slice(0, 12), why: (String(b.stage || "").slice(0, 200) + " | permission " + String(b.perm || "").slice(0, 12)) }] });
+      } catch (e) { /* the log is a bonus */ }
+    }
+    return json({ ok: true });
+  }
   if (p[0] === "api" && p[1] === "push" && p[2] === "test" && p.length === 3 && m === "POST") {
     const b = await body(request);
     if (typeof b.code !== "string" || typeof b.endpoint !== "string" || !/^https:\/\//.test(b.endpoint)) fail(400, "bad_request");

@@ -4,7 +4,7 @@
 // (/) is the landing page; every other page (/app, /join/<academy>, ...) is the app.
 // Fonts, icons and pictures come from the cache and refresh in the background.
 // Calls to the academy's database are never cached.
-const CACHE = "pitch-ready-v7";
+const CACHE = "pitch-ready-v8";
 const SHELL = ["/app", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png",
   "/media/bolt-300.webp", "/media/logo.webp", "/media/app-coach.webp", "/media/app-family.webp"];
 
@@ -48,17 +48,33 @@ self.addEventListener("fetch", function (event) {
 });
 
 // ---- push notifications: reminders for families, news for coaches
+// Each message also reports back what happened on the phone (received, shown, or the error),
+// so a message that arrives but doesn't show can be looked into.
 self.addEventListener("push", function (event) {
-  let d = {};
-  try { d = event.data ? event.data.json() : {}; } catch (e) { d = { body: event.data ? event.data.text() : "" }; }
-  event.waitUntil(self.registration.showNotification(d.title || "Kickademy", {
-    body: d.body || "",
-    icon: "/icon-192.png",
-    badge: "/favicon-64.png",
-    tag: d.tag || undefined,
-    renotify: !!d.tag,
-    data: { url: d.url || "/app" }
-  }));
+  event.waitUntil((async function () {
+    let d = {}, stage = "shown";
+    try { d = event.data ? event.data.json() : {}; } catch (e) { d = { body: event.data ? event.data.text() : "" }; stage = "shown_text"; }
+    try {
+      await self.registration.showNotification(d.title || "Kickademy", {
+        body: d.body || "",
+        icon: "/icon-192.png",
+        badge: "/favicon-64.png",
+        tag: d.tag || undefined,
+        renotify: !!d.tag,
+        data: { url: d.url || "/app" }
+      });
+    } catch (e) {
+      stage = "error: " + (e && e.message || e);
+      try { await self.registration.showNotification(d.title || "Kickademy", { body: d.body || "" }); stage += " (plain one shown)"; } catch (e2) { /* nothing more to try */ }
+    }
+    try {
+      const sub = await self.registration.pushManager.getSubscription();
+      let perm = "";
+      try { perm = Notification.permission; } catch (e) { perm = "?"; }
+      await fetch("/api/push/ack", { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ endpoint: sub ? sub.endpoint : "", stage: stage, tag: d.tag || "", perm: perm }) });
+    } catch (e) { /* the report is a bonus */ }
+  })());
 });
 
 // a tap opens the page it points to, in the app if it is already open
