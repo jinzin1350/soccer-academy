@@ -1393,13 +1393,14 @@
     S.switcher = false; S.chat = "group"; S.chatUnread = 0; S.chatOpen = "";
   }
   function signOut() {
-    const was = S.code;
+    const was = S.code, wasParent = S.role === "parent", slug = S.slug;
     resetSession();
     dropAccount(was);
     const next = accounts()[0];
     if (next) return switchAccount(next);
     saveCode("");
     applyKit("pitch");
+    if (wasParent && slug) { S.join = { slug: slug }; S.gate = "join"; render(); window.scrollTo(0, 0); return; }
     if (onSite() && location.pathname !== "/app") { try { history.replaceState(null, "", "/app"); } catch (e) { /* not on a real site */ } }
     render(); window.scrollTo(0, 0);
   }
@@ -2454,7 +2455,8 @@
     const h = header({ brand: true, title: info.name || "Your academy", sub: mine ? "Add another child to this phone." : "Join the academy's evening check-in." });
     view.appendChild(h);
 
-    // returning families sign in with their email; new ones join with it
+    // returning families sign in with their email; new ones join with it. First: which is it?
+    if (!mine && !J.mode) return joinChoice(R, info);
     if (J.mode === "login" && !mine) return joinLogin(R, info);
 
     const card = el("div", { class: "card stack" });
@@ -2510,15 +2512,30 @@
     });
     card.appendChild(go);
     card.appendChild(msg);
-    card.appendChild(el("button", { class: "btn quiet block", type: "button", text: mine ? "Cancel" : "Back", onclick: leaveJoin }));
+    card.appendChild(el("button", { class: "btn quiet block", type: "button", text: mine ? "Cancel" : "Back",
+      onclick: mine ? leaveJoin : function () { keep(); J.mode = ""; render(); window.scrollTo(0, 0); } }));
     const stack = [card];
-    if (!mine) stack.unshift(el("div", { class: "card row", id: "signInCard" }, [
-      el("div", { class: "grow" }, [el("b", { text: "Joined before?" }), el("p", { class: "small muted", text: "Sign in with your email, on any phone." })]),
-      el("button", { class: "btn", type: "button", text: "Sign in", onclick: function () { keep(); J.mode = "login"; J.step = ""; render(); window.scrollTo(0, 0); } })]));
+    if (!mine) stack.push(el("p", { class: "center small", id: "signInCard" }, ["Joined before? ",
+      el("button", { class: "linklike", type: "button", text: "Sign in with your email", onclick: function () { keep(); J.mode = "login"; J.step = ""; render(); window.scrollTo(0, 0); } })]));
     view.appendChild(el("div", { class: "pad stack" }, standalone() && !S.code ? [phoneCodeCard()].concat(stack) : stack));
     if (!S.code) view.appendChild(el("p", { class: "center small" }, [el("button", { class: "linklike coachlink", type: "button", text: "I'm a coach here: sign in",
       onclick: function () { S.join = null; S.gate = "coach"; render(); window.scrollTo(0, 0); } })]));
     setTimeout(function () { (J.child ? (email || phone) : child).focus(); }, 60);
+  }
+
+  // the first question on an academy's page: joined before, or new?
+  function joinChoice(R, info) {
+    const J = S.join;
+    const card = el("div", { class: "card stack", id: "choiceCard" });
+    card.appendChild(el("h2", { text: "Have you joined before?" }));
+    card.appendChild(el("p", { class: "lede", text: "If your family already joined " + (info.name || "this academy") + ", sign in with your email. No need to wait for the coach again." }));
+    card.appendChild(el("button", { class: "btn primary big block", type: "button", id: "choiceLogin", onclick: function () { J.mode = "login"; J.step = ""; render(); window.scrollTo(0, 0); } },
+      [el("span", { text: "Yes, sign in with my email" })]));
+    card.appendChild(el("button", { class: "btn big block", type: "button", id: "choiceJoin", onclick: function () { J.mode = "join"; J.step = ""; render(); window.scrollTo(0, 0); } },
+      [el("span", { text: "No, we're new here" })]));
+    view.appendChild(el("div", { class: "pad stack" }, standalone() && !S.code ? [phoneCodeCard(), card] : [card]));
+    if (!S.code) view.appendChild(el("p", { class: "center small" }, [el("button", { class: "linklike coachlink", type: "button", text: "I'm a coach here: sign in",
+      onclick: function () { S.join = null; S.gate = "coach"; render(); window.scrollTo(0, 0); } })]));
   }
 
   // a returning family: email, then the code
@@ -2555,7 +2572,7 @@
     email.addEventListener("keydown", function (ev) { if (ev.key === "Enter") submit(); });
     card.appendChild(go);
     card.appendChild(msg);
-    card.appendChild(el("button", { class: "btn quiet block", type: "button", text: "I'm new here: join", onclick: function () { J.mode = ""; J.step = ""; render(); window.scrollTo(0, 0); } }));
+    card.appendChild(el("button", { class: "btn quiet block", type: "button", text: "We're new here: join", onclick: function () { J.mode = "join"; J.step = ""; render(); window.scrollTo(0, 0); } }));
     view.appendChild(el("div", { class: "pad stack" }, standalone() && !S.code ? [phoneCodeCard(), card] : [card]));
     setTimeout(function () { email.focus(); }, 60);
   }
