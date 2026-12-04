@@ -12,6 +12,7 @@
 //   watching:      GET /v/<pass>/<id>.mp4 and /v/<pass>/<id>.jpg
 
 import { runPush, dbKey, sendTest, VAPID_PUBLIC_KEY } from "./push.js";
+import { sendCode } from "./email.js";
 
 const SUPABASE_URL = "https://pklgynkyabqfyazmzuvu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_oT5pYRHhOP98QzbHu7fCsw_CyRCTKMC";   // public by design
@@ -82,6 +83,11 @@ async function route(request, env, ctx, url) {
     try { await rpc(env, "pr_push_result", { p_key: await dbKey(env.VAPID_PRIVATE_KEY), p_gone: [], p_failed: [], p_ok: [] }); }
     catch (e) { database = false; }
     return json({ key: true, database, publicKey: VAPID_PUBLIC_KEY });
+  }
+  // a sign-in code by email
+  if (p[0] === "api" && p[1] === "email" && p[2] === "code" && p.length === 3 && m === "POST") {
+    const out = await sendCode(env, rpc, await body(request));
+    return json(out.body, out.status);
   }
   // the phone saying what happened to a message (shown, or why not)
   if (p[0] === "api" && p[1] === "push" && p[2] === "ack" && p.length === 3 && m === "POST") {

@@ -921,6 +921,7 @@
   }
   // phone numbers in Canada and the US: ten digits, stored as +1 and the ten
   function phoneDigits(v) { let d = String(v || "").replace(/\D/g, ""); if (d.length === 11 && d[0] === "1") d = d.slice(1); return d; }
+  function emailOk(v) { return /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(String(v || "").trim()) && String(v).trim().length <= 200; }
   function phoneOk(v) { return /^[2-9]\d{2}[2-9]\d{6}$/.test(phoneDigits(v)); }
   function phoneText(v) { const d = phoneDigits(v); return d.length === 10 ? "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6) : String(v || ""); }
   function phoneLink(v) {
@@ -1293,6 +1294,14 @@
     if (m === "too_many_uploads") return "Let the uploads in progress finish first.";
     if (m === "not_approved") return "Your coach hasn't approved your family yet.";
     if (m === "bad_time") return "Pick a time from the list.";
+    if (m === "bad_email") return "Enter your email, for example name@example.com.";
+    if (m === "wrong_code") return "That code isn't right. Check the email and try again.";
+    if (m === "code_expired") return "That code has expired. Tap Send a new code.";
+    if (m === "too_many_tries") return "Too many wrong tries. Tap Send a new code.";
+    if (m === "too_many_codes") return "Too many codes asked for. Wait a while, then try again.";
+    if (m === "no_family") return "No family has joined with this email yet.";
+    if (m === "email_taken") return "Another family already uses this email.";
+    if (m === "email_not_set_up" || m === "email_failed") return "We couldn't send the email just now. Try again in a minute.";
     if (m === "muted") return "The coach has paused your messages for a while.";
     if (m === "coach_only") return "Only the coach can post in the group right now. You can still message the coach privately.";
     if (m === "too_fast") return "That's a lot of messages at once. Wait a minute, then try again.";
@@ -1356,6 +1365,15 @@
     ensureHandoff();
     pushSync();
     chatCheck();
+    if (d.role === "parent") {
+      S.familyEmail = undefined;
+      rpc("pr_family_email", { p_code: code }).then(function (r) {
+        if (S.code !== code) return;
+        const had = S.familyEmail;
+        S.familyEmail = r.email || null;
+        if (had === undefined && S.familyEmail === null && S.tab === "home" && !$("#emailCard")) render();
+      }).catch(function () { /* the prompt can wait */ });
+    }
     return d;
   }
   async function refresh() { forget(); await joinAcademy(S.code); }
@@ -1436,7 +1454,8 @@
       if (careful && !armed) {
         armed = true;
         b.classList.add("danger");
-        b.textContent = "Tap again to sign out. Your coach will need to approve this phone again.";
+        b.textContent = S.familyEmail ? "Tap again to sign out. Sign back in with " + S.familyEmail + "."
+          : "Tap again to sign out. Add your email first, or the coach will need to approve this phone again.";
         setTimeout(function () { armed = false; b.classList.remove("danger"); b.textContent = "Sign out of this phone"; }, 5000);
         return;
       }
@@ -1777,6 +1796,7 @@
           el("button", { class: "btn small", type: "button", text: "Change", onclick: function () { go("tonight"); } })])
       : el("button", { class: "btn primary big block", type: "button", id: "tonightCard", onclick: function () { go("tonight"); } }, [icon("i-moon"), el("span", { text: "Do tonight's check-in" })]));
     body.appendChild(installCard());
+    if (S.familyEmail === null) body.appendChild(emailCard());       // families from before email sign-in
     if (pushState() === "off") body.appendChild(notifyCard());      // until reminders are on
 
     // the numbers
@@ -2434,61 +2454,196 @@
     const h = header({ brand: true, title: info.name || "Your academy", sub: mine ? "Add another child to this phone." : "Join the academy's evening check-in." });
     view.appendChild(h);
 
+    // returning families sign in with their email; new ones join with it
+    if (J.mode === "login" && !mine) return joinLogin(R, info);
+
     const card = el("div", { class: "card stack" });
     card.appendChild(el("h2", { text: "Who is your child?" }));
-    card.appendChild(el("p", { class: "lede", text: "The coach approves each family once. After that, this phone shows only your own child." }));
-    const f1 = el("div", { class: "field" });
-    f1.appendChild(el("label", { for: "childIn", text: "Child's name" }));
-    const child = el("input", { id: "childIn", type: "text", autocomplete: "off", maxlength: "60", placeholder: "First and last name" });
-    f1.appendChild(child);
-    card.appendChild(f1);
-    const f2 = el("div", { class: "field" });
-    f2.appendChild(el("label", { for: "parentIn", text: "Your name" }));
-    f2.appendChild(el("span", { class: "hint", text: "Shown to the coach, and in the academy chat." }));
-    const parent = el("input", { id: "parentIn", type: "text", autocomplete: "name", maxlength: "60" });
-    f2.appendChild(parent);
-    card.appendChild(f2);
-    const f3 = el("div", { class: "field" });
-    f3.appendChild(el("label", { for: "phoneIn", text: "Your phone number" }));
-    f3.appendChild(el("span", { class: "hint", text: "Only the coach sees it, to reach you about your child." }));
-    const phone = el("input", { id: "phoneIn", type: "tel", inputmode: "tel", autocomplete: "tel", maxlength: "20", placeholder: "416 555 0123" });
-    f3.appendChild(phone);
-    card.appendChild(f3);
-    if (S.code && !mine) card.appendChild(msgBox("info", "This phone is signed in somewhere else. Sending this request moves it to " + (info.name || "this academy") + "."));
+    card.appendChild(el("p", { class: "lede", text: mine ? "The coach approves each child once." : "We'll email you a code to check your email. The coach then approves your child once, and this phone shows only your own child." }));
+    function field(id, label, hint, attrs) {
+      const f = el("div", { class: "field" });
+      f.appendChild(el("label", { for: id, text: label }));
+      if (hint) f.appendChild(el("span", { class: "hint", text: hint }));
+      const i = el("input", Object.assign({ id: id }, attrs));
+      f.appendChild(i);
+      card.appendChild(f);
+      return i;
+    }
+    const child = field("childIn", "Child's name", "", { type: "text", autocomplete: "off", maxlength: "60", placeholder: "First and last name", value: J.child || "" });
+    const parent = field("parentIn", "Your name", "Shown to the coach, and in the academy chat.", { type: "text", autocomplete: "name", maxlength: "60", value: J.parent || "" });
+    const phone = field("phoneIn", "Your phone number", "Only the coach sees it, to reach you about your child.", { type: "tel", inputmode: "tel", autocomplete: "tel", maxlength: "20", placeholder: "416 555 0123", value: J.phone || "" });
+    const email = mine ? null : field("emailIn", "Your email", "You sign in with it on any phone. Only the coach sees it.", { type: "email", inputmode: "email", autocomplete: "email", maxlength: "200", placeholder: "name@example.com", value: J.email || "" });
+    if (S.code && !mine) card.appendChild(msgBox("info", "This phone is signed in somewhere else. Joining moves it to " + (info.name || "this academy") + "."));
 
     const msg = el("div");
-    const go = el("button", { class: "btn primary big block", type: "button", text: "Send request" });
+    const go = el("button", { class: "btn primary big block", type: "button", id: "joinGo", text: mine ? "Send request" : "Email me a code" });
+    function keep() { J.child = child.value; J.parent = parent.value; J.phone = phone.value; if (email) J.email = email.value; }
     async function submit() {
-      const name = child.value.trim();
       msg.textContent = "";
-      if (!name) { child.focus(); return; }
+      if (!child.value.trim()) { child.focus(); return; }
       if (!parent.value.trim()) { parent.focus(); return; }
-      if (!phoneOk(phone.value)) { msg.appendChild(msgBox("warn", "Enter a 10-digit phone number, for example 416 555 0123.")); phone.focus(); return; }
-      go.disabled = true; go.textContent = "Sending…";
+      if (!phoneOk(phone.value)) { msg.appendChild(msgBox("warn", friendly(new Error("bad_phone")))); phone.focus(); return; }
+      if (email && !emailOk(email.value)) { msg.appendChild(msgBox("warn", friendly(new Error("bad_email")))); email.focus(); return; }
+      keep();
+      go.disabled = true; go.textContent = mine ? "Sending…" : "Sending the code…";
       try {
-        const d = await rpc("pr_request_join", { p_slug: info.slug, p_child: name, p_parent: parent.value.trim(), p_phone: phone.value.trim(), p_token: mine ? S.code : null });
-        forget();
-        await joinAcademy(d.token);
-        S.join = null; S.gate = ""; S.tab = "home";
-        cleanUrl();
+        if (mine) {
+          const d = await rpc("pr_request_join", { p_slug: info.slug, p_child: child.value.trim(), p_parent: parent.value.trim(), p_phone: phone.value.trim(), p_token: S.code });
+          forget(); await joinAcademy(d.token);
+          S.join = null; S.gate = ""; S.tab = "home"; cleanUrl(); render(); window.scrollTo(0, 0);
+          return;
+        }
+        await siteApi("/api/email/code", { slug: info.slug, email: email.value.trim(), purpose: "join" });
+        J.sentTo = email.value.trim(); J.step = "code";
         render(); window.scrollTo(0, 0);
       } catch (e) {
-        go.disabled = false; go.textContent = "Send request";
-        msg.textContent = "";
+        go.disabled = false; go.textContent = mine ? "Send request" : "Email me a code";
+        msg.appendChild(msgBox("warn", friendly(e)));
+      }
+    }
+    if (J.step === "code" && !mine) return joinCode(R, info, "join", function (codeVal) {
+      return rpc("pr_email_join", { p_slug: info.slug, p_email: J.sentTo, p_code: codeVal, p_child: J.child.trim(), p_parent: J.parent.trim(), p_phone: J.phone.trim() });
+    });
+    go.addEventListener("click", submit);
+    [child, parent, phone].concat(email ? [email] : []).forEach(function (inp, i, all) {
+      inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { if (all[i + 1]) all[i + 1].focus(); else submit(); } });
+    });
+    card.appendChild(go);
+    card.appendChild(msg);
+    card.appendChild(el("button", { class: "btn quiet block", type: "button", text: mine ? "Cancel" : "Back", onclick: leaveJoin }));
+    const stack = [card];
+    if (!mine) stack.unshift(el("div", { class: "card row", id: "signInCard" }, [
+      el("div", { class: "grow" }, [el("b", { text: "Joined before?" }), el("p", { class: "small muted", text: "Sign in with your email, on any phone." })]),
+      el("button", { class: "btn", type: "button", text: "Sign in", onclick: function () { keep(); J.mode = "login"; J.step = ""; render(); window.scrollTo(0, 0); } })]));
+    view.appendChild(el("div", { class: "pad stack" }, standalone() && !S.code ? [phoneCodeCard()].concat(stack) : stack));
+    if (!S.code) view.appendChild(el("p", { class: "center small" }, [el("button", { class: "linklike coachlink", type: "button", text: "I'm a coach here: sign in",
+      onclick: function () { S.join = null; S.gate = "coach"; render(); window.scrollTo(0, 0); } })]));
+    setTimeout(function () { (J.child ? (email || phone) : child).focus(); }, 60);
+  }
+
+  // a returning family: email, then the code
+  function joinLogin(R, info) {
+    const J = S.join;
+    if (J.step === "code") return joinCode(R, info, "login", function (codeVal) {
+      return rpc("pr_email_login", { p_slug: info.slug, p_email: J.sentTo, p_code: codeVal });
+    });
+    const card = el("div", { class: "card stack", id: "loginCard" });
+    card.appendChild(el("h2", { text: "Sign in" }));
+    card.appendChild(el("p", { class: "lede", text: "Use the email you joined " + (info.name || "the academy") + " with. We'll send you a code." }));
+    const f = el("div", { class: "field" });
+    f.appendChild(el("label", { for: "loginEmail", text: "Your email" }));
+    const email = el("input", { id: "loginEmail", type: "email", inputmode: "email", autocomplete: "email", maxlength: "200", placeholder: "name@example.com", value: J.email || "" });
+    f.appendChild(email);
+    card.appendChild(f);
+    const msg = el("div");
+    const go = el("button", { class: "btn primary big block", type: "button", id: "loginGo", text: "Email me a code" });
+    async function submit() {
+      msg.textContent = "";
+      if (!emailOk(email.value)) { msg.appendChild(msgBox("warn", friendly(new Error("bad_email")))); email.focus(); return; }
+      J.email = email.value;
+      go.disabled = true; go.textContent = "Sending the code…";
+      try {
+        await siteApi("/api/email/code", { slug: info.slug, email: email.value.trim(), purpose: "login" });
+        J.sentTo = email.value.trim(); J.step = "code"; render(); window.scrollTo(0, 0);
+      } catch (e) {
+        go.disabled = false; go.textContent = "Email me a code";
+        const m = e && e.message;
+        msg.appendChild(msgBox("warn", m === "no_family" ? "No family in " + (info.name || "this academy") + " has joined with this email. Check it, or join as a new family." : friendly(e)));
+      }
+    }
+    go.addEventListener("click", submit);
+    email.addEventListener("keydown", function (ev) { if (ev.key === "Enter") submit(); });
+    card.appendChild(go);
+    card.appendChild(msg);
+    card.appendChild(el("button", { class: "btn quiet block", type: "button", text: "I'm new here: join", onclick: function () { J.mode = ""; J.step = ""; render(); window.scrollTo(0, 0); } }));
+    view.appendChild(el("div", { class: "pad stack" }, standalone() && !S.code ? [phoneCodeCard(), card] : [card]));
+    setTimeout(function () { email.focus(); }, 60);
+  }
+
+  // the 6-digit code from the email; finish() makes the call that signs this phone in
+  function joinCode(R, info, purpose, finish) {
+    const J = S.join;
+    const card = el("div", { class: "card stack", id: "codeCard" });
+    card.appendChild(el("h2", { text: "Check your email" }));
+    card.appendChild(el("p", { class: "lede" }, ["We sent a 6-digit code to ", el("b", { text: J.sentTo }), ". It works for 10 minutes. Can't see it? Look in your spam folder."]));
+    const f = el("div", { class: "field" });
+    f.appendChild(el("label", { for: "emailCode", text: "Code" }));
+    const input = el("input", { id: "emailCode", type: "text", inputmode: "numeric", autocomplete: "one-time-code", maxlength: "7", class: "codeinput", placeholder: "123 456" });
+    f.appendChild(input);
+    card.appendChild(f);
+    const msg = el("div");
+    const go = el("button", { class: "btn primary big block", type: "button", id: "codeGo", text: purpose === "login" ? "Sign in" : "Join" });
+    async function submit() {
+      msg.textContent = "";
+      const v = input.value.replace(/\D/g, "");
+      if (v.length !== 6) { msg.appendChild(msgBox("warn", "Enter the 6 digits from the email.")); input.focus(); return; }
+      go.disabled = true; go.textContent = "Checking…";
+      try {
+        const d = await finish(v);
+        if (d && d.error) throw new Error(d.error);
+        forget();
+        await joinAcademy(d.token);
+        S.join = null; S.gate = ""; S.tab = "home"; cleanUrl();
+        render(); window.scrollTo(0, 0);
+        if (purpose === "login") toast("Welcome back");
+      } catch (e) {
+        go.disabled = false; go.textContent = purpose === "login" ? "Sign in" : "Join";
         msg.appendChild(msgBox("warn", friendly(e)));
       }
     }
     go.addEventListener("click", submit);
-    child.addEventListener("keydown", function (ev) { if (ev.key === "Enter") parent.focus(); });
-    parent.addEventListener("keydown", function (ev) { if (ev.key === "Enter") phone.focus(); });
-    phone.addEventListener("keydown", function (ev) { if (ev.key === "Enter") submit(); });
+    input.addEventListener("input", function () { if (input.value.replace(/\D/g, "").length === 6) submit(); });
+    input.addEventListener("keydown", function (ev) { if (ev.key === "Enter") submit(); });
     card.appendChild(go);
     card.appendChild(msg);
-    card.appendChild(el("button", { class: "btn quiet block", type: "button", text: mine ? "Cancel" : "Back", onclick: leaveJoin }));
-    view.appendChild(el("div", { class: "pad stack" }, standalone() && !S.code ? [phoneCodeCard(), card] : [card]));
-    if (!S.code) view.appendChild(el("p", { class: "center small" }, [el("button", { class: "linklike coachlink", type: "button", text: "I'm a coach here: sign in",
-      onclick: function () { S.join = null; S.gate = "coach"; render(); window.scrollTo(0, 0); } })]));
-    setTimeout(function () { child.focus(); }, 60);
+    const again = el("button", { class: "btn block", type: "button", text: "Send a new code" });
+    again.addEventListener("click", async function () {
+      again.disabled = true; msg.textContent = "";
+      try { await siteApi("/api/email/code", { slug: info.slug, email: J.sentTo, purpose: purpose }); msg.appendChild(msgBox("ok", "A new code is on its way.")); }
+      catch (e) { msg.appendChild(msgBox("warn", friendly(e))); }
+      again.disabled = false;
+    });
+    card.appendChild(again);
+    card.appendChild(el("button", { class: "btn quiet block", type: "button", text: "Change email", onclick: function () { J.step = ""; render(); window.scrollTo(0, 0); } }));
+    view.appendChild(el("div", { class: "pad stack" }, [card]));
+    setTimeout(function () { input.focus(); }, 60);
+  }
+
+  // a family from before adds its email, so it can sign in on any phone
+  function emailCard() {
+    const card = el("div", { class: "card stack tight", id: "emailCard" });
+    let step = "", sentTo = "";
+    function paint() {
+      card.textContent = "";
+      card.appendChild(el("h3", { text: "Add your email" }));
+      card.appendChild(el("p", { class: "lede", text: step === "code" ? "Enter the 6-digit code we sent to " + sentTo + "." : "Then you can sign in on any phone, or after signing out, without waiting for the coach." }));
+      const msg = el("div");
+      const input = step === "code"
+        ? el("input", { id: "addCode", type: "text", inputmode: "numeric", autocomplete: "one-time-code", maxlength: "7", class: "codeinput", placeholder: "123 456", "aria-label": "Code" })
+        : el("input", { id: "addEmail", type: "email", inputmode: "email", autocomplete: "email", maxlength: "200", placeholder: "name@example.com", "aria-label": "Your email" });
+      card.appendChild(el("div", { class: "field" }, [input]));
+      const go = el("button", { class: "btn primary block", type: "button", text: step === "code" ? "Add email" : "Email me a code" });
+      go.addEventListener("click", async function () {
+        msg.textContent = "";
+        go.disabled = true;
+        try {
+          if (step !== "code") {
+            if (!emailOk(input.value)) throw new Error("bad_email");
+            await siteApi("/api/email/code", { slug: S.slug, email: input.value.trim(), purpose: "add", token: S.code });
+            sentTo = input.value.trim(); step = "code"; paint();
+            return;
+          }
+          const d = await rpc("pr_email_add", { p_code: S.code, p_email: sentTo, p_email_code: input.value.replace(/\D/g, "") });
+          if (d.error) throw new Error(d.error);
+          S.familyEmail = d.email;
+          card.replaceWith(el("div", { class: "card" }, [savedMark("Email added. You can sign in with it on any phone.")]));
+        } catch (e) { go.disabled = false; msg.appendChild(msgBox("warn", friendly(e))); }
+      });
+      card.appendChild(go);
+      card.appendChild(msg);
+    }
+    paint();
+    return card;
   }
 
   // signed in, but the coach hasn't let this phone see a child yet
@@ -3462,6 +3617,7 @@
       if (!mine.length) { host.appendChild(el("p", { class: "lede", text: "No family has joined for " + firstName(p.name) + " yet. Send them the academy link from Academy." })); return; }
       mine.forEach(function (a) {
         host.appendChild(el("div", { class: "row" }, [el("b", { class: "grow", text: a.parent || "Parent" }), a.phone ? phoneLink(a.phone) : el("span", { class: "small muted", text: "No phone yet" })]));
+        if (a.email) host.appendChild(el("a", { class: "tel", href: "mailto:" + a.email, text: a.email }));
       });
     }).catch(function (e) { host.textContent = ""; host.appendChild(msgBox("warn", friendly(e))); });
     return c;
