@@ -735,6 +735,13 @@
 .chat-head { display: flex; flex-direction: column; gap: 2px; }
 .chat-head b { font-size: 18px; }
 @media (prefers-reduced-motion: reduce) { .switch .knob { transition: none; } }
+
+/* the admin looking at an academy as its coach */
+.adminbar { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 8px 8px 8px 14px; border-radius: 14px;
+  background: #FFC56B; color: #2A1A00; font-weight: 700; font-size: 14px; }
+.adminbar .btn { background: #2A1A00; color: #FFE7C2; border-color: #2A1A00; min-height: 38px; }
+.admin-open { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.admin-open svg { width: 18px; height: 18px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1424,7 +1431,7 @@
     applyKit(S.settings.kit);
     saveCode(code);
     const prev = accounts().find(function (x) { return x.code === code; });
-    rememberAccount(code, d.role, S.slug, d.role === "coach" ? (S.settings.academy || "Your academy")
+    if (code !== lsGet("pr.adminView")) rememberAccount(code, d.role, S.slug, d.role === "coach" ? (S.settings.academy || "Your academy")
       : (S.players.length ? listNames(S.players.map(function (p) { return firstName(p.name); })) : (prev && prev.label) || "Your child"));
     ensureHandoff();
     pushSync();
@@ -1456,7 +1463,24 @@
     lsSet("pr.player", "");
     S.switcher = false; S.chat = "group"; S.chatUnread = 0; S.chatOpen = "";
   }
+  // the admin looking at an academy as its coach (from the admin panel)
+  function inAdminView() { return !!S.code && S.code === lsGet("pr.adminView"); }
+  function leaveAdminView() {
+    const was = S.code, prev = lsGet("pr.adminPrev");
+    resetSession();
+    dropAccount(was);
+    lsSet("pr.adminView", ""); lsSet("pr.adminPrev", "");
+    saveCode(prev && accounts().some(function (x) { return x.code === prev; }) ? prev : "");
+    location.href = "/admin";
+  }
+  function adminViewBar() {
+    return el("div", { class: "adminbar", role: "status" }, [
+      el("span", { class: "grow", text: "Admin view of " + (S.settings.academy || "this academy") }),
+      el("button", { type: "button", class: "btn small", text: "Back to admin", onclick: leaveAdminView })]);
+  }
+
   function signOut() {
+    if (inAdminView()) return leaveAdminView();
     const was = S.code, wasParent = S.role === "parent", slug = S.slug;
     resetSession();
     dropAccount(was);
@@ -1489,13 +1513,26 @@
     syncAddress();
     render(); window.scrollTo(0, 0);
   }
+  // where the switch button can take this phone: its other sign-ins, and the admin panel
+  // on the admin's own phone (one that has signed in to the panel)
+  function onAdminPage() { return S.gate === "admin"; }
+  function switchTargets() {
+    const t = (onAdminPage() ? accounts() : otherAccounts()).map(function (a) { return { acc: a }; });
+    if (!onAdminPage() && lsGet("pr.admin") && !inAdminView()) t.push({ admin: true });
+    return t;
+  }
+  function goTarget(t) {
+    if (t.admin) { location.href = "/admin"; return; }
+    if (onAdminPage()) { saveCode(t.acc.code); location.href = t.acc.slug ? "/a/" + t.acc.slug + "/" : "/app"; return; }
+    switchAccount(t.acc);
+  }
   function switcherPill(role) {
-    const others = otherAccounts();
-    if (!others.length) return el("span", { class: "rolepill", text: role });
+    const targets = switchTargets();
+    if (!targets.length) return el("span", { class: "rolepill", text: role });
     const b = el("button", { class: "rolepill switch", type: "button", "aria-haspopup": "true", "aria-expanded": S.switcher ? "true" : "false",
       "aria-label": role + " view. Switch view" }, [el("span", { text: role }), icon("i-swap")]);
     b.addEventListener("click", function () {
-      if (others.length === 1) return switchAccount(others[0]);
+      if (targets.length === 1) return goTarget(targets[0]);
       S.switcher = !S.switcher; render();
     });
     return b;
@@ -1503,9 +1540,10 @@
   function switcherMenu() {
     const menu = el("div", { class: "card stack tight switcher", id: "switcher" });
     menu.appendChild(el("h3", { text: "Switch view" }));
-    otherAccounts().forEach(function (a) {
-      menu.appendChild(el("button", { class: "btn block", type: "button", onclick: function () { switchAccount(a); } },
-        [el("span", { text: (a.role === "coach" ? "Coach: " : "Parent: ") + (a.label || "") })]));
+    switchTargets().forEach(function (t) {
+      const a = t.acc;
+      menu.appendChild(el("button", { class: "btn block", type: "button", onclick: function () { goTarget(t); } },
+        [el("span", { text: t.admin ? "Admin panel" : (a.role === "coach" ? "Coach: " : "Parent: ") + (a.label || "") })]));
     });
     menu.appendChild(el("button", { class: "btn quiet block", type: "button", text: "Cancel", onclick: function () { S.switcher = false; render(); } }));
     return menu;
@@ -1597,12 +1635,14 @@
 
   function header(o) {
     const h = el("header", { class: "bar" + (o.cls ? " " + o.cls : "") });
+    if (inAdminView()) h.appendChild(adminViewBar());
     const top = el("div", { class: "bar-top" });
     if (o.back) top.appendChild(el("button", { class: "iconbtn", type: "button", "aria-label": o.backLabel || "Back", onclick: o.back }, [icon("i-back")]));
     top.appendChild(el("img", { class: "logo", src: asset("media/logo.webp"), width: "173", height: "30", alt: "Kickademy" }));
-    if (o.role) top.appendChild(S.code ? switcherPill(o.role) : el("span", { class: "rolepill", text: o.role }));
+    const canSwitch = !!S.code || onAdminPage();
+    if (o.role) top.appendChild(canSwitch ? switcherPill(o.role) : el("span", { class: "rolepill", text: o.role }));
     h.appendChild(top);
-    if (o.role && S.switcher && S.code) h.appendChild(switcherMenu());
+    if (o.role && S.switcher && canSwitch) h.appendChild(switcherMenu());
     const kicker = o.kicker !== undefined ? o.kicker : (o.brand ? "" : S.settings.academy);
     if (kicker && !o.player) h.appendChild(el("p", { class: "kicker", text: kicker }));
     if (o.player) {
@@ -2494,7 +2534,7 @@
   async function renderAdmin(R) {
     hideTabs();
     const token = lsGet("pr.admin");
-    view.appendChild(header({ brand: true, title: "Admin", sub: "Every academy on Kickademy" }));
+    view.appendChild(header({ brand: true, title: "Admin", sub: "Every academy on Kickademy", role: lsGet("pr.admin") ? "Admin" : "" }));
     const body = el("div", { class: "pad stack", id: "adminPage" });
     view.appendChild(body);
     if (!token) {
@@ -2561,6 +2601,21 @@
         catch (e) { addBtn.disabled = false; toast(friendly(e)); }
       });
       card.appendChild(el("div", { class: "admin-add" }, [nm, em, addBtn]));
+      if (a.status === "active") {
+        const view1 = el("button", { class: "btn primary small block admin-open", type: "button" }, [icon("i-whistle"), el("span", { text: "Open as coach" })]);
+        view1.addEventListener("click", async function () {
+          view1.disabled = true;
+          try {
+            const r = await rpc("pr_admin_open", { p_token: token, p_academy: a.id });
+            const prev = savedCode();
+            if (prev && prev !== r.token) lsSet("pr.adminPrev", prev);
+            lsSet("pr.adminView", r.token);
+            saveCode(r.token);
+            location.href = "/a/" + r.slug + "/";
+          } catch (e) { view1.disabled = false; toast(friendly(e)); }
+        });
+        card.appendChild(view1);
+      }
       const tog = el("button", { class: "btn small" + (a.status === "active" ? " danger" : ""), type: "button", text: a.status === "active" ? "Pause academy" : "Restart academy" });
       let armed = false;
       tog.addEventListener("click", async function () {
@@ -4812,7 +4867,13 @@
       }
       const card = el("div", { class: "card stack tight" });
       card.appendChild(el("h2", { text: "Coaches" }));
-      card.appendChild(el("p", { class: "lede", text: "Each coach signs in with their own email at kickademy.ca/app." }));
+      card.appendChild(el("p", { class: "lede", text: d.admin ? "You're looking as the admin. Add or remove coaches from the admin panel." : "Each coach signs in with their own email at kickademy.ca/app." }));
+      if (d.admin) {
+        d.coaches.forEach(function (c) { card.appendChild(el("div", { class: "li", style: "padding-left:0;padding-right:0" }, [el("div", { class: "grow" }, [el("b", { text: c.name || c.email }), el("span", { text: c.email })])])); });
+        wrap.appendChild(card);
+        wrap.appendChild(el("div", { class: "card" }, [el("button", { class: "btn block", type: "button", text: "Back to admin", onclick: leaveAdminView })]));
+        return;
+      }
       d.coaches.forEach(function (c) {
         const rm = el("button", { class: "btn small", type: "button", text: "Remove" });
         let armed = false;
