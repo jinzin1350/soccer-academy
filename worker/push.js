@@ -85,7 +85,9 @@ export async function encrypt(payload, p256dh, auth) {
 }
 
 // one message to one phone: "ok", "gone" (unsubscribed or expired) or "failed"
-export async function sendOne(msg, privateKey, fetchImpl = fetch) {
+function hostOf(u) { try { return new URL(u).hostname; } catch (e) { return ""; } }
+
+export async function sendOne(msg, privateKey, fetchImpl = fetch, info = {}) {
   const payload = JSON.stringify({ title: msg.title, body: msg.body, url: msg.url, tag: msg.tag });
   try {
     const body = await encrypt(payload, msg.p256dh, msg.auth);
@@ -98,16 +100,16 @@ export async function sendOne(msg, privateKey, fetchImpl = fetch) {
     };
     if (/^[A-Za-z0-9_-]{1,32}$/.test(msg.tag || "")) headers.topic = msg.tag;
     const r = await fetchImpl(msg.endpoint, { method: "POST", headers, body });
-    sendOne.last = r.status;
+    info.status = r.status;
     if (r.status === 404 || r.status === 410) return "gone";
     if (r.ok) return "ok";
     let why = "";
     try { why = (await r.text()).slice(0, 160); } catch (e) { /* no text */ }
-    sendOne.why = why;
+    info.why = why;
     console.log("push refused", new URL(msg.endpoint).hostname, r.status, why);
     return "failed";
   } catch (e) {
-    sendOne.last = 0; sendOne.why = String(e && e.message || e).slice(0, 160);
+    info.status = 0; info.why = String(e && e.message || e).slice(0, 160);
     console.log("push error", e && e.message);
     return "failed";
   }
@@ -116,10 +118,12 @@ export async function sendOne(msg, privateKey, fetchImpl = fetch) {
 // a test message to the phone asking for it, right away
 export async function sendTest(env, rpc, code, endpoint) {
   if (!env.VAPID_PRIVATE_KEY) return { result: "no_key" };
-  const sub = await rpc(env, "pr_push_test", { p_key: await dbKey(env.VAPID_PRIVATE_KEY), p_code: code, p_endpoint: endpoint });
-  sendOne.last = null; sendOne.why = "";
-  const result = await sendOne(Object.assign({}, sub, { title: "Kickademy", body: "Notifications work on this phone.", url: sub.url, tag: "test" }), env.VAPID_PRIVATE_KEY);
-  return { result, status: sendOne.last, why: sendOne.why || undefined, service: new URL(endpoint).hostname };
+  const key = await dbKey(env.VAPID_PRIVATE_KEY);
+  const sub = await rpc(env, "pr_push_test", { p_key: key, p_code: code, p_endpoint: endpoint });
+  const info = {};
+  const result = await sendOne(Object.assign({}, sub, { title: "Kickademy", body: "Notifications work on this phone.", url: sub.url, tag: "test" }), env.VAPID_PRIVATE_KEY, fetch, info);
+  try { await rpc(env, "pr_push_log", { p_key: key, p_rows: [{ id: sub.id, service: hostOf(endpoint), status: info.status, why: info.why, kind: "test" }] }); } catch (e) { /* bonus */ }
+  return { result, status: info.status, why: info.why || undefined, service: hostOf(endpoint) };
 }
 
 // the scheduled run
@@ -127,12 +131,18 @@ export async function runPush(env, rpc, now) {
   if (!env.VAPID_PRIVATE_KEY) return { skipped: "no_key" };
   const key = await dbKey(env.VAPID_PRIVATE_KEY);
   const due = (await rpc(env, "pr_push_due", now ? { p_key: key, p_now: now } : { p_key: key })) || [];
-  const res = { ok: [], gone: [], failed: [] };
+  const res = { ok: [], gone: [], failed: [] }, log = [];
   for (let i = 0; i < due.length; i += 8) {
     const batch = due.slice(i, i + 8);
-    const out = await Promise.all(batch.map((m) => sendOne(m, env.VAPID_PRIVATE_KEY)));
+    const out = await Promise.all(batch.map(async (m) => {
+      const info = {};
+      const o = await sendOne(m, env.VAPID_PRIVATE_KEY, fetch, info);
+      log.push({ id: m.id, service: hostOf(m.endpoint), status: info.status, why: info.why, kind: m.tag });
+      return o;
+    }));
     out.forEach((o, j) => res[o].push(batch[j].id));
   }
+  if (log.length) { try { await rpc(env, "pr_push_log", { p_key: key, p_rows: log }); } catch (e) { /* the log is a bonus */ } }
   if (res.gone.length || res.failed.length || res.ok.length) {
     await rpc(env, "pr_push_result", { p_key: key, p_gone: res.gone, p_failed: res.failed, p_ok: res.ok });
   }
