@@ -98,14 +98,28 @@ export async function sendOne(msg, privateKey, fetchImpl = fetch) {
     };
     if (/^[A-Za-z0-9_-]{1,32}$/.test(msg.tag || "")) headers.topic = msg.tag;
     const r = await fetchImpl(msg.endpoint, { method: "POST", headers, body });
+    sendOne.last = r.status;
     if (r.status === 404 || r.status === 410) return "gone";
     if (r.ok) return "ok";
-    console.log("push refused", new URL(msg.endpoint).hostname, r.status);
+    let why = "";
+    try { why = (await r.text()).slice(0, 160); } catch (e) { /* no text */ }
+    sendOne.why = why;
+    console.log("push refused", new URL(msg.endpoint).hostname, r.status, why);
     return "failed";
   } catch (e) {
+    sendOne.last = 0; sendOne.why = String(e && e.message || e).slice(0, 160);
     console.log("push error", e && e.message);
     return "failed";
   }
+}
+
+// a test message to the phone asking for it, right away
+export async function sendTest(env, rpc, code, endpoint) {
+  if (!env.VAPID_PRIVATE_KEY) return { result: "no_key" };
+  const sub = await rpc(env, "pr_push_test", { p_key: await dbKey(env.VAPID_PRIVATE_KEY), p_code: code, p_endpoint: endpoint });
+  sendOne.last = null; sendOne.why = "";
+  const result = await sendOne(Object.assign({}, sub, { title: "Kickademy", body: "Notifications work on this phone.", url: sub.url, tag: "test" }), env.VAPID_PRIVATE_KEY);
+  return { result, status: sendOne.last, why: sendOne.why || undefined, service: new URL(endpoint).hostname };
 }
 
 // the scheduled run

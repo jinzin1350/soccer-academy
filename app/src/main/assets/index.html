@@ -4218,6 +4218,20 @@
       } else if (st === "denied") {
         card.appendChild(el("p", { class: "small muted", text: "Notifications are blocked for this site. Allow them in your phone's settings for this browser, then come back here." }));
       } else if (st === "on") {
+        const t = el("button", { class: "btn block", type: "button", id: "pushTest", text: "Send a test notification" });
+        t.addEventListener("click", async function () {
+          t.disabled = true; msg.textContent = "";
+          try {
+            await pushSync();
+            const sub = await phoneSubscription(false);
+            if (!sub) throw new Error("not_subscribed");
+            const r = await siteApi("/api/push/test", { code: S.code, endpoint: sub.endpoint });
+            msg.appendChild(r.result === "ok" ? msgBox("ok", "Sent. It should show up on this phone in a few seconds.")
+              : msgBox("warn", "The phone's push service (" + (r.service || "") + ") answered " + (r.status || "nothing") + (r.why ? ": " + r.why : "") + ". Turn notifications off and on again, then send another test."));
+          } catch (e) { msg.appendChild(msgBox("warn", (e && e.message) === "not_subscribed" ? "This phone isn't set up yet. Turn notifications off and on again." : friendly(e))); }
+          t.disabled = false;
+        });
+        card.appendChild(t);
         card.appendChild(el("button", { class: "btn quiet block", type: "button", text: "Turn off on this phone", onclick: async function (ev) {
           ev.currentTarget.disabled = true;
           try { await pushOff(); } catch (e) { /* turned off here anyway */ }

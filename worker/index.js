@@ -11,7 +11,7 @@
 //   compressor:    /api/jobs/* (a GitHub Actions run, proven by GitHub's own signed token)
 //   watching:      GET /v/<pass>/<id>.mp4 and /v/<pass>/<id>.jpg
 
-import { runPush, dbKey, VAPID_PUBLIC_KEY } from "./push.js";
+import { runPush, dbKey, sendTest, VAPID_PUBLIC_KEY } from "./push.js";
 
 const SUPABASE_URL = "https://pklgynkyabqfyazmzuvu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_oT5pYRHhOP98QzbHu7fCsw_CyRCTKMC";   // public by design
@@ -82,6 +82,11 @@ async function route(request, env, ctx, url) {
     try { await rpc(env, "pr_push_result", { p_key: await dbKey(env.VAPID_PRIVATE_KEY), p_gone: [], p_failed: [], p_ok: [] }); }
     catch (e) { database = false; }
     return json({ key: true, database, publicKey: VAPID_PUBLIC_KEY });
+  }
+  if (p[0] === "api" && p[1] === "push" && p[2] === "test" && p.length === 3 && m === "POST") {
+    const b = await body(request);
+    if (typeof b.code !== "string" || typeof b.endpoint !== "string" || !/^https:\/\//.test(b.endpoint)) fail(400, "bad_request");
+    return json(await sendTest(env, rpc, b.code, b.endpoint));
   }
   if (!env.VIDEOS) fail(503, "videos_not_set_up");
 
