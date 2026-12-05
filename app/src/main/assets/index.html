@@ -742,6 +742,10 @@
 .adminbar .btn { background: #2A1A00; color: #FFE7C2; border-color: #2A1A00; min-height: 38px; }
 .admin-open { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .admin-open svg { width: 18px; height: 18px; }
+
+/* how many new messages */
+.count { min-width: 22px; height: 22px; padding: 0 7px; border-radius: 999px; background: var(--accent); color: var(--on-accent);
+  font-size: 13px; font-weight: 800; line-height: 22px; text-align: center; flex: none; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -4935,20 +4939,16 @@
     clearTimeout(chatTimer);
     if (!code) return;
     try {
-      const o = await rpc("pr_chat_overview", { p_code: code });
+      const u = await rpc("pr_chat_unread", { p_code: code, p_seen: chatSeen() });
       if (S.code !== code) return;
-      S.chatOverview = o;
-      const seen = chatSeen();
-      let n = 0;
-      if (o.group_at && (!seen.group || seen.group < o.group_at)) n++;
-      if (isCoach()) (o.threads || []).forEach(function (t) { if (t.family_at && (!seen[t.family] || seen[t.family] < t.family_at)) n++; });
-      else if (o.private_at && (!seen.private || seen.private < o.private_at)) n++;
+      S.chatCounts = u;
+      const n = chatTotal(u);
       if (n !== S.chatUnread) {
         S.chatUnread = n;
         const b = tabsEl.querySelector('[data-tab="chat"]');
         if (b) {
           const old = b.querySelector(".badge"); if (old) old.remove();
-          if (n > 0 && S.tab !== "chat") b.appendChild(el("span", { class: "badge", text: String(n), "aria-label": n + " unread" }));
+          if (n > 0 && S.tab !== "chat") b.appendChild(el("span", { class: "badge", text: n > 99 ? "99+" : String(n), "aria-label": n + " new messages" }));
         }
       }
     } catch (e) { /* the chat badge is a bonus */ }
@@ -4963,29 +4963,37 @@
   }
   function kidsLine(k) { return (k && k.length) ? listNames(k.map(function (n) { return n; })) : ""; }
 
-  // which chat has something new, for the dots on the two tabs
-  function chatFresh() {
-    const o = S.chatOverview || {}, seen = chatSeen();
-    const group = !!(o.group_at && (!seen.group || seen.group < o.group_at));
-    const priv = isCoach() ? (o.threads || []).some(function (t) { return t.family_at && (!seen[t.family] || seen[t.family] < t.family_at); })
-      : !!(o.private_at && (!seen.private || seen.private < o.private_at));
-    return { group: group, priv: priv };
+  // how many new messages: in the group, and in the private ones (each family's, for a coach)
+  function chatTotal(u) {
+    if (!u) return 0;
+    let n = Number(u.group) || 0;
+    if (u.threads) Object.keys(u.threads).forEach(function (k) { n += Number(u.threads[k]) || 0; });
+    else n += Number(u.private) || 0;
+    return n;
   }
+  function chatFresh() {
+    const u = S.chatCounts || {};
+    let priv = Number(u.private) || 0;
+    if (u.threads) priv = Object.keys(u.threads).reduce(function (n, k) { return n + (Number(u.threads[k]) || 0); }, 0);
+    return { group: Number(u.group) || 0, priv: priv };
+  }
+  function countPill(n, what) { return n > 0 ? el("span", { class: "count", text: n > 99 ? "99+" : String(n), "aria-label": n + " new " + what }) : null; }
 
   async function renderChat(R) {
     const coach = isCoach();
     view.appendChild(header({ title: "Chat", role: coach ? "Coach" : "Parent" }));
     const body = el("div", { class: "pad stack", id: "chatPage" });
     view.appendChild(body);
-    if (!S.chatOverview) { try { S.chatOverview = await rpc("pr_chat_overview", { p_code: S.code }); } catch (e) { /* the dots are a bonus */ } if (!alive(R)) return; }
+    if (!S.chatCounts) { try { S.chatCounts = await rpc("pr_chat_unread", { p_code: S.code, p_seen: chatSeen() }); } catch (e) { /* the numbers are a bonus */ } if (!alive(R)) return; }
     const onPrivate = S.chat !== "group";
     const fresh = chatFresh();
     // two tabs: the group everyone sees, and the private messages
     const tabs = el("div", { class: "chat-tabs", role: "tablist", "aria-label": "Which chat", id: "chatSwitch" });
+    S.chatTabs = tabs;
     [["group", "Group", !onPrivate, fresh.group], [coach ? "" : "private", coach ? "Families" : "Coach", onPrivate, fresh.priv]].forEach(function (o) {
       tabs.appendChild(el("button", { type: "button", role: "tab", "aria-selected": o[2] ? "true" : "false",
         onclick: function () { if (!o[2] || (coach && o[0] === "" && S.chat !== "")) { S.chat = o[0]; S.chatOpen = ""; render(); window.scrollTo(0, 0); } } },
-        [el("span", { text: o[1] }), o[3] && !o[2] ? el("span", { class: "dot", "aria-label": "new messages" }) : null]));
+        [el("span", { text: o[1] }), o[2] ? null : countPill(o[3], "messages")]));
     });
     body.appendChild(tabs);
     if (coach && S.chat === "") return chatThreads(R, body);
@@ -5009,13 +5017,14 @@
     if (threads.length) {
       const list = el("div", { class: "stack tight" });
       threads.forEach(function (t) {
-        const fresh = t.family_at && (!seen[t.family] || seen[t.family] < t.family_at);
+        const cnt = S.chatCounts && S.chatCounts.threads ? Number(S.chatCounts.threads[t.family]) || 0 : 0;
+        const fresh = cnt > 0 || (t.family_at && (!seen[t.family] || seen[t.family] < t.family_at));
         list.appendChild(el("button", { type: "button", class: "thread-row" + (fresh ? " fresh" : ""), onclick: function () { open(t.family); } }, [
           el("div", { class: "grow" }, [
             el("div", { class: "row" }, [el("b", { class: "grow one-line", text: t.parent + (t.kids && t.kids.length ? " · " + kidsLine(t.kids) : "") }), el("span", { class: "small muted", text: chatTime(t.at) })]),
             el("span", { class: "small muted one-line", text: (t.from === "coach" ? "You: " : "") + t.body })
           ]),
-          fresh ? el("span", { class: "dot", "aria-label": "new" }) : null
+          cnt ? countPill(cnt, "messages") : fresh ? el("span", { class: "dot", "aria-label": "new" }) : null
         ]));
       });
       host.appendChild(list);
@@ -5031,6 +5040,21 @@
       sel.addEventListener("change", function () { if (sel.value) open(sel.value); });
       host.appendChild(el("div", { class: "field" }, [el("label", { for: "newThread", text: "Message a family" }), sel]));
     }
+  }
+
+  // the numbers on the Group / Coach (Families) tabs, kept current while a chat is open
+  async function refreshChatTabs() {
+    const code = S.code;
+    try { S.chatCounts = await rpc("pr_chat_unread", { p_code: code, p_seen: chatSeen() }); } catch (e) { return; }
+    if (S.code !== code) return;
+    if (S.chatUnread !== chatTotal(S.chatCounts)) chatCheck();
+    const tabs = S.chatTabs;
+    if (!tabs || !tabs.isConnected) return;
+    const f = chatFresh();
+    Array.prototype.forEach.call(tabs.children, function (b, i) {
+      const old = b.querySelector(".count"); if (old) old.remove();
+      if (b.getAttribute("aria-selected") !== "true") { const p = countPill(i === 0 ? f.group : f.priv, "messages"); if (p) b.appendChild(p); }
+    });
   }
 
   let chatPoll = null;
@@ -5189,7 +5213,7 @@
         if (first || !typing) paintComposer();
       }
       markSeen(isGroup ? "group" : coach ? thread : "private", d.now);
-      if (S.chatUnread) chatCheck();
+      refreshChatTabs();
     }
     try { await load(); }
     catch (e) { if (alive(R)) { list.textContent = ""; list.appendChild(msgBox("warn", friendly(e))); } return; }
