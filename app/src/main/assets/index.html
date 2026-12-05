@@ -760,6 +760,20 @@
 .glance-row .v span { font-size: 13px; color: var(--muted); }
 .empty-month h2 { font-size: 22px; }
 .sub-h { margin-top: 6px; }
+
+/* the evening check-in */
+#eveSwitch { position: static; }
+.checked-note { display: flex; align-items: center; gap: 8px; color: var(--good); font-weight: 700; font-size: 14.5px; }
+.checked-note svg { width: 18px; height: 18px; flex: none; }
+.more-box { padding: 0; }
+.more-box summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 16px; cursor: pointer; font-weight: 700; }
+.more-box summary::-webkit-details-marker { display: none; }
+.more-box summary svg { width: 20px; height: 20px; color: var(--muted); flex: none; }
+.more-box summary .chev { transition: transform .15s; }
+.more-box[open] summary .chev { transform: rotate(90deg); }
+.more-box .more-body { padding: 0 16px 16px; }
+.more-box .more-body > .card { background: var(--raised); }
+@media (prefers-reduced-motion: reduce) { .more-box summary .chev { transition: none; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -5419,9 +5433,9 @@
     const body = el("div", { class: "pad stack" });
     view.appendChild(body);
     if (S.players.length > 1) body.appendChild(childSwitch(p));
-    const which = el("div", { class: "chips", role: "group", "aria-label": "Which evening", id: "eveSwitch" });
+    const which = el("div", { class: "chat-tabs segtabs", role: "tablist", "aria-label": "Which evening", id: "eveSwitch" });
     [["", "Tonight"], ["yesterday", "Last night"]].forEach(function (o) {
-      which.appendChild(el("button", { type: "button", class: "chip", text: o[1], "aria-pressed": (S.eve || "") === o[0] ? "true" : "false",
+      which.appendChild(el("button", { type: "button", role: "tab", text: o[1], "aria-selected": (S.eve || "") === o[0] ? "true" : "false",
         onclick: function () { if ((S.eve || "") !== o[0]) { S.eve = o[0]; render(); } } }));
     });
     body.appendChild(which);
@@ -5442,8 +5456,8 @@
       training: !!(prior && prior.training)
     };
 
-    card.appendChild(el("h2", { text: last ? "How did yesterday go?" : "How did today go?" }));
-    card.appendChild(el("p", { class: "lede", text: prior ? "You already checked in " + (last ? "for last night" : "tonight") + ". Change anything and save again." : "Four quick questions. Tap what's true, then save." }));
+    card.appendChild(prior ? el("p", { class: "checked-note" }, [icon("i-check"), el("span", { text: "Already saved. Change anything and save again." })])
+      : el("p", { class: "small muted", text: "Four quick questions, then save." }));
 
     card.appendChild(el("p", { class: "q", id: "bedQ", text: "What time did " + firstName(p.name) + " go to bed?" }));
     const beds = el("div", { class: "bedtimes", role: "group", "aria-labelledby": "bedQ" });
@@ -5512,14 +5526,18 @@
 
     const hc = HABIT_CHOICES.find(function (x) { return x.k === S.settings.habit; }) || HABIT_CHOICES[0];
     body.appendChild(el("div", { class: "card tip-card" }, [icon("i-trophy"),
-      el("div", {}, [el("h3", { text: "This month's habit: " + hc.label }), el("p", { class: "lede", text: hc.tip })])]));
+      el("div", {}, [el("h3", { text: "This month's habit: " + hc.label }), el("p", { class: "small muted", text: hc.tip })])]));
 
-    body.appendChild(notifyCard());
-    body.appendChild(el("div", { class: "stack tight", style: "margin-top:6px" }, [
+    // reminders, more children and signing out: folded away until needed
+    const more = el("details", { class: "card more-box", id: "phoneSettings" }, [
+      el("summary", {}, [icon("i-gear"), el("span", { class: "grow", text: "Reminders and this phone" }), icon("i-chev", "chev")])]);
+    more.appendChild(el("div", { class: "stack tight more-body" }, [
+      notifyCard(),
       el("button", { class: "btn block", type: "button", text: "Add another child", onclick: function () { S.join = { slug: S.slug }; S.gate = "join"; render(); window.scrollTo(0, 0); } }),
       handoffNote(),
       signOutButton(true)
     ]));
+    body.appendChild(more);
   }
 
   async function weekCard(p) {
