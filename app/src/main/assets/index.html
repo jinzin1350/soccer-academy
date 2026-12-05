@@ -1750,6 +1750,7 @@
     if (!list.some(function (t) { return t[0] === S.tab; })) S.tab = list[0][0];
     if (!isCoach() && !S.players.length) { hideTabs(); return renderWaiting(); }
     paintTabs(list);
+    saveView();
     if (isCoach()) { resumeUploads(); paintUploads(); }
     if (S.tab === "videos") return renderVideos(R);
     if (S.tab === "chat") return renderChat(R);
@@ -1765,6 +1766,33 @@
     return renderParentHome(R);
   }
   function alive(R) { return R === S.rid; }
+
+  // where the person is in the app, kept for this browser tab so a refresh opens the same page
+  function saveView() {
+    ssSet("pr.view", JSON.stringify({ c: String(S.code).slice(0, 12), tab: S.tab, sub: S.sub, open: S.open, chat: S.chat,
+      eve: S.eve || "", av: S.academyView, month: S.month, child: S.child }));
+  }
+  function wasRefresh() {
+    try {
+      const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      if (nav) return nav.type === "reload";
+      return performance.navigation && performance.navigation.type === 1;
+    } catch (e) { return false; }
+  }
+  function restoreView() {
+    let v;
+    try { v = JSON.parse(ssGet("pr.view") || "null"); } catch (e) { v = null; }
+    if (!v || v.c !== String(S.code).slice(0, 12)) return;
+    const list = isCoach() ? COACH_TABS : PARENT_TABS;
+    if (list.some(function (t) { return t[0] === v.tab; })) S.tab = v.tab;
+    if (typeof v.sub === "string") S.sub = v.sub;
+    if (typeof v.open === "string" && (!v.open || S.players.some(function (x) { return x.id === v.open; }))) S.open = v.open;
+    if (typeof v.chat === "string") S.chat = v.chat;
+    if (v.eve === "yesterday" || v.eve === "") S.eve = v.eve;
+    if (v.av === "skills" || v.av === "") S.academyView = v.av;
+    if (/^\d{4}-\d{2}$/.test(String(v.month || "")) && v.month <= monthKey(new Date())) S.month = v.month;
+    if (!isCoach() && typeof v.child === "string" && S.players.some(function (x) { return x.id === v.child; })) S.child = v.child;
+  }
 
   /* ================= home: the dashboards ================= */
 
@@ -5693,6 +5721,7 @@
       if (S.code && S.slug === slug) cleanUrl();       // already in this academy
       else if (!S.bootError) { S.join = { slug: slug }; S.gate = "join"; }   // a paused academy shows why instead
     }
+    if (S.code && wasRefresh()) restoreView();                         // a refresh opens the page it was on
     if (S.code && isCoach() && S.session && !S.tab) S.tab = "sessions";   // a reload mid-register goes back to it
     // a notification opens ?tab=tonight (&day=yesterday's date) or ?tab=academy
     if (/^https?:$/.test(location.protocol) && /[?&]tab=/.test(location.search)) {
