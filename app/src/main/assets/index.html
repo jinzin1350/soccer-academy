@@ -774,6 +774,12 @@
 .more-box .more-body { padding: 0 16px 16px; }
 .more-box .more-body > .card { background: var(--raised); }
 @media (prefers-reduced-motion: reduce) { .more-box summary .chev { transition: none; } }
+
+/* links to the illustrated guides */
+.guide-row{padding:6px 0}
+.guide-links{gap:8px}
+.guide-links .btn{min-height:40px;text-decoration:none;color:var(--ink,#fff)}
+.guide-links a.btn{color:inherit;display:inline-flex;align-items:center}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -4277,6 +4283,7 @@
         : "Your academy is ready. Send the link below to your families. Keep your coach code safe: it's how you sign in."));
     }
     body.appendChild(linkCard());
+    body.appendChild(guidesCard());
     body.appendChild(familiesCard());
     body.appendChild(reminderCard());
     body.appendChild(ownChildCard());
@@ -4285,6 +4292,26 @@
     body.appendChild(techniquesCard());
     body.appendChild(installCard());
     body.appendChild(coachesCard());
+  }
+
+  // the illustrated guides at kickademy.ca/manual, in English and Persian
+  function manualUrl(name) { return (onSite() ? location.origin : "https://kickademy.ca") + "/manual/" + name; }
+  function guideRow(label, name, share) {
+    const links = el("div", { class: "row wrap guide-links" }, [
+      el("a", { class: "btn small", href: manualUrl(name), target: "_blank", rel: "noopener", text: "English" }),
+      el("a", { class: "btn small", href: manualUrl(name + "-fa"), target: "_blank", rel: "noopener", lang: "fa", text: "فارسی" })]);
+    if (share) links.appendChild(el("button", { class: "btn small quiet", type: "button", text: "Copy links", onclick: async function () {
+      try { await navigator.clipboard.writeText(label + "\nEnglish: " + manualUrl(name) + "\nفارسی: " + manualUrl(name + "-fa")); toast("Links copied. Paste them in your families' group."); }
+      catch (e) { toast("Couldn't copy. Open the guide and copy its address."); }
+    } }));
+    return el("div", { class: "stack tight guide-row" }, [el("b", { text: label }), links]);
+  }
+  function guidesCard() {
+    return el("div", { class: "card stack tight", id: "guidesCard" }, [
+      el("h2", { text: "Guides" }),
+      el("p", { class: "lede", text: "Step-by-step guides with pictures. Send the parents' guide to your families when they join." }),
+      guideRow("Guide for coaches", "coaches", false),
+      guideRow("Guide for parents", "parents", true)]);
   }
 
   function linkCard() {
@@ -5561,6 +5588,7 @@
       el("summary", {}, [icon("i-gear"), el("span", { class: "grow", text: "Reminders and this phone" }), icon("i-chev", "chev")])]);
     more.appendChild(el("div", { class: "stack tight more-body" }, [
       notifyCard(),
+      guideRow("How to use the app", "parents", false),
       el("button", { class: "btn block", type: "button", text: "Add another child", onclick: function () { S.join = { slug: S.slug }; S.gate = "join"; render(); window.scrollTo(0, 0); } }),
       handoffNote(),
       signOutButton(true)
