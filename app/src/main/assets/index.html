@@ -780,6 +780,11 @@
 .guide-links{gap:8px}
 .guide-links .btn{min-height:40px;text-decoration:none;color:var(--ink,#fff)}
 .guide-links a.btn{color:inherit;display:inline-flex;align-items:center}
+
+/* removing a player, at the foot of the player page */
+.remove-player{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:center}
+.remove-player .card{width:100%}
+.remove-player .warn-card{border-color:rgba(255,106,90,.55)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1380,6 +1385,7 @@
     if (m === "name_mismatch") return "The name doesn't match. Type the academy's name exactly to delete it.";
     if (m === "too_many_requests") return "This academy has too many open requests. Ask your coach to review them.";
     if (m === "request_not_found") return "That request was already handled.";
+    if (m === "player_not_found") return "That player was already removed.";
     if (m === "empty_name") return "Write your child's name first.";
     if (m === "session_not_found") return "That session was deleted.";
     if (m === "bad_date") return "Pick a date for the session.";
@@ -3744,6 +3750,7 @@
     if (S.sub === "month") body.appendChild(monthNav());
     const host = el("div", { class: "stack" });
     body.appendChild(host);
+    if (coach) body.appendChild(removePlayerBox(p));
     host.appendChild(el("p", { class: "loading", text: "Loading…" }));
     const y = Number(mk.slice(0, 4)), m = Number(mk.slice(5));
     let cur, prev, hist;
@@ -3757,6 +3764,43 @@
     if (S.sub === "skills") return host.appendChild(skillsPanel(p, cur.earned, hist || {}));   // hist: the season report
     if (S.sub === "notes") return host.appendChild(notesPanel(p, cur));
     host.appendChild(monthPanel(p, mk, cur, prev));
+  }
+
+  // removing a player added by mistake or who has left; asks once before deleting
+  function removePlayerBox(p) {
+    const box = el("div", { class: "remove-player", id: "removePlayer" });
+    const name = p.name || "this player";
+    function start() {
+      box.textContent = "";
+      box.appendChild(el("button", { type: "button", class: "btn quiet small", id: "removePlayerBtn", onclick: ask }, [icon("i-trash"), el("span", { text: "Remove player" })]));
+    }
+    function ask() {
+      box.textContent = "";
+      const card = el("div", { class: "card stack tight warn-card", role: "alertdialog", "aria-label": "Remove " + name });
+      card.appendChild(el("h3", { text: "Remove " + name + "?" }));
+      card.appendChild(el("p", { text: "Use this for a player added by mistake or who has left the academy. Their attendance, grades, notes and evening check-ins are deleted, and their family can no longer see them. This can't be undone." }));
+      const msg = el("div");
+      const yes = el("button", { type: "button", class: "btn danger block", id: "removePlayerYes", text: "Yes, remove " + name });
+      yes.onclick = async function () {
+        yes.disabled = true; yes.textContent = "Removing…";
+        try {
+          await rpc("pr_remove_player", { p_code: S.code, p_player: p.id });
+          await refresh();
+          S.open = ""; render(); window.scrollTo(0, 0);
+          toast(name + " was removed.");
+        } catch (e) {
+          yes.disabled = false; yes.textContent = "Yes, remove " + name;
+          msg.textContent = ""; msg.appendChild(msgBox("warn", friendly(e)));
+        }
+      };
+      card.appendChild(msg);
+      card.appendChild(yes);
+      card.appendChild(el("button", { type: "button", class: "btn block", text: "Keep " + name, onclick: start }));
+      box.appendChild(card);
+      card.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+    start();
+    return box;
   }
 
   function childSwitch(p) {

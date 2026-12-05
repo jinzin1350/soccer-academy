@@ -28,6 +28,15 @@ b{font-weight:800}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 30px}
 .hero .logo img{height:30px;display:block}
 .top nav{display:flex;gap:8px;flex-wrap:nowrap}
+.langbar{background:#fff;border-bottom:3px solid var(--lime);position:sticky;top:0;z-index:5}
+.langbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+.langbar .ask{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--deep);font-size:15px}
+.langbar .ask .sl{opacity:.4}
+.langbar .seg{display:flex;background:#E7EEE8;border-radius:99px;padding:4px;flex:none}
+.langbar .opt{font-weight:800;font-size:16px;padding:8px 18px;border-radius:99px;color:var(--deep);text-decoration:none;white-space:nowrap}
+.langbar a.opt{text-decoration:underline;text-underline-offset:3px}
+.langbar .opt.on{background:var(--deep);color:#fff}
+@media(max-width:400px){.langbar .ask [lang=en],.langbar .ask .sl{display:none}.langbar .opt{padding:8px 14px}}
 @media(max-width:480px){.hero .logo img{height:22px}.top nav a{font-size:13.5px;padding:4px 10px}}
 .top nav a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:1.5px solid rgba(255,255,255,.45);padding:5px 14px;border-radius:99px;white-space:nowrap}
 .top nav a.go{background:var(--lime);color:var(--deep);border-color:var(--lime)}
@@ -75,12 +84,13 @@ td:first-child{font-weight:800;width:38%}
 footer{margin:46px 0 0;background:var(--deep);color:#cfe3d6;padding:26px 0;font-size:15px}
 footer b{color:var(--lime)}
 @media(max-width:600px){body{font-size:16px}.num{width:44px;height:44px;font-size:22px}td:first-child{width:auto}tr{display:grid}td{border:0;padding:4px 12px}tr{border-bottom:1px solid var(--line);padding:8px 0}thead{display:none}}
-@media print{.top nav{display:none}figure img{max-height:235mm;width:auto!important;max-width:100%;margin:0 auto}.head,.lead,.sub{break-after:avoid}ol.marks{break-before:avoid}.toc{display:none}section.step{break-before:auto}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{.top nav,.langbar{display:none}figure img{max-height:235mm;width:auto!important;max-width:100%;margin:0 auto}.head,.lead,.sub{break-after:avoid}ol.marks{break-before:avoid}.toc{display:none}section.step{break-before:auto}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
+<div class="langbar"><div class="wrap"><span class="ask"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5z"/></svg><span lang="en">Language</span><span class="sl">/</span><span lang="fa">زبان راهنما</span></span><span class="seg" dir="ltr" role="group" aria-label="Language"><a class="opt" lang="en" href="parents">English</a><span class="opt on" lang="fa" aria-current="page">فارسی</span></span></div></div>
 <header class="hero"><svg class="lines" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3">
 <rect x="20" y="20" width="760" height="260" rx="6"/><line x1="400" y1="20" x2="400" y2="280"/><circle cx="400" cy="150" r="58"/>
 <rect x="20" y="80" width="90" height="140"/><rect x="690" y="80" width="90" height="140"/><circle cx="400" cy="150" r="4" fill="#fff"/></g></svg><div class="wrap"><div class="top"><a class="logo" href="/"><img src="/media/logo.webp" alt="Kickademy"></a>
-<nav><a href="parents" lang="en">English</a><a class="go" href="/app">باز کردن اپ</a></nav></div>
+<nav><a class="go" href="/app">باز کردن اپ</a></nav></div>
 <span class="tag">راهنمای والدین</span><h1>هر شب دو دقیقه، برای پیشرفت فرزندتان</h1><p>همه‌ی آنچه برای کار با اپ آکادمی فوتبال لازم دارید، قدم‌به‌قدم و با تصویر.</p></div></header>
 <main class="wrap"><div class="intro"><p>Kickademy اپ آکادمی فوتبال فرزند شماست. هر شب با جواب دادن به چهار سؤال کوتاه، به مربی کمک می‌کنید فرزندتان را بهتر بشناسد. بعد از هر تمرین هم می‌بینید مربی چه ثبت کرده، فرزندتان در هر مهارت کجاست و در خانه روی چه چیزی کار کند.</p><p>تصویرهای این راهنما از یک آکادمی نمونه است و نام‌ها ساختگی‌اند. اپ به زبان انگلیسی است؛ برای همین نام دکمه‌ها را همان‌طور که روی صفحه می‌بینید آورده‌ایم، مثل <bdi class="ui" dir="ltr">Save tonight</bdi>.</p>
 <div class="how"><span class="dot">1</span><span>روی هر تصویر، دایره‌های نارنجیِ شماره‌دار هست. توضیح هر شماره درست زیر همان تصویر آمده است.</span></div></div>
