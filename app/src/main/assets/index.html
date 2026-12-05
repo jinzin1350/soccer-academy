@@ -2147,6 +2147,17 @@
     });
   }
 
+  async function readable(blob) {
+    try { await blob.slice(0, 4096).arrayBuffer(); return true; } catch (e) { return false; }
+  }
+  // tells the server why an upload is stuck, at most a few times per upload, so problems can be looked up
+  function reportUpload(j, stage, detail) {
+    j.reports = (j.reports || 0) + 1;
+    if (j.reports > 4 && stage !== "unreadable") return;
+    fetch(siteBase() + "/api/videos/" + j.id + "/report", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ token: j.token, stage: stage, detail: String(detail).slice(0, 240) }) }).catch(function () { /* best effort */ });
+  }
+
   async function runUploads() {
     if (UP.running) return;
     UP.running = true;
@@ -2174,7 +2185,17 @@
           if (e.status === -1 || j.state !== "uploading") return;            // cancelled
           if (e.status === 403 || e.status === 404) { j.state = "gone"; dropJob(j); removeJob(j); return; }
           if (e.status === 409) { j.completed = true; break; }               // already finished from another try
-          j.msg = navigator.onLine === false ? "Waiting for internet…" : "Connection lost, trying again…";
+          if (navigator.onLine === false) j.msg = "Waiting for internet…";
+          else if (e.status === 0 && !(await readable(blob))) {
+            // the phone can't read the file any more (a cloud-only video, or the gallery took back access)
+            reportUpload(j, "unreadable", (j.file && j.file.name || "") + " " + j.size + " bytes");
+            j.file = null; j.kept = false; j.state = "needs_file"; j.msg = "";
+            const box = document.getElementById("uploads"); if (box) paintUploadCards(box);
+            paintUploads(); return;
+          }
+          else if (e.status >= 500) j.msg = "The server had a problem, trying again…";
+          else j.msg = "Connection lost, trying again…";
+          reportUpload(j, e.status === 0 ? "network" : "http" + e.status, "part " + n + "/" + j.parts + " try " + (attempt + 1) + " " + e.message + " online " + navigator.onLine);
           paintUploads();
           await sleep(Math.min(30000, 2000 * Math.pow(2, Math.min(attempt, 4))));
         }

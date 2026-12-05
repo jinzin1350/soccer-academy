@@ -181,8 +181,22 @@ async function route(request, env, ctx, url) {
       await checkUpload(env, id, request.headers.get("x-upload-token"), "uploading");
       const up = env.VIDEOS.resumeMultipartUpload(keys(id).raw, request.headers.get("x-upload-id") || "");
       const len = Number(request.headers.get("content-length"));
-      const part = await closedIsConflict(async () => up.uploadPart(n, len > 0 ? request.body : await request.arrayBuffer()));
+      let part;
+      try { part = await closedIsConflict(async () => up.uploadPart(n, len > 0 ? request.body : await request.arrayBuffer())); }
+      catch (e) {
+        if (e instanceof HttpError) throw e;
+        ctx.waitUntil(uploadLog(env, id, "part", "part " + n + " len " + len + ": " + String(e && e.message || e)));
+        fail(502, "storage_error");
+      }
       return json({ partNumber: part.partNumber, etag: part.etag });
+    }
+    // the phone saying why an upload is stuck (file unreadable, no connection, server errors)
+    if (p.length === 4 && p[3] === "report" && m === "POST") {
+      const b = await body(request);
+      const r = await rpc(env, "pr_video_upload_ok", { p_id: id, p_token: String(b.token || "") });
+      if (!r || !r.ok) fail(403, "no_access");
+      await uploadLog(env, id, String(b.stage || "phone").slice(0, 20), String(b.detail || "").slice(0, 240));
+      return json({ ok: true });
     }
     if (p.length === 4 && p[3] === "complete" && m === "POST") {
       const b = await body(request);
@@ -419,6 +433,15 @@ async function checkPass(env, pass, id) {
   const r = await rpc(env, "pr_video_pass", { p_pass: pass, p_video: id });
   if (!r || !r.ok) fail(403, "no_access");
   remember(k, 5 * 60 * 1000);
+}
+
+// upload problems go to the same log as push messages, so they can be looked up later
+async function uploadLog(env, id, stage, why) {
+  if (!env.VAPID_PRIVATE_KEY) return;
+  try {
+    await rpc(env, "pr_push_log", { p_key: await dbKey(env.VAPID_PRIVATE_KEY), p_rows: [{ id: null, service: "video " + String(id).slice(0, 8),
+      status: null, kind: "upload:" + stage, why: why }] });
+  } catch (e) { console.log("upload log failed", e && e.message); }
 }
 
 async function checkUpload(env, id, token, status) {
