@@ -2087,6 +2087,21 @@
     catch (e) { return false; }   // not enough room on the phone: it still uploads while the app is open
   }
 
+  // Some phones (Samsung Gallery, cloud videos) let the app read a chosen video only briefly.
+  // So the video is copied into the app straight away, while it can still be read.
+  const UNREADABLE = "Your phone won't let the app open this video. It may only be in the cloud: open it in your Gallery so it downloads, or save it to the phone, then choose it again. Choosing it from the Files app (My Files) also works.";
+  async function copyVideo(f, onProgress) {
+    if (f.size > 1610612736) { await f.slice(0, 4096).arrayBuffer(); return f; }   // very big: just check it opens
+    const parts = [], step = 8 * 1048576;
+    for (let at = 0; at < f.size; at += step) {
+      parts.push(new Blob([await f.slice(at, Math.min(f.size, at + step)).arrayBuffer()]));
+      if (onProgress) onProgress(Math.min(100, Math.round((at + step) / f.size * 100)));
+    }
+    const copy = new File(parts, f.name || "video.mp4", { type: f.type || "video/mp4", lastModified: f.lastModified });
+    if (copy.size !== f.size) throw new Error("unreadable");
+    return copy;
+  }
+
   async function startUpload(file, title, team, notes) {
     const s = await siteApi("/api/videos/start", { code: S.code, title: title, team: team, notes: notes || "", size: file.size, type: file.type || "video/quicktime" });
     const j = { id: s.id, token: s.token, uploadId: s.uploadId, partSize: s.partSize, parts: s.parts, size: file.size,
@@ -2286,11 +2301,17 @@
       const actions = el("div", { class: "row wrap" });
       if (j.state === "needs_file") {
         const pick = el("input", { type: "file", accept: "video/*", class: "visually-hidden", id: "re-" + j.id,
-          onchange: function () {
+          onchange: async function () {
             const f = pick.files && pick.files[0];
             if (!f) return;
-            if (f.size !== j.size) { card.querySelector(".up-state").textContent = "That's a different file. Choose “" + j.name + "”."; return; }
-            j.file = f; j.state = "uploading"; keepFile(j).then(function (k) { j.kept = k; });
+            const state = card.querySelector(".up-state");
+            pick.value = "";
+            if (f.size !== j.size) { state.textContent = "That's a different file. Choose “" + j.name + "”."; return; }
+            state.textContent = "Opening the video…";
+            let copy;
+            try { copy = await copyVideo(f, function (pc) { state.textContent = "Opening the video… " + pc + "%"; }); }
+            catch (e) { state.textContent = UNREADABLE; reportUpload(j, "unreadable", "on choosing again: " + (f.name || "") + " " + f.size); return; }
+            j.file = copy; j.state = "uploading"; keepFile(j).then(function (k) { j.kept = k; });
             paintUploadCards(box); paintUploads(); runUploads();
           } });
         actions.appendChild(pick);
@@ -2372,10 +2393,22 @@
       if (!f) return;
       if (!looksLikeVideo(f)) { msg.appendChild(msgBox("warn", "That file isn't a video. Choose a video from your phone.")); return; }
       if (f.size > 4294967296) { msg.appendChild(msgBox("warn", "That video is over 4 GB. Trim it on your phone first.")); return; }
-      st.file = f;
-      picked.textContent = (f.name || "Video") + " · " + megabytes(f.size);
-      pickBtn.lastChild.textContent = "Choose a different video";
-      if (!title.value) title.value = titleFromFile(f.name);
+      file.value = "";   // so choosing the same video again still counts
+      st.file = null; st.copying = true; go.disabled = true;
+      picked.textContent = "Opening the video…";
+      const mine = st.pick = {};
+      copyVideo(f, function (pc) { if (st.pick === mine) picked.textContent = "Opening the video… " + pc + "%"; }).then(function (copy) {
+        if (st.pick !== mine) return;
+        st.file = copy; st.copying = false; go.disabled = false;
+        picked.textContent = (f.name || "Video") + " · " + megabytes(f.size);
+        pickBtn.lastChild.textContent = "Choose a different video";
+        if (!title.value) title.value = titleFromFile(f.name);
+      }).catch(function () {
+        if (st.pick !== mine) return;
+        st.copying = false; go.disabled = false;
+        picked.textContent = "No video chosen yet.";
+        msg.appendChild(msgBox("warn", UNREADABLE));
+      });
     };
     const go = el("button", { type: "button", class: "btn primary", id: "vUpload", text: "Upload" });
     go.onclick = async function () {
