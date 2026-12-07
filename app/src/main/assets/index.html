@@ -832,6 +832,13 @@
 #aiUsage .mv span{font-size:20px;white-space:nowrap}
 .ask-form textarea{background:var(--card);color:inherit;border:1px solid var(--line, rgba(255,255,255,.16));border-radius:14px;padding:12px 14px}
 .ask-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+
+/* Persian and English in one answer: each line takes its own direction */
+.ask-msg.me p{unicode-bidi:plaintext;text-align:start}
+.ask-text[dir="rtl"]{text-align:right}
+.ask-text ul[dir="rtl"],.ask-text ul:dir(rtl){padding-inline-start:20px}
+.ask-msg{font-family:inherit}
+.ask-msg :lang(fa),.ask-text [dir="auto"]{font-family:var(--font-body, inherit), Vazirmatn, Tahoma, sans-serif}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -4458,15 +4465,18 @@
   }
   function saveAskThread(t) { try { sessionStorage.setItem("pr.ask." + S.code, JSON.stringify(t.slice(-30))); } catch (e) { /* keeps working without */ } }
   // an answer as paragraphs and bullet lines; text only, never HTML
+  const RTL_CHARS = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
   function askText(t) {
-    const box = el("div", { class: "ask-text" });
+    // a Persian (or Arabic) answer reads right to left as a whole, English names and all
+    const dirOf = RTL_CHARS.test(String(t || "")) ? "rtl" : "ltr";
+    const box = el("div", { class: "ask-text", dir: dirOf });
     let list = null;
     String(t || "").split(/\n/).forEach(function (line) {
       const L = line.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/, "").trimEnd();
       const b = L.match(/^\s*(?:[-*\u2022]|\d+[.)])\s+(.*)$/);
-      if (b) { if (!list) { list = el("ul"); box.appendChild(list); } list.appendChild(el("li", { text: b[1] })); return; }
+      if (b) { if (!list) { list = el("ul", { dir: dirOf }); box.appendChild(list); } list.appendChild(el("li", { dir: dirOf, text: b[1] })); return; }
       list = null;
-      if (L.trim()) box.appendChild(el("p", { text: L }));
+      if (L.trim()) box.appendChild(el("p", { dir: dirOf, text: L }));
     });
     return box;
   }
@@ -4488,7 +4498,7 @@
     body.appendChild(log);
     const ideas = el("div", { class: "ask-ideas", id: "askIdeas" });
     ASK_IDEAS.forEach(function (q) { ideas.appendChild(el("button", { type: "button", class: "chip", text: q, onclick: function () { input.value = q; send(); } })); });
-    const input = el("textarea", { id: "askInput", rows: "2", maxlength: "1000", placeholder: "Ask about a player or the team…", "aria-label": "Your question" });
+    const input = el("textarea", { id: "askInput", dir: "auto", rows: "2", maxlength: "1000", placeholder: "Ask about a player or the team…", "aria-label": "Your question" });
     const go = el("button", { type: "button", class: "btn primary", id: "askSend", "aria-label": "Send" }, [icon("i-send"), el("span", { text: "Ask" })]);
     const left = el("p", { class: "small muted", id: "askLeft" });
     const form = el("div", { class: "ask-form" }, [input, go]);
@@ -4498,7 +4508,7 @@
     if (thread.length) body.appendChild(el("button", { type: "button", class: "linkbtn", id: "askClear", text: "Start a new conversation",
       onclick: function () { saveAskThread([]); render(); } }));
     function bubble(m) {
-      return el("div", { class: "ask-msg " + (m.role === "user" ? "me" : "them") }, [m.role === "user" ? el("p", { text: m.content }) : askText(m.content)]);
+      return el("div", { class: "ask-msg " + (m.role === "user" ? "me" : "them") }, [m.role === "user" ? el("p", { dir: "auto", text: m.content }) : askText(m.content)]);
     }
     function paint() {
       log.textContent = "";
