@@ -785,6 +785,27 @@
 .remove-player{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:center}
 .remove-player .card{width:100%}
 .remove-player .warn-card{border-color:rgba(255,106,90,.55)}
+
+/* an evening's answers */
+.ans-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ans{display:inline-flex;align-items:center;gap:5px;font-size:13px;line-height:1.2;padding:5px 10px;border-radius:99px;background:var(--soft);color:var(--ink)}
+.ans svg{width:14px;height:14px}
+.ans.good{background:color-mix(in srgb, var(--good) 22%, var(--card));}
+.ans.meh{background:color-mix(in srgb, var(--late) 22%, var(--card));}
+.ans.none{opacity:.7}
+.cal button.d{font:inherit;border:0;cursor:pointer;color:inherit}
+.cal button.d[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:1px}
+.eve-detail{display:grid;gap:8px;padding:12px;border-radius:14px;background:var(--soft2, rgba(255,255,255,.04))}
+.eve-row{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--line, rgba(255,255,255,.08))}
+.eve-row:first-child{border-top:0}
+.eve-sum{margin:0}
+.mini.tap{width:100%;text-align:start;background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.mini.tap .small{display:block}
+.eve-done{align-items:flex-start}
+.mini.tap{display:flex;align-items:center;gap:10px;padding:8px 0}
+.mini.tap .chev{width:18px;height:18px;flex:none;opacity:.6}
+#eveningsCard .segtabs{position:static}
+.ans.meh{background:color-mix(in srgb, var(--late) 38%, var(--card))}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1923,12 +1944,62 @@
       card.appendChild(list);
       body.appendChild(card);
     }
+    if (d.players) body.appendChild(eveningsCard(R));
     if (d.next) {
       body.appendChild(el("button", { class: "card next-card", type: "button", onclick: function () { S.tab = "sessions"; openSession(d.next.id); } }, [
         icon("i-cal", "head-ic"), el("div", { class: "grow" }, [el("h3", { text: "Next session" }),
           el("p", { class: "lede", text: longDate(d.next.day) + ", " + sessionLine(d.next) })]), icon("i-chev", "chev")]));
     }
     body.appendChild(boltTip("Bolt tip", tipOfDay(COACH_TIPS)));
+  }
+
+  // which families filled in the evening check-in, last night or tonight so far
+  function eveningsCard(R) {
+    const card = el("div", { class: "card stack tight", id: "eveningsCard" });
+    const which = S.homeEve || "last";
+    const tabs = el("div", { class: "chat-tabs segtabs", role: "tablist", "aria-label": "Which evening", id: "homeEveSwitch" });
+    [["last", "Last night"], ["tonight", "Tonight"]].forEach(function (o) {
+      tabs.appendChild(el("button", { type: "button", role: "tab", text: o[1], "aria-selected": which === o[0] ? "true" : "false",
+        onclick: function () { if (which !== o[0]) { S.homeEve = o[0]; card.replaceWith(eveningsCard(R)); } } }));
+    });
+    card.appendChild(el("div", { class: "row" }, [icon("i-moon", "head-ic"),
+      el("div", { class: "grow" }, [el("h3", { text: "Evening check-ins" }), el("p", { class: "lede", text: "Which families filled in the two-minute check-in." })])]));
+    card.appendChild(tabs);
+    const host = el("div", { class: "stack tight" }, [el("p", { class: "loading", text: "Loading…" })]);
+    card.appendChild(host);
+    const day = which === "last" ? addDays(new Date(), -1) : new Date();
+    rpc("pr_checkin_day", { p_code: S.code, p_day: ymd(day) }).then(function (r) {
+      if (!alive(R)) return;
+      host.textContent = "";
+      const rows = r.players || [];
+      if (!rows.length) { host.appendChild(el("p", { class: "small muted", text: "No families have joined yet." })); return; }
+      const done = rows.filter(function (x) { return x.checkin; }), missing = rows.filter(function (x) { return !x.checkin; });
+      host.appendChild(el("p", { class: "eve-sum", id: "eveSum" }, [el("b", { text: done.length + " of " + rows.length }),
+        el("span", { text: (rows.length === 1 ? " player" : " players") + " checked in " + (which === "last" ? "last night" : "so far tonight") + ", " + DAYNAMES[day.getDay()] + " " + day.getDate() + " " + MON3[day.getMonth()] + "." })]));
+      function open(x) { return function () { S.tab = "players"; S.open = x.id; S.sub = "month"; S.month = monthKey(day); render(); window.scrollTo(0, 0); }; }
+      if (missing.length) {
+        host.appendChild(el("h4", { class: "sub-h", text: "Not filled in (" + missing.length + ")" }));
+        const list = el("div", { class: "mini-list", id: "eveMissing" });
+        missing.forEach(function (x) {
+          list.appendChild(el("button", { class: "mini tap", type: "button", onclick: open(x) }, [shirt(x, 34),
+            el("div", { class: "grow" }, [el("b", { text: x.name }), el("span", { class: "small muted", text: x.parents || "" })]), icon("i-chev", "chev")]));
+        });
+        host.appendChild(list);
+      }
+      if (done.length) {
+        const box = el("details", { class: "more-box", id: "eveDone" });
+        box.appendChild(el("summary", { text: "Filled in (" + done.length + "), with their answers" }));
+        const list = el("div", { class: "mini-list" });
+        done.forEach(function (x) {
+          list.appendChild(el("button", { class: "mini tap eve-done", type: "button", onclick: open(x) }, [shirt(x, 34),
+            el("div", { class: "grow stack tight" }, [el("b", { text: x.name }), answerChips(x.checkin)])]));
+        });
+        box.appendChild(list);
+        host.appendChild(box);
+      }
+      if (r.without_family) host.appendChild(el("p", { class: "small muted", text: r.without_family + (r.without_family === 1 ? " player has" : " players have") + " no family in the app yet, so they aren't counted." }));
+    }).catch(function (e) { if (alive(R)) { host.textContent = ""; host.appendChild(msgBox("warn", friendly(e))); } });
+    return card;
   }
 
   async function renderParentHome(R) {
@@ -3944,7 +4015,8 @@
         el("div", {}, [el("h3", { text: "Evening habits" }),
           el("p", { class: "small muted", text: "Darker days had more good answers." })]),
         habitCalendar(cur.days, mk),
-        el("h3", { class: "sub-h", text: "Which habits are sticking" }), hbars(totals, logged)
+        el("h3", { class: "sub-h", text: "Which habits are sticking" }), hbars(totals, logged),
+        eveningList(cur.days, mk)
       ]));
     }
     return out;
@@ -5782,6 +5854,34 @@
     return wrap;
   }
 
+  // one evening's answers, as short readable chips
+  function answerChips(rec) {
+    const row = el("div", { class: "ans-chips" });
+    const bad = function (ok) { return ok ? "good" : "meh"; };
+    row.appendChild(el("span", { class: "ans " + bad(typeof rec.bed === "number" && rec.bed <= GOOD_BED) }, [icon("i-moon"),
+      el("span", { text: typeof rec.bed === "number" ? "Bed " + fmtBed(rec.bed) : "No bedtime" })]));
+    CHECKS.forEach(function (c) {
+      const v = Number(rec[c.k]) || 0;
+      row.appendChild(el("span", { class: "ans " + (v ? bad(v === 3) : "none"), text: c.label + ": " + (v ? c.opts[v - 1] : "no answer") }));
+    });
+    row.appendChild(el("span", { class: "ans " + (rec.training ? "good" : "none"), text: rec.training ? "Practised at home" : "No home practice" }));
+    return row;
+  }
+
+  // every evening of the month, newest first
+  function eveningList(days, mk) {
+    const keys = Object.keys(days).sort().reverse();
+    const box = el("details", { class: "more-box eve-list", id: "eveningList" });
+    box.appendChild(el("summary", { text: "Every evening this month (" + keys.length + ")" }));
+    const list = el("div", { class: "stack tight" });
+    keys.forEach(function (k) {
+      const d = new Date(Number(mk.slice(0, 4)), Number(mk.slice(5)) - 1, Number(k));
+      list.appendChild(el("div", { class: "eve-row" }, [el("b", { text: DOW[(d.getDay() + 6) % 7] + " " + d.getDate() + " " + MON3[d.getMonth()] }), answerChips(days[k])]));
+    });
+    box.appendChild(list);
+    return box;
+  }
+
   function habitCalendar(days, mk) {
     const wrap = el("div", { class: "stack tight" });
     const grid = el("div", { class: "cal" });
@@ -5794,9 +5894,21 @@
     for (let d = 1; d <= last; d++) {
       const rec = days[pad(d)] || null;
       const n = rec ? GOOD.filter(function (h) { return h.ok(rec); }).length : 0;
-      const c = el("div", { class: "d" + (rec ? " l" + Math.max(1, n) : "") + (ymd(new Date(y, m - 1, d)) === todayK ? " today" : ""),
-        text: String(d), title: d + " " + MON3[m - 1] + ": " + (rec ? n + " of 4 good answers" : "no check-in") });
+      const cls = "d" + (rec ? " l" + Math.max(1, n) : "") + (ymd(new Date(y, m - 1, d)) === todayK ? " today" : "");
+      const label = d + " " + MON3[m - 1] + ": " + (rec ? n + " of 4 good answers" : "no check-in");
+      const c = rec
+        ? el("button", { type: "button", class: cls + " tap", text: String(d), title: label, "aria-label": label, "aria-pressed": "false", onclick: function () { show(d, c); } })
+        : el("div", { class: cls, text: String(d), title: label });
       grid.appendChild(c);
+    }
+    const detail = el("div", { class: "eve-detail", id: "eveDetail", "aria-live": "polite" },
+      [el("p", { class: "small muted", text: "Tap a coloured day to see that evening's answers." })]);
+    function show(d, btn) {
+      grid.querySelectorAll("button.tap").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      const dt = new Date(y, m - 1, d);
+      detail.textContent = "";
+      detail.appendChild(el("b", { text: DAYNAMES[dt.getDay()] + " " + d + " " + MONTHS[m - 1] }));
+      detail.appendChild(answerChips(days[pad(d)]));
     }
     wrap.appendChild(grid);
     wrap.appendChild(el("div", { class: "legend" }, [
@@ -5808,6 +5920,7 @@
       el("i", { style: "background:var(--accent)" }),
       el("span", { text: "All four" })
     ]));
+    wrap.appendChild(detail);
     return wrap;
   }
 
