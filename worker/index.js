@@ -13,6 +13,7 @@
 
 import { runPush, dbKey, sendTest, VAPID_PUBLIC_KEY } from "./push.js";
 import { sendCode } from "./email.js";
+import { ask } from "./ask.js";
 
 const SUPABASE_URL = "https://pklgynkyabqfyazmzuvu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_oT5pYRHhOP98QzbHu7fCsw_CyRCTKMC";   // public by design
@@ -88,6 +89,10 @@ async function route(request, env, ctx, url) {
   if (p[0] === "api" && p[1] === "email" && p[2] === "code" && p.length === 3 && m === "POST") {
     const out = await sendCode(env, rpc, await body(request));
     return json(out.body, out.status);
+  }
+  // the coach's Ask tab
+  if (p[0] === "api" && p[1] === "ask" && p.length === 2 && m === "POST") {
+    return ask(request, env, ctx, { rpc, dbKey, body, json, fail });
   }
   // the admin deletes an academy for good, with its videos' files
   if (p[0] === "api" && p[1] === "admin" && p[2] === "delete-academy" && p.length === 3 && m === "POST") {

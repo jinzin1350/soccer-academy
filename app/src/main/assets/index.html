@@ -806,6 +806,32 @@
 .mini.tap .chev{width:18px;height:18px;flex:none;opacity:.6}
 #eveningsCard .segtabs{position:static}
 .ans.meh{background:color-mix(in srgb, var(--late) 38%, var(--card))}
+
+/* the coach's Ask tab */
+.ask-log{display:flex;flex-direction:column;gap:12px}
+.ask-msg{max-width:92%;padding:12px 14px;border-radius:16px;line-height:1.5}
+.ask-msg p{margin:0}
+.ask-msg.me{align-self:flex-end;background:var(--accent);color:var(--on-accent);border-end-end-radius:6px}
+.ask-msg.them{align-self:flex-start;background:var(--card);border:1px solid var(--line, rgba(255,255,255,.1));border-end-start-radius:6px}
+.ask-msg.wait{opacity:.75}
+.ask-text{display:grid;gap:8px}
+.ask-text ul{margin:0;padding-inline-start:20px;display:grid;gap:4px}
+.ask-ideas{display:flex;flex-wrap:wrap;gap:8px}
+.ask-ideas .chip{font:inherit;font-size:14px;text-align:start;padding:9px 13px;border-radius:14px;background:var(--card);border:1px solid var(--line, rgba(255,255,255,.12));color:inherit;cursor:pointer}
+.ask-form{display:flex;gap:8px;align-items:flex-end;position:sticky;bottom:calc(var(--tabs-h, 84px) + 8px)}
+.ask-form textarea{flex:1;resize:none;min-height:52px;font:inherit}
+.ask-form .btn{flex:none}
+.ask-privacy{margin:0}
+
+.table-wrap{overflow-x:auto}
+.ai-table{width:100%;border-collapse:collapse;font-size:14px}
+.ai-table th,.ai-table td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line, rgba(255,255,255,.08));white-space:nowrap}
+.ai-table th{font-weight:700;opacity:.8}
+#aiUsage .metric .small{margin-top:2px}
+#aiUsage .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+#aiUsage .mv span{font-size:20px;white-space:nowrap}
+.ask-form textarea{background:var(--card);color:inherit;border:1px solid var(--line, rgba(255,255,255,.16));border-radius:14px;padding:12px 14px}
+.ask-form textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -871,6 +897,7 @@
     <path d="M27.5 23.2l3.7 2.7-1.4 4.35h-4.6l-1.4-4.35z" fill="currentColor"/>
   </symbol>
 
+  <symbol id="i-ask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5A2 2 0 0 1 6.5 4.5h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4 3.5v-3.5h-.5a2 2 0 0 1-2-2z"/><path d="M12 7.6l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2.5 4.8 13.4h6l-1.1 8.1 8.5-11h-6.1z"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
@@ -1719,7 +1746,7 @@
     return h;
   }
 
-  const COACH_TABS = [["home", "Home", "i-home"], ["sessions", "Sessions", "i-whistle"], ["players", "Players", "i-team"], ["chat", "Chat", "i-chat"], ["videos", "Videos", "i-play"], ["team", "Team", "i-chart"], ["academy", "Academy", "i-gear"]];
+  const COACH_TABS = [["home", "Home", "i-home"], ["sessions", "Sessions", "i-whistle"], ["players", "Players", "i-team"], ["chat", "Chat", "i-chat"], ["videos", "Videos", "i-play"], ["team", "Team", "i-chart"], ["ask", "Ask", "i-ask"], ["academy", "Academy", "i-gear"]];
   const PARENT_TABS = [["home", "Home", "i-home"], ["tonight", "Tonight", "i-moon"], ["progress", "Progress", "i-trend"], ["chat", "Chat", "i-chat"], ["videos", "Videos", "i-play"]];
 
   function paintTabs(list) {
@@ -1792,6 +1819,7 @@
       if (S.tab === "sessions") return renderSessions(R);
       if (S.tab === "players") return S.open ? renderPlayer(R, S.open) : renderPlayers();
       if (S.tab === "team") return renderTeam(R);
+      if (S.tab === "ask") return renderAsk(R);
       return renderAcademy();
     }
     if (S.tab === "progress") return renderPlayer(R, S.child);
@@ -2728,6 +2756,37 @@
 
   /* ================= admin: every academy ================= */
 
+  // DeepSeek use from the coaches' Ask tab: questions, tokens and cost
+  function usd(n) { n = Number(n) || 0; return "$" + (n >= 0.01 ? n.toFixed(2) : n > 0 ? n.toFixed(4) : "0.00"); }
+  function tokensText(n) { n = Number(n) || 0; return n >= 1e6 ? (n / 1e6).toFixed(2) + "M" : n >= 1000 ? Math.round(n / 1000) + "k" : String(n); }
+  function aiUsageCard(token, R) {
+    const card = el("div", { class: "card stack tight", id: "aiUsage" }, [el("h3", { text: "Ask (DeepSeek) usage" }), el("p", { class: "loading", text: "Loading…" })]);
+    rpc("pr_admin_ai_usage", { p_token: token }).then(function (u) {
+      if (!alive(R)) return;
+      card.lastChild.remove();
+      const t = u.total || {};
+      card.appendChild(el("div", { class: "metrics" }, [
+        ["Today", usd(t.today_cost), (t.today_q || 0) + " questions"],
+        ["This month", usd(t.month_cost), (t.month_q || 0) + " questions, " + tokensText(t.month_tokens) + " tokens"],
+        ["All time", usd(t.all_cost), (t.all_q || 0) + " questions, " + tokensText(t.all_tokens) + " tokens"]
+      ].map(function (m) { return el("div", { class: "metric" }, [el("div", { class: "mk", text: m[0] }), el("div", { class: "mv" }, [el("span", { text: m[1] })]), el("div", { class: "small muted", text: m[2] })]); })));
+      const rows = u.academies || [];
+      if (!rows.length) { card.appendChild(el("p", { class: "small muted", text: "No questions asked yet." })); }
+      else {
+        const tbl = el("table", { class: "ai-table" }, [el("thead", {}, [el("tr", {}, ["Academy", "Month", "Cost", "All time"].map(function (h) { return el("th", { text: h }); }))])]);
+        const tb = el("tbody");
+        rows.forEach(function (r) {
+          tb.appendChild(el("tr", {}, [el("td", { text: r.name }), el("td", { text: r.month_q + " q · " + tokensText(r.month_tokens) }),
+            el("td", { text: usd(r.month_cost) }), el("td", { text: usd(r.all_cost) + " (" + r.all_q + ")" })]));
+        });
+        tbl.appendChild(tb);
+        card.appendChild(el("div", { class: "table-wrap" }, [tbl]));
+      }
+      card.appendChild(el("p", { class: "small muted", text: "Cost is worked out from DeepSeek's published prices for each question. Each academy can ask " + u.limit + " questions a day." }));
+    }).catch(function (e) { if (alive(R)) { card.lastChild.replaceWith(msgBox("warn", friendly(e))); } });
+    return card;
+  }
+
   async function renderAdmin(R) {
     hideTabs();
     const token = lsGet("pr.admin");
@@ -2755,6 +2814,7 @@
     body.appendChild(el("div", { class: "metrics", id: "adminTotals" }, [
       ["Academies", list.length], ["Players", tot("players")], ["Families", tot("families")]
     ].map(function (m) { return el("div", { class: "metric" }, [el("div", { class: "mk", text: m[0] }), el("div", { class: "mv" }, [el("span", { text: String(m[1]) })])]); })));
+    body.appendChild(aiUsageCard(token, R));
     const search = el("input", { id: "adminSearch", type: "search", placeholder: "Search academies or coach emails", "aria-label": "Search" });
     body.appendChild(el("div", { class: "field" }, [search]));
     const host = el("div", { class: "stack", id: "adminList" });
@@ -4387,6 +4447,90 @@
     });
     gi.addEventListener("keydown", function (ev) { if (ev.key === "Enter") gb.click(); });
     return c;
+  }
+
+  /* ================= coach: ask about the players ================= */
+
+  const ASK_IDEAS = ["Who missed the most training this month?", "Which players' bedtimes are getting later?",
+    "Which families haven't filled in the evening check-in this week?", "Which skill does the team need most work on?"];
+  function askThread() {
+    try { const t = JSON.parse(sessionStorage.getItem("pr.ask." + S.code) || "[]"); return Array.isArray(t) ? t : []; } catch (e) { return []; }
+  }
+  function saveAskThread(t) { try { sessionStorage.setItem("pr.ask." + S.code, JSON.stringify(t.slice(-30))); } catch (e) { /* keeps working without */ } }
+  // an answer as paragraphs and bullet lines; text only, never HTML
+  function askText(t) {
+    const box = el("div", { class: "ask-text" });
+    let list = null;
+    String(t || "").split(/\n/).forEach(function (line) {
+      const L = line.replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/, "").trimEnd();
+      const b = L.match(/^\s*(?:[-*\u2022]|\d+[.)])\s+(.*)$/);
+      if (b) { if (!list) { list = el("ul"); box.appendChild(list); } list.appendChild(el("li", { text: b[1] })); return; }
+      list = null;
+      if (L.trim()) box.appendChild(el("p", { text: L }));
+    });
+    return box;
+  }
+  function askError(m) {
+    if (m === "ask_limit") return "You've reached today's limit of questions. Try again tomorrow.";
+    if (m === "ask_not_set_up") return "Ask isn't switched on yet.";
+    if (m === "ask_no_credit") return "Ask is paused for now. Please let the Kickademy team know.";
+    if (m === "offline") return "No internet connection. Try again when you're back online.";
+    return "Couldn't get an answer just now. Try again in a moment.";
+  }
+
+  function renderAsk(R) {
+    view.appendChild(header({ title: "Ask", sub: "Questions about your players, answered from your academy's data", role: "Coach" }));
+    const body = el("div", { class: "pad stack ask-page" });
+    view.appendChild(body);
+    const thread = askThread();
+    const log = el("div", { class: "ask-log", id: "askLog", "aria-live": "polite" });
+    body.appendChild(el("p", { class: "small muted ask-privacy", text: "Uses attendance, grades, your notes and evening check-ins. Players' names are hidden before your question leaves the app, and parents' details are never sent. Answers can be wrong, so check anything important." }));
+    body.appendChild(log);
+    const ideas = el("div", { class: "ask-ideas", id: "askIdeas" });
+    ASK_IDEAS.forEach(function (q) { ideas.appendChild(el("button", { type: "button", class: "chip", text: q, onclick: function () { input.value = q; send(); } })); });
+    const input = el("textarea", { id: "askInput", rows: "2", maxlength: "1000", placeholder: "Ask about a player or the team…", "aria-label": "Your question" });
+    const go = el("button", { type: "button", class: "btn primary", id: "askSend", "aria-label": "Send" }, [icon("i-send"), el("span", { text: "Ask" })]);
+    const left = el("p", { class: "small muted", id: "askLeft" });
+    const form = el("div", { class: "ask-form" }, [input, go]);
+    body.appendChild(ideas);
+    body.appendChild(form);
+    body.appendChild(left);
+    if (thread.length) body.appendChild(el("button", { type: "button", class: "linkbtn", id: "askClear", text: "Start a new conversation",
+      onclick: function () { saveAskThread([]); render(); } }));
+    function bubble(m) {
+      return el("div", { class: "ask-msg " + (m.role === "user" ? "me" : "them") }, [m.role === "user" ? el("p", { text: m.content }) : askText(m.content)]);
+    }
+    function paint() {
+      log.textContent = "";
+      thread.forEach(function (m) { log.appendChild(bubble(m)); });
+      ideas.hidden = thread.length > 0;
+    }
+    async function send() {
+      const q = input.value.trim();
+      if (!q || go.disabled) return;
+      thread.push({ role: "user", content: q }); saveAskThread(thread);
+      input.value = ""; paint();
+      const wait = el("div", { class: "ask-msg them wait" }, [el("p", { text: "Looking at your academy's data…" })]);
+      log.appendChild(wait); wait.scrollIntoView({ block: "end", behavior: "smooth" });
+      go.disabled = true;
+      try {
+        const r = await siteApi("/api/ask", { code: S.code, messages: thread.slice(-12) });
+        thread.push({ role: "assistant", content: r.answer || "" }); saveAskThread(thread);
+        left.textContent = r.left !== undefined ? r.left + " questions left today." : "";
+      } catch (e) {
+        thread.pop(); saveAskThread(thread); input.value = q;
+        wait.replaceWith(msgBox("warn", askError(e && e.message)));
+        go.disabled = false;
+        return;
+      }
+      go.disabled = false;
+      if (!alive(R)) return;
+      paint();
+      const last = log.lastChild; if (last) last.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+    go.onclick = send;
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+    paint();
   }
 
   /* ================= coach: the team's month ================= */
