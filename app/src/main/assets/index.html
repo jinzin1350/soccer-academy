@@ -848,6 +848,19 @@
 .seen-list ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
 .seen-list li{display:flex;justify-content:space-between;gap:10px;font-size:13px}
 .seen-list .muted{color:inherit;opacity:.7}
+
+/* reactions under a message */
+.msg .reacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+.msg.me .reacts{justify-content:flex-end}
+.react{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);background:var(--raised);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.react .e{font-size:15px;line-height:1}
+.react.on{border-color:var(--accent);background:var(--accent-wash)}
+.react.add{opacity:.7}
+.msg.me .react{background:rgba(16,32,21,.12);border-color:rgba(16,32,21,.25);color:var(--on-accent)}
+.msg.me .react.on{background:rgba(16,32,21,.28);border-color:var(--on-accent)}
+.who-reacted{font-size:12px;opacity:.8}
+.msg.me .who-reacted{color:var(--on-accent)}
+.react-names{flex-basis:100%;display:grid;gap:3px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.18)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -5587,6 +5600,7 @@
           b.appendChild(el("span", { class: "seen-line" + (m.seen >= m.of ? " all" : ""), "data-seen": m.seen + "/" + m.of }, [icon("i-eye"),
             el("span", { text: isGroup ? "Seen by " + m.seen + " of " + m.of + (m.of === 1 ? " family" : " families") : m.seen ? "Seen" : "Not seen yet" })]));
         }
+        b.appendChild(reactRow(m));
         const canDelete = m.mine || coach;
         const canPin = coach && isGroup;
         const canMute = coach && m.role === "parent" && m.family;
@@ -5639,6 +5653,51 @@
       bar.appendChild(ta); bar.appendChild(send);
     }
 
+    // reactions: like, love, dislike; one each, tap again to take it back
+    const REACTS = [["like", "\uD83D\uDC4D", "Like"], ["love", "\u2764\uFE0F", "Love"], ["dislike", "\uD83D\uDC4E", "Dislike"]];
+    function reactRow(m) {
+      const row = el("div", { class: "reacts", "data-for": m.id });
+      row.addEventListener("click", function (ev) { ev.stopPropagation(); });
+      row.addEventListener("keydown", function (ev) { ev.stopPropagation(); });
+      const counts = m.reactions || {};
+      const open = S.reactOpen === m.id;
+      REACTS.forEach(function (r) {
+        const n = Number(counts[r[0]]) || 0, mine = m.my_reaction === r[0];
+        if (!n && !open) return;
+        row.appendChild(el("button", { type: "button", class: "react" + (mine ? " on" : ""), "data-kind": r[0], "aria-pressed": mine ? "true" : "false",
+          "aria-label": r[2] + (n ? ", " + n : ""), onclick: function () { react(m, mine ? null : r[0]); } },
+          [el("span", { class: "e", text: r[1] }), n ? el("span", { class: "n", text: String(n) }) : null]));
+      });
+      if (!open) row.appendChild(el("button", { type: "button", class: "react add", "aria-label": "React", title: "React",
+        onclick: function () { S.reactOpen = m.id; paintList(); } }, [el("span", { class: "e", text: "\u263A" }), el("span", { class: "n", text: "+" })]));
+      if ((Number(counts.like) || 0) + (Number(counts.love) || 0) + (Number(counts.dislike) || 0) > 0)
+        row.appendChild(el("button", { type: "button", class: "linkbtn small who-reacted", text: "Who?", onclick: function () { whoReacted(m, row); } }));
+      return row;
+    }
+    async function react(m, kind) {
+      // show it straight away, then save
+      const before = { reactions: Object.assign({}, m.reactions || {}), my: m.my_reaction || null };
+      const c = m.reactions = Object.assign({ like: 0, love: 0, dislike: 0 }, m.reactions || {});
+      if (m.my_reaction) c[m.my_reaction] = Math.max(0, (Number(c[m.my_reaction]) || 0) - 1);
+      if (kind) c[kind] = (Number(c[kind]) || 0) + 1;
+      m.my_reaction = kind; S.reactOpen = ""; paintList();
+      try { const r = await rpc("pr_chat_react", { p_code: S.code, p_message: m.id, p_kind: kind }); m.reactions = r.reactions; m.my_reaction = r.my_reaction; paintList(); }
+      catch (e) { m.reactions = before.reactions; m.my_reaction = before.my; paintList(); toast(friendly(e)); }
+    }
+    async function whoReacted(m, row) {
+      const old = row.querySelector(".react-names"); if (old) { old.remove(); return; }
+      const box = el("div", { class: "react-names" }, [el("span", { class: "small", text: "Loading…" })]);
+      row.appendChild(box);
+      try {
+        const list = await rpc("pr_chat_reactions", { p_code: S.code, p_message: m.id });
+        box.textContent = "";
+        REACTS.forEach(function (r) {
+          const names = list.filter(function (x) { return x.kind === r[0]; }).map(function (x) { return x.you ? "You" : x.name; });
+          if (names.length) box.appendChild(el("div", { class: "small" }, [el("span", { class: "e", text: r[1] + " " }), el("span", { text: names.join(", ") })]));
+        });
+      } catch (e) { box.textContent = friendly(e); }
+    }
+
     // who has seen one of the coach's group messages, loaded when the message is opened
     function seenList(m) {
       const box = el("div", { class: "seen-list", id: "seenList" }, [el("p", { class: "small muted", text: "Loading who has seen it…" })]);
@@ -5673,7 +5732,7 @@
           rpc("pr_chat_read", { p_code: S.code, p_thread: thread }).catch(function () { /* next time */ });
         }
       }
-      const key = JSON.stringify([d.messages.map(function (m) { return m.id + (m.pinned ? "p" : "") + (m.seen !== undefined ? "s" + m.seen + "/" + m.of : ""); }), d.pinned.map(function (m) { return m.id; }), d.mode, d.muted_until]);
+      const key = JSON.stringify([d.messages.map(function (m) { return m.id + (m.pinned ? "p" : "") + (m.seen !== undefined ? "s" + m.seen + "/" + m.of : "") + JSON.stringify(m.reactions || {}) + (m.my_reaction || ""); }), d.pinned.map(function (m) { return m.id; }), d.mode, d.muted_until]);
       const first = !data;
       data = d;
       if (first || force || key !== lastKey) {
