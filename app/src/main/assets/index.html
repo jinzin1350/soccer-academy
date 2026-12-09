@@ -839,6 +839,15 @@
 .ask-text ul[dir="rtl"],.ask-text ul:dir(rtl){padding-inline-start:20px}
 .ask-msg{font-family:inherit}
 .ask-msg :lang(fa),.ask-text [dir="auto"]{font-family:var(--font-body, inherit), Vazirmatn, Tahoma, sans-serif}
+
+/* who has seen the coach's messages */
+.msg .seen-line{display:flex;align-items:center;gap:5px;justify-content:flex-end;font-size:12px;opacity:.75;margin-top:2px}
+.msg .seen-line svg{width:14px;height:14px}
+.msg .seen-line.all{opacity:1}
+.seen-list{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.18);display:grid;gap:6px;text-align:start}
+.seen-list ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.seen-list li{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.seen-list .muted{color:inherit;opacity:.7}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -904,6 +913,7 @@
     <path d="M27.5 23.2l3.7 2.7-1.4 4.35h-4.6l-1.4-4.35z" fill="currentColor"/>
   </symbol>
 
+  <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
   <symbol id="i-ask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5A2 2 0 0 1 6.5 4.5h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4 3.5v-3.5h-.5a2 2 0 0 1-2-2z"/><path d="M12 7.6l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24" fill="currentColor"><path d="M13.2 2.5 4.8 13.4h6l-1.1 8.1 8.5-11h-6.1z"/></symbol>
@@ -5572,6 +5582,11 @@
         if (!m.mine && (isGroup || !coach)) b.appendChild(el("div", { class: "who" }, m.role === "coach" ? [el("span", { class: "coach-tag", text: "Coach" })] : [el("b", { text: m.name })]));
         b.appendChild(el("p", { class: "text", text: m.body }));
         b.appendChild(el("span", { class: "time", text: chatTime(m.at) + (m.pinned ? " · pinned" : "") }));
+        // the coach's own messages: who has seen them
+        if (coach && m.mine && typeof m.of === "number" && m.of > 0) {
+          b.appendChild(el("span", { class: "seen-line" + (m.seen >= m.of ? " all" : ""), "data-seen": m.seen + "/" + m.of }, [icon("i-eye"),
+            el("span", { text: isGroup ? "Seen by " + m.seen + " of " + m.of + (m.of === 1 ? " family" : " families") : m.seen ? "Seen" : "Not seen yet" })]));
+        }
         const canDelete = m.mine || coach;
         const canPin = coach && isGroup;
         const canMute = coach && m.role === "parent" && m.family;
@@ -5588,6 +5603,7 @@
             }
             if (canDelete) acts.appendChild(el("button", { class: "btn small danger", type: "button", text: "Delete", onclick: function (ev) { ev.stopPropagation(); del(m); } }));
             b.appendChild(acts);
+            if (coach && m.mine && isGroup) b.appendChild(seenList(m));
           }
         }
         list.appendChild(b);
@@ -5623,10 +5639,41 @@
       bar.appendChild(ta); bar.appendChild(send);
     }
 
+    // who has seen one of the coach's group messages, loaded when the message is opened
+    function seenList(m) {
+      const box = el("div", { class: "seen-list", id: "seenList" }, [el("p", { class: "small muted", text: "Loading who has seen it…" })]);
+      box.addEventListener("click", function (ev) { ev.stopPropagation(); });
+      rpc("pr_chat_seen_by", { p_code: S.code, p_message: m.id }).then(function (rows) {
+        box.textContent = "";
+        const seen = rows.filter(function (r) { return r.seen_at; }), not = rows.filter(function (r) { return !r.seen_at; });
+        function group(title, list, withTime) {
+          if (!list.length) return;
+          box.appendChild(el("b", { class: "small", text: title + " (" + list.length + ")" }));
+          const ul = el("ul");
+          list.forEach(function (r) { ul.appendChild(el("li", {}, [el("span", { text: r.parent + (r.kids ? " (" + r.kids + ")" : "") }),
+            withTime ? el("span", { class: "muted", text: chatTime(r.seen_at) }) : null])); });
+          box.appendChild(ul);
+        }
+        group("Seen", seen, true);
+        group("Not seen yet", not, false);
+        if (!rows.length) box.appendChild(el("p", { class: "small muted", text: "No families have joined yet." }));
+      }).catch(function (e) { box.textContent = ""; box.appendChild(el("p", { class: "small", text: friendly(e) })); });
+      return box;
+    }
+
+    let lastRead = 0;
     async function load(force) {
       const d = await rpc("pr_chat_list", { p_code: S.code, p_thread: thread, p_before: null });
       if (!alive(R)) return;
-      const key = JSON.stringify([d.messages.map(function (m) { return m.id + (m.pinned ? "p" : ""); }), d.pinned.map(function (m) { return m.id; }), d.mode, d.muted_until]);
+      // a parent's phone lets the coach know the messages have been seen
+      if (!coach && document.visibilityState === "visible") {
+        const newest = d.messages.length ? d.messages[d.messages.length - 1].at : "";
+        if (newest && (newest !== load.readFor || Date.now() - lastRead > 60000)) {
+          load.readFor = newest; lastRead = Date.now();
+          rpc("pr_chat_read", { p_code: S.code, p_thread: thread }).catch(function () { /* next time */ });
+        }
+      }
+      const key = JSON.stringify([d.messages.map(function (m) { return m.id + (m.pinned ? "p" : "") + (m.seen !== undefined ? "s" + m.seen + "/" + m.of : ""); }), d.pinned.map(function (m) { return m.id; }), d.mode, d.muted_until]);
       const first = !data;
       data = d;
       if (first || force || key !== lastKey) {
