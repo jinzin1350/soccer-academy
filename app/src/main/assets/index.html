@@ -861,6 +861,18 @@
 .who-reacted{font-size:12px;opacity:.8}
 .msg.me .who-reacted{color:var(--on-accent)}
 .react-names{flex-basis:100%;display:grid;gap:3px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.18)}
+
+/* classes */
+.class-row,.class-today{align-items:center;padding:8px 0;border-top:1px solid var(--line, rgba(255,255,255,.08))}
+.class-row:first-child,.class-today:nth-child(2){border-top:0}
+.class-row .grow,.class-today .grow{display:grid;gap:2px}
+.seg.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.seg.days button{min-width:0;padding-inline:0}
+.class-player{display:grid;gap:8px;padding:12px 16px;border-top:1px solid var(--line, rgba(255,255,255,.08))}
+.class-player:first-child{border-top:0}
+.seg.class-pick{display:flex;flex-wrap:wrap;gap:6px}
+.seg.class-pick button{flex:1 1 auto;min-height:38px}
+.seg.class-pick button[aria-checked="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1850,7 +1862,7 @@
       if (S.tab === "players") return S.open ? renderPlayer(R, S.open) : renderPlayers();
       if (S.tab === "team") return renderTeam(R);
       if (S.tab === "ask") return renderAsk(R);
-      return renderAcademy();
+      return renderAcademy(R);
     }
     if (S.tab === "progress") return renderPlayer(R, S.child);
     if (S.tab === "tonight") return renderTonight(R);
@@ -1954,7 +1966,9 @@
     if (!alive(R)) return;
     wait.remove();
 
-    // today's session, or the way to start one
+    try { await loadClasses(); } catch (e) { /* no classes card */ }
+    if (!alive(R)) return;
+    // today's session, or the way to start one (a class day has its own card below)
     const today = (d.today || [])[0];
     if (today) {
       const done = today.total > 0 && today.marked >= today.total;
@@ -1963,7 +1977,7 @@
         text: (today.team || "Whole academy") + ". " + (done ? "Everyone's marked." : today.marked + " of " + today.total + " marked so far."),
         action: el("button", { class: "btn primary small", type: "button", text: done ? "Open the session" : "Mark and grade",
           onclick: function () { S.tab = "sessions"; openSession(today.id); } }) }));
-    } else {
+    } else if (!classesToday(new Date()).length) {
       body.appendChild(photoBanner({ id: "todayBanner", img: "media/app-coach.webp", eyebrow: "No session today",
         title: "Training today?",
         text: d.players ? "Create the session, then mark and grade your players." : "Add your players first, then create your first session.",
@@ -1972,6 +1986,27 @@
             if (!d.players) { S.tab = "players"; S.open = ""; S.adding = true; render(); return; }
             S.tab = "sessions"; setSession(""); S.sessionView = "new"; render(); window.scrollTo(0, 0);
           } }) }));
+    }
+
+    // classes that meet today: start the register in one tap, or open it
+    const todays = classesToday(new Date());
+    if (todays.length) {
+      const card = el("div", { class: "card stack tight", id: "todayClasses" }, [el("h3", { text: "Classes today" })]);
+      todays.forEach(function (c) {
+        const s0 = (d.today || []).find(function (t) { return t.team === c.name; });
+        const btn = el("button", { class: "btn small " + (s0 ? "" : "primary"), type: "button", text: s0 ? "Open" : "Start the register" });
+        btn.addEventListener("click", async function () {
+          if (s0) { S.tab = "sessions"; openSession(s0.id); return; }
+          btn.disabled = true; btn.textContent = "Starting…";
+          try {
+            const r = await rpc("pr_create_session", { p_code: S.code, p_day: ymd(new Date()), p_kind: "training", p_place: c.place || "", p_team: c.name, p_focus: [] });
+            forget(); S.tab = "sessions"; openSession(r.id);
+          } catch (e) { btn.disabled = false; btn.textContent = "Start the register"; toast(friendly(e)); }
+        });
+        card.appendChild(el("div", { class: "row class-today" }, [el("div", { class: "grow" }, [el("b", { text: c.name }),
+          el("span", { class: "small muted", text: [hhmm(c.at), c.place].filter(Boolean).join(", ") + (s0 ? ". " + s0.marked + " of " + s0.total + " marked." : "") })]), btn]));
+      });
+      body.appendChild(card);
     }
 
     // this month, against last month
@@ -3428,6 +3463,26 @@
   }
   function setSession(id) { S.session = id || ""; ssSet("pr.session", S.session); }
   function openSession(id) { setSession(id); S.sessionView = ""; render(); window.scrollTo(0, 0); }
+
+  /* ---------- classes: each with its place, days and time; a player's class is their group ---------- */
+  async function loadClasses(force) {
+    if (S.classes && !force && S.classesFor === S.code) return S.classes;
+    const code = S.code;
+    const list = await rpc("pr_classes", { p_code: code });
+    if (S.code === code) { S.classes = list; S.classesFor = code; }
+    return list;
+  }
+  function isoDay(d) { return ((d || new Date()).getDay() + 6) % 7 + 1; }    // 1 = Monday
+  function hhmm(min) {
+    if (min === null || min === undefined) return "";
+    const h = Math.floor(min / 60), m = min % 60;
+    return (h % 12 || 12) + ":" + String(m).padStart(2, "0") + (h < 12 ? " am" : " pm");
+  }
+  function classWhen(c) {
+    const days = (c.days || []).map(function (n) { return DOW[n - 1]; });
+    return [days.length ? days.join(" & ") : "", hhmm(c.at)].filter(Boolean).join(", ");
+  }
+  function classesToday(d) { const n = isoDay(d); return (S.classes || []).filter(function (c) { return (c.days || []).indexOf(n) >= 0; }); }
   function closeSession() { setSession(""); S.sessionView = ""; render(); window.scrollTo(0, 0); }
   function requestBanner(body) {
     if (S.requests > 0) {
@@ -3509,7 +3564,9 @@
   }
 
   // create a session, or edit one (x)
-  function renderSessionForm(R, x) {
+  async function renderSessionForm(R, x) {
+    try { await loadClasses(); } catch (e) { /* the form still works without classes */ }
+    if (!alive(R)) return;
     const editing = !!x;
     view.appendChild(header({ title: editing ? "Session details" : "New session", role: "Coach",
       back: function () { S.sessionView = ""; if (!editing) setSession(""); render(); window.scrollTo(0, 0); },
@@ -3537,14 +3594,26 @@
     S.places.forEach(function (pl) { dl.appendChild(el("option", { value: pl })); });
     card.appendChild(el("div", { class: "field" }, [el("label", { for: "sPlace", text: "Place" }), place, dl]));
 
-    const teams = teamsOf();
+    const classes = S.classes || [];
+    const teams = classes.map(function (c) { return c.name; });
+    teamsOf().forEach(function (t) { if (teams.indexOf(t) < 0) teams.push(t); });
     if (st.team && teams.indexOf(st.team) < 0) teams.push(st.team);
+    // a new session on a class day starts as that class
+    if (!editing && !st.team) {
+      const todays = classesToday(new Date(st.day + "T12:00:00"));
+      if (todays.length === 1) { st.team = todays[0].name; if (todays[0].place) place.value = todays[0].place; }
+    }
     const team = el("select", { id: "sTeam" });
     team.appendChild(el("option", { value: "", text: "Whole academy" }));
     teams.forEach(function (t) { team.appendChild(el("option", { value: t, text: t })); });
     team.value = st.team;
-    const tf = el("div", { class: "field" }, [el("label", { for: "sTeam", text: "Team" })]);
-    if (!teams.length) tf.appendChild(el("span", { class: "hint", text: "To run a session for one team, give players a group like U10 when you add them." }));
+    team.addEventListener("change", function () {
+      const c = classes.find(function (x) { return x.name === team.value; });
+      if (c && c.place) place.value = c.place;
+    });
+    const tf = el("div", { class: "field" }, [el("label", { for: "sTeam", text: classes.length ? "Class" : "Team" })]);
+    if (!teams.length) tf.appendChild(el("span", { class: "hint", text: "To run a session for one class, set up your classes on the Academy tab." }));
+    else tf.appendChild(el("span", { class: "hint", text: "Only this class's players are in the register." }));
     tf.appendChild(team);
     card.appendChild(tf);
 
@@ -3908,12 +3977,17 @@
     f3.appendChild(jn);
     two.appendChild(f3);
     const f4 = el("div", { class: "field" });
-    f4.appendChild(el("label", { for: "npGroup", text: "Group" }));
-    const gp = el("input", { id: "npGroup", type: "text", maxlength: "30", placeholder: "U10" });
+    const cls = S.classes || [];
+    f4.appendChild(el("label", { for: "npGroup", text: cls.length ? "Class" : "Group" }));
+    let gp;
+    if (cls.length) {
+      gp = el("select", { id: "npGroup" }, [el("option", { value: "", text: "No class" })].concat(cls.map(function (c) { return el("option", { value: c.name, text: c.name }); })));
+      if (cls.length === 1) gp.value = cls[0].name;
+    } else gp = el("input", { id: "npGroup", type: "text", maxlength: "30", placeholder: "U10" });
     f4.appendChild(gp);
     two.appendChild(f4);
     card.appendChild(two);
-    card.appendChild(el("p", { class: "small muted", text: "Group is optional, for example U10 or Tuesday group." }));
+    card.appendChild(el("p", { class: "small muted", text: cls.length ? "The class decides which sessions the player is in." : "Group is optional, for example U10 or Tuesday group." }));
     const msg = el("div");
     const save = el("button", { class: "btn primary big block", type: "button", text: "Add player" });
     save.addEventListener("click", async function () {
@@ -4620,8 +4694,9 @@
 
   /* ================= coach: academy ================= */
 
-  function renderAcademy() {
+  function renderAcademy(R) {
     if (S.academyView === "skills") return renderSkillEditor();
+    if (S.academyView === "classes") return renderClassPlayers(R);
     view.appendChild(header({ title: "Academy", sub: "Families, club colours, skills list and your coach code", role: "Coach" }));
     const body = el("div", { class: "pad stack" });
     view.appendChild(body);
@@ -4629,6 +4704,7 @@
       body.appendChild(msgBox("ok", S.justCreated.email ? "Your academy is ready. Send the link below to your families. You sign in with your email on any phone."
         : "Your academy is ready. Send the link below to your families. Keep your coach code safe: it's how you sign in."));
     }
+    body.appendChild(classesCard());
     body.appendChild(linkCard());
     body.appendChild(guidesCard());
     body.appendChild(familiesCard());
@@ -4639,6 +4715,120 @@
     body.appendChild(techniquesCard());
     body.appendChild(installCard());
     body.appendChild(coachesCard());
+  }
+
+  // the academy's classes: name, place, days and time
+  function classesCard() {
+    const card = el("div", { class: "card stack tight", id: "classesCard" }, [
+      el("h2", { text: "Classes" }),
+      el("p", { class: "lede", text: "Your regular classes, each with its place and days. A session for a class lists only that class's players." })]);
+    const host = el("div", { class: "stack tight" }, [el("p", { class: "loading", text: "Loading…" })]);
+    card.appendChild(host);
+    function paint() {
+      host.textContent = "";
+      const list = S.classes || [];
+      if (!list.length) host.appendChild(el("p", { class: "small muted", text: "No classes yet. Add one for each place you train." }));
+      list.forEach(function (c) {
+        host.appendChild(el("div", { class: "row class-row", "data-class": c.name }, [el("div", { class: "grow" }, [el("b", { text: c.name }),
+          el("span", { class: "small muted", text: [classWhen(c), c.place].filter(Boolean).join(". ") || "No days set" }),
+          el("span", { class: "small muted", text: plural(c.players, "player", "players") })]),
+          el("button", { class: "btn small", type: "button", text: "Edit", onclick: function () { form(c); } })]));
+      });
+      const acts = el("div", { class: "row wrap" }, [el("button", { class: "btn small primary", type: "button", id: "addClass", onclick: function () { form(null); } }, [icon("i-plus"), el("span", { text: "Add a class" })])]);
+      if (list.length) acts.appendChild(el("button", { class: "btn small", type: "button", id: "classPlayers", text: "Put players in classes",
+        onclick: function () { S.academyView = "classes"; render(); window.scrollTo(0, 0); } }));
+      host.appendChild(acts);
+    }
+    function form(c) {
+      host.textContent = "";
+      const name = el("input", { id: "cName", type: "text", maxlength: "40", value: c ? c.name : "", placeholder: "For example North York" });
+      const place = el("input", { id: "cPlace", type: "text", maxlength: "80", value: c ? c.place : "", placeholder: "Where it trains" });
+      const days = (c && c.days ? c.days.slice() : []);
+      const dayRow = el("div", { class: "seg days", role: "group", "aria-label": "Days" });
+      DOW.forEach(function (dn, i) {
+        const b = el("button", { type: "button", text: dn, "data-day": String(i + 1), "aria-pressed": days.indexOf(i + 1) >= 0 ? "true" : "false" });
+        b.addEventListener("click", function () { const k = days.indexOf(i + 1); if (k >= 0) days.splice(k, 1); else days.push(i + 1); b.setAttribute("aria-pressed", k >= 0 ? "false" : "true"); });
+        dayRow.appendChild(b);
+      });
+      const time = el("input", { id: "cTime", type: "time", value: c && c.at !== null && c.at !== undefined ? String(Math.floor(c.at / 60)).padStart(2, "0") + ":" + String(c.at % 60).padStart(2, "0") : "" });
+      const msg = el("div");
+      const save = el("button", { class: "btn primary", type: "button", id: "cSave", text: c ? "Save class" : "Add class" });
+      save.addEventListener("click", async function () {
+        msg.textContent = "";
+        if (!name.value.trim()) { msg.appendChild(msgBox("warn", "Give the class a name.")); name.focus(); return; }
+        const t = time.value ? Number(time.value.slice(0, 2)) * 60 + Number(time.value.slice(3, 5)) : null;
+        save.disabled = true;
+        try {
+          await rpc("pr_class_save", { p_code: S.code, p_id: c ? c.id : null, p_name: name.value.trim(), p_place: place.value.trim(), p_days: days, p_at: t });
+          await loadClasses(true); await refresh(); toast(c ? "Class saved" : "Class added"); render();
+        } catch (e) {
+          save.disabled = false;
+          msg.appendChild(msgBox("warn", e && e.message === "class_exists" ? "There's already a class with that name." : friendly(e)));
+        }
+      });
+      const acts = el("div", { class: "row wrap" }, [save, el("button", { class: "btn", type: "button", text: "Cancel", onclick: paint })]);
+      if (c) {
+        let armed = false;
+        const del = el("button", { class: "btn quiet danger", type: "button", id: "cDelete", text: "Delete class" });
+        del.addEventListener("click", async function () {
+          if (!armed) { armed = true; del.textContent = "Tap again: its players move to no class"; return; }
+          try { await rpc("pr_class_delete", { p_code: S.code, p_id: c.id }); await loadClasses(true); await refresh(); toast("Class deleted"); render(); }
+          catch (e) { toast(friendly(e)); }
+        });
+        acts.appendChild(del);
+      }
+      host.appendChild(el("div", { class: "stack tight class-form" }, [
+        el("div", { class: "field" }, [el("label", { for: "cName", text: "Name" }), name]),
+        el("div", { class: "field" }, [el("label", { for: "cPlace", text: "Place" }), place]),
+        el("div", { class: "field" }, [el("span", { class: "flabel", text: "Days" }), dayRow]),
+        el("div", { class: "field" }, [el("label", { for: "cTime", text: "Start time" }), time]),
+        msg, acts]));
+      name.focus();
+    }
+    loadClasses().then(paint).catch(function (e) { host.textContent = ""; host.appendChild(msgBox("warn", friendly(e))); });
+    return card;
+  }
+
+  // every player, with their class
+  async function renderClassPlayers(R) {
+    view.appendChild(header({ title: "Players and classes", role: "Coach", sub: "Pick each player's class. It saves as you go.",
+      back: function () { S.academyView = ""; render(); window.scrollTo(0, 0); }, backLabel: "Back to academy" }));
+    const body = el("div", { class: "pad stack" });
+    view.appendChild(body);
+    let classes;
+    try { classes = await loadClasses(true); } catch (e) { body.appendChild(msgBox("warn", friendly(e))); return; }
+    if (!alive(R)) return;
+    const counts = el("p", { class: "small muted", id: "classCounts" });
+    function paintCounts() {
+      const none = S.players.filter(function (p) { return !p.group; }).length;
+      counts.textContent = classes.map(function (c) { return c.name + ": " + S.players.filter(function (p) { return p.group === c.name; }).length; }).join(". ") + (none ? ". No class: " + none : "") + ".";
+    }
+    body.appendChild(counts);
+    const card = el("div", { class: "card flush", id: "classPlayerList" });
+    body.appendChild(card);
+    S.players.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (p) {
+      const seg = el("div", { class: "seg class-pick", role: "radiogroup", "aria-label": "Class for " + p.name });
+      function opt(val, label) {
+        const b = el("button", { type: "button", role: "radio", text: label, "data-class": val, "aria-checked": (p.group || "") === val ? "true" : "false" });
+        b.addEventListener("click", async function () {
+          const was = p.group || "";
+          if (was === val) return;
+          p.group = val;
+          Array.prototype.forEach.call(seg.children, function (x) { x.setAttribute("aria-checked", x.dataset.class === val ? "true" : "false"); });
+          paintCounts();
+          try { await rpc("pr_set_player_class", { p_code: S.code, p_player: p.id, p_class: val }); forget(); S.classes = null; }
+          catch (e) {
+            p.group = was; Array.prototype.forEach.call(seg.children, function (x) { x.setAttribute("aria-checked", x.dataset.class === was ? "true" : "false"); });
+            paintCounts(); toast(friendly(e));
+          }
+        });
+        return b;
+      }
+      classes.forEach(function (c) { seg.appendChild(opt(c.name, c.name)); });
+      seg.appendChild(opt("", "None"));
+      card.appendChild(el("div", { class: "class-player" }, [el("div", { class: "row" }, [shirt(p, 34), el("b", { class: "grow", text: p.name })]), seg]));
+    });
+    paintCounts();
   }
 
   // the illustrated guides at kickademy.ca/manual, in English and Persian
