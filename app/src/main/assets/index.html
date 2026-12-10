@@ -873,6 +873,10 @@
 .seg.class-pick{display:flex;flex-wrap:wrap;gap:6px}
 .seg.class-pick button{flex:1 1 auto;min-height:38px}
 .seg.class-pick button[aria-checked="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+
+.slot-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.slot-row input{min-width:0}
+.slot-row input{padding-inline:8px;font-size:15px;letter-spacing:-.01em}.slot-row{grid-template-columns:38px minmax(0,1fr) auto minmax(0,1fr);gap:6px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2004,7 +2008,7 @@
           } catch (e) { btn.disabled = false; btn.textContent = "Start the register"; toast(friendly(e)); }
         });
         card.appendChild(el("div", { class: "row class-today" }, [el("div", { class: "grow" }, [el("b", { text: c.name }),
-          el("span", { class: "small muted", text: [hhmm(c.at), c.place].filter(Boolean).join(", ") + (s0 ? ". " + s0.marked + " of " + s0.total + " marked." : "") })]), btn]));
+          el("span", { class: "small muted", text: [(function () { const sl = todaySlot(c, new Date()); return sl ? hhmmRange(sl.from, sl.to) : ""; })(), c.place].filter(Boolean).join(", ") + (s0 ? ". " + s0.marked + " of " + s0.total + " marked." : "") })]), btn]));
       });
       body.appendChild(card);
     }
@@ -3478,11 +3482,21 @@
     const h = Math.floor(min / 60), m = min % 60;
     return (h % 12 || 12) + ":" + String(m).padStart(2, "0") + (h < 12 ? " am" : " pm");
   }
-  function classWhen(c) {
-    const days = (c.days || []).map(function (n) { return DOW[n - 1]; });
-    return [days.length ? days.join(" & ") : "", hhmm(c.at)].filter(Boolean).join(", ");
+  // a class's times: its own on each day
+  function slotsOf(c) {
+    if (c.slots && c.slots.length) return c.slots;
+    return (c.days || []).map(function (n) { return { day: n, from: c.at, to: null }; });
   }
-  function classesToday(d) { const n = isoDay(d); return (S.classes || []).filter(function (c) { return (c.days || []).indexOf(n) >= 0; }); }
+  function hhmmRange(a, b) {
+    if (a === null || a === undefined) return "";
+    if (b === null || b === undefined) return hhmm(a);
+    const pa = hhmm(a), pb = hhmm(b);
+    return (pa.slice(-2) === pb.slice(-2) ? pa.slice(0, -3) : pa) + " to " + pb;   // "4:00 to 5:00 pm"
+  }
+  function slotText(sl) { return DOW[sl.day - 1] + (sl.from !== null && sl.from !== undefined ? " " + hhmmRange(sl.from, sl.to) : ""); }
+  function classWhen(c) { return slotsOf(c).map(slotText).join(", "); }
+  function todaySlot(c, d) { const n = isoDay(d); return slotsOf(c).find(function (sl) { return sl.day === n; }) || null; }
+  function classesToday(d) { return (S.classes || []).filter(function (c) { return !!todaySlot(c, d); }); }
   function closeSession() { setSession(""); S.sessionView = ""; render(); window.scrollTo(0, 0); }
   function requestBanner(body) {
     if (S.requests > 0) {
@@ -4743,23 +4757,46 @@
       host.textContent = "";
       const name = el("input", { id: "cName", type: "text", maxlength: "40", value: c ? c.name : "", placeholder: "For example North York" });
       const place = el("input", { id: "cPlace", type: "text", maxlength: "80", value: c ? c.place : "", placeholder: "Where it trains" });
-      const days = (c && c.days ? c.days.slice() : []);
+      const toT = function (m) { return m === null || m === undefined ? "" : String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+      const fromT = function (v) { return v ? Number(v.slice(0, 2)) * 60 + Number(v.slice(3, 5)) : null; };
+      // one entry per day: { day, from, to }
+      const slots = c ? slotsOf(c).map(function (x) { return { day: x.day, from: x.from, to: x.to }; }) : [];
       const dayRow = el("div", { class: "seg days", role: "group", "aria-label": "Days" });
+      const times = el("div", { class: "stack tight slot-times", id: "cSlots" });
+      function paintTimes() {
+        times.textContent = "";
+        slots.sort(function (a, b) { return a.day - b.day; });
+        if (!slots.length) times.appendChild(el("p", { class: "small muted", text: "Pick the days this class meets, then set the time for each day." }));
+        slots.forEach(function (sl) {
+          const f = el("input", { type: "time", value: toT(sl.from), "data-day": String(sl.day), class: "slot-from", "aria-label": DOW[sl.day - 1] + " start" });
+          const t = el("input", { type: "time", value: toT(sl.to), "data-day": String(sl.day), class: "slot-to", "aria-label": DOW[sl.day - 1] + " end" });
+          f.addEventListener("change", function () { sl.from = fromT(f.value); });
+          t.addEventListener("change", function () { sl.to = fromT(t.value); });
+          times.appendChild(el("div", { class: "slot-row" }, [el("b", { text: DOW[sl.day - 1] }), f, el("span", { class: "muted", text: "to" }), t]));
+        });
+      }
       DOW.forEach(function (dn, i) {
-        const b = el("button", { type: "button", text: dn, "data-day": String(i + 1), "aria-pressed": days.indexOf(i + 1) >= 0 ? "true" : "false" });
-        b.addEventListener("click", function () { const k = days.indexOf(i + 1); if (k >= 0) days.splice(k, 1); else days.push(i + 1); b.setAttribute("aria-pressed", k >= 0 ? "false" : "true"); });
+        const has = function () { return slots.some(function (x) { return x.day === i + 1; }); };
+        const b = el("button", { type: "button", text: dn, "data-day": String(i + 1), "aria-pressed": has() ? "true" : "false" });
+        b.addEventListener("click", function () {
+          if (has()) slots.splice(slots.findIndex(function (x) { return x.day === i + 1; }), 1);
+          else { const last = slots[slots.length - 1]; slots.push({ day: i + 1, from: last ? last.from : null, to: last ? last.to : null }); }
+          b.setAttribute("aria-pressed", has() ? "true" : "false");
+          paintTimes();
+        });
         dayRow.appendChild(b);
       });
-      const time = el("input", { id: "cTime", type: "time", value: c && c.at !== null && c.at !== undefined ? String(Math.floor(c.at / 60)).padStart(2, "0") + ":" + String(c.at % 60).padStart(2, "0") : "" });
+      paintTimes();
       const msg = el("div");
       const save = el("button", { class: "btn primary", type: "button", id: "cSave", text: c ? "Save class" : "Add class" });
       save.addEventListener("click", async function () {
         msg.textContent = "";
         if (!name.value.trim()) { msg.appendChild(msgBox("warn", "Give the class a name.")); name.focus(); return; }
-        const t = time.value ? Number(time.value.slice(0, 2)) * 60 + Number(time.value.slice(3, 5)) : null;
+        const bad = slots.find(function (x) { return x.from !== null && x.to !== null && x.to <= x.from; });
+        if (bad) { msg.appendChild(msgBox("warn", "On " + DOW[bad.day - 1] + ", the end time has to be after the start time.")); return; }
         save.disabled = true;
         try {
-          await rpc("pr_class_save", { p_code: S.code, p_id: c ? c.id : null, p_name: name.value.trim(), p_place: place.value.trim(), p_days: days, p_at: t });
+          await rpc("pr_class_save_slots", { p_code: S.code, p_id: c ? c.id : null, p_name: name.value.trim(), p_place: place.value.trim(), p_slots: slots });
           await loadClasses(true); await refresh(); toast(c ? "Class saved" : "Class added"); render();
         } catch (e) {
           save.disabled = false;
@@ -4781,7 +4818,7 @@
         el("div", { class: "field" }, [el("label", { for: "cName", text: "Name" }), name]),
         el("div", { class: "field" }, [el("label", { for: "cPlace", text: "Place" }), place]),
         el("div", { class: "field" }, [el("span", { class: "flabel", text: "Days" }), dayRow]),
-        el("div", { class: "field" }, [el("label", { for: "cTime", text: "Start time" }), time]),
+        el("div", { class: "field" }, [el("span", { class: "flabel", text: "Times" }), times]),
         msg, acts]));
       name.focus();
     }
