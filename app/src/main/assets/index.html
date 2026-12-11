@@ -3603,12 +3603,35 @@
     });
     card.appendChild(el("div", { class: "field" }, [el("span", { class: "flabel", id: "sKindLbl", text: "Type" }), kind]));
 
-    const place = el("input", { id: "sPlace", type: "text", maxlength: "80", value: st.place, list: "sPlaces", placeholder: "For example Central Park, field 2", autocomplete: "off" });
-    const dl = el("datalist", { id: "sPlaces" });
-    S.places.forEach(function (pl) { dl.appendChild(el("option", { value: pl })); });
-    card.appendChild(el("div", { class: "field" }, [el("label", { for: "sPlace", text: "Place" }), place, dl]));
-
+    // the places to pick from: each class's place, then places used before; or type another
     const classes = S.classes || [];
+    const known = [];
+    classes.forEach(function (c) { if (c.place && known.indexOf(c.place) < 0) known.push(c.place); });
+    S.places.forEach(function (pl) { if (pl && known.indexOf(pl) < 0) known.push(pl); });
+    const placeSel = el("select", { id: "sPlacePick" });
+    const placeOther = el("input", { id: "sPlace", type: "text", maxlength: "80", placeholder: "Type the place", autocomplete: "off", hidden: true });
+    function fillPlaces() {
+      placeSel.textContent = "";
+      if (!known.length) placeSel.appendChild(el("option", { value: "", text: "No place" }));
+      known.forEach(function (pl) { placeSel.appendChild(el("option", { value: pl, text: pl })); });
+      placeSel.appendChild(el("option", { value: "__other", text: "Another place…" }));
+    }
+    fillPlaces();
+    placeSel.addEventListener("change", function () {
+      placeOther.hidden = placeSel.value !== "__other";
+      if (!placeOther.hidden) { placeOther.value = ""; placeOther.focus(); }
+    });
+    const place = {
+      get value() { return placeSel.value === "__other" ? placeOther.value : placeSel.value; },
+      set value(v) {
+        v = v || "";
+        if (v && known.indexOf(v) < 0) { known.push(v); fillPlaces(); }
+        placeSel.value = v || (known.length ? known[0] : ""); placeOther.hidden = true;
+      }
+    };
+    place.value = st.place;
+    card.appendChild(el("div", { class: "field" }, [el("label", { for: "sPlacePick", text: "Place" }), placeSel, placeOther]));
+
     const teams = classes.map(function (c) { return c.name; });
     teamsOf().forEach(function (t) { if (teams.indexOf(t) < 0) teams.push(t); });
     if (st.team && teams.indexOf(st.team) < 0) teams.push(st.team);
@@ -3621,9 +3644,18 @@
     team.appendChild(el("option", { value: "", text: "Whole academy" }));
     teams.forEach(function (t) { team.appendChild(el("option", { value: t, text: t })); });
     team.value = st.team;
+    let teamTouched = editing;
     team.addEventListener("change", function () {
+      teamTouched = true;
       const c = classes.find(function (x) { return x.name === team.value; });
       if (c && c.place) place.value = c.place;
+    });
+    // changing the date to a class day picks that class and its place, until the coach picks one
+    date.addEventListener("change", function () {
+      if (teamTouched || !date.value) return;
+      const todays = classesToday(new Date(date.value + "T12:00:00"));
+      if (todays.length === 1) { team.value = todays[0].name; if (todays[0].place) place.value = todays[0].place; }
+      else team.value = "";
     });
     const tf = el("div", { class: "field" }, [el("label", { for: "sTeam", text: classes.length ? "Class" : "Team" })]);
     if (!teams.length) tf.appendChild(el("span", { class: "hint", text: "To run a session for one class, set up your classes on the Academy tab." }));
