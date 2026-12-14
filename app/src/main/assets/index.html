@@ -928,9 +928,20 @@
   .game-close svg { width: 18px; height: 18px; }
   body.gaming { overflow: hidden; }
   @media (max-width: 400px) { .tabs .in { gap: 1px; } .tabs button { font-size: 10.5px; padding-left: 0; padding-right: 0; } .tabs button svg { width: 21px; height: 21px; } }
-  #gameBoard .row > svg { width: 26px; height: 26px; color: var(--accent); flex: none; }
+  .ghead > svg { width: 26px; height: 26px; color: var(--accent); flex: none; }
   @media (max-width: 430px) { .tabs .in.many { gap: 0; } .tabs .in.many button { font-size: 9.6px; letter-spacing: -.01em; } .tabs .in.many button svg { width: 20px; height: 20px; } }
   #gameBoard .tabsrow button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  .gstats.two { grid-template-columns: repeat(2, 1fr); }
+  .wait-banner { border-color: var(--accent); }
+  .wait-banner .row > svg { width: 28px; height: 28px; color: var(--accent); flex: none; }
+  .wait-banner .btn.small { margin-top: 12px; }
+  .wait-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .wait-list li { display: flex; gap: 12px; align-items: flex-start; }
+  .wait-list li > svg { width: 24px; height: 24px; color: var(--accent); flex: none; margin-top: 2px; }
+  .wait-list b { display: block; }
+  .locked-card { text-align: center; }
+  .lock-icon { width: 64px; height: 64px; margin: 4px auto 2px; border-radius: 50%; background: var(--raised); display: grid; place-items: center; color: var(--accent); }
+  .lock-icon svg { width: 30px; height: 30px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1360,7 +1371,7 @@
   const S = {
     ready: false, bootError: "",
     code: "", role: "parent", slug: "", gate: "", join: null, justCreated: null,
-    waiting: [], declined: [], requests: 0,
+    waiting: [], declined: [], expired: [], waitingKids: [], waitChild: "", requests: 0,
     players: [], settings: { academy: "", habit: "bed", kit: "pitch" }, skills: null, academyView: "",
     tab: "", sub: "month",
     child: lsGet("pr.player") || "",     // the child a family is looking at
@@ -1609,7 +1620,7 @@
     S.role = d.role;
     S.slug = d.slug || "";
     S.brand = d.brand || null;
-    S.waiting = d.waiting || []; S.declined = d.declined || []; S.requests = d.requests || 0;
+    S.waiting = d.waiting || []; S.declined = d.declined || []; S.expired = d.expired || []; S.waitingKids = d.waiting_kids || []; S.requests = d.requests || 0;
     S.settings = { academy: d.name || "", habit: d.habit || "bed", kit: d.kit || "pitch" };
     S.skills = Array.isArray(d.skills) ? d.skills : null;
     S.players = (d.players || []).slice().sort(function (a, b) {
@@ -1650,7 +1661,7 @@
     UP.jobs = []; UP.loaded = false;
     paintUploads();
     S.code = ""; S.role = "parent"; S.players = []; S.child = ""; S.open = ""; S.gate = "";
-    S.slug = ""; S.brand = null; S.handoff = ""; lsSet("pr.handoff", ""); S.waiting = []; S.declined = []; S.requests = 0; S.tab = ""; S.justCreated = null;
+    S.slug = ""; S.brand = null; S.handoff = ""; lsSet("pr.handoff", ""); S.waiting = []; S.declined = []; S.expired = []; S.waitingKids = []; S.requests = 0; S.tab = ""; S.justCreated = null;
     S.skills = null; S.academyView = ""; setSession(""); S.sessionView = "";
     forget();
     lsSet("pr.player", "");
@@ -1881,7 +1892,7 @@
   // re-read the academy in the background; redraw only if something changed
   // and nobody is in the middle of typing
   async function recheck(tab) {
-    const snap = function () { return JSON.stringify([S.players, S.waiting, S.declined, S.requests, S.settings, S.role, S.skills]); };
+    const snap = function () { return JSON.stringify([S.players, S.waiting, S.declined, S.expired, S.requests, S.settings, S.role, S.skills]); };
     const before = snap();
     try { await joinAcademy(S.code); } catch (e) { return; }
     const typing = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
@@ -1907,15 +1918,16 @@
     if (S.gate === "join") { hideTabs(); return renderJoin(R); }
     if (S.gate === "admin") return renderAdmin(R);
     if (!S.code) { hideTabs(); return renderGate(); }
-    const list = isCoach() ? COACH_TABS : PARENT_TABS;
+    const list = isCoach() ? COACH_TABS : waitingMode() ? WAIT_TABS : PARENT_TABS;
     if (!list.some(function (t) { return t[0] === S.tab; })) S.tab = list[0][0];
-    if (!isCoach() && !S.players.length) { hideTabs(); return renderWaiting(); }
+    if (!isCoach() && !S.players.length && !waitingMode()) { hideTabs(); return renderWaiting(); }
     paintTabs(list);
     saveView();
     if (isCoach()) { resumeUploads(); paintUploads(); }
+    if (S.tab === "game") return renderGame(R);
+    if (waitingMode()) return S.tab === "home" ? renderWaitHome(R) : renderLocked(S.tab);
     if (S.tab === "videos") return renderVideos(R);
     if (S.tab === "chat") return renderChat(R);
-    if (S.tab === "game") return renderGame(R);
     if (isCoach()) {
       if (S.tab === "home") return renderCoachHome(R);
       if (S.tab === "sessions") return renderSessions(R);
@@ -2633,12 +2645,72 @@
     loadVideoList(list, R);
   }
 
+  /* ================= waiting for the coach ================= */
+
+  // A family whose request is still open uses the app straight away: the game is open
+  // (points wait for approval) and the other tabs show what opens once the coach says yes.
+  const WAIT_TABS = [["home", "Home", "i-home"], ["game", "Game", "i-game"], ["tonight", "Tonight", "i-moon"], ["progress", "Progress", "i-trend"], ["chat", "Chat", "i-chat"]];
+  function waitingMode() { return !isCoach() && !S.players.length && S.waitingKids.length > 0; }
+  function waitKid() {
+    return S.waitingKids.find(function (k) { return k.id === S.waitChild; }) || S.waitingKids[0];
+  }
+  function waitBanner() {
+    const again = el("button", { class: "btn small", type: "button", text: "Check again" });
+    again.onclick = async function () {
+      again.disabled = true; again.textContent = "Checking…";
+      try { await refresh(); } catch (e) { /* shown as unchanged */ }
+      render(); window.scrollTo(0, 0);
+    };
+    return el("div", { class: "card wait-banner", id: "waitBanner" }, [
+      el("div", { class: "row" }, [icon("i-whistle"), el("div", { class: "grow" }, [
+        el("h3", { text: "Waiting for the coach to approve " + listNames(S.waitingKids.map(function (k) { return k.name; })) }),
+        el("p", { class: "small muted", text: "Usually within a day. Everything opens by itself once the coach says yes." })])]),
+      again]);
+  }
+  function renderWaitHome(R) {
+    view.appendChild(header({ title: "Welcome!", sub: "Glad to have you here", role: "Parent" }));
+    const body = el("div", { class: "pad stack" });
+    view.appendChild(body);
+    body.appendChild(waitBanner());
+    const k = waitKid();
+    body.appendChild(el("div", { class: "card stack" }, [
+      el("h2", { text: "While you wait" }),
+      el("p", { class: "lede", text: firstName(k.name) + " can play Keep Ball now: 24 football moves, each with a short lesson. Points are saved and join the academy board once you're approved." }),
+      el("button", { class: "btn primary big block", type: "button", id: "waitPlay", onclick: function () { go("game"); } }, [icon("i-game"), el("span", { text: "Play Keep Ball" })])]));
+    const open = el("ul", { class: "wait-list" });
+    [["i-moon", "Tonight", "A 20-second evening check-in: bedtime, food and training at home."],
+     ["i-trend", "Progress", firstName(k.name) + "'s skills from every session, as the coach rates them."],
+     ["i-chat", "Chat", "Messages with the coach and the other families."]].forEach(function (x) {
+      open.appendChild(el("li", {}, [icon(x[0]), el("div", {}, [el("b", { text: x[1] }), el("span", { class: "small muted", text: x[2] })])]));
+    });
+    body.appendChild(el("div", { class: "card stack" }, [el("h3", { text: "Opens after approval" }), open]));
+    body.appendChild(el("div", { class: "card stack" }, [
+      el("button", { class: "btn block", type: "button", text: "Add another child",
+        onclick: function () { S.join = { slug: S.slug }; S.gate = "join"; render(); window.scrollTo(0, 0); } }),
+      handoffNote(), signOutButton(true)]));
+  }
+  const LOCKED = {
+    tonight: ["Tonight", "i-moon", "The evening check-in", "Four quick taps each evening: bedtime, healthy eating, keen on training and practice at home. The coach sees how the week went."],
+    progress: ["Progress", "i-trend", "Skills and progress", "After each session the coach rates the skills you'll follow here, month by month."],
+    chat: ["Chat", "i-chat", "Chat with the coach", "Messages with the coach, and the group chat with the other families."]
+  };
+  function renderLocked(tab) {
+    const L = LOCKED[tab] || LOCKED.tonight;
+    view.appendChild(header({ title: L[0], sub: "Opens once the coach approves", role: "Parent" }));
+    const body = el("div", { class: "pad stack" });
+    view.appendChild(body);
+    body.appendChild(el("div", { class: "card stack locked-card", id: "lockedCard" }, [
+      el("div", { class: "lock-icon" }, [icon(L[1])]), el("h2", { text: L[2] }), el("p", { class: "lede", text: L[3] }),
+      el("button", { class: "btn primary big block", type: "button", onclick: function () { go("game"); } }, [icon("i-game"), el("span", { text: "Play Keep Ball meanwhile" })])]));
+    body.appendChild(waitBanner());
+  }
+
   /* ================= game ================= */
 
   // Short football games kids play at home. Each finished game sends the moves
   // picked to the server, which works out the points; the board ranks the academy.
   const GAMES = [{ id: "keep-ball", title: "Keep Ball", sub: "Football IQ quiz · 24 plays in 8 sets · a short lesson after each",
-    src: "/game/keep-ball/index.html", img: "/game/keep-ball/pitch1.webp" }];
+    src: "/game/keep-ball/index.html?v=24", img: "/game/keep-ball/pitch1.webp" }];
   const EARN = [["10", "for every right move"], ["+10", "for a perfect set (every move right)"],
     ["+20", "for playing 7 days in a row"], ["1×", "each play counts once a day, the first time you try it. Replays are practice, so try a new set!"]];
 
@@ -2648,8 +2720,30 @@
       : { title: "Game", sub: "Play, learn a move, win points", role: "Parent" }));
     const body = el("div", { class: "pad stack" });
     view.appendChild(body);
-    const p = coach ? null : (S.players.find(function (x) { return x.id === S.child; }) || S.players[0]);
+    const wait = waitingMode() ? waitKid() : null;
+    const p = coach || wait ? null : (S.players.find(function (x) { return x.id === S.child; }) || S.players[0]);
     if (p && S.players.length > 1) body.appendChild(childSwitch(p));
+    if (wait) {
+      if (S.waitingKids.length > 1) {
+        const row = el("div", { class: "chips", "aria-label": "Playing as" });
+        S.waitingKids.forEach(function (x) {
+          row.appendChild(el("button", { type: "button", class: "chip", text: x.name, "aria-pressed": x.id === wait.id ? "true" : "false",
+            onclick: function () { S.waitChild = x.id; render(); } }));
+        });
+        body.appendChild(row);
+      }
+      const held = el("div", { id: "gameMe" }, [el("div", { class: "card" }, [el("p", { class: "loading", text: "Loading points…" })])]);
+      body.appendChild(held);
+      rpc("pr_game_waiting", { p_code: S.code, p_request: wait.id }).then(function (d) {
+        if (!alive(R)) return;
+        held.replaceChildren(el("div", { class: "card game-me" }, [
+          el("div", { class: "row" }, [shirt({ jersey: "" }, 44), el("div", { class: "grow" }, [el("h3", { text: firstName(wait.name) }),
+            el("p", { class: "small muted", text: "Points are saved and join the academy board once the coach approves." })])]),
+          el("div", { class: "gstats two" }, [
+            el("div", { class: "gstat" }, [el("b", { text: String(d.held_points), id: "gHeld" }), el("span", { text: "points saved" })]),
+            el("div", { class: "gstat" }, [el("b", { text: String(d.games) }), el("span", { text: d.games === 1 ? "game played" : "games played" })])])]));
+      }).catch(function () { if (alive(R)) held.replaceChildren(msgBox("warn", "Couldn't load the points. Check the connection and try again.")); });
+    }
 
     const me = el("div", { id: "gameMe" });
     if (p) {
@@ -2663,16 +2757,20 @@
     GAMES.forEach(function (g) {
       const play = el("button", { class: "btn primary big block", type: "button", "data-game": g.id },
         [icon("i-game"), el("span", { text: coach ? "Try the game" : "Play " + g.title })]);
-      play.onclick = function () { openGame(g, p, R); };
+      play.onclick = function () { openGame(g, p, R, wait); };
       body.appendChild(el("div", { class: "card flush game-card" }, [
         el("img", { src: g.img, alt: "", class: "game-art", loading: "lazy", width: "1650", height: "1140" }),
         el("div", { class: "game-info stack" }, [el("h2", { text: g.title }), el("p", { class: "lede", text: g.sub }),
           coach ? el("p", { class: "small muted", text: "You can play it too. Coach games are practice and don't go on the board." }) : null, play])]));
     });
 
-    const board = el("div", { class: "card stack", id: "gameBoard" });
-    body.appendChild(board);
-    paintBoard(board, R, S.gamePeriod || "week");
+    if (wait) body.appendChild(el("div", { class: "card stack" }, [el("div", { class: "row ghead" }, [icon("i-trophy"), el("h3", { class: "grow", text: "Challenge board" })]),
+      el("p", { class: "small muted", text: "The academy's board opens once you're approved, with your saved points on it." })]));
+    else {
+      const board = el("div", { class: "card stack", id: "gameBoard" });
+      body.appendChild(board);
+      paintBoard(board, R, S.gamePeriod || "week");
+    }
 
     const how = el("div", { class: "card stack" }, [el("h3", { text: "How to earn points" })]);
     const list = el("ul", { class: "earn" });
@@ -2699,7 +2797,7 @@
       tabs.appendChild(el("button", { type: "button", text: t[1], "data-period": t[0], "aria-pressed": t[0] === period ? "true" : "false",
         onclick: function () { paintBoard(box, R, t[0]); } }));
     });
-    box.appendChild(el("div", { class: "row" }, [icon("i-trophy"), el("h3", { class: "grow", text: "Challenge board" })]));
+    box.appendChild(el("div", { class: "row ghead" }, [icon("i-trophy"), el("h3", { class: "grow", text: "Challenge board" })]));
     box.appendChild(tabs);
     const list = el("ol", { class: "board-list", id: "boardList" }, [el("li", { class: "loading", text: "Loading the board…" })]);
     box.appendChild(list);
@@ -2724,7 +2822,7 @@
     });
   }
 
-  function openGame(g, p, R) {
+  function openGame(g, p, R, wait) {
     const coach = isCoach();
     const frame = el("iframe", { src: g.src, title: g.title, allow: "autoplay; fullscreen", class: "game-frame" });
     const close = el("button", { type: "button", class: "game-close", "aria-label": "Close the game" }, [icon("i-x"), el("span", { text: "Close" })]);
@@ -2733,6 +2831,15 @@
     function reply(text) { try { frame.contentWindow.postMessage({ type: "kb-points", text: text }, location.origin); } catch (e) {} }
     async function onMsg(e) {
       if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data || e.data.type !== "kb-result") return;
+      if (wait) {
+        try {
+          const w = await rpc("pr_game_save_waiting", { p_code: S.code, p_request: wait.id, p_game: g.id, p_picks: e.data.picks, p_set: String(e.data.set || "") });
+          saved = true;
+          reply(w.counted ? "+" + w.points + " points saved!" + (w.perfect_bonus ? " Perfect set!" : "") + " They go on the board once the coach approves."
+            : "Practice round: you already played these today. Try another set!");
+        } catch (err) { reply("Couldn't save the points. Check the connection."); }
+        return;
+      }
       if (coach || !p) { reply("Coach practice: no points"); return; }
       try {
         const r = await rpc("pr_game_save", { p_code: S.code, p_player: p.id, p_game: g.id, p_picks: e.data.picks, p_set: String(e.data.set || "") });
@@ -3652,11 +3759,14 @@
 
   // signed in, but the coach hasn't let this phone see a child yet
   function renderWaiting() {
-    view.appendChild(header({ title: S.waiting.length ? "Almost there" : S.declined.length ? "Request not approved" : "No child yet", role: "Parent" }));
+    view.appendChild(header({ title: S.waiting.length ? "Almost there" : S.declined.length || S.expired.length ? "Request not approved" : "No child yet", role: "Parent" }));
     const c = el("div", { class: "card stack" });
     if (S.waiting.length) {
       c.appendChild(el("h2", { text: "Waiting for the coach" }));
       c.appendChild(el("p", { class: "lede", text: "You asked to join for " + listNames(S.waiting) + ". Once the coach approves, the evening check-in opens here." }));
+    } else if (S.expired.length && !S.declined.length) {
+      c.appendChild(el("h2", { text: "Request expired" }));
+      c.appendChild(el("p", { class: "lede", text: "The request for " + listNames(S.expired) + " had no answer in 7 days, so it closed. Talk to your coach, then send it again." }));
     } else if (S.declined.length) {
       c.appendChild(el("h2", { text: "Not approved" }));
       c.appendChild(el("p", { class: "lede", text: "The coach didn't approve the request for " + listNames(S.declined) + ". If that's a mistake, talk to your coach and send it again." }));

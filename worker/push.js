@@ -130,6 +130,8 @@ export async function sendTest(env, rpc, code, endpoint) {
 export async function runPush(env, rpc, now) {
   if (!env.VAPID_PRIVATE_KEY) return { skipped: "no_key" };
   const key = await dbKey(env.VAPID_PRIVATE_KEY);
+  // join requests: one reminder to the coach after a day, closed after 7 days
+  try { await rpc(env, "pr_requests_upkeep", { p_key: key }); } catch (e) { console.log("requests upkeep", e && e.message); }
   const due = (await rpc(env, "pr_push_due", now ? { p_key: key, p_now: now } : { p_key: key })) || [];
   const res = { ok: [], gone: [], failed: [] }, log = [];
   for (let i = 0; i < due.length; i += 8) {
