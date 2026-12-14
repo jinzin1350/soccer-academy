@@ -36,6 +36,9 @@
   .grow { flex: 1; min-width: 0; }
   .top .tb { background: none; border: 1.5px solid #3D5D50; color: #fff; border-radius: 12px; min-height: 44px; padding: 6px 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; white-space: nowrap; }
   .top .tb:hover, .top .tb[aria-pressed="true"] { border-color: var(--lime); }
+  .top .tb#backToApp { background: var(--lime); border-color: var(--lime); color: var(--night); font-size: .95rem; min-height: 48px; padding: 6px 14px 6px 10px; }
+  #backToApp .short { display: none; }
+  .top .tb#backToApp svg { width: 22px; height: 22px; }
 
   nav.tabs { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
   nav.tabs .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding-top: 8px; padding-bottom: 8px; }
@@ -184,6 +187,22 @@
     .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .academy { display: none; }
     .top .tb .lbl { display: none; }
+    .top .wrap { gap: 8px; }
+    .brand { gap: 6px; min-width: 0; flex: 1; }
+    .brand img { height: 19px; }
+    .brand b { font-size: .95rem; }
+    .brand img { display: none; }
+    #backToApp .full { display: none; }
+    #backToApp .short { display: inline; }
+    .top .tb#backToApp { font-size: .9rem; padding: 6px 12px 6px 8px; }
+    .top .tb { min-width: 44px; padding: 6px 10px; justify-content: center; }
+    /* on a phone the four tabs sit at the bottom, under the thumb */
+    nav.tabs { position: fixed; top: auto; bottom: 0; left: 0; right: 0; border-bottom: 0; border-top: 1px solid var(--line);
+               box-shadow: 0 -6px 20px rgba(11, 42, 32, .08); padding-bottom: env(safe-area-inset-bottom); }
+    nav.tabs .wrap { padding-top: 6px; padding-bottom: 6px; gap: 4px; }
+    nav.tabs a { white-space: nowrap; font-size: .8rem; padding: 8px 2px; }
+    main { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+    .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
     h1 { font-size: 1.5rem; }
     .inv { padding: 18px 14px; font-size: 13px; }
     .inv .ih, .inv .parties { flex-direction: column; }
@@ -219,7 +238,7 @@
   <div class="wrap">
     <a class="brand" href="/books"><img src="/media/logo.webp" alt="Kickademy"><b>Books</b></a>
     <span class="academy grow" id="academyName"></span>
-    <a class="tb" href="/app" id="backToApp" aria-label="Back to the app"><svg width="20" height="20" aria-hidden="true"><use href="#i-left"/></svg><span class="lbl">App</span></a>
+    <a class="tb" href="/app" id="backToApp" aria-label="Back to the app"><svg width="20" height="20" aria-hidden="true"><use href="#i-left"/></svg><span class="full">Back to app</span><span class="short">App</span></a>
     <button type="button" class="tb" id="bigText" aria-pressed="false" title="Make the text bigger"><span aria-hidden="true" style="font-size:1.1em">A+</span><span class="lbl">Bigger text</span></button>
     <a class="tb" href="#setup" id="setupLink" aria-label="Setup"><svg width="20" height="20" aria-hidden="true"><use href="#i-gear"/></svg><span class="lbl">Setup</span></a>
   </div>
