@@ -32,7 +32,10 @@
     --muted: #B2C5BA;
     --accent: #D2FA39;       /* buttons, selection, charts */
     --on-accent: #102015;
-    --accent-wash: rgba(210, 250, 57, .12);
+    --accent-rgb: 210, 250, 57;
+    --paper-rgb: 7, 27, 22;
+    --paper-top: #0E3227;
+    --accent-wash: rgba(var(--accent-rgb), .12);
 
     /* set by the club kit: the players' shirts */
     --kit: #0C5A3E;
@@ -86,8 +89,8 @@
     position: relative; color: var(--ink); overflow: hidden;
     padding: calc(12px + env(safe-area-inset-top)) 20px 20px; margin-bottom: 18px;
     background:
-      radial-gradient(120% 90% at 100% 0%, rgba(210, 250, 57, .10), transparent 55%),
-      linear-gradient(180deg, #0E3227 0%, var(--paper) 100%);
+      radial-gradient(120% 90% at 100% 0%, rgba(var(--accent-rgb), .10), transparent 55%),
+      linear-gradient(180deg, var(--paper-top) 0%, var(--paper) 100%);
   }
   .bar-top { display: flex; align-items: center; gap: 10px; min-height: 40px; }
   .logo { display: block; height: 30px; width: auto; }
@@ -109,10 +112,10 @@
   .iconbtn svg { width: 20px; height: 20px; }
   .bar .rolepill {
     margin-left: auto; font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
-    border: 1px solid rgba(210, 250, 57, .45); color: var(--accent); white-space: nowrap;
+    border: 1px solid rgba(var(--accent-rgb), .45); color: var(--accent); white-space: nowrap;
   }
   .bar .rolepill.switch {
-    display: inline-flex; align-items: center; gap: 6px; background: rgba(210, 250, 57, .1);
+    display: inline-flex; align-items: center; gap: 6px; background: rgba(var(--accent-rgb), .1);
     font-family: inherit; cursor: pointer; min-height: 34px; padding: 6px 12px;
   }
   .bar .rolepill.switch svg { width: 15px; height: 15px; }
@@ -187,7 +190,7 @@
 
   .banner { display: flex; align-items: center; gap: 12px; padding: 13px 15px; border-radius: 14px; font-size: 15px; border: 1.5px solid; }
   .banner svg { width: 21px; height: 21px; flex: none; }
-  .banner.info { background: var(--accent-wash); border-color: rgba(210, 250, 57, .35); }
+  .banner.info { background: var(--accent-wash); border-color: rgba(var(--accent-rgb), .35); }
   .banner.info svg { color: var(--accent); }
   .banner.warn { background: var(--absent-wash); border-color: rgba(241, 154, 153, .45); color: #FFD9D8; }
   .banner.ok { background: rgba(160, 237, 139, .12); border-color: rgba(160, 237, 139, .4); color: #D9F7D0; }
@@ -418,7 +421,7 @@
     font-size: 12.5px; font-weight: 600;
   }
   .tabs button svg { width: 23px; height: 23px; }
-  .tabs button[aria-current="true"] { color: var(--accent); background: var(--raised); box-shadow: inset 0 0 0 1px rgba(210, 250, 57, .18); }
+  .tabs button[aria-current="true"] { color: var(--accent); background: var(--raised); box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), .18); }
 
   .loading { padding: 18px; color: var(--muted); }
 
@@ -467,9 +470,9 @@
     background: var(--raised); display: grid; place-items: center; color: var(--muted); }
   .vthumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .vthumb.empty svg { width: 28px; height: 28px; }
-  .vplay { position: relative; width: 38px; height: 38px; border-radius: 50%; background: rgba(7, 27, 22, .72); display: grid; place-items: center; color: var(--accent); }
+  .vplay { position: relative; width: 38px; height: 38px; border-radius: 50%; background: rgba(var(--paper-rgb), .72); display: grid; place-items: center; color: var(--accent); }
   .vplay svg { width: 22px; height: 22px; }
-  .vdur { position: absolute; right: 6px; bottom: 6px; background: rgba(7, 27, 22, .85); color: var(--ink); font-size: 12px; font-weight: 700; padding: 2px 6px; border-radius: 6px; }
+  .vdur { position: absolute; right: 6px; bottom: 6px; background: rgba(var(--paper-rgb), .85); color: var(--ink); font-size: 12px; font-weight: 700; padding: 2px 6px; border-radius: 6px; }
   .vwords { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
   .vtitle { font-weight: 700; font-size: 16px; line-height: 1.3; min-height: 24px; overflow-wrap: anywhere; }
   .vstate { font-size: 13px; font-weight: 600; }
@@ -482,7 +485,7 @@
   .up-card .prog i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .3s; }
   .upbar { position: fixed; left: 8px; right: 8px; bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom) + 8px); z-index: 11;
     max-width: 544px; margin: 0 auto; display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 14px;
-    border-radius: 14px; border: 1px solid rgba(210, 250, 57, .35); background: var(--card); color: var(--ink);
+    border-radius: 14px; border: 1px solid rgba(var(--accent-rgb), .35); background: var(--card); color: var(--ink);
     font: 600 14px/1.2 var(--body); text-align: left; overflow: hidden; box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
   .upbar svg { width: 20px; height: 20px; color: var(--accent); flex: none; }
   .upbar .grow { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -507,7 +510,7 @@
     display: flex; align-items: flex-end; isolation: isolate; background: var(--card); }
   .photo-banner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
   .photo-banner::after { content: ""; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(0deg, rgba(7, 27, 22, .96) 0%, rgba(7, 27, 22, .78) 42%, rgba(7, 27, 22, .15) 100%); }
+    background: linear-gradient(0deg, rgba(var(--paper-rgb), .96) 0%, rgba(var(--paper-rgb), .78) 42%, rgba(var(--paper-rgb), .15) 100%); }
   .photo-banner .words { padding: 16px 16px 16px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
   .photo-banner .eyebrow { color: var(--accent); font-weight: 800; font-size: 13px; letter-spacing: .02em; }
   .photo-banner h2 { font: italic 800 25px/1.08 var(--display); letter-spacing: -.02em; }
@@ -534,7 +537,7 @@
   .next-card { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; color: inherit; font: inherit; }
   .next-card .chev { width: 20px; height: 20px; color: var(--muted); }
   .bolt-tip { display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 8px;
-    background: linear-gradient(110deg, rgba(210, 250, 57, .10), transparent 60%), var(--card); border-color: rgba(210, 250, 57, .35); }
+    background: linear-gradient(110deg, rgba(var(--accent-rgb), .10), transparent 60%), var(--card); border-color: rgba(var(--accent-rgb), .35); }
   .bolt-tip .bolt { flex: none; }
   .bolt-tip b { display: flex; align-items: center; gap: 6px; font: italic 800 18px/1.1 var(--display); }
   .bolt-tip b svg { width: 18px; height: 18px; color: var(--accent); }
@@ -645,7 +648,7 @@
   .msg { align-self: flex-start; max-width: 84%; background: var(--card); border: 1px solid var(--line); border-radius: 18px 18px 18px 6px;
     padding: 9px 13px 7px; cursor: default; }
   .msg[role="button"] { cursor: pointer; }
-  .msg.coach { border-color: rgba(210, 250, 57, .45); background: color-mix(in srgb, var(--accent) 9%, var(--card)); }
+  .msg.coach { border-color: rgba(var(--accent-rgb), .45); background: color-mix(in srgb, var(--accent) 9%, var(--card)); }
   .msg.me { align-self: flex-end; background: var(--accent); border-color: var(--accent); color: var(--on-accent); border-radius: 18px 18px 6px 18px; }
   .msg.me .time { color: rgba(11, 42, 31, .72); }
   .msg.me .msg-acts .btn { background: rgba(11, 42, 31, .12); border-color: rgba(11, 42, 31, .3); color: var(--on-accent); }
@@ -668,12 +671,12 @@
   .composer .btn.primary svg { width: 22px; height: 22px; }
   .composer p { align-self: center; }
   .pins { display: flex; flex-direction: column; gap: 6px; }
-  .pin { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border: 1px solid rgba(210, 250, 57, .35); border-radius: 14px; padding: 10px 12px; }
+  .pin { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border: 1px solid rgba(var(--accent-rgb), .35); border-radius: 14px; padding: 10px 12px; }
   .pin svg { width: 18px; height: 18px; color: var(--accent); flex: none; margin-top: 2px; }
   .pin p { font-size: 14.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
   .thread-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: var(--raised); border: 1px solid var(--line);
     border-radius: 14px; padding: 11px 13px; color: var(--ink); font: inherit; }
-  .thread-row.fresh { border-color: rgba(210, 250, 57, .5); }
+  .thread-row.fresh { border-color: rgba(var(--accent-rgb), .5); }
   .thread-row .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex: none; }
   .one-line { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .row.wrap { flex-wrap: wrap; }
@@ -722,7 +725,7 @@
   border-radius: 16px; background: var(--raised); border: 1px solid var(--line); }
 .chat-tabs button { min-height: 46px; border: 0; border-radius: 12px; background: none; color: var(--muted); font: inherit; font-size: 16px; font-weight: 700;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
-.chat-tabs button[aria-selected="true"] { background: rgba(210, 250, 57, .12); color: var(--accent); box-shadow: inset 0 0 0 1.5px rgba(210, 250, 57, .6); }
+.chat-tabs button[aria-selected="true"] { background: rgba(var(--accent-rgb), .12); color: var(--accent); box-shadow: inset 0 0 0 1.5px rgba(var(--accent-rgb), .6); }
 .chat-tabs .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
 .chat-who { font-size: 14px; color: var(--muted); margin: 0; }
 .chat-setting { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 14.5px; }
@@ -921,7 +924,7 @@
   .earn { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .earn li { display: flex; gap: 12px; align-items: baseline; }
   .earn b { min-width: 40px; font: italic 800 20px/1 var(--display); color: var(--accent); }
-  .game-over { position: fixed; inset: 0; z-index: 80; background: #0b2018; display: flex; flex-direction: column; }
+  .game-over { position: fixed; inset: 0; z-index: 80; background: var(--paper); display: flex; flex-direction: column; }
   .game-frame { flex: 1; width: 100%; border: 0; background: #fff; }
   .game-close { align-self: flex-end; margin: calc(env(safe-area-inset-top) + 8px) 10px 8px; display: inline-flex; gap: 6px; align-items: center;
     background: var(--raised); color: var(--text, #fff); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 15px; }
@@ -942,6 +945,23 @@
   .locked-card { text-align: center; }
   .lock-icon { width: 64px; height: 64px; margin: 4px auto 2px; border-radius: 50%; background: var(--raised); display: grid; place-items: center; color: var(--accent); }
   .lock-icon svg { width: 30px; height: 30px; }
+
+  /* ---------- swimming: the same app at the pool, deep water and aqua ---------- */
+  html.swim {
+    --paper: #051A2C; --card: #0A2A44; --raised: #113A5C; --soft: #1A4A72; --line: #24557E;
+    --ink: #F2F8FC; --muted: #A8C4DA;
+    --accent: #4FE0EE; --on-accent: #032233; --accent-rgb: 79, 224, 238;
+    --paper-rgb: 5, 26, 44; --paper-top: #0B3352;
+  }
+  html.swim .player-notes { background: #031120; }
+  .photo-banner.water {
+    background:
+      radial-gradient(60% 80% at 85% 20%, rgba(79, 224, 238, .35), transparent 60%),
+      repeating-linear-gradient(170deg, rgba(255, 255, 255, .06) 0 2px, transparent 2px 22px),
+      linear-gradient(160deg, #0E5C86 0%, #0A3A5E 55%, #062742 100%);
+  }
+  .photo-banner.water::after { background: linear-gradient(0deg, rgba(5, 26, 44, .55) 0%, transparent 70%); }
+  html.swim .photo-banner p { color: #DCEBF5; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1075,6 +1095,38 @@
     { id: "mistakes",      group: "Mindset & team", name: "Reaction after a mistake",  drill: "Treat mistakes as part of learning. Practise a quick \"next ball!\" after something goes wrong." },
     { id: "motivation",    group: "Mindset & team", name: "Motivation in training",    drill: "Let them pick one small goal for the week and celebrate together when they reach it." }
   ];
+
+  // the standard list for a swimming academy. The home tips stay on dry land or in a
+  // bath with an adult watching: practice in a pool is for the lessons.
+  const SWIM_SKILLS = [
+    { id: "water_confidence", group: "Water skills", name: "Water confidence",       drill: "At bath time, let them put their face in the water and blow bubbles while you watch. Praise every try." },
+    { id: "breathing",        group: "Water skills", name: "Breath control",         drill: "Blow bubbles into a bowl of water: a big breath in through the mouth, a slow breath out through nose and mouth. 5 times." },
+    { id: "floating",         group: "Water skills", name: "Floating",               drill: "Lying on the floor, practise the star shape: arms and legs wide, tummy up, chin up. Hold it still for 10 seconds." },
+    { id: "kicking",          group: "Water skills", name: "Kicking",                drill: "Lying on the tummy on a bed or a bench, kick from the hips with straight legs and soft ankles. 3 sets of 20." },
+    { id: "front_crawl",      group: "Strokes",      name: "Front crawl arms",       drill: "Standing and bent forward, do big windmill arms: one arm at a time, hand enters in front of the shoulder. 20 per arm." },
+    { id: "backstroke",       group: "Strokes",      name: "Backstroke",             drill: "Lying on the back, arms brush past the ear one at a time, little finger first. 20 slow strokes." },
+    { id: "breaststroke",     group: "Strokes",      name: "Breaststroke kick",      drill: "Lying on the tummy, heels to bottom, feet turned out, kick round and together. 15 slow kicks." },
+    { id: "treading",         group: "Strokes",      name: "Treading water",         drill: "Sitting on a chair edge, circle the legs like pedalling slowly. A minute, then rest." },
+    { id: "water_safety",     group: "Water safety", name: "Water safety",           drill: "Talk through the pool rules together: walk, don't run, and always swim where an adult can see you." },
+    { id: "entries",          group: "Water safety", name: "Safe entry into water",  drill: "Ask them to show you how they get in at the pool: sitting on the edge first, then turning to slide in." },
+    { id: "listening",        group: "Mindset",      name: "Listening to the coach", drill: "Play \"Coach says\": give two-step instructions and see if they can follow both." },
+    { id: "confidence",       group: "Mindset",      name: "Self-confidence",        drill: "Praise brave tries, not only finishing a length. At dinner, ask what they tried for the first time." },
+    { id: "focus",            group: "Mindset",      name: "Focus in the lesson",    drill: "Before the lesson, pick one thing to remember from last week, and ask about it afterwards." }
+  ];
+
+  // the academy's sport changes the look, a few words, the standard skills and the game
+  const SPORTS = {
+    football: { motivation: "Keen on training", motivationQ: "How keen is {n} on training?", practiceHint: "10 minutes with the ball", game: true },
+    swimming: { motivation: "Keen on swimming", motivationQ: "How keen is {n} on swimming?", practiceHint: "5 minutes of breathing or kicking drills", game: false }
+  };
+  function isSwim() { return (S.settings && S.settings.sport) === "swimming"; }
+  function applySport(sp) {
+    const swim = sp === "swimming", w = SPORTS[swim ? "swimming" : "football"];
+    document.documentElement.classList.toggle("swim", swim);
+    CHECKS[1].label = w.motivation; CHECKS[1].q = w.motivationQ;
+    GOOD[2].label = w.motivation;
+    PRACTICE.hint = w.practiceHint;
+  }
 
   // the evening check-in: bedtime, then these, then home practice
   const CHECKS = [
@@ -1228,7 +1280,7 @@
   function otherAccounts() { return accounts().filter(function (x) { return x.code !== S.code; }); }
   // the standard list, in the shape an academy's own list is stored in
   function standardList() {
-    return SKILLS.map(function (sk) { return { id: sk.id, name: sk.name, group: sk.group, drill: sk.drill }; });
+    return (isSwim() ? SWIM_SKILLS : SKILLS).map(function (sk) { return { id: sk.id, name: sk.name, group: sk.group, drill: sk.drill }; });
   }
   function inList(id) { return skillList().some(function (sk) { return sk.id === id; }); }
   // grades on points that are on the academy's list now (older ones stay stored, unseen)
@@ -1325,7 +1377,25 @@
   const SHIRT = "M15.5 5 L24.5 5 L30 7.5 L36 14 L30.5 19 L28.5 17.2 L28.5 35.5 L11.5 35.5 L11.5 17.2 L9.5 19 L4 14 L10 7.5 Z";
 
   // a player is their shirt: club colours, their number, or their initials
+  // swimmers wear a cap instead of a shirt
+  const CAP = "M6 27 C6 14 12.5 7 20 7 C27.5 7 34 14 34 27 Q34 31 30 31 L10 31 Q6 31 6 27 Z";
+  function cap(p, size, onDark) {
+    const body = onDark ? "var(--kit-trim)" : "var(--kit)", trim = onDark ? "var(--kit)" : "var(--kit-trim)";
+    const s = sv("svg", { viewBox: "0 0 40 40", width: size, height: size, class: "shirt cap", "aria-hidden": "true" });
+    s.appendChild(sv("path", { d: CAP, style: "fill:" + body }));
+    s.appendChild(sv("path", { d: "M7 25.5 Q20 23 33 25.5", fill: "none", style: "stroke:" + trim, "stroke-width": "2.2", "stroke-linecap": "round" }));
+    s.appendChild(sv("path", { d: CAP, fill: "none", stroke: "rgba(255,255,255,.3)", "stroke-width": "1" }));
+    const num = String((p && p.jersey) || "").trim();
+    const label = num || String((p && p.name) || "?").trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase();
+    const t = sv("text", { x: 20, y: 17.5, "text-anchor": "middle", "dominant-baseline": "central",
+      "font-size": num ? (num.length > 2 ? "9.5" : "12.5") : "10",
+      style: "fill:" + trim + ";stroke:" + body + ";stroke-width:2.2;paint-order:stroke" });
+    t.textContent = label || "?";
+    s.appendChild(t);
+    return s;
+  }
   function shirt(p, size, onDark) {
+    if (isSwim()) return cap(p, size, onDark);
     // on the club-coloured header the shirt turns inside out: trim colour body, club colour detail
     const body = onDark ? "var(--kit-trim)" : "var(--kit)", trim = onDark ? "var(--kit)" : "var(--kit-trim)";
     const s = sv("svg", { viewBox: "0 0 40 40", width: size, height: size, class: "shirt", "aria-hidden": "true" });
@@ -1351,6 +1421,13 @@
   }
 
   function kitSwatch(k) {
+    if (isSwim()) {
+      const c = sv("svg", { viewBox: "0 0 40 40", "aria-hidden": "true" });
+      c.appendChild(sv("path", { d: CAP, fill: k.p }));
+      c.appendChild(sv("path", { d: "M7 25.5 Q20 23 33 25.5", fill: "none", stroke: k.s, "stroke-width": "2.2", "stroke-linecap": "round" }));
+      c.appendChild(sv("path", { d: CAP, fill: "none", stroke: "rgba(0,0,0,.2)", "stroke-width": "1" }));
+      return c;
+    }
     const s = sv("svg", { viewBox: "0 0 40 40", "aria-hidden": "true" });
     s.appendChild(sv("path", { d: SHIRT, fill: k.p }));
     const g = sv("g", { "clip-path": "url(#shirtclip)" });
@@ -1621,7 +1698,7 @@
     S.slug = d.slug || "";
     S.brand = d.brand || null;
     S.waiting = d.waiting || []; S.declined = d.declined || []; S.expired = d.expired || []; S.waitingKids = d.waiting_kids || []; S.requests = d.requests || 0;
-    S.settings = { academy: d.name || "", habit: d.habit || "bed", kit: d.kit || "pitch" };
+    S.settings = { academy: d.name || "", habit: d.habit || "bed", kit: d.kit || "pitch", sport: d.sport || "football" };
     S.skills = Array.isArray(d.skills) ? d.skills : null;
     S.players = (d.players || []).slice().sort(function (a, b) {
       return String(a.name || "").localeCompare(String(b.name || ""));
@@ -1632,7 +1709,7 @@
       if (!S.child && S.players.length) S.child = S.players[0].id;
       lsSet("pr.player", S.child);
     }
-    applyKit(S.settings.kit);
+    applyKit(S.settings.kit); applySport(S.settings.sport);
     saveCode(code);
     const prev = accounts().find(function (x) { return x.code === code; });
     if (code !== lsGet("pr.adminView")) rememberAccount(code, d.role, S.slug, d.role === "coach" ? (S.settings.academy || "Your academy")
@@ -1691,7 +1768,7 @@
     const next = accounts()[0];
     if (next) return switchAccount(next);
     saveCode("");
-    applyKit("pitch");
+    applyKit("pitch"); applySport("football");
     if (wasParent && slug) { S.join = { slug: slug }; S.gate = "join"; render(); window.scrollTo(0, 0); return; }
     if (onSite() && location.pathname !== "/app") { try { history.replaceState(null, "", "/app"); } catch (e) { /* not on a real site */ } }
     render(); window.scrollTo(0, 0);
@@ -1918,7 +1995,8 @@
     if (S.gate === "join") { hideTabs(); return renderJoin(R); }
     if (S.gate === "admin") return renderAdmin(R);
     if (!S.code) { hideTabs(); return renderGate(); }
-    const list = isCoach() ? COACH_TABS : waitingMode() ? WAIT_TABS : PARENT_TABS;
+    const list = (isCoach() ? COACH_TABS : waitingMode() ? WAIT_TABS : PARENT_TABS)
+      .filter(function (t) { return t[0] !== "game" || !isSwim(); });
     if (!list.some(function (t) { return t[0] === S.tab; })) S.tab = list[0][0];
     if (!isCoach() && !S.players.length && !waitingMode()) { hideTabs(); return renderWaiting(); }
     paintTabs(list);
@@ -1994,8 +2072,9 @@
 
   // a photo with words over it: today's session for a coach, the week for a family
   function photoBanner(o) {
+    // the photos are of football: at the pool the banner shows a swimmer in a lane
     const card = el("div", { class: "photo-banner", id: o.id || null });
-    card.appendChild(el("img", { src: asset(o.img), alt: "", width: "720", height: "352", decoding: "async" }));
+    card.appendChild(el("img", { src: asset(isSwim() ? "media/app-swim.webp" : o.img), alt: "", width: "720", height: "352", decoding: "async" }));
     const words = el("div", { class: "words" }, [
       el("span", { class: "eyebrow", text: o.eyebrow }),
       el("h2", { text: o.title }),
@@ -2051,7 +2130,7 @@
           onclick: function () { S.tab = "sessions"; openSession(today.id); } }) }));
     } else if (!classesToday(new Date()).length) {
       body.appendChild(photoBanner({ id: "todayBanner", img: "media/app-coach.webp", eyebrow: "No session today",
-        title: "Training today?",
+        title: isSwim() ? "Lesson today?" : "Training today?",
         text: d.players ? "Create the session, then mark and grade your players." : "Add your players first, then create your first session.",
         action: el("button", { class: "btn primary small", type: "button", text: d.players ? "New session" : "Add players",
           onclick: function () {
@@ -3521,7 +3600,7 @@
 
   function leaveJoin() {
     S.join = null; S.gate = "";
-    applyKit(S.settings.kit || "pitch");
+    applyKit(S.settings.kit || "pitch"); applySport(S.code ? S.settings.sport : "football");
     if (onSite() && !S.code && location.pathname !== "/app") { try { history.replaceState(null, "", "/app"); } catch (e) { /* not on a real site */ } }
     cleanUrl();
     render(); window.scrollTo(0, 0);
@@ -3544,7 +3623,7 @@
       return;
     }
     const info = J.info;
-    applyKit(info.kit || "pitch");
+    applyKit(info.kit || "pitch"); applySport(info.sport);
     const mine = !!S.code && S.role === "parent" && S.slug === info.slug;
     const h = header({ brand: true, title: info.name || "Your academy", sub: mine ? "Add another child to this phone." : "Join the academy's evening check-in." });
     view.appendChild(h);
@@ -5495,9 +5574,27 @@
     });
     card.appendChild(f2);
 
+    const fs = el("div", { class: "field" });
+    fs.appendChild(el("label", { for: "sportSel", text: "Sport" }));
+    fs.appendChild(el("span", { class: "hint", text: "Sets the look of the app, a few words and the standard skills, for you and every family." }));
+    const ssel = el("select", { id: "sportSel" });
+    [["football", "Football"], ["swimming", "Swimming"]].forEach(function (o) { ssel.appendChild(el("option", { value: o[0], text: o[1], selected: (S.settings.sport || "football") === o[0] })); });
+    fs.appendChild(ssel);
+    const smsg = el("div");
+    fs.appendChild(smsg);
+    ssel.addEventListener("change", async function () {
+      smsg.textContent = ""; ssel.disabled = true;
+      try {
+        await rpc("pr_save_sport", { p_code: S.code, p_sport: ssel.value });
+        S.settings.sport = ssel.value; applySport(ssel.value); forget();
+        render(); toast(ssel.value === "swimming" ? "Swimming saved for the whole club" : "Football saved for the whole club");
+      } catch (e) { ssel.disabled = false; smsg.appendChild(msgBox("warn", friendly(e))); }
+    });
+    card.appendChild(fs);
+
     const f3 = el("div", { class: "field" });
     f3.appendChild(el("label", { text: "Club colours" }));
-    f3.appendChild(el("span", { class: "hint", text: "The app and every player's shirt wear these, for you and for every family." }));
+    f3.appendChild(el("span", { class: "hint", text: isSwim() ? "Every swimmer's cap wears these, for you and for every family." : "The app and every player's shirt wear these, for you and for every family." }));
     const kits = el("div", { class: "kits", role: "group", "aria-label": "Club colours" });
     const kmsg = el("div");
     KITS.forEach(function (k) {
@@ -6800,7 +6897,7 @@
   /* ================= start ================= */
 
   (async function boot() {
-    applyKit("pitch");
+    applyKit("pitch"); applySport("football");
     if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
       navigator.serviceWorker.register("/sw.js").catch(function () { /* the app works without it */ });
     }
