@@ -121,6 +121,10 @@
             display: flex; align-items: center; gap: 10px; text-align: start; color: var(--ink); }
   .choice svg { width: 26px; height: 26px; flex: none; color: var(--green); }
   .choice[aria-pressed="true"] { border-color: var(--green); background: #E7F2EC; box-shadow: inset 0 0 0 1px var(--green); }
+  .ch-kid { border: 2px solid var(--line); border-radius: 14px; padding: 16px; }
+  .ch-kid .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .own-fee { display: block; font-size: .85rem; font-weight: 700; color: var(--green); }
+  .ch-total { font-size: 1.15rem; font-weight: 800; }
   .check { display: flex; gap: 12px; align-items: flex-start; font-weight: 700; cursor: pointer; }
   .check input { width: 26px; height: 26px; margin-top: 1px; accent-color: var(--green); flex: none; }
 
@@ -451,15 +455,27 @@
     if (missing.length) box.appendChild(el("p", { class: "note small", text: "These players aren't linked to a family in the app yet, so they don't get a bill: " + missing.map(function (p) { return p.name; }).join(", ") + "." }));
   }
 
+  // children with their own monthly price, so the coach remembers
+  function own(i) {
+    return (i.lines || []).map(function (l) {
+      const pl = S.setup.players.find(function (x) { return x.id === l.player; });
+      if (!pl) return "";
+      if (pl.billing === false) return firstOf(l.name) + ": doesn't pay";
+      return pl.fee ? firstOf(l.name) + ": " + money(pl.fee) + " a month" : "";
+    }).filter(Boolean).join(", ");
+  }
+  function firstOf(n) { return String(n || "").trim().split(/\s+/)[0]; }
   function famRow(i, showPay, withMonth) {
     const st = state(i), bal = i.total - i.paid;
     return el("div", { class: "fam", "data-family": i.bill_to }, [
       el("div", { class: "who" }, [el("b", { text: i.bill_to || "Family" }), el("span", { text: kidsOf(i) + (withMonth ? ", " + monthName(String(i.period).slice(0, 7)) : "") }),
+        own(i) ? el("span", { class: "own-fee", text: own(i) }) : null,
         el("div", {}, [el("span", { class: "status " + st.k }, [st.k === "paid" ? icon("i-check") : null, el("span", { text: st.t })])])]),
       el("div", { class: "amt", text: st.k === "paid" || st.k === "void" ? money(i.total) : money(bal) }),
       el("div", { class: "acts" }, [
         showPay && bal > 0 && i.status !== "void" ? el("button", { type: "button", class: "btn primary mid pay-btn", onclick: function () { payDialog(i); } }, [icon("i-check"), el("span", { text: "Mark as paid" })]) : null,
-        el("button", { type: "button", class: "btn mid", text: "See the bill", onclick: function () { billDialog(i); } })])]);
+        el("button", { type: "button", class: "btn mid", text: "See the bill", onclick: function () { billDialog(i); } }),
+        i.status !== "void" ? el("button", { type: "button", class: "btn mid change-btn", text: "Change amount", onclick: function () { changeDialog(i); } }) : null])]);
   }
 
   async function makeBills(mk, btn) {
@@ -541,12 +557,126 @@
     };
   }
 
+  // the coach changes what a family pays: for each child, the full fee, a discount, a few sessions, or nothing
+  function changeDialog(i) {
+    const set = S.setup.settings, rate = set.fees_taxable ? Number(set.tax_rate) || 0 : 0;
+    const mname = monthName(String(i.period).slice(0, 7));
+    const kids = (i.lines || []).map(function (l) {
+      const pl = S.setup.players.find(function (x) { return x.id === l.player; }) || {};
+      const std = pl.fee !== null && pl.fee !== undefined && pl.fee > 0 ? pl.fee : (set.default_fee || l.amount);
+      const now = l.amount - (l.discount || 0);
+      let mode = "full";
+      if (now === 0) mode = "free";
+      else if (/session/i.test(l.desc || "")) mode = "session";
+      else if (l.discount || now !== std) mode = "discount";
+      return { l: l, pl: pl, std: std, mode: mode,
+        off: el("input", { type: "text", inputmode: "decimal", class: "ch-off", value: mode === "discount" ? dollars(Math.max(0, (l.discount || 0) || std - now)) : "", placeholder: "0.00", "aria-label": "Discount for " + l.name }),
+        n: el("input", { type: "number", inputmode: "numeric", min: "1", max: "31", step: "1", class: "ch-n", value: "", placeholder: "0", "aria-label": "Sessions for " + l.name }),
+        each: el("input", { type: "text", inputmode: "decimal", class: "ch-each", value: "", placeholder: "0.00", "aria-label": "Price per session for " + l.name }) };
+    });
+    const total = el("p", { class: "ch-total", id: "chTotal" });
+    const msg = el("div");
+    function lineOf(k) {
+      const base = mname;
+      if (k.mode === "free") return { amount: 0, discount: 0, desc: "No charge, " + base };
+      if (k.mode === "session") {
+        const n = Math.round(Number(k.n.value) || 0), e = cents(k.each.value);
+        return { amount: n > 0 && e >= 0 ? n * e : NaN, discount: 0, desc: plural(n, "session", "sessions") + " × " + money(e) + ", " + base };
+      }
+      if (k.mode === "discount") { const off = cents(k.off.value); return { amount: k.std, discount: off >= 0 && off <= k.std ? off : NaN, desc: "Monthly fee, " + base }; }
+      return { amount: k.std, discount: 0, desc: "Monthly fee, " + base };
+    }
+    function paint() {
+      let sub = 0, ok = true;
+      kids.forEach(function (k) {
+        const x = lineOf(k);
+        if (!isFinite(x.amount) || !isFinite(x.discount)) ok = false; else sub += x.amount - x.discount;
+        k.box.querySelector(".ch-pay").textContent = isFinite(x.amount) && isFinite(x.discount) ? money(x.amount - x.discount) : "—";
+        Array.prototype.forEach.call(k.box.querySelectorAll(".choice"), function (b) { b.setAttribute("aria-pressed", b.dataset.m === k.mode ? "true" : "false"); });
+        k.box.querySelector(".ch-dis").hidden = k.mode !== "discount";
+        k.box.querySelector(".ch-ses").hidden = k.mode !== "session";
+      });
+      const tax = Math.round(sub * rate / 100);
+      total.textContent = ok ? "New total: " + money(sub + tax) + (tax ? " (with " + money(tax) + " HST)" : "") : "Please finish the amounts above.";
+      scopeBox.hidden = !kids.some(function (k) { return k.mode !== "session"; });
+    }
+    const list = el("div", { class: "stack" });
+    kids.forEach(function (k) {
+      const opts = el("div", { class: "choices" });
+      [["full", "Full fee " + money(k.std)], ["discount", "Discount"], ["session", "Pay per session"], ["free", "Free this month"]].forEach(function (o) {
+        opts.appendChild(el("button", { type: "button", class: "choice", "data-m": o[0], text: o[1], onclick: function () {
+          k.mode = o[0]; paint();
+          if (o[0] === "discount") k.off.focus(); if (o[0] === "session") k.n.focus();
+        } }));
+      });
+      const quick = el("div", { class: "row" });
+      [10, 20, 50].forEach(function (pc) {
+        quick.appendChild(el("button", { type: "button", class: "btn mid", text: pc + "% off", onclick: function () { k.off.value = dollars(Math.round(k.std * pc / 100)); paint(); } }));
+      });
+      [k.off, k.n, k.each].forEach(function (inp) { inp.addEventListener("input", paint); });
+      k.box = el("div", { class: "ch-kid stack tight", "data-player": k.l.name }, [
+        el("div", { class: "row" }, [el("h3", { class: "grow", text: k.l.name }), el("b", { class: "ch-pay", style: "font-size:1.15rem" })]),
+        opts,
+        el("div", { class: "ch-dis stack tight" }, [el("label", { class: "f" }, ["How much off?", el("div", { class: "money" }, [k.off])]), quick]),
+        el("div", { class: "ch-ses grid2" }, [el("label", { class: "f" }, ["How many sessions?", k.n]), el("label", { class: "f" }, ["Price of one session", el("div", { class: "money" }, [k.each])])])]);
+      list.appendChild(k.box);
+    });
+    let scope = "month";
+    const scopeBtns = el("div", { class: "choices", role: "radiogroup", "aria-label": "For which months?" });
+    [["month", "Just " + monthOnly(String(i.period).slice(0, 7))], ["always", "Every month from now"]].forEach(function (o) {
+      scopeBtns.appendChild(el("button", { type: "button", class: "choice", role: "radio", "data-s": o[0], "aria-pressed": o[0] === scope ? "true" : "false", text: o[1], onclick: function () {
+        scope = o[0]; Array.prototype.forEach.call(scopeBtns.children, function (b) { b.setAttribute("aria-pressed", b.dataset.s === scope ? "true" : "false"); });
+      } }));
+    });
+    const scopeBox = el("div", { class: "stack tight" }, [el("h3", { text: "For which months?" }), scopeBtns,
+      el("p", { class: "hint", text: "Pay per session is always for this month only, because the number of sessions changes." })]);
+    const note = el("input", { type: "text", id: "chNote", maxlength: "60", placeholder: "For example: family discount" });
+    const save = el("button", { type: "button", class: "btn primary big", id: "chSave" }, [icon("i-check"), el("span", { text: "Save" })]);
+    const d = dialog("Change amount", [
+      el("p", { class: "muted", text: (i.bill_to || "Family") + ", " + mname + "." }), list, scopeBox,
+      el("label", { class: "f" }, [el("span", {}, ["Note on the bill ", el("span", { class: "hint", text: "(optional)" })]), note]), total, msg
+    ], [save, el("button", { type: "button", class: "btn", text: "Cancel", onclick: function () { d.close(); } })]);
+    paint();
+    save.onclick = async function () {
+      msg.textContent = "";
+      const lines = [], bad = kids.find(function (k) { const x = lineOf(k); return !isFinite(x.amount) || !isFinite(x.discount); });
+      if (bad) { msg.appendChild(el("div", { class: "note bad", text: "Please finish the amount for " + bad.l.name + "." })); return; }
+      kids.forEach(function (k) {
+        const x = lineOf(k), nt = note.value.trim();
+        lines.push({ player: k.l.player, amount: x.amount, discount: x.discount, desc: nt ? x.desc + " (" + nt + ")" : x.desc });
+      });
+      const before = (i.lines || []).map(function (l) { return { player: l.player, amount: l.amount, discount: l.discount || 0, desc: l.desc }; });
+      const feesBefore = kids.map(function (k) { return { id: k.l.player, fee: k.pl.fee === undefined ? null : k.pl.fee, billing: k.pl.billing !== false }; });
+      save.disabled = true;
+      try {
+        await call("pr_books_adjust", { p_invoice: i.id, p_lines: lines });
+        if (scope === "always") {
+          for (const k of kids) {
+            if (k.mode === "session" || !k.pl.id) continue;
+            const x = lineOf(k);
+            await call("pr_books_set_fee", { p_player: k.pl.id, p_fee: k.mode === "full" ? null : (k.mode === "free" ? null : x.amount - x.discount), p_billing: k.mode !== "free" });
+          }
+          await refreshSetup();
+        }
+        d.close();
+        toast((i.bill_to || "Family") + ": amount changed", async function () {
+          try {
+            await call("pr_books_adjust", { p_invoice: i.id, p_lines: before });
+            if (scope === "always") { for (const f of feesBefore) await call("pr_books_set_fee", { p_player: f.id, p_fee: f.fee, p_billing: f.billing }); await refreshSetup(); }
+            toast("Change taken back"); render();
+          } catch (e) { toast(friendly(e)); }
+        });
+        render();
+      } catch (e) { save.disabled = false; msg.appendChild(el("div", { class: "note bad", text: friendly(e) })); }
+    };
+  }
+
   function billDoc(i) {
     const set = S.setup.settings, st = state(i);
     const tb = el("tbody");
     (i.lines || []).forEach(function (l) {
       tb.appendChild(el("tr", {}, [el("td", {}, [el("b", { text: l.name }), el("div", { style: "color:#4C5E54;font-size:13px", text: l.desc })]), el("td", { class: "num", text: money(l.amount) })]));
-      if (l.discount) tb.appendChild(el("tr", {}, [el("td", { style: "color:#4C5E54", text: "Brother or sister discount, " + l.name }), el("td", { class: "num", text: "−" + money(l.discount) })]));
+      if (l.discount) tb.appendChild(el("tr", {}, [el("td", { style: "color:#4C5E54", text: "Discount, " + l.name }), el("td", { class: "num", text: "−" + money(l.discount) })]));
     });
     const bal = i.total - i.paid;
     return el("div", { class: "inv" }, [
