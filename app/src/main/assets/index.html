@@ -965,6 +965,15 @@
   html.swim .tabs { background: rgba(6, 28, 48, .96); }
   html.swim .player { background: rgba(2, 10, 20, .96); }
   html.swim .msg.me .time { color: rgba(3, 34, 51, .72); }
+  .head-photo { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 528; object-fit: cover; border-radius: var(--r); margin-top: 14px; border: 1px solid var(--line); }
+  /* the pool's water under the page header, fading into the page */
+  html.swim header.bar {
+    background: linear-gradient(180deg, rgba(5, 26, 44, .55) 0%, rgba(5, 26, 44, .82) 60%, var(--paper) 100%), url("/media/swim-water.webp") center 30% / cover no-repeat;
+  }
+  .photo-banner.stacked { background: var(--card); min-height: 0; flex-direction: column; align-items: stretch; }
+  .photo-banner.stacked > img { position: static; display: block; height: auto; aspect-ratio: 1080 / 528; z-index: auto; }
+  .photo-banner.stacked::after { display: none; }
+  .photo-banner.stacked .words { padding-top: 14px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2077,9 +2086,9 @@
 
   // a photo with words over it: today's session for a coach, the week for a family
   function photoBanner(o) {
-    // the photos are of football: at the pool the banner shows a swimmer in a lane
-    const card = el("div", { class: "photo-banner", id: o.id || null });
-    card.appendChild(el("img", { src: asset(isSwim() ? "media/app-swim.webp" : o.img), alt: "", width: "720", height: "352", decoding: "async" }));
+    // the pool photos are full of faces: they sit above the words instead of under them
+    const card = el("div", { class: "photo-banner" + (o.pos ? " stacked" : ""), id: o.id || null });
+    card.appendChild(el("img", { src: asset(o.img), alt: "", width: "720", height: "352", decoding: "async", style: o.pos ? "object-position:" + o.pos : null }));
     const words = el("div", { class: "words" }, [
       el("span", { class: "eyebrow", text: o.eyebrow }),
       el("h2", { text: o.title }),
@@ -2128,13 +2137,13 @@
     const today = (d.today || [])[0];
     if (today) {
       const done = today.total > 0 && today.marked >= today.total;
-      body.appendChild(photoBanner({ id: "todayBanner", img: "media/app-coach.webp", eyebrow: "Today's session",
+      body.appendChild(photoBanner({ id: "todayBanner", img: isSwim() ? "media/swim-coach.webp" : "media/app-coach.webp", pos: isSwim() ? "100% 0%" : null, eyebrow: "Today's session",
         title: kindLabel(today.kind) + (today.place ? " at " + today.place : ""),
         text: (today.team || "Whole academy") + ". " + (done ? "Everyone's marked." : today.marked + " of " + today.total + " marked so far."),
         action: el("button", { class: "btn primary small", type: "button", text: done ? "Open the session" : "Mark and grade",
           onclick: function () { S.tab = "sessions"; openSession(today.id); } }) }));
     } else if (!classesToday(new Date()).length) {
-      body.appendChild(photoBanner({ id: "todayBanner", img: "media/app-coach.webp", eyebrow: "No session today",
+      body.appendChild(photoBanner({ id: "todayBanner", img: isSwim() ? "media/swim-coach.webp" : "media/app-coach.webp", pos: isSwim() ? "100% 0%" : null, eyebrow: "No session today",
         title: isSwim() ? "Lesson today?" : "Training today?",
         text: d.players ? "Create the session, then mark and grade your players." : "Add your players first, then create your first session.",
         action: el("button", { class: "btn primary small", type: "button", text: d.players ? "New session" : "Add players",
@@ -2274,7 +2283,11 @@
     body.appendChild(doneTonight
       ? el("div", { class: "card row tonight-done", id: "tonightCard" }, [icon("i-check", "head-ic"), el("div", { class: "grow" }, [el("h3", { text: "Tonight's check-in is done" }), el("p", { class: "small muted", text: "Thank you." })]),
           el("button", { class: "btn small", type: "button", text: "Change", onclick: function () { go("tonight"); } })])
-      : el("button", { class: "btn primary big block", type: "button", id: "tonightCard", onclick: function () { go("tonight"); } }, [icon("i-moon"), el("span", { text: "Do tonight's check-in" })]));
+      : isSwim()
+        ? photoBanner({ id: "tonightBanner", img: "media/swim-family.webp", pos: "100% 20%", eyebrow: "Tonight", title: "How was " + firstName(p.name) + "'s day?",
+            text: "Four quick taps, then save. The coach sees how the week went.",
+            action: el("button", { class: "btn primary small", type: "button", id: "tonightCard", onclick: function () { go("tonight"); } }, [icon("i-moon"), el("span", { text: "Do tonight's check-in" })]) })
+        : el("button", { class: "btn primary big block", type: "button", id: "tonightCard", onclick: function () { go("tonight"); } }, [icon("i-moon"), el("span", { text: "Do tonight's check-in" })]));
 
     // the last 14 evenings, oldest first
     const days = [];
@@ -3631,6 +3644,7 @@
     applyKit(info.kit || "pitch"); applySport(info.sport);
     const mine = !!S.code && S.role === "parent" && S.slug === info.slug;
     const h = header({ brand: true, title: info.name || "Your academy", sub: mine ? "Add another child to this phone." : "Join the academy's evening check-in." });
+    if (info.sport === "swimming") h.appendChild(el("img", { class: "head-photo", src: asset("media/swim-join.webp"), alt: "", width: "1080", height: "528", decoding: "async" }));
     view.appendChild(h);
 
     // returning families sign in with their email; new ones join with it. First: which is it?
