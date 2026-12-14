@@ -346,6 +346,7 @@ async function academyPage(request, env, url) {
       const info = await brandInfo(env, slug, wantTag);
       if (!info) return new Response("Not found", { status: 404 });
       const v = info.brand.tag;
+      const bg = info.sport === "swimming" ? "#051A2C" : "#071B16";   // the pool's deep blue, or the pitch's green
       // on an iPhone the page adds a one-time code (k) so the installed app can sign in
       // by itself; it is personal, so that version of the file is never shared or kept
       const k = url.searchParams.get("k") || "";
@@ -354,7 +355,7 @@ async function academyPage(request, env, url) {
         id: base, name: info.name, short_name: info.brand.appName,
         description: `${info.name}: the training register for coaches and the evening check-in for families.`,
         start_url: handed ? `${base}?k=${handed}` : base, scope: "/", display: "standalone", orientation: "portrait",
-        background_color: "#071B16", theme_color: "#071B16", lang: "en", categories: ["sports", "education", "lifestyle"],
+        background_color: bg, theme_color: bg, lang: "en", categories: ["sports", "education", "lifestyle"],
         icons: [
           { src: `${base}icon-192.png?v=${v}`, sizes: "192x192", type: "image/png", purpose: "any" },
           { src: `${base}icon-512.png?v=${v}`, sizes: "512x512", type: "image/png", purpose: "any" },
@@ -380,6 +381,7 @@ async function academyPage(request, env, url) {
   }
   const page = await env.ASSETS.fetch(new Request(`${url.origin}/app`));
   const v = info.brand.tag;
+  const swim = info.sport === "swimming";
   const out = new Response(page.body, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
   return new HTMLRewriter()
     .on('link[rel="manifest"]', { element(e) { e.setAttribute("href", `${base}manifest.webmanifest?v=${v}`); } })
@@ -387,6 +389,9 @@ async function academyPage(request, env, url) {
     .on('link[rel="icon"]', { element(e) { e.setAttribute("href", `${base}icon-192.png?v=${v}`); } })
     .on('meta[name="apple-mobile-web-app-title"]', { element(e) { e.setAttribute("content", info.brand.appName); } })
     .on("title", { element(e) { e.setInnerContent(info.name); } })
+    // a swimming academy opens in its own colours from the first frame
+    .on('meta[name="theme-color"]', { element(e) { if (swim) e.setAttribute("content", "#051A2C"); } })
+    .on("html", { element(e) { if (swim) e.setAttribute("class", "swim"); } })
     .transform(out);
 }
 

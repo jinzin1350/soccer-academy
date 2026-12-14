@@ -962,6 +962,9 @@
   }
   .photo-banner.water::after { background: linear-gradient(0deg, rgba(5, 26, 44, .55) 0%, transparent 70%); }
   html.swim .photo-banner p { color: #DCEBF5; }
+  html.swim .tabs { background: rgba(6, 28, 48, .96); }
+  html.swim .player { background: rgba(2, 10, 20, .96); }
+  html.swim .msg.me .time { color: rgba(3, 34, 51, .72); }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1123,6 +1126,8 @@
   function applySport(sp) {
     const swim = sp === "swimming", w = SPORTS[swim ? "swimming" : "football"];
     document.documentElement.classList.toggle("swim", swim);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", swim ? "#051A2C" : "#071B16");
     CHECKS[1].label = w.motivation; CHECKS[1].q = w.motivationQ;
     GOOD[2].label = w.motivation;
     PRACTICE.hint = w.practiceHint;
@@ -6897,12 +6902,26 @@
   /* ================= start ================= */
 
   (async function boot() {
-    applyKit("pitch"); applySport("football");
+    // an academy's own page arrives already in its colours: keep them until it loads
+    applyKit("pitch"); applySport(document.documentElement.classList.contains("swim") ? "swimming" : "football");
     if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
       navigator.serviceWorker.register("/sw.js").catch(function () { /* the app works without it */ });
     }
     if (/^https?:$/.test(location.protocol) && /^\/admin\/?$/.test(location.pathname)) { S.gate = "admin"; S.ready = true; render(); return; }
-    const saved = savedCode();
+    let saved = savedCode();
+    // Each academy installs as its own app (a football club and a pool on one phone), but on
+    // Android they share this site's storage. The app was opened at /a/<academy>/: open the
+    // sign-in for that academy, not whichever one was used last.
+    const own = onSite() ? location.pathname.match(/^\/a\/([a-z0-9-]+)/i) : null;
+    if (own) {
+      const want = own[1].toLowerCase(), all = accounts();
+      const cur = all.find(function (a) { return a.code === saved; });
+      if (!cur || cur.slug !== want) {
+        const mine = all.find(function (a) { return a.slug === want && (!cur || a.role === cur.role); })
+          || all.find(function (a) { return a.slug === want; });
+        if (mine) saved = mine.code;
+      }
+    }
     const handed = onSite() ? (location.search.match(/[?&]k=([A-Za-z0-9]{8})(?:&|$)/) || [])[1] : "";
     if (handed) {
       if (!saved) {
