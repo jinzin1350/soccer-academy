@@ -877,6 +877,28 @@
 .slot-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
 .slot-row input{min-width:0}
 .slot-row input{padding-inline:8px;font-size:15px;letter-spacing:-.01em}.slot-row{grid-template-columns:38px minmax(0,1fr) auto minmax(0,1fr);gap:6px}
+
+  /* the parent's home charts: one sentence, one chart, tap a day */
+  .home-chart .chart-say { font-size: 17px; font-weight: 700; line-height: 1.4; }
+  .mchart { width: 100%; height: auto; display: block; overflow: visible; touch-action: manipulation; }
+  .mc-grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+  .mc-tick { fill: var(--muted); font: 700 11.5px var(--body); }
+  .mc-band { fill: var(--good); opacity: .12; }
+  .mc-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .mc-dot { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
+  .mc-dot.late { fill: var(--late); }
+  .mc-dot.on { r: 7.5; }
+  .mc-bar { fill: var(--accent); }
+  .mc-bar.mid { fill: var(--late); }
+  .mc-bar.low { fill: var(--absent); }
+  .mc-bar.on { stroke: var(--ink); stroke-width: 2; }
+  .mc-hit { fill: transparent; cursor: pointer; outline: none; }
+  .mc-hit.on { fill: var(--ink); fill-opacity: .06; }
+  .mc-hit:focus-visible { stroke: var(--accent); stroke-width: 2; }
+  .mc-tip { color: var(--muted); min-height: 1.4em; }
+  .mc-key { display: flex; align-items: center; gap: 8px; }
+  .mc-swatch { width: 14px; height: 14px; border-radius: 4px; background: var(--good); opacity: .35; flex: none; }
+  a.btn { text-decoration: none; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2101,15 +2123,15 @@
 
   async function renderParentHome(R) {
     const p = S.players.find(function (x) { return x.id === S.child; }) || S.players[0];
-    view.appendChild(header({ kicker: "Hello,", title: firstName(p.name) + "'s week", role: "Parent", sub: S.settings.academy || "" }));
+    const name = firstName(p.name);
+    view.appendChild(header({ kicker: "Hello,", title: name, role: "Parent", sub: S.settings.academy || "" }));
     const body = el("div", { class: "pad stack" });
     view.appendChild(body);
     if (S.players.length > 1) body.appendChild(childSwitch(p));
     if (S.waiting.length) body.appendChild(msgBox("info", "Waiting for the coach to approve " + listNames(S.waiting) + "."));
-    const wait = el("p", { class: "loading", text: "Loading " + firstName(p.name) + "'s week…" });
+    const wait = el("p", { class: "loading", text: "Loading " + name + "'s charts…" });
     body.appendChild(wait);
     const now = new Date(), mk = monthKey(now);
-    const mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
     let cur, prev, rep;
     try {
       [cur, prev, rep] = await Promise.all([monthData(p.id, mk), monthData(p.id, monthKey(new Date(now.getFullYear(), now.getMonth() - 1, 1))), playerReport(p.id)]);
@@ -2117,80 +2139,136 @@
     if (!alive(R)) return;
     wait.remove();
 
-    // this week, Monday to today
-    const weekDays = [];
-    for (let x = new Date(mon); x <= now; x.setDate(x.getDate() + 1)) weekDays.push(ymd(x));
-    const checked = weekDays.filter(function (iso) {
-      const src = iso.slice(0, 7) === mk ? cur : prev;
-      return src && src.days[iso.slice(8)];
-    }).length;
-    const weekSess = (rep.sessions || []).filter(function (x) { return x.d >= weekDays[0] && x.d <= weekDays[weekDays.length - 1]; });
-    const came = weekSess.filter(function (x) { return x.att === "P" || x.att === "L"; }).length;
-    const great = (weekSess.length === 0 || came === weekSess.length) && checked >= Math.max(1, weekDays.length - 1);
-    const bits = [];
-    if (weekSess.length) bits.push("came to " + came + " of " + weekSess.length + (weekSess.length === 1 ? " session" : " sessions"));
-    bits.push("checked in " + checked + " of " + weekDays.length + (weekDays.length === 1 ? " evening" : " evenings"));
-    const sentence = bits.join(" and ");
-    body.appendChild(photoBanner({ id: "weekBanner", img: "media/app-family.webp", eyebrow: firstName(p.name) + "'s week so far",
-      title: great ? "Great week!" : (came || checked ? "Good going" : "A fresh week"),
-      text: sentence.charAt(0).toUpperCase() + sentence.slice(1) + "." }));
-
-    // tonight's check-in
+    // tonight's check-in: the one thing to do, at the top
     const doneTonight = !!cur.days[pad(now.getDate())];
     body.appendChild(doneTonight
-      ? el("div", { class: "card row tonight-done", id: "tonightCard" }, [el("div", { class: "grow" }, [el("h3", { text: "Tonight's check-in is done" }), el("p", { class: "lede", text: "Thanks. You can still change it tonight." })]),
+      ? el("div", { class: "card row tonight-done", id: "tonightCard" }, [icon("i-check", "head-ic"), el("div", { class: "grow" }, [el("h3", { text: "Tonight's check-in is done" }), el("p", { class: "small muted", text: "Thank you." })]),
           el("button", { class: "btn small", type: "button", text: "Change", onclick: function () { go("tonight"); } })])
       : el("button", { class: "btn primary big block", type: "button", id: "tonightCard", onclick: function () { go("tonight"); } }, [icon("i-moon"), el("span", { text: "Do tonight's check-in" })]));
+
+    // the last 14 evenings, oldest first
+    const days = [];
+    for (let i = 13; i >= 0; i--) {
+      const d = addDays(now, -i), src = monthKey(d) === mk ? cur : prev;
+      days.push({ d: d, iso: ymd(d), rec: src ? src.days[dayKey(d)] || null : null });
+    }
+    body.appendChild(progressChartCard(p, rep));
+    body.appendChild(sleepChartCard(p, days));
+    body.appendChild(eatingChartCard(p, days));
+
+    body.appendChild(el("button", { class: "btn block", type: "button", id: "moreProgress", text: "See everything about " + name, onclick: function () { go("progress"); } }));
     body.appendChild(installCard());
     if (S.familyEmail === null) body.appendChild(emailCard());       // families from before email sign-in
     if (pushState() === "off") body.appendChild(notifyCard());      // until reminders are on
+  }
 
-    // the numbers
-    const month = cur.sessions.filter(function (x) { return x.att; });
-    const att = pct(month.filter(function (x) { return x.att === "P" || x.att === "L"; }).length, month.length);
-    const all = [];
-    const repG = listGrades(rep.grades);
-    Object.keys(repG).forEach(function (k) { repG[k].forEach(function (gr) { if (gr.lvl > 0) all.push(gr.lvl); }); });
-    const avg = all.length ? meanOf(all) : null;
-    body.appendChild(el("div", { class: "metrics", id: "homeMetrics" }, [
-      metric("i-team", "Attendance", att === null ? "—" : att + "%", "", { text: month.length ? MONTHS[now.getMonth()] + ", " + month.length + (month.length === 1 ? " session" : " sessions") : "No sessions yet this month" }),
-      metric("i-moon", "Check-ins", String(checked), "/" + weekDays.length, { text: "This week" }),
-      metric("i-trend", "Avg grade", avg === null ? "—" : avgText(avg), avg === null ? "" : "/" + TOP, { text: all.length ? all.length + (all.length === 1 ? " grade so far" : " grades so far") : "No grades yet" })
-    ]));
-
-    // the last session, with the coach's grades
-    const last = (rep.sessions || []).slice(-1)[0];
-    if (last) {
-      const full = cur.sessions.concat(prev ? prev.sessions : []).find(function (x) { return x.id === last.t; });
-      const o = ATT.find(function (a) { return a.v === last.att; });
-      const card = el("div", { class: "card stack tight", id: "lastSession" }, [
-        el("div", { class: "row" }, [icon("i-cal", "head-ic"), el("div", { class: "grow" }, [el("h3", { text: "Last session" }),
-          el("p", { class: "lede", text: longDate(last.d) + ", " + (full ? sessionLine(full) : kindLabel(last.kind).toLowerCase()) })]),
-          el("span", { class: "att-pill", "data-v": last.att, text: o ? o.label : "" })])
-      ]);
-      const sum = gradeSummary(full && full.grades ? full.grades : {});
-      if (sum) card.appendChild(sum);
-      card.appendChild(el("button", { class: "linkbtn", type: "button", text: "See " + firstName(p.name) + "'s progress", onclick: function () { go("progress"); } }));
-      body.appendChild(card);
+  // ---- the parent's three charts. One sentence says what the chart shows; tap a day for its value.
+  function chartCard(id, ic, title, sentence, chart, empty) {
+    return el("section", { class: "card stack tight home-chart", id: id, "aria-labelledby": id + "H" }, [
+      el("div", { class: "row" }, [icon(ic, "head-ic"), el("h3", { id: id + "H", text: title })]),
+      el("p", { class: "chart-say", text: sentence }),
+      chart || el("p", { class: "lede", text: empty })]);
+  }
+  // o: { n, top, bottom, ticks:[{v,label}], band:{from,to}, line, points:[{i, v, cls, tip}], axis:[left,right], label }
+  function miniChart(o) {
+    const W = 340, H = 150, L = 64, T = 10, B = 24, R = 10;
+    const pw = W - L - R, ph = H - T - B, slot = pw / o.n;
+    const y = function (v) { return T + (v - o.top) / (o.bottom - o.top) * ph; };
+    const x = function (i) { return L + slot * i + slot / 2; };
+    const svg = sv("svg", { viewBox: "0 0 " + W + " " + H, class: "mchart", role: "img", "aria-label": o.label });
+    if (o.band) svg.appendChild(sv("rect", { x: L, y: Math.min(y(o.band.from), y(o.band.to)), width: pw, height: Math.abs(y(o.band.to) - y(o.band.from)), class: "mc-band", rx: 6 }));
+    o.ticks.forEach(function (t) {
+      svg.appendChild(sv("line", { x1: L, x2: W - R, y1: y(t.v), y2: y(t.v), class: "mc-grid" }));
+      const tx = sv("text", { x: L - 8, y: y(t.v) + 4, class: "mc-tick", "text-anchor": "end" }); tx.textContent = t.label; svg.appendChild(tx);
+    });
+    o.axis.forEach(function (a, k) {
+      const tx = sv("text", { x: k ? W - R : L, y: H - 6, class: "mc-tick", "text-anchor": k ? "end" : "start" }); tx.textContent = a; svg.appendChild(tx);
+    });
+    const pts = o.points;
+    if (o.line) {
+      // a line through days next to each other; a missing day breaks it
+      let d = "";
+      pts.forEach(function (pt, k) { d += (k && pts[k - 1].i === pt.i - 1 ? " L" : " M") + x(pt.i).toFixed(1) + " " + y(pt.v).toFixed(1); });
+      if (d) svg.appendChild(sv("path", { d: d, class: "mc-line" }));
     }
-
-    // the coach's latest note
-    const note = (cur.notes || [])[0];
-    if (note) {
-      body.appendChild(el("div", { class: "card coach-note", id: "coachNote" }, [el("div", { class: "row" }, [icon("i-note", "head-ic"), el("h3", { text: "From the coach" })]),
-        el("blockquote", { text: note.t }), el("p", { class: "small muted", text: prettyDate(note.d) })]));
+    const marks = {};
+    pts.forEach(function (pt) {
+      let m;
+      if (o.line) m = sv("circle", { cx: x(pt.i), cy: y(pt.v), r: 5, class: "mc-dot " + (pt.cls || "") });
+      else {
+        const top = y(pt.v), base = y(Math.min(o.top, o.bottom)), bw = Math.max(8, Math.min(16, slot - 6));
+        m = sv("path", { d: "M" + (x(pt.i) - bw / 2) + " " + base + " V" + (top + 4) + " q0 -4 4 -4 h" + (bw - 8) + " q4 0 4 4 V" + base + " Z", class: "mc-bar " + (pt.cls || "") });
+      }
+      svg.appendChild(m); marks[pt.i] = m;
+    });
+    const say = el("p", { class: "mc-tip small", "aria-live": "polite", text: "Tap a day to see it." });
+    for (let i = 0; i < o.n; i++) {
+      const pt = pts.find(function (q) { return q.i === i; });
+      const hit = sv("rect", { x: L + slot * i, y: T - 6, width: slot, height: ph + 12, class: "mc-hit", tabindex: "0", "aria-label": o.tipOf(i, pt) });
+      const show = function () {
+        Array.prototype.forEach.call(svg.querySelectorAll(".on"), function (n) { n.classList.remove("on"); });
+        hit.classList.add("on"); if (marks[i]) marks[i].classList.add("on");
+        say.textContent = o.tipOf(i, pt);
+      };
+      hit.addEventListener("click", show); hit.addEventListener("focus", show); hit.addEventListener("pointerenter", show);
+      svg.appendChild(hit);
     }
+    return el("div", { class: "stack tight" }, [svg, say]);
+  }
+  function dayName(d) { return DOW[(d.getDay() + 6) % 7] + " " + d.getDate() + " " + MON3[d.getMonth()]; }
 
-    // something to practise: the lowest graded skill
-    const next = workOn(cur.earned, repG);
-    if (next) {
-      body.appendChild(el("div", { class: "card stack tight", id: "focusCard" }, [
-        el("div", { class: "row" }, [icon("i-ball", "head-ic"), el("h3", { text: "Working on now" })]),
-        el("p", { class: "focus-name", text: next.sk.name }),
-        el("p", { class: "small muted", text: "Right now: " + LEVELS[next.lv].toLowerCase() + "." }),
-        next.sk.drill ? el("p", { class: "lede", text: "Try at home: " + next.sk.drill }) : null]));
+  function progressChartCard(p, rep) {
+    const name = firstName(p.name);
+    const hist = gradeHistory(rep.grades), by = {};
+    Object.keys(hist).forEach(function (k) { hist[k].forEach(function (g) { (by[g.t] = by[g.t] || { d: g.d, v: [] }).v.push(g.lvl); }); });
+    const ses = Object.keys(by).map(function (k) { return { d: by[k].d, v: meanOf(by[k].v) }; }).sort(function (a, b) { return a.d.localeCompare(b.d); }).slice(-10);
+    if (!ses.length) return chartCard("chartProgress", "i-trend", name + "'s progress", "No grades yet.", null,
+      "After the coach grades " + name + " in a session, the grades show here as a line.");
+    const lastV = ses[ses.length - 1].v;
+    let say = "Latest: " + LEVELS[Math.max(1, Math.round(lastV))].toLowerCase() + " (" + avgText(lastV) + " out of " + TOP + ").";
+    if (ses.length >= 2) {
+      const d = lastV - ses[0].v;
+      say = Math.abs(d) < 0.25 ? "Steady at " + LEVELS[Math.max(1, Math.round(lastV))].toLowerCase() + " (" + avgText(lastV) + " out of " + TOP + ")."
+        : (d > 0 ? "Going up: " : "A little lower: ") + "from " + avgText(ses[0].v) + " to " + avgText(lastV) + " out of " + TOP + ".";
     }
-    body.appendChild(boltTip("Bolt tip for parents", tipOfDay(FAMILY_TIPS)));
+    const chart = miniChart({ n: ses.length, top: TOP, bottom: 1, line: true,
+      ticks: [{ v: 5, label: "Excellent" }, { v: 3, label: "Good" }, { v: 1, label: "Poor" }],
+      points: ses.map(function (x, i) { return { i: i, v: x.v }; }),
+      axis: [shortDate(ses[0].d), ses.length > 1 ? shortDate(ses[ses.length - 1].d) : ""],
+      label: name + "'s average grade in each session: " + ses.map(function (x) { return shortDate(x.d) + " " + avgText(x.v); }).join(", "),
+      tipOf: function (i) { const x = ses[i]; return shortDate(x.d) + ": " + LEVELS[Math.max(1, Math.round(x.v))] + " (" + avgText(x.v) + " out of " + TOP + ")"; } });
+    return chartCard("chartProgress", "i-trend", name + "'s progress", say, chart);
+  }
+
+  function sleepChartCard(p, days) {
+    const name = firstName(p.name);
+    const pts = [];
+    days.forEach(function (x, i) { if (x.rec && typeof x.rec.bed === "number") pts.push({ i: i, v: Math.min(645, x.rec.bed), cls: x.rec.bed <= GOOD_BED ? "good" : "late" }); });
+    if (!pts.length) return chartCard("chartSleep", "i-moon", "Bedtime", "No bedtimes yet.", null,
+      "Each evening's check-in adds " + name + "'s bedtime here.");
+    const good = pts.filter(function (q) { return q.cls === "good"; }).length;
+    const chart = miniChart({ n: days.length, top: 510, bottom: 660, line: true, band: { from: 495, to: GOOD_BED + 15 },
+      ticks: [{ v: 510, label: "8:30" }, { v: 570, label: "9:30" }, { v: 645, label: "After 10" }],
+      points: pts, axis: [shortDate(days[0].iso), "Today"],
+      label: "Bedtime over the last two weeks. In bed by 9:30 on " + good + " of " + pts.length + " nights.",
+      tipOf: function (i, pt) { return dayName(days[i].d) + ": " + (pt ? "in bed " + (pt.v >= 645 ? "after 10" : "at " + fmtBed(pt.v)) : "no check-in"); } });
+    return chartCard("chartSleep", "i-moon", "Bedtime", "In bed by 9:30 on " + good + " of " + plural(pts.length, "night", "nights") + ".", el("div", { class: "stack tight" }, [chart,
+      el("p", { class: "small muted mc-key" }, [el("i", { class: "mc-swatch" }), el("span", { text: "Green band: a healthy bedtime for ages 7 to 12" })])]));
+  }
+
+  function eatingChartCard(p, days) {
+    const name = firstName(p.name);
+    const words = CHECKS[0].opts, pts = [];
+    days.forEach(function (x, i) { const v = x.rec ? Number(x.rec.nutrition) || 0 : 0; if (v) pts.push({ i: i, v: v, cls: ["", "low", "mid", "good"][v] }); });
+    if (!pts.length) return chartCard("chartFood", "i-bowl", "Eating", "Nothing yet.", null,
+      "Each evening's check-in adds how " + name + " ate here.");
+    const good = pts.filter(function (q) { return q.v === 3; }).length;
+    const chart = miniChart({ n: days.length, top: 3, bottom: 0, line: false,
+      ticks: [{ v: 3, label: words[2] }, { v: 2, label: words[1] }, { v: 1, label: words[0] }, { v: 0, label: "" }],
+      points: pts, axis: [shortDate(days[0].iso), "Today"],
+      label: "How " + name + " ate over the last two weeks: good on " + good + " of " + pts.length + " days.",
+      tipOf: function (i, pt) { return dayName(days[i].d) + ": " + (pt ? words[pt.v - 1].toLowerCase() : "no check-in"); } });
+    return chartCard("chartFood", "i-bowl", "Eating", "Ate well on " + good + " of " + plural(pts.length, "day", "days") + ".", chart);
   }
 
   /* ================= videos ================= */
@@ -4750,6 +4828,7 @@
       body.appendChild(msgBox("ok", S.justCreated.email ? "Your academy is ready. Send the link below to your families. You sign in with your email on any phone."
         : "Your academy is ready. Send the link below to your families. Keep your coach code safe: it's how you sign in."));
     }
+    body.appendChild(booksCard());
     body.appendChild(classesCard());
     body.appendChild(linkCard());
     body.appendChild(guidesCard());
@@ -4761,6 +4840,13 @@
     body.appendChild(techniquesCard());
     body.appendChild(installCard());
     body.appendChild(coachesCard());
+  }
+
+  // fees, payments and expenses live on their own page, signed in with this app's sign-in
+  function booksCard() {
+    return el("div", { class: "card row", id: "booksCard" }, [icon("i-chart", "head-ic"),
+      el("div", { class: "grow" }, [el("h2", { text: "Books" }), el("p", { class: "small muted", text: "Monthly bills, payments, expenses and HST." })]),
+      el("a", { class: "btn small primary", href: "/books", id: "openBooks", text: "Open Books" })]);
   }
 
   // the academy's classes: name, place, days and time
