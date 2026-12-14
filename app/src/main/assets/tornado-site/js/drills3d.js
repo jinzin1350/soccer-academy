@@ -141,7 +141,7 @@ function start(host) {
   const timer = new THREE.Timer();
   function frame(ts) {
     timer.update(ts);
-    const dt = Math.min(timer.getDelta(), 0.05);
+    const dt = Math.min(timer.getDelta(), 0.05) * (still ? 0.5 : 1);
     play(dt);
     if (drag === null) yawT += dt * 0.06;
     yaw += (yawT - yaw) * 0.08;
@@ -150,6 +150,5 @@ function start(host) {
     camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
   }
-  if (still) { play(1.2); frame(performance.now()); tabs.forEach(t => t.addEventListener("click", () => { play(1.2); frame(performance.now()); })); return; }
   new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? frame : null)).observe(host);
 }

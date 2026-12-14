@@ -45,11 +45,11 @@
   // where the funnel stands in the hero: the same spot the ball is drawn
   function centre() {
     const narrow = W < 760;
-    return { x: narrow ? W * 0.55 : W * 0.7, base: narrow ? 310 : H * 0.88, top: narrow ? 0 : H * 0.04, r0: narrow ? 30 : 54, r1: narrow ? W * 0.4 : Math.min(W * 0.26, 360) };
+    return { x: narrow ? W * 0.56 : W * 0.7, base: narrow ? 262 : H * 0.88, top: narrow ? 0 : H * 0.04, r0: narrow ? 26 : 54, r1: narrow ? W * 0.38 : Math.min(W * 0.26, 360) };
   }
   let t = 0, last = performance.now();
   function frame(now) {
-    const dt = Math.min((now - last) / 1000, 0.05); last = now; t += dt;
+    const dt = Math.min((now - last) / 1000, 0.05) * (still ? 0.35 : 1); last = now; t += dt;
     ptr.x += (ptr.tx - ptr.x) * 0.04;
     const C = centre();
     bx.clearRect(0, 0, W, H); fx.clearRect(0, 0, W, H);
@@ -66,9 +66,9 @@
       let x = C.x + sway + Math.cos(p.a) * r;
       const depth = Math.sin(p.a);                    // > 0 means in front of the ball
       // now and then a particle is flung clear on a tangent
-      if (!p.fling && rand() < 0.0006) p.fling = 1;
+      if (!p.fling && rand() < 0.0006) { p.fling = 1; p.fdir = Math.sin(p.a) > 0 ? -1 : 1; }
       let fy = 0;
-      if (p.fling) { p.fling += dt * 1.8; x += Math.sign(-Math.sin(p.a)) * p.fling * p.fling * 60; fy = -p.fling * 26; if (p.fling > 2.2) spawn(p, false); }
+      if (p.fling) { p.fling += dt * 1.8; x += p.fdir * p.fling * p.fling * 60; fy = -p.fling * 26; if (p.fling > 2.2) spawn(p, false); }
       p.hist.push([x, y + fy * 0.4 + depth * r * 0.18]);
       if (p.hist.length > TRAIL) p.hist.shift();
       if (p.hist.length < 2) continue;
@@ -77,14 +77,13 @@
       const width = p.w * (depth > 0 ? 1.25 : 0.7) * (0.6 + p.h * 0.8);
       g.strokeStyle = p.c; g.globalAlpha = alpha;
       for (let k = 1; k < p.hist.length; k++) {
-        if (Math.abs(p.hist[k][0] - p.hist[k - 1][0]) + Math.abs(p.hist[k][1] - p.hist[k - 1][1]) > 90) continue;
+        if (Math.abs(p.hist[k][0] - p.hist[k - 1][0]) + Math.abs(p.hist[k][1] - p.hist[k - 1][1]) > 40) continue;
         g.lineWidth = width * (k / p.hist.length);       // tapered toward the tail
         g.beginPath(); g.moveTo(p.hist[k - 1][0], p.hist[k - 1][1]); g.lineTo(p.hist[k][0], p.hist[k][1]); g.stroke();
       }
     }
     bx.globalAlpha = fx.globalAlpha = 1;
   }
-  if (still) { for (let i = 0; i < 90; i++) frame(last + 16 * (i + 1)); return; }
   let on = true;
   function loop(now) { if (on) frame(now); requestAnimationFrame(loop); }
   requestAnimationFrame(loop);

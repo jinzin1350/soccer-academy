@@ -287,11 +287,19 @@ footer .base { grid-column: 1 / -1; border-top: 1px solid #22356F; padding-top: 
 @media (max-width: 640px) {
   body { font-size: 17px; }
   .hero { min-height: 0; align-items: end; }
-  .hero .wrap { padding-top: 350px; padding-bottom: 90px; }
-  .hero h1 { font-size: 3.3rem; }
-  .sticker { font-size: .85rem; padding: 6px 12px; }
+  .hero .wrap { padding-top: 290px; padding-bottom: 80px; }
+  .hero h1 { font-size: 2.9rem; margin-top: 14px; }
+  .hero p.sub { font-size: 1.05rem; margin-top: 12px; }
+  .hero .acts { margin-top: 20px; gap: 10px; }
+  .hero .acts .btn { min-height: 50px; padding: 10px 20px; }
+  .stickers { gap: 6px; }
+  .sticker { font-size: .8rem; padding: 5px 11px; border-width: 2px; box-shadow: 2px 2px 0 var(--navy); }
+  .hero .grass { height: 110px; bottom: -50px; }
+  .fixtures .head h2 { font-size: 1.9rem; }
+  .fixtures .head a { margin-left: 0; }
+  .fx { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .fcard { scroll-snap-align: start; }
   section.block { padding: 70px 0; }
-  .fx { grid-template-columns: 1fr 1fr; gap: 10px; }
   .fcard { padding: 14px; } .fcard .day { font-size: 1.4rem; }
   .nums { grid-template-columns: 1fr 1fr; gap: 12px; } .num { padding: 18px; } .num b { font-size: 2.6rem; }
   .cards, .posts { grid-template-columns: 1fr; }
@@ -304,4 +312,7 @@ footer .base { grid-column: 1 / -1; border-top: 1px solid #22356F; padding-top: 
   .phone { transform: none; }
   footer .wrap { grid-template-columns: 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+/* cards pop in as they scroll into view */
+.rv { opacity: 0; transform: translateY(26px) scale(.95); }
+.rv.in { opacity: 1; transform: none; transition: opacity .5s ease-out, transform .6s cubic-bezier(.2, .9, .3, 1.35); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .rv { opacity: 1; transform: none; } }
