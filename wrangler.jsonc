@@ -1,6 +1,6 @@
 // Cloudflare deploy for the web version of Kickademy (kickademy.ca).
 // The site and the Android app ship the same app file: app/src/main/assets/index.html
-// The front page (/) is the landing page, landing.html, picked by worker/index.js.
+// The front page (/) is home.html, picked by worker/index.js; /soccer and /swim are their own pages.
 {
   "name": "pitch-ready",
   "compatibility_date": "2025-06-01",

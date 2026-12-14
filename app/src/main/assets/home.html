@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kickademy — the club app for small and medium youth sports clubs</title>
+<meta name="description" content="One app to run a youth sports club: registers and skills, an app for parents, chat and videos, and the club's books with HST and T4A. For soccer academies and swim schools.">
+<link rel="canonical" href="https://kickademy.ca/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kickademy.ca/">
+<meta property="og:title" content="Kickademy: run the club, not the paperwork">
+<meta property="og:description" content="Registers and skills, an app for parents, and the club's books, in one app. For soccer academies and swim schools.">
+<meta property="og:image" content="https://kickademy.ca/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1622">
+<link rel="icon" type="image/png" href="/favicon-64.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap">
+<script>
+(function () { try { if ((window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true) location.replace("/app" + location.search); } catch (e) {} })();
+</script>
+<script type="importmap">{"imports":{"three":"/site/js/three.module.min.js"}}</script>
+<style>
+:root{
+  --night:#0a1622;--night-2:#0f2030;--line:#ffffff1c;--ink:#f3f6f8;--muted:#a3b3c2;
+  --lime:#c8ff38;--aqua:#4fe0ee;--amber:#ffb547;--paper:#f3f6f8;--paper-ink:#0b1824;
+  --display:Anton,Impact,'Arial Narrow',sans-serif;--body:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:-.005em;line-height:.95}
+h2{font-size:clamp(44px,6vw,84px)}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.01em}
+.wrap{width:min(1240px,90%);margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:1px solid transparent;transition:transform .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.go{background:var(--ink);color:var(--night)}
+.btn.go:hover{background:#fff}
+.btn.ghost{border-color:#ffffff40;color:var(--ink)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:30;background:var(--ink);color:var(--night);padding:10px 14px;border-radius:8px;font-weight:800}
+.skip:focus{top:12px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:#0a1622e8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.nav .logo img{height:28px;width:auto}
+.nav .links{display:flex;gap:28px;font-size:15px;font-weight:700}
+.nav .links a{text-decoration:none;padding:12px 0;color:#d6e0e8}
+.nav .links a:hover{color:#fff}
+.nav .right{display:flex;gap:10px;align-items:center}
+.nav .btn{min-height:44px;padding:0 18px;font-size:14px}
+.nav .signin{font-weight:700;font-size:15px;text-decoration:none;padding:12px 6px}
+
+/* hero: pitch on one side, pool on the other, the app floating where they meet */
+.hero{position:relative;overflow:hidden;min-height:min(860px,100svh);display:grid;align-items:center;isolation:isolate}
+.hero .turf,.hero .water{position:absolute;inset:0;z-index:-2}
+.hero .turf{background:repeating-linear-gradient(100deg,#123d2a 0 70px,#0f3524 70px 140px);clip-path:polygon(0 0,46% 0,30% 100%,0 100%);opacity:.9}
+.hero .water{background:url(/media/swim-water.webp) center/cover;clip-path:polygon(46% 0,100% 0,100% 100%,30% 100%);opacity:.32}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 80% at 72% 45%,transparent 0,#0a1622b0 60%,#0a1622 100%),linear-gradient(90deg,#0a1622 0,#0a1622d9 34%,transparent 62%)}
+.hero .seam{position:absolute;z-index:-1;inset:0;background:linear-gradient(100deg,transparent calc(38% - 1px),#ffffff26 38%,transparent calc(38% + 1px))}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center;padding:70px 0 90px}
+.hero h1{font-size:clamp(60px,7.2vw,112px);max-width:11ch}
+.hero .lede{max-width:500px;margin:26px 0 30px;color:#d4dee6;font-size:19px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+.sports-now{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px;font-size:14px;color:var(--muted);align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none;background:#ffffff08}
+.chip i{width:9px;height:9px;border-radius:50%;display:block}
+.stage{position:relative;height:min(640px,70vh);min-height:460px}
+#stage3d{position:absolute;inset:-40px -60px;cursor:grab}
+#stage3d canvas{width:100%!important;height:100%!important;display:block}
+.fallback{position:absolute;inset:0;display:none;place-items:center}
+.no3d .fallback{display:grid}
+.fallback .pair{display:flex;gap:18px;transform:rotate(-4deg)}
+.fallback img{width:min(210px,38vw);border-radius:26px;border:6px solid #0b1118;box-shadow:0 30px 60px #0009}
+.fallback img+img{margin-top:60px;border-color:#0b1118}
+.sample{position:absolute;right:0;bottom:-6px;font-size:12px;color:#8fa1b2}
+
+/* the paperwork it replaces */
+.swap{background:var(--paper);color:var(--paper-ink);padding:46px 0}
+.swap .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
+.swap .old{display:flex;gap:10px;flex-wrap:wrap}
+.swap .old span{padding:9px 16px;border-radius:10px;background:#dde5eb;color:#56687a;font-weight:700;text-decoration:line-through;text-decoration-thickness:2px}
+.swap .arrow{height:2px;background:linear-gradient(90deg,#b9c6d1,var(--paper-ink));position:relative}
+.swap .arrow:after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left-color:var(--paper-ink)}
+.swap .new{font-family:var(--display);font-size:clamp(34px,4vw,52px);text-transform:uppercase;line-height:1}
+
+/* modules: a bento of what the club gets */
+.modules{padding:110px 0}
+.modules header{display:grid;grid-template-columns:1fr .8fr;gap:40px;align-items:end;margin-bottom:46px}
+.modules header p{color:var(--muted);max-width:460px}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.tile{position:relative;background:var(--night-2);border:1px solid var(--line);border-radius:22px;padding:28px;overflow:hidden}
+.tile h3{margin:14px 0 10px}
+.tile p{color:#b8c6d3;font-size:16px}
+.tile ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.tile li{padding-left:22px;position:relative;font-size:15.5px;color:#d6e0e8}
+.tile li:before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:currentColor;opacity:.55}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:5px 11px;border-radius:999px}
+.books{grid-column:span 4;display:grid;grid-template-columns:1fr 230px;gap:28px;background:linear-gradient(160deg,#2a1c08 0%,var(--night-2) 55%)}
+.books .tag{background:#ffb54724;color:var(--amber)}
+.books h3{font-family:var(--display);font-weight:400;font-size:clamp(40px,4.2vw,60px);text-transform:uppercase;line-height:.95;letter-spacing:0}
+.books .shot{align-self:end;margin-bottom:-90px;border-radius:24px 24px 0 0;border:6px solid #0b1118;border-bottom:0;box-shadow:0 -10px 40px #0007;transform:rotate(2deg)}
+.reg{grid-column:span 2}.reg .tag{background:#c8ff3824;color:var(--lime)}
+.parents{grid-column:span 2;grid-row:span 2;padding-bottom:0;display:flex;flex-direction:column}
+.parents .tag{background:#4fe0ee24;color:var(--aqua);align-self:flex-start}
+.parents .shot{margin:24px auto 0;width:78%;border-radius:24px 24px 0 0;border:6px solid #0b1118;border-bottom:0}
+.chat,.videos,.game{grid-column:span 2}
+.own{grid-column:span 2;display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
+.own .icons{display:flex;gap:12px}
+.own .app{width:66px;height:66px;border-radius:17px;display:grid;place-items:center;font:400 30px/1 var(--display);color:#0a1622}
+.own .app small{display:block;text-align:center;font:600 11px/1.3 var(--body);color:var(--muted);margin-top:7px}
+.icon-svg{width:30px;height:30px;color:var(--ink)}
+
+/* sports */
+.sports{padding:0 0 110px}
+.sports h2{margin-bottom:34px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sport{position:relative;min-height:520px;border-radius:26px;overflow:hidden;display:flex;align-items:flex-end;text-decoration:none;isolation:isolate}
+.sport img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s ease}
+.sport:hover img{transform:scale(1.05)}
+.sport:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0a1622f2 0%,#0a162299 40%,transparent 75%)}
+.sport .copy{padding:34px}
+.sport h3{font:400 clamp(48px,5vw,72px)/.95 var(--display);text-transform:uppercase}
+.sport p{color:#d6e0e8;margin:12px 0 18px;max-width:420px}
+.sport .more{display:inline-flex;align-items:center;gap:10px;font-weight:800;padding:12px 20px;border-radius:999px;color:#0a1622}
+.sport.soccer .more{background:var(--lime)}
+.sport.swim .more{background:var(--aqua)}
+.next{margin-top:16px;border:1px dashed #ffffff33;border-radius:18px;padding:20px 26px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted)}
+.next b{color:var(--ink)}
+.next a{font-weight:800}
+
+/* steps */
+.steps{background:var(--paper);color:var(--paper-ink);padding:110px 0}
+.steps ol{list-style:none;margin:46px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--paper-ink);padding-top:22px}
+.steps li:before{content:counter(s);font:400 64px/1 var(--display);display:block;margin-bottom:14px;color:#0b182433}
+.steps li p{color:#3f5263;margin-top:8px}
+
+/* pricing */
+.pricing{padding:110px 0}
+.price-row{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:end}
+.price-row p{color:var(--muted);max-width:470px;margin-top:18px}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:40px}
+.tier{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--night-2)}
+.tier span{display:block;font-size:14px;color:var(--muted);font-weight:700}
+.tier b{display:block;font:400 clamp(40px,4vw,54px)/1.05 var(--display);margin:8px 0 2px}
+.setup{margin-top:10px;border:1px solid var(--line);border-radius:18px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.setup b{font:400 44px/1 var(--display)}
+
+/* faq + footer */
+.faq{background:var(--paper);color:var(--paper-ink);padding:110px 0}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+.faq details{border-bottom:1px solid #c7d3dc;padding:8px 0}
+.faq summary{cursor:pointer;font-weight:800;font-size:18px;padding:12px 0}
+.faq details p{padding:0 0 14px;color:#3f5263}
+footer{padding:44px 0;color:#9fb0c0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer .col{display:grid;gap:6px;align-content:start}
+footer a{text-decoration:underline;min-height:32px;display:inline-flex;align-items:center}
+footer b{color:var(--ink)}
+
+/* reveal: one gentle rise as sections come in */
+.rise{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rise.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .nav .links{display:none}
+  .hero-grid{grid-template-columns:1fr;padding:40px 0 60px}
+  .stage{height:420px;order:-1;min-height:0}
+  #stage3d{inset:-20px -5%}
+  .hero:before{background:linear-gradient(0deg,#0a1622 0,#0a1622e6 45%,#0a162244 100%)}
+  .hero .turf{clip-path:polygon(0 0,60% 0,40% 100%,0 100%)}
+  .hero .water{clip-path:polygon(60% 0,100% 0,100% 100%,40% 100%)}
+  .swap .wrap{grid-template-columns:1fr;gap:16px}
+  .swap .arrow{width:60px}
+  .modules header,.price-row,.faq .wrap{grid-template-columns:1fr;gap:20px}
+  .bento{grid-template-columns:1fr}
+  .books,.reg,.parents,.chat,.videos,.game,.own{grid-column:auto;grid-row:auto}
+  .books{grid-template-columns:1fr}
+  .books .shot{width:70%;margin:0 auto -60px}
+  .own{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .sport{min-height:440px}
+  .steps ol,.tiers{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .nav .signin{display:none}
+  .steps ol,.tiers{grid-template-columns:1fr}
+  .hero .actions .btn{width:100%}
+  .stage{height:380px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#modules">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M16 5h3v2a3 3 0 0 1-3 3M8 5H5v2a3 3 0 0 0 3 3M12 13v4M8 20h8"/></symbol>
+</svg>
+
+<nav>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><img src="/media/logo.webp" alt="Kickademy" width="173" height="30"></a>
+    <div class="links">
+      <a href="#modules">What's inside</a>
+      <a href="#sports">Sports</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="right">
+      <a class="signin" href="/app" data-signin>Sign in</a>
+      <a class="btn go" href="#sports">Start your club</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="turf" aria-hidden="true"></div>
+    <div class="water" aria-hidden="true"></div>
+    <div class="seam" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Run the club. Not the paperwork.</h1>
+        <p class="lede">One app for small and medium youth sports clubs: the register and each child's skills, an app for parents, chat and videos, and the club's books, HST included.</p>
+        <div class="actions">
+          <a class="btn go" href="#sports">Start your club</a>
+          <a class="btn ghost" href="#modules">See what's inside</a>
+        </div>
+        <div class="sports-now">
+          <span>Now for</span>
+          <a class="chip" href="/soccer"><i style="background:var(--lime)"></i>Soccer academies</a>
+          <a class="chip" href="/swim"><i style="background:var(--aqua)"></i>Swim schools</a>
+        </div>
+      </div>
+      <div class="stage" aria-label="The Kickademy app on two phones: a soccer coach's home screen and a swim family's evening check-in">
+        <div id="stage3d"></div>
+        <div class="fallback" aria-hidden="true">
+          <div class="pair"><img src="/site/img/screen-coach.webp" alt="" width="390" height="844"><img src="/site/img/screen-swim-parent.webp" alt="" width="390" height="844"></div>
+        </div>
+        <small class="sample">The real app, with sample data</small>
+      </div>
+    </div>
+  </header>
+
+  <section class="swap" aria-label="What Kickademy replaces">
+    <div class="wrap">
+      <div class="old"><span>Group chats</span><span>Spreadsheets</span><span>Paper registers</span><span>E-transfer hunting</span></div>
+      <div class="arrow" aria-hidden="true"></div>
+      <div class="new">One club app</div>
+    </div>
+  </section>
+
+  <section class="modules" id="modules">
+    <div class="wrap">
+      <header class="rise">
+        <h2>Everything a club runs on.</h2>
+        <p>Built with the coaches at a real academy in Ontario, for clubs where the head coach is also the admin, the accountant and the person parents text at 10pm.</p>
+      </header>
+      <div class="bento">
+        <article class="tile books rise">
+          <div>
+            <span class="tag">The books</span>
+            <h3>Know who has paid.</h3>
+            <p>Monthly bills for every family, made in one tap. Mark payments as they come in, and see who still owes.</p>
+            <ul>
+              <li>Discounts, per-session prices or a free month, per child</li>
+              <li>Expenses typed as on the receipt, with the 13% HST split out</li>
+              <li>HST by quarter and a T4A list, in plain words</li>
+              <li>CSV downloads for your accountant</li>
+              <li>Big text and simple words, made for every age</li>
+            </ul>
+          </div>
+          <img class="shot" src="/site/img/screen-books.webp" alt="The Books screen on a phone: received, still to collect and spent this month, and who still needs to pay" width="390" height="844" loading="lazy">
+        </article>
+        
+        <article class="tile parents rise">
+          <span class="tag">For parents</span>
+          <h3>Families in the loop</h3>
+          <p>Each family sees only their own child: progress, the coach's notes, and a 20-second evening check-in on sleep, food and practice at home. The coach approves every family.</p>
+          <img class="shot" src="/site/img/screen-swim-parent.webp" alt="A swim family's home screen with tonight's check-in" width="390" height="844" loading="lazy">
+        </article>
+        <article class="tile reg rise">
+          <svg class="icon-svg" aria-hidden="true"><use href="#i-list"/></svg>
+          <h3>Register and skills</h3>
+          <p>Mark who came, then grade each child from 1 to 5 on your club's own skill list. Progress builds month by month.</p>
+        </article>
+        <article class="tile chat rise">
+          <svg class="icon-svg" aria-hidden="true"><use href="#i-chat"/></svg>
+          <h3>Chat and reminders</h3>
+          <p>Message every family or just one. Reminders go out on their own, outside quiet hours.</p>
+        </article>
+        <article class="tile videos rise">
+          <svg class="icon-svg" aria-hidden="true"><use href="#i-play"/></svg>
+          <h3>Training videos</h3>
+          <p>Upload a drill, and families get a notification. Pick a group or send it to everyone.</p>
+        </article>
+        <article class="tile game rise">
+          <svg class="icon-svg" aria-hidden="true"><use href="#i-trophy"/></svg>
+          <h3>Games and a challenge board</h3>
+          <p>Kids learn moves in short games at home, earn points and climb the club's weekly board.</p>
+        </article>
+        <article class="tile own rise">
+          <div class="icons" aria-hidden="true">
+            <div><div class="app" style="background:var(--lime)">N</div><small>Northside FC</small></div>
+            <div><div class="app" style="background:var(--aqua)">A</div><small>Aqua Swim</small></div>
+          </div>
+          <div>
+            <h3>Your club, your own app</h3>
+            <p>Families install your club's app with your name, logo and colours. Several coaches can share the club, and a family in two clubs gets two separate apps.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sports" id="sports">
+    <div class="wrap">
+      <h2 class="rise">Pick your sport.</h2>
+      <div class="split">
+        <a class="sport soccer rise" href="/soccer">
+          <img src="/media/hero.webp" alt="" loading="lazy" width="1672" height="941" style="object-position:70% center">
+          <div class="copy">
+            <h3>Soccer</h3>
+            <p>For youth soccer academies: training registers, 13 football skills, shirts in your club colours, and the Keep Ball game for kids.</p>
+            <span class="more">Kickademy for soccer →</span>
+          </div>
+        </a>
+        <a class="sport swim rise" href="/swim">
+          <img src="/media/swim-hero.webp" alt="" loading="lazy" width="1672" height="941" style="object-position:75% center">
+          <div class="copy">
+            <h3>Swimming</h3>
+            <p>For swim schools and pools: lesson registers, swim skills or your own levels, caps in your colours, and drills families can do at home.</p>
+            <span class="more">Kickademy for swimming →</span>
+          </div>
+        </a>
+      </div>
+      <div class="next rise">
+        <span><b>Another sport?</b> Basketball, martial arts, gymnastics: tell us what your club needs.</span>
+        <a href="tel:+14163169202">(416) 316-9202</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="wrap">
+      <h2 class="rise">Up and running tonight.</h2>
+      <ol>
+        <li class="rise"><h3>Create your club</h3><p>Pick your sport, add your colours, and add your players or swimmers. It takes about a minute.</p></li>
+        <li class="rise"><h3>Send families the link</h3><p>Parents open it, install your club's app and ask to join. You approve each family once.</p></li>
+        <li class="rise"><h3>Run the next session</h3><p>Take the register, grade skills, and send the month's bills from the same app.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <div class="price-row rise">
+        <h2>Pay per child.</h2>
+        <p>The same price for every sport: a one-time setup fee, then a monthly price for each child. The bigger your club, the less each child costs. Every module is included.</p>
+      </div>
+      <div class="tiers rise">
+        <div class="tier"><span>Up to 19 children</span><b>$8.99</b><span>CAD per child, per month</span></div>
+        <div class="tier"><span>20 to 40</span><b>$7.99</b><span>CAD per child, per month</span></div>
+        <div class="tier"><span>41 to 100</span><b>$6.99</b><span>CAD per child, per month</span></div>
+        <div class="tier"><span>More than 100</span><b>$5.99</b><span>CAD per child, per month</span></div>
+      </div>
+      <div class="setup rise"><span>One-time setup fee, paid when your club joins</span><b>$199 CAD</b></div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <h2>Good to know.</h2>
+      <div>
+        <details><summary>Who is Kickademy for?</summary><p>Small and medium youth sports clubs, where a few coaches run everything. Today that means soccer academies and swim schools.</p></details>
+        <details><summary>Is the accounting module included?</summary><p>Yes. Every club gets the books: monthly bills, payments, expenses with HST, HST by quarter, the T4A list and CSV downloads. It is not tax advice; your accountant still files.</p></details>
+        <details><summary>What do parents see?</summary><p>Only their own child: progress, the coach's notes, the evening check-in, chat, videos and the game. The coach approves each family before anything opens.</p></details>
+        <details><summary>Do families need an app store?</summary><p>No. Parents open your club's link and add it to their home screen, on iPhone or Android. It installs with your club's name and logo.</p></details>
+        <details><summary>We run more than one sport.</summary><p>Each sport is its own club in Kickademy. A coach can switch between clubs in one tap, and a family in both gets two separate apps.</p></details>
+        <details><summary>How much does it cost?</summary><p>A one-time setup fee of $199 CAD, then from $8.99 CAD down to $5.99 CAD per child each month. Call InfraAI at (416) 316-9202 with questions.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="col"><img src="/media/logo.webp" alt="Kickademy" width="173" height="30" loading="lazy" style="height:26px;width:auto"><span>Run the club. Not the paperwork.</span></div>
+    <div class="col"><b>Made by InfraAI</b><span>214 Stegman Road, Holland Landing, ON</span><a href="tel:+14163169202">(416) 316-9202</a></div>
+    <div class="col"><a href="/soccer">Kickademy for soccer</a><a href="/swim">Kickademy for swimming</a><a href="/app" data-signin>Sign in</a></div>
+    <div class="col"><a href="/manual/parents">Parents' guide</a><a href="/manual/coaches">Coaches' guide</a><a href="/manual/parents-fa" lang="fa" dir="rtl">راهنمای والدین</a><a href="/manual/coaches-fa" lang="fa" dir="rtl">راهنمای مربیان</a></div>
+  </div>
+</footer>
+
+<script type="module" src="/site/js/hero.js"></script>
+<script>
+(function () {
+  try { if (localStorage.getItem("pr.code")) document.querySelectorAll("[data-signin]").forEach(function (a) { a.textContent = "Open the app"; }); } catch (e) {}
+  var els = document.querySelectorAll(".rise");
+  if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (list) { list.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>

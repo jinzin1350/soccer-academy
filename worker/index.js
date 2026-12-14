@@ -1,5 +1,5 @@
 // Kickademy site router.
-// The front page (/) is the landing page, kept in landing.html. /a/<academy>/ and
+// The front page (/) is home.html, for every sport; /soccer and /swim are soccer.html and swim.html. /a/<academy>/ and
 // /join/<academy> are the app wearing that academy's name and logo, so adding it to a
 // home screen gives the academy's own app. /api/* and /v/* are the training videos and
 // the academy logo upload. Every other path is served as before: files by name, and
@@ -51,7 +51,7 @@ export default {
       if (url.pathname === "/app" || url.pathname === "/join") return Response.redirect("https://kickademy.ca/" + (url.pathname === "/app" ? "a" : "join") + "/tornado-soccer-academy" + (url.pathname === "/app" ? "/" : ""), 302);
     }
     if (url.pathname === "/") {
-      url.pathname = "/landing";            // landing.html, without the .html redirect
+      url.pathname = "/home";               // home.html: the club app for every sport, without the .html redirect
       return env.ASSETS.fetch(new Request(url, request));
     }
     if (url.pathname.startsWith("/a/") || url.pathname.startsWith("/join/")) {

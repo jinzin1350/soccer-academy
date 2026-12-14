@@ -3571,7 +3571,7 @@
 
   function newAcademyCard() {
     return emailFlow({
-      id: "newAcademy", title: "Create your academy", lede: "You sign in with your email on any phone, and get a link to send to families.",
+      id: "newAcademy", title: S.newSport === "swimming" ? "Create your swim school" : "Create your academy", lede: "You sign in with your email on any phone, and get a link to send to families.",
       fields: [
         { id: "acNew", label: "Academy name", required: true, attrs: { type: "text", placeholder: "Northside FC Academy", maxlength: "60" } },
         { id: "acCoach", label: "Your name", attrs: { type: "text", autocomplete: "name", maxlength: "60" } }
@@ -3579,6 +3579,7 @@
       purpose: "coach_signup", button: "Create academy",
       finish: function (email, code, v) { return rpc("pr_academy_signup", { p_email: email, p_code: code, p_academy: v.acNew.trim(), p_name: (v.acCoach || "").trim() }); },
       done: async function (d) {
+        if (S.newSport) { try { await rpc("pr_save_sport", { p_code: d.token, p_sport: S.newSport }); } catch (e) { /* set it in Academy instead */ } S.newSport = ""; }
         await joinAcademy(d.token);
         S.gate = ""; S.tab = "academy"; S.justCreated = { email: true };
         render(); window.scrollTo(0, 0);
@@ -6956,6 +6957,8 @@
     // the landing page's "Start your academy" opens the create form straight away
     if (/^https?:$/.test(location.protocol) && /[?&]start=new\b/.test(location.search)) {
       if (!S.code) S.gate = "new";
+      // from the swimming page: the new academy starts as a swim school
+      if (/[?&]sport=swimming\b/.test(location.search)) { S.newSport = "swimming"; applySport("swimming"); }
       try { history.replaceState(null, "", "/app"); } catch (e) { /* not on a real site */ }
     }
     if (hit) {
