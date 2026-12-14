@@ -133,6 +133,8 @@ export async function runPush(env, rpc, now) {
   // join requests: one reminder to the coach after a day, closed after 7 days
   try { await rpc(env, "pr_requests_upkeep", { p_key: key }); } catch (e) { console.log("requests upkeep", e && e.message); }
   const due = (await rpc(env, "pr_push_due", now ? { p_key: key, p_now: now } : { p_key: key })) || [];
+  // news for families, like a new training video
+  if (!now) { try { due.push(...((await rpc(env, "pr_push_news", { p_key: key })) || [])); } catch (e) { console.log("push news", e && e.message); } }
   const res = { ok: [], gone: [], failed: [] }, log = [];
   for (let i = 0; i < due.length; i += 8) {
     const batch = due.slice(i, i + 8);
