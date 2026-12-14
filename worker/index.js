@@ -24,6 +24,9 @@ const WORKFLOW = "compress-video.yml";
 const OIDC_ISSUER = "https://token.actions.githubusercontent.com";
 const OIDC_AUDIENCE = "kickademy-videos";
 
+// the articles on tornado.kickademy.ca/blog/<name>
+const TORNADO_POSTS = ["soccer-ball-control-games", "first-soccer-practice", "choose-youth-soccer-program", "4-vs-8-soccer-sessions"];
+
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, HEAD, POST, PUT, OPTIONS",
@@ -35,6 +38,18 @@ const CORS = {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // Tornado Soccer Academy's own site, on its own address
+    if (url.hostname === "tornado.kickademy.ca") {
+      if (url.pathname === "/" || url.pathname === "/index.html") { url.pathname = "/tornado-site/"; return env.ASSETS.fetch(new Request(url, request)); }
+      if (url.pathname === "/blog" || url.pathname === "/blog/") return Response.redirect("https://tornado.kickademy.ca/#blog", 301);
+      const post = url.pathname.match(/^\/blog\/([a-z0-9-]+)\/?$/);
+      if (post) {
+        if (!TORNADO_POSTS.includes(post[1])) return Response.redirect("https://tornado.kickademy.ca/#blog", 302);
+        url.pathname = "/tornado-site/blog/" + post[1];
+        return env.ASSETS.fetch(new Request(url, request));
+      }
+      if (url.pathname === "/app" || url.pathname === "/join") return Response.redirect("https://kickademy.ca/" + (url.pathname === "/app" ? "a" : "join") + "/tornado-soccer-academy" + (url.pathname === "/app" ? "/" : ""), 302);
+    }
     if (url.pathname === "/") {
       url.pathname = "/landing";            // landing.html, without the .html redirect
       return env.ASSETS.fetch(new Request(url, request));
