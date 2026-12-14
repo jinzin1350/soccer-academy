@@ -2637,10 +2637,10 @@
 
   // Short football games kids play at home. Each finished game sends the moves
   // picked to the server, which works out the points; the board ranks the academy.
-  const GAMES = [{ id: "keep-ball", title: "Keep Ball", sub: "Football IQ quiz · 4 rounds · 4 short lessons",
+  const GAMES = [{ id: "keep-ball", title: "Keep Ball", sub: "Football IQ quiz · 24 plays in 8 sets · a short lesson after each",
     src: "/game/keep-ball/index.html", img: "/game/keep-ball/pitch1.webp" }];
-  const EARN = [["10", "for every right move"], ["+10", "for a perfect game (4 out of 4)"],
-    ["+20", "for playing 7 days in a row"], ["1×", "the first game each day counts. Replays are practice."]];
+  const EARN = [["10", "for every right move"], ["+10", "for a perfect set (every move right)"],
+    ["+20", "for playing 7 days in a row"], ["1×", "each play counts once a day, the first time you try it. Replays are practice, so try a new set!"]];
 
   function renderGame(R) {
     const coach = isCoach();
@@ -2686,7 +2686,7 @@
     const stat = function (v, l, id) { return el("div", { class: "gstat" }, [el("b", { text: String(v), id: id }), el("span", { text: l })]); };
     return el("div", { class: "card game-me" }, [
       el("div", { class: "row" }, [shirt(p, 44), el("div", { class: "grow" }, [el("h3", { text: firstName(p.name) }),
-        el("p", { class: "small muted", text: d.played_today ? "Today's points are in. Play again for practice." : "Today's game is waiting." })])]),
+        el("p", { class: "small muted", text: d.played_today ? "Played today. New sets still earn points." : "Today's game is waiting." })])]),
       el("div", { class: "gstats" }, [stat(d.week_points, "points this week", "gWeek"), stat(rank, "rank this week", "gRank"),
         stat(d.streak, d.streak === 1 ? "day in a row" : "days in a row", "gStreak"), stat(d.all_points, "points in all", "gAll")])]);
   }
@@ -2735,10 +2735,10 @@
       if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data || e.data.type !== "kb-result") return;
       if (coach || !p) { reply("Coach practice: no points"); return; }
       try {
-        const r = await rpc("pr_game_save", { p_code: S.code, p_player: p.id, p_game: g.id, p_picks: e.data.picks });
+        const r = await rpc("pr_game_save", { p_code: S.code, p_player: p.id, p_game: g.id, p_picks: e.data.picks, p_set: String(e.data.set || "") });
         saved = true;
-        if (!r.counted) reply("Practice round. Today's points are already in, come back tomorrow!");
-        else reply("+" + r.points + " points!" + (r.streak_bonus ? " (+" + r.streak_bonus + " for 7 days in a row)" : "")
+        if (!r.counted) reply("Practice round: you already played these today. Try another set, or come back tomorrow!");
+        else reply("+" + r.points + " points!" + (r.perfect_bonus ? " Perfect set!" : "") + (r.streak_bonus ? " (+" + r.streak_bonus + " for 7 days in a row)" : "")
           + (r.week_rank ? " You're #" + r.week_rank + " this week." : ""));
       } catch (err) { reply("Couldn't save the points. Check the connection."); }
     }

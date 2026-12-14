@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="preload" as="font" href="nunito.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="pitch1.webp">
+<script src="drills.js" defer></script>
 <script src="game.js" defer></script>
 </head>
 <body>
@@ -25,20 +26,27 @@
 <header><div class="wrap top">
 <div class="logo"><img src="badge.svg" alt="" width="62" height="65"><strong>KEEP <em>BALL</em></strong></div>
 <div class="actions">
-<div class="score" aria-label="Score"><svg class="icon"><use href="#star"/></svg><b id="points">0</b><span>/ 4</span></div>
+<div class="score" aria-label="Score"><svg class="icon"><use href="#star"/></svg><b id="points">0</b><span id="maximum">/ 4</span></div>
 <button class="tool" id="sound" aria-label="Mute video sound" title="Mute video sound"><svg class="icon"><use href="#volume"/></svg></button>
 <button class="tool" id="help" aria-label="How to play" title="How to play"><svg class="icon"><use href="#question"/></svg></button>
 </div>
 </div></header>
 <main class="wrap">
+<div class="sets"><button id="choose" aria-haspopup="dialog"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>Choose set</button><strong id="setname"></strong></div>
 <div id="status"><div class="progress"><span id="count"></span><div id="steps"></div></div><span id="stage"></span></div>
 <div id="screen"></div>
 </main>
+<dialog id="packs">
+<form method="dialog"><button class="tool close" aria-label="Close"><svg class="icon"><use href="#cross"/></svg></button></form>
+<h2>Choose a set</h2>
+<p id="setnote"></p>
+<div id="grid"></div>
+</dialog>
 <dialog id="guide">
 <form method="dialog"><button class="tool close" aria-label="Close"><svg class="icon"><use href="#cross"/></svg></button>
 <img src="badge.svg" alt="" width="74" height="78">
 <h2>How to play</h2>
-<ol><li>Find yourself on the pitch. You’re blue number 7 with the yellow ring.</li><li>Pick one of four moves. Each correct pick earns a star.</li><li>Watch the 30-second clip to see the move in action, then start the next round.</li></ol>
+<ol><li>Find yourself on the pitch. You’re blue number 7 with the yellow ring.</li><li>Pick one of four moves. Each correct pick earns a star.</li><li>Watch the 30-second clip, then start the next round.</li><li>Use Choose set to play four rounds, all 20 new rounds or the complete 24.</li></ol>
 <button class="primary">Got it!</button></form>
 </dialog>
 </body></html>
