@@ -899,6 +899,38 @@
   .mc-key { display: flex; align-items: center; gap: 8px; }
   .mc-swatch { width: 14px; height: 14px; border-radius: 4px; background: var(--good); opacity: .35; flex: none; }
   a.btn { text-decoration: none; }
+
+  /* ---------- game ---------- */
+  .game-card .game-art { display: block; width: 100%; height: 150px; object-fit: cover; }
+  .game-info { padding: 16px 18px 18px; }
+  .gstats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+  .gstat { background: var(--raised); border-radius: 14px; padding: 10px 6px; text-align: center; }
+  .gstat b { display: block; font: italic 800 26px/1 var(--display); color: var(--accent); }
+  .gstat span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.2; }
+  .board-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .brow { display: flex; align-items: center; gap: 10px; background: var(--raised); border-radius: 14px; padding: 8px 12px; }
+  .brow .place { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: var(--muted); flex: none; }
+  .brow.top1 .place { background: #F5C542; color: #2a1f00; }
+  .brow.top2 .place { background: #C9D3DA; color: #1d2328; }
+  .brow.top3 .place { background: #D08A4E; color: #2b1606; }
+  .brow.mine { box-shadow: inset 0 0 0 2px var(--accent); }
+  .bname { display: flex; align-items: center; gap: 8px; font-weight: 700; min-width: 0; }
+  .bname .you { font-size: 11px; font-weight: 800; letter-spacing: .04em; background: var(--accent); color: var(--on-accent); border-radius: 6px; padding: 2px 6px; }
+  .bpts { font-weight: 800; white-space: nowrap; }
+  .board-empty { color: var(--muted); padding: 10px 2px; }
+  .earn { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .earn li { display: flex; gap: 12px; align-items: baseline; }
+  .earn b { min-width: 40px; font: italic 800 20px/1 var(--display); color: var(--accent); }
+  .game-over { position: fixed; inset: 0; z-index: 80; background: #0b2018; display: flex; flex-direction: column; }
+  .game-frame { flex: 1; width: 100%; border: 0; background: #fff; }
+  .game-close { align-self: flex-end; margin: calc(env(safe-area-inset-top) + 8px) 10px 8px; display: inline-flex; gap: 6px; align-items: center;
+    background: var(--raised); color: var(--text, #fff); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 15px; }
+  .game-close svg { width: 18px; height: 18px; }
+  body.gaming { overflow: hidden; }
+  @media (max-width: 400px) { .tabs .in { gap: 1px; } .tabs button { font-size: 10.5px; padding-left: 0; padding-right: 0; } .tabs button svg { width: 21px; height: 21px; } }
+  #gameBoard .row > svg { width: 26px; height: 26px; color: var(--accent); flex: none; }
+  @media (max-width: 430px) { .tabs .in.many { gap: 0; } .tabs .in.many button { font-size: 9.6px; letter-spacing: -.01em; } .tabs .in.many button svg { width: 20px; height: 20px; } }
+  #gameBoard .tabsrow button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -984,6 +1016,7 @@
   <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16h-6.5L6 19.5V16H7a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M8.5 9h7M8.5 12h4.5"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12 19.5 4.5 15 19.5l-3-6z"/><path d="m12 13.5 7.5-9"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7h9a4.5 4.5 0 0 1 4.4 3.6l.9 4.6a2.6 2.6 0 0 1-4.5 2.2L15.6 15.5H8.4l-1.7 1.9a2.6 2.6 0 0 1-4.5-2.2l.9-4.6A4.5 4.5 0 0 1 7.5 7z"/><path d="M8 10v3M6.5 11.5h3"/><circle cx="15.5" cy="10.6" r=".6" fill="currentColor"/><circle cx="17" cy="12.4" r=".6" fill="currentColor"/></symbol>
   <clipPath id="shirtclip"><path d="M15.5 5 L24.5 5 L30 7.5 L36 14 L30.5 19 L28.5 17.2 L28.5 35.5 L11.5 35.5 L11.5 17.2 L9.5 19 L4 14 L10 7.5 Z"/></clipPath>
 </defs></svg>
 
@@ -1814,13 +1847,13 @@
     return h;
   }
 
-  const COACH_TABS = [["home", "Home", "i-home"], ["sessions", "Sessions", "i-whistle"], ["players", "Players", "i-team"], ["chat", "Chat", "i-chat"], ["videos", "Videos", "i-play"], ["team", "Team", "i-chart"], ["ask", "Ask", "i-ask"], ["academy", "Academy", "i-gear"]];
-  const PARENT_TABS = [["home", "Home", "i-home"], ["tonight", "Tonight", "i-moon"], ["progress", "Progress", "i-trend"], ["chat", "Chat", "i-chat"], ["videos", "Videos", "i-play"]];
+  const COACH_TABS = [["home", "Home", "i-home"], ["sessions", "Sessions", "i-whistle"], ["players", "Players", "i-team"], ["chat", "Chat", "i-chat"], ["videos", "Videos", "i-play"], ["game", "Game", "i-game"], ["team", "Team", "i-chart"], ["ask", "Ask", "i-ask"], ["academy", "Academy", "i-gear"]];
+  const PARENT_TABS = [["home", "Home", "i-home"], ["tonight", "Tonight", "i-moon"], ["game", "Game", "i-game"], ["progress", "Progress", "i-trend"], ["chat", "Chat", "i-chat"], ["videos", "Videos", "i-play"]];
 
   function paintTabs(list) {
     tabsEl.hidden = false;
     document.body.classList.remove("no-tabs");
-    const inner = el("div", { class: "in" });
+    const inner = el("div", { class: list.length > 8 ? "in many" : "in" });
     list.forEach(function (t) {
       const b = el("button", {
         type: "button", "data-tab": t[0], "aria-current": S.tab === t[0] ? "true" : "false",
@@ -1882,6 +1915,7 @@
     if (isCoach()) { resumeUploads(); paintUploads(); }
     if (S.tab === "videos") return renderVideos(R);
     if (S.tab === "chat") return renderChat(R);
+    if (S.tab === "game") return renderGame(R);
     if (isCoach()) {
       if (S.tab === "home") return renderCoachHome(R);
       if (S.tab === "sessions") return renderSessions(R);
@@ -2597,6 +2631,130 @@
     const list = el("div", { class: "stack", id: "videoList" }, [el("p", { class: "loading", text: "Loading videos…" })]);
     body.appendChild(list);
     loadVideoList(list, R);
+  }
+
+  /* ================= game ================= */
+
+  // Short football games kids play at home. Each finished game sends the moves
+  // picked to the server, which works out the points; the board ranks the academy.
+  const GAMES = [{ id: "keep-ball", title: "Keep Ball", sub: "Football IQ quiz · 4 rounds · 4 short lessons",
+    src: "/game/keep-ball/index.html", img: "/game/keep-ball/pitch1.webp" }];
+  const EARN = [["10", "for every right move"], ["+10", "for a perfect game (4 out of 4)"],
+    ["+20", "for playing 7 days in a row"], ["1×", "the first game each day counts. Replays are practice."]];
+
+  function renderGame(R) {
+    const coach = isCoach();
+    view.appendChild(header(coach ? { title: "Game", sub: "Kids play at home, learn a move and climb the board", role: "Coach" }
+      : { title: "Game", sub: "Play, learn a move, win points", role: "Parent" }));
+    const body = el("div", { class: "pad stack" });
+    view.appendChild(body);
+    const p = coach ? null : (S.players.find(function (x) { return x.id === S.child; }) || S.players[0]);
+    if (p && S.players.length > 1) body.appendChild(childSwitch(p));
+
+    const me = el("div", { id: "gameMe" });
+    if (p) {
+      me.appendChild(el("div", { class: "card game-me" }, [el("p", { class: "loading", text: "Loading points…" })]));
+      body.appendChild(me);
+      rpc("pr_game_me", { p_code: S.code, p_player: p.id }).then(function (d) {
+        if (alive(R)) me.replaceChildren(gameMeCard(p, d));
+      }).catch(function () { if (alive(R)) me.replaceChildren(msgBox("warn", "Couldn't load the points. Check the connection and try again.")); });
+    }
+
+    GAMES.forEach(function (g) {
+      const play = el("button", { class: "btn primary big block", type: "button", "data-game": g.id },
+        [icon("i-game"), el("span", { text: coach ? "Try the game" : "Play " + g.title })]);
+      play.onclick = function () { openGame(g, p, R); };
+      body.appendChild(el("div", { class: "card flush game-card" }, [
+        el("img", { src: g.img, alt: "", class: "game-art", loading: "lazy", width: "1650", height: "1140" }),
+        el("div", { class: "game-info stack" }, [el("h2", { text: g.title }), el("p", { class: "lede", text: g.sub }),
+          coach ? el("p", { class: "small muted", text: "You can play it too. Coach games are practice and don't go on the board." }) : null, play])]));
+    });
+
+    const board = el("div", { class: "card stack", id: "gameBoard" });
+    body.appendChild(board);
+    paintBoard(board, R, S.gamePeriod || "week");
+
+    const how = el("div", { class: "card stack" }, [el("h3", { text: "How to earn points" })]);
+    const list = el("ul", { class: "earn" });
+    EARN.forEach(function (e) { list.appendChild(el("li", {}, [el("b", { text: e[0] }), el("span", { text: e[1] })])); });
+    how.appendChild(list);
+    body.appendChild(how);
+  }
+
+  function gameMeCard(p, d) {
+    const rank = d.week_rank ? "#" + d.week_rank : "–";
+    const stat = function (v, l, id) { return el("div", { class: "gstat" }, [el("b", { text: String(v), id: id }), el("span", { text: l })]); };
+    return el("div", { class: "card game-me" }, [
+      el("div", { class: "row" }, [shirt(p, 44), el("div", { class: "grow" }, [el("h3", { text: firstName(p.name) }),
+        el("p", { class: "small muted", text: d.played_today ? "Today's points are in. Play again for practice." : "Today's game is waiting." })])]),
+      el("div", { class: "gstats" }, [stat(d.week_points, "points this week", "gWeek"), stat(rank, "rank this week", "gRank"),
+        stat(d.streak, d.streak === 1 ? "day in a row" : "days in a row", "gStreak"), stat(d.all_points, "points in all", "gAll")])]);
+  }
+
+  async function paintBoard(box, R, period) {
+    S.gamePeriod = period;
+    box.textContent = "";
+    const tabs = el("div", { class: "tabsrow", role: "group", "aria-label": "Board" });
+    [["week", "This week"], ["all", "All time"]].forEach(function (t) {
+      tabs.appendChild(el("button", { type: "button", text: t[1], "data-period": t[0], "aria-pressed": t[0] === period ? "true" : "false",
+        onclick: function () { paintBoard(box, R, t[0]); } }));
+    });
+    box.appendChild(el("div", { class: "row" }, [icon("i-trophy"), el("h3", { class: "grow", text: "Challenge board" })]));
+    box.appendChild(tabs);
+    const list = el("ol", { class: "board-list", id: "boardList" }, [el("li", { class: "loading", text: "Loading the board…" })]);
+    box.appendChild(list);
+    let d;
+    try { d = await rpc("pr_game_board", { p_code: S.code, p_period: period }); }
+    catch (e) { if (alive(R)) list.replaceChildren(el("li", { class: "muted", text: "Couldn't load the board." })); return; }
+    if (!alive(R) || S.gamePeriod !== period) return;
+    list.textContent = "";
+    if (!d.players.length) {
+      list.appendChild(el("li", { class: "board-empty", text: isCoach() ? (period === "week" ? "No points yet this week. Families see the game in their app." : "No points yet.")
+        : period === "week" ? "No points yet this week. The first game puts you at the top!" : "No points yet. Be the first on the board!" }));
+      return;
+    }
+    let place = 0, last = null;
+    d.players.forEach(function (x, i) {
+      if (x.points !== last) { place = i + 1; last = x.points; }
+      const medal = place <= 3 ? " top" + place : "";
+      list.appendChild(el("li", { class: "brow" + medal + (x.mine ? " mine" : "") }, [
+        el("span", { class: "place", text: String(place) }), shirt({ jersey: x.jersey }, 34),
+        el("span", { class: "grow bname" }, [el("span", { text: x.name || "Player" }), x.mine ? el("span", { class: "you", text: "YOU" }) : null]),
+        el("span", { class: "bpts", text: x.points + " pts" })]));
+    });
+  }
+
+  function openGame(g, p, R) {
+    const coach = isCoach();
+    const frame = el("iframe", { src: g.src, title: g.title, allow: "autoplay; fullscreen", class: "game-frame" });
+    const close = el("button", { type: "button", class: "game-close", "aria-label": "Close the game" }, [icon("i-x"), el("span", { text: "Close" })]);
+    const shade = el("div", { class: "game-over", role: "dialog", "aria-modal": "true", "aria-label": g.title }, [close, frame]);
+    let saved = false;
+    function reply(text) { try { frame.contentWindow.postMessage({ type: "kb-points", text: text }, location.origin); } catch (e) {} }
+    async function onMsg(e) {
+      if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data || e.data.type !== "kb-result") return;
+      if (coach || !p) { reply("Coach practice: no points"); return; }
+      try {
+        const r = await rpc("pr_game_save", { p_code: S.code, p_player: p.id, p_game: g.id, p_picks: e.data.picks });
+        saved = true;
+        if (!r.counted) reply("Practice round. Today's points are already in, come back tomorrow!");
+        else reply("+" + r.points + " points!" + (r.streak_bonus ? " (+" + r.streak_bonus + " for 7 days in a row)" : "")
+          + (r.week_rank ? " You're #" + r.week_rank + " this week." : ""));
+      } catch (err) { reply("Couldn't save the points. Check the connection."); }
+    }
+    function shut() {
+      window.removeEventListener("message", onMsg);
+      document.removeEventListener("keydown", esc);
+      shade.remove(); document.body.classList.remove("gaming");
+      if (saved && alive(R)) render();
+    }
+    function esc(e) { if (e.key === "Escape") shut(); }
+    close.onclick = shut;
+    window.addEventListener("message", onMsg);
+    document.addEventListener("keydown", esc);
+    document.body.appendChild(shade);
+    document.body.classList.add("gaming");
+    close.focus();
   }
 
   // the coach's teaching notes for a video, with a count of what's left

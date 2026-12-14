@@ -22,6 +22,8 @@ self.addEventListener("fetch", function (event) {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  // the games open in a frame and stream their lesson clips: left to the network
+  if (url.pathname.startsWith("/game/")) return;
 
   if (req.mode === "navigate" && url.origin === self.location.origin) {
     const key = url.pathname === "/" ? "/" : "/app";
