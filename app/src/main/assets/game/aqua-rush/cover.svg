@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300">
+<defs>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#4ef9f9"/><stop offset="1" stop-color="#0265ce"/></linearGradient>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1983ff"/><stop offset="1" stop-color="#a7ffff"/></linearGradient>
+<path id="pine" d="M0 0V-55" stroke="#763f31" stroke-width="9"/>
+<g id="tree"><use href="#pine"/><path d="M-26 -14L-16 -38H-23L0 -94L23 -38H16L26 -14" fill="#098481"/><path d="M0 -94L23 -38H0" fill="#55cc86"/></g>
+<g id="coin" stroke="#ff9b00" stroke-width="4"><circle r="15" fill="#fff483"/><path d="M0 -8V8"/></g>
+</defs>
+<rect width="760" height="155" fill="url(#sky)"/>
+<circle cx="650" cy="69" r="48" fill="#fff88e"/>
+<path d="M0 109L61 58L136 120L250 84L410 147L497 101L564 131L662 96L760 129V167H0Z" fill="#467ecd"/>
+<path d="M0 119L47 92L100 142L218 109L291 139L387 129L498 144L629 128L690 104L760 126V167H0Z" fill="#255daa"/>
+<rect y="150" width="760" height="150" fill="url(#sea)"/>
+<path d="M0 156H228M12 218H99M422 210H587M623 256H748M150 270H287M501 176H719" stroke="#abffff" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="67" cy="160" rx="109" ry="20" fill="#ffcf57"/><ellipse cx="67" cy="153" rx="108" ry="18" fill="#7bea61"/>
+<use href="#tree" x="43" y="151"/><use href="#tree" x="105" y="145"/>
+<circle cx="655" cy="152" r="77" fill="none" stroke="#ff6728" stroke-width="17"/><circle cx="652" cy="149" r="77" fill="none" stroke="#ffdd28" stroke-width="12"/>
+<g transform="translate(590 167) rotate(10)">
+<path d="M-57 67L-51 5H48L66 67" fill="#ff3866"/><path d="M-33 25H30M-29 40H19" stroke="#fff" stroke-width="9"/>
+<rect x="-63" y="-83" width="125" height="107" fill="#ffb170" rx="10"/>
+<path d="M-68 -39V-83H-49V-96H40V-84H64V-39Z" fill="#ffc811"/><path d="M-67 -54H63" stroke="white" stroke-width="9"/>
+<path d="M-71 -26H68" stroke="#081e51" stroke-width="13"/>
+<g stroke="#081e51" stroke-width="8" fill="#54eeff"><rect x="-61" y="-44" width="52" height="39" rx="7"/><rect x="4" y="-44" width="52" height="39" rx="7"/></g>
+<path d="M-32 -33V-17M28 -33V-17M-16 6Q0 17 14 6" fill="none" stroke="#061d52" stroke-width="8"/>
+</g>
+<path d="M449 256Q561 263 502 189Q555 208 573 232L617 225L683 197L645 246L760 227V300H405Z" fill="#87fbff"/>
+<path d="M412 262L602 246L691 230L677 255L760 238V300H412Z" fill="#03b5fb"/>
+<g transform="rotate(-5 308 150)" font-family="Arial Black,Arial,sans-serif" font-weight="1000" font-style="italic" font-size="105" letter-spacing="-5" text-anchor="middle" stroke-linejoin="round" paint-order="stroke fill" stroke="#092851" stroke-width="17">
+<text x="300" y="143" fill="white">AQUA</text><text x="308" y="235" fill="#ffe92e">RUSH</text></g>
+<use href="#coin" x="110" y="208"/><use href="#coin" x="475" y="89"/><use href="#coin" x="700" y="134"/>
+</svg>
