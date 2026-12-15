@@ -2033,8 +2033,7 @@
     if (S.gate === "join") { hideTabs(); return renderJoin(R); }
     if (S.gate === "admin") return renderAdmin(R);
     if (!S.code || S.gate === "coach") { hideTabs(); return renderGate(); }
-    const list = (isCoach() ? COACH_TABS : waitingMode() ? WAIT_TABS : PARENT_TABS)
-      .filter(function (t) { return t[0] !== "game" || !isSwim(); });
+    const list = isCoach() ? COACH_TABS : waitingMode() ? WAIT_TABS : PARENT_TABS;
     if (!list.some(function (t) { return t[0] === S.tab; })) S.tab = list[0][0];
     if (!isCoach() && !S.players.length && !waitingMode()) { hideTabs(); return renderWaiting(); }
     paintTabs(list);
@@ -2796,8 +2795,8 @@
     const k = waitKid();
     body.appendChild(el("div", { class: "card stack" }, [
       el("h2", { text: "While you wait" }),
-      el("p", { class: "lede", text: firstName(k.name) + " can play Keep Ball now: 24 football moves, each with a short lesson. Points are saved and join the academy board once you're approved." }),
-      el("button", { class: "btn primary big block", type: "button", id: "waitPlay", onclick: function () { go("game"); } }, [icon("i-game"), el("span", { text: "Play Keep Ball" })])]));
+      el("p", { class: "lede", text: firstName(k.name) + " can play " + games()[0].title + " now: " + games()[0].pitch + ", each with a short lesson. Points are saved and join the academy board once you're approved." }),
+      el("button", { class: "btn primary big block", type: "button", id: "waitPlay", onclick: function () { go("game"); } }, [icon("i-game"), el("span", { text: "Play " + games()[0].title })])]));
     const open = el("ul", { class: "wait-list" });
     [["i-moon", "Tonight", "A 20-second evening check-in: bedtime, food and training at home."],
      ["i-trend", "Progress", firstName(k.name) + "'s skills from every session, as the coach rates them."],
@@ -2822,23 +2821,32 @@
     view.appendChild(body);
     body.appendChild(el("div", { class: "card stack locked-card", id: "lockedCard" }, [
       el("div", { class: "lock-icon" }, [icon(L[1])]), el("h2", { text: L[2] }), el("p", { class: "lede", text: L[3] }),
-      el("button", { class: "btn primary big block", type: "button", onclick: function () { go("game"); } }, [icon("i-game"), el("span", { text: "Play Keep Ball meanwhile" })])]));
+      el("button", { class: "btn primary big block", type: "button", onclick: function () { go("game"); } }, [icon("i-game"), el("span", { text: "Play " + games()[0].title + " meanwhile" })])]));
     body.appendChild(waitBanner());
   }
 
   /* ================= game ================= */
 
-  // Short football games kids play at home. Each finished game sends the moves
+  // Short games kids play at home (one per sport). Each finished game sends the moves
   // picked to the server, which works out the points; the board ranks the academy.
-  const GAMES = [{ id: "keep-ball", title: "Keep Ball", sub: "Football IQ quiz · 24 plays in 8 sets · a short lesson after each",
-    src: "/game/keep-ball/index.html?v=24", img: "/game/keep-ball/pitch1.webp" }];
-  const EARN = [["10", "for every right move"], ["+10", "for a perfect set (every move right)"],
-    ["+20", "for playing 7 days in a row"], ["1×", "each play counts once a day, the first time you try it. Replays are practice, so try a new set!"]];
+  // each sport has its own game: Keep Ball on the pitch, Swim IQ at the pool
+  const FOOTBALL_GAMES = [{ id: "keep-ball", title: "Keep Ball", sub: "Football IQ quiz · 24 plays in 8 sets · a short lesson after each",
+    src: "/game/keep-ball/index.html?v=24", img: "/game/keep-ball/pitch1.webp", pitch: "24 football moves" }];
+  const SWIM_GAMES = [{ id: "swim-iq", title: "Swim IQ", sub: "Freestyle quiz · 8 skills · a 30-second lesson after each",
+    src: "/game/swim-iq/index.html?v=1", img: "/game/swim-iq/question1.webp", pitch: "8 freestyle skills" }];
+  function games() { return isSwim() ? SWIM_GAMES : FOOTBALL_GAMES; }
+  function earnList() {
+    return isSwim()
+      ? [["10", "for every right answer"], ["+10", "for a perfect round (all 8 skills right)"],
+         ["+20", "for playing 7 days in a row"], ["1×", "each skill counts once a day, the first time you answer it. Replays are practice, so come back tomorrow!"]]
+      : [["10", "for every right move"], ["+10", "for a perfect set (every move right)"],
+         ["+20", "for playing 7 days in a row"], ["1×", "each play counts once a day, the first time you try it. Replays are practice, so try a new set!"]];
+  }
 
   function renderGame(R) {
     const coach = isCoach();
-    view.appendChild(header(coach ? { title: "Game", sub: "Kids play at home, learn a move and climb the board", role: "Coach" }
-      : { title: "Game", sub: "Play, learn a move, win points", role: "Parent" }));
+    view.appendChild(header(coach ? { title: "Game", sub: isSwim() ? "Kids play at home, learn a skill and climb the board" : "Kids play at home, learn a move and climb the board", role: "Coach" }
+      : { title: "Game", sub: isSwim() ? "Play, learn a skill, win points" : "Play, learn a move, win points", role: "Parent" }));
     const body = el("div", { class: "pad stack" });
     view.appendChild(body);
     const wait = waitingMode() ? waitKid() : null;
@@ -2875,7 +2883,7 @@
       }).catch(function () { if (alive(R)) me.replaceChildren(msgBox("warn", "Couldn't load the points. Check the connection and try again.")); });
     }
 
-    GAMES.forEach(function (g) {
+    games().forEach(function (g) {
       const play = el("button", { class: "btn primary big block", type: "button", "data-game": g.id },
         [icon("i-game"), el("span", { text: coach ? "Try the game" : "Play " + g.title })]);
       play.onclick = function () { openGame(g, p, R, wait); };
@@ -2895,7 +2903,7 @@
 
     const how = el("div", { class: "card stack" }, [el("h3", { text: "How to earn points" })]);
     const list = el("ul", { class: "earn" });
-    EARN.forEach(function (e) { list.appendChild(el("li", {}, [el("b", { text: e[0] }), el("span", { text: e[1] })])); });
+    earnList().forEach(function (e) { list.appendChild(el("li", {}, [el("b", { text: e[0] }), el("span", { text: e[1] })])); });
     how.appendChild(list);
     body.appendChild(how);
   }
@@ -2956,8 +2964,8 @@
         try {
           const w = await rpc("pr_game_save_waiting", { p_code: S.code, p_request: wait.id, p_game: g.id, p_picks: e.data.picks, p_set: String(e.data.set || "") });
           saved = true;
-          reply(w.counted ? "+" + w.points + " points saved!" + (w.perfect_bonus ? " Perfect set!" : "") + " They go on the board once the coach approves."
-            : "Practice round: you already played these today. Try another set!");
+          reply(w.counted ? "+" + w.points + " points saved!" + (w.perfect_bonus ? (isSwim() ? " Perfect round!" : " Perfect set!") : "") + " They go on the board once the coach approves."
+            : (isSwim() ? "Practice round: you already answered these today. Come back tomorrow!" : "Practice round: you already played these today. Try another set!"));
         } catch (err) { reply("Couldn't save the points. Check the connection."); }
         return;
       }
@@ -2965,8 +2973,8 @@
       try {
         const r = await rpc("pr_game_save", { p_code: S.code, p_player: p.id, p_game: g.id, p_picks: e.data.picks, p_set: String(e.data.set || "") });
         saved = true;
-        if (!r.counted) reply("Practice round: you already played these today. Try another set, or come back tomorrow!");
-        else reply("+" + r.points + " points!" + (r.perfect_bonus ? " Perfect set!" : "") + (r.streak_bonus ? " (+" + r.streak_bonus + " for 7 days in a row)" : "")
+        if (!r.counted) reply((isSwim() ? "Practice round: you already answered these today. Come back tomorrow for more points!" : "Practice round: you already played these today. Try another set, or come back tomorrow!"));
+        else reply("+" + r.points + " points!" + (r.perfect_bonus ? (isSwim() ? " Perfect round!" : " Perfect set!") : "") + (r.streak_bonus ? " (+" + r.streak_bonus + " for 7 days in a row)" : "")
           + (r.week_rank ? " You're #" + r.week_rank + " this week." : ""));
       } catch (err) { reply("Couldn't save the points. Check the connection."); }
     }
