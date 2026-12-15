@@ -360,7 +360,9 @@ async function academyPage(request, env, url) {
       return new Response(JSON.stringify({
         id: base, name: info.name, short_name: info.brand.appName,
         description: `${info.name}: the training register for coaches and the evening check-in for families.`,
-        start_url: handed ? `${base}?k=${handed}` : base, scope: "/", display: "standalone", orientation: "portrait",
+        start_url: handed ? `${base}?k=${handed}` : base,
+        // each academy's app covers only its own address, so Android can install two side by side
+        scope: base, display: "standalone", orientation: "portrait",
         background_color: bg, theme_color: bg, lang: "en", categories: ["sports", "education", "lifestyle"],
         icons: [
           { src: `${base}icon-192.png?v=${v}`, sizes: "192x192", type: "image/png", purpose: "any" },
