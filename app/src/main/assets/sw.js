@@ -4,7 +4,7 @@
 // (/) is the landing page; every other page (/app, /join/<academy>, ...) is the app.
 // Fonts, icons and pictures come from the cache and refresh in the background.
 // Calls to the academy's database are never cached.
-const CACHE = "pitch-ready-v9";
+const CACHE = "pitch-ready-v10";
 const SHELL = ["/app", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png",
   "/media/bolt-300.webp", "/media/logo.webp", "/media/app-coach.webp", "/media/app-family.webp"];
 
@@ -26,7 +26,9 @@ self.addEventListener("fetch", function (event) {
   if (url.pathname.startsWith("/game/")) return;
 
   if (req.mode === "navigate" && url.origin === self.location.origin) {
-    const key = url.pathname === "/" ? "/" : "/app";
+    // each academy's app keeps its own copy (its own name, icon and colours), the rest share /app
+    const own = url.pathname.match(/^\/a\/[a-z0-9-]+\//i);
+    const key = url.pathname === "/" ? "/" : own ? own[0] : "/app";
     event.respondWith(fetch(req).then(function (res) {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(key, copy); }); }
       return res;
@@ -84,8 +86,12 @@ self.addEventListener("notificationclick", function (event) {
   event.notification.close();
   const target = new URL((event.notification.data && event.notification.data.url) || "/app", self.location.origin).href;
   event.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function (list) {
+    // two academies can be installed side by side: a tap opens the academy's own app, never
+    // turns the other academy's window into this one
+    const home = (new URL(target).pathname.match(/^\/a\/[a-z0-9-]+\//i) || [""])[0];
     for (const c of list) {
-      if (new URL(c.url).origin === self.location.origin && "navigate" in c) {
+      const at = new URL(c.url);
+      if (at.origin === self.location.origin && "navigate" in c && (!home || at.pathname.indexOf(home) === 0)) {
         return c.navigate(target).then(function (w) { return (w || c).focus(); }).catch(function () { return self.clients.openWindow(target); });
       }
     }

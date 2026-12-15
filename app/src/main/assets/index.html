@@ -1522,6 +1522,14 @@
     const J = S.gate === "join" ? S.join : null;
     const path = location.pathname;
     let want = path;
+    // an academy's own app stays at its own address, whoever is signed in behind the page
+    if (S.homeSlug) {
+      const home = brandBase(S.homeSlug);
+      if (J && J.info && J.info.slug) brandHead(J.info.slug, J.info.brand, J.info.name);
+      else if (S.slug === S.homeSlug) brandHead(S.slug, S.brand, S.settings.academy);
+      if (path.toLowerCase().indexOf(home) !== 0) { try { history.replaceState(null, "", home); } catch (e) { /* not on a real site */ } }
+      return;
+    }
     if (J) {
       if (J.info && J.info.slug) brandHead(J.info.slug, J.info.brand, J.info.name);
       return;                                   // stay on the link the family opened
@@ -1782,10 +1790,13 @@
     const was = S.code, wasParent = S.role === "parent", slug = S.slug;
     resetSession();
     dropAccount(was);
-    const next = accounts()[0];
+    // in an academy's own app, the next sign-in is that academy's; with none left it shows
+    // that academy's page, not another academy and not the general start page
+    const next = S.homeSlug ? accounts().find(function (a) { return a.slug === S.homeSlug; }) : accounts()[0];
     if (next) return switchAccount(next);
     saveCode("");
     applyKit("pitch"); applySport("football");
+    if (S.homeSlug) { S.join = { slug: S.homeSlug }; S.gate = "join"; render(); window.scrollTo(0, 0); return; }
     if (wasParent && slug) { S.join = { slug: slug }; S.gate = "join"; render(); window.scrollTo(0, 0); return; }
     if (onSite() && location.pathname !== "/app") { try { history.replaceState(null, "", "/app"); } catch (e) { /* not on a real site */ } }
     render(); window.scrollTo(0, 0);
@@ -1802,7 +1813,7 @@
     } catch (e) {
       if ((e && e.message) === "unknown_code") {
         dropAccount(acc.code);
-        const next = accounts()[0];
+        const next = S.homeSlug ? accounts().find(function (a) { return a.slug === S.homeSlug; }) : accounts()[0];
         if (next && next.code !== acc.code) return switchAccount(next);
         saveCode("");
         toast("That sign-in no longer works on this phone.");
@@ -1815,12 +1826,20 @@
   // on the admin's own phone (one that has signed in to the panel)
   function onAdminPage() { return S.gate === "admin"; }
   function switchTargets() {
-    const t = (onAdminPage() ? accounts() : otherAccounts()).map(function (a) { return { acc: a }; });
+    let list = onAdminPage() ? accounts() : otherAccounts();
+    // in an academy's own installed app, only that academy's sign-ins: the football club's
+    // coach view lives in the football club's app, not in the pool's
+    if (S.homeSlug && !onAdminPage()) list = list.filter(function (a) { return a.slug === S.homeSlug; });
+    const t = list.map(function (a) { return { acc: a }; });
+    // a phone with no coach sign-in for this academy yet can add one here
+    if (S.homeSlug && !onAdminPage() && S.slug === S.homeSlug && !isCoach()
+      && !accounts().some(function (a) { return a.slug === S.homeSlug && a.role === "coach"; })) t.push({ coachLogin: true });
     if (!onAdminPage() && lsGet("pr.admin") && !inAdminView()) t.push({ admin: true });
     return t;
   }
   function goTarget(t) {
     if (t.admin) { location.href = "/admin"; return; }
+    if (t.coachLogin) { S.switcher = false; S.gate = "coach"; S.coachByCode = false; render(); window.scrollTo(0, 0); return; }
     if (onAdminPage()) { saveCode(t.acc.code); location.href = t.acc.slug ? "/a/" + t.acc.slug + "/" : "/app"; return; }
     switchAccount(t.acc);
   }
@@ -1830,7 +1849,7 @@
     const b = el("button", { class: "rolepill switch", type: "button", "aria-haspopup": "true", "aria-expanded": S.switcher ? "true" : "false",
       "aria-label": role + " view. Switch view" }, [el("span", { text: role }), icon("i-swap")]);
     b.addEventListener("click", function () {
-      if (targets.length === 1) return goTarget(targets[0]);
+      if (targets.length === 1 && !targets[0].coachLogin) return goTarget(targets[0]);
       S.switcher = !S.switcher; render();
     });
     return b;
@@ -1841,7 +1860,7 @@
     switchTargets().forEach(function (t) {
       const a = t.acc;
       menu.appendChild(el("button", { class: "btn block", type: "button", onclick: function () { goTarget(t); } },
-        [el("span", { text: t.admin ? "Admin panel" : (a.role === "coach" ? "Coach: " : "Parent: ") + (a.label || "") })]));
+        [el("span", { text: t.admin ? "Admin panel" : t.coachLogin ? "Coach: sign in" : (a.role === "coach" ? "Coach: " : "Parent: ") + (a.label || "") })]));
     });
     menu.appendChild(el("button", { class: "btn quiet block", type: "button", text: "Cancel", onclick: function () { S.switcher = false; render(); } }));
     return menu;
@@ -1870,15 +1889,17 @@
   let installPrompt = null;
   const installSlots = [];
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installPrompt = e; paintInstall(); });
-  window.addEventListener("appinstalled", function () { installPrompt = null; lsSet("pr.installHide", String(Date.now())); paintInstall(); });
+  window.addEventListener("appinstalled", function () { installPrompt = null; lsSet(installKey(), String(Date.now())); paintInstall(); });
   function standalone() {
     return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
   }
   function isIOS() {
     return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   }
+  // each academy is its own app: installing the football club's doesn't hide the pool's offer
+  function installKey() { return "pr.installHide" + (S.slug ? "." + S.slug : ""); }
   function installSnoozed() {
-    const t = Number(lsGet("pr.installHide") || 0);
+    const t = Math.max(Number(lsGet(installKey()) || 0), Number(lsGet("pr.installHide") || 0));   // older phones kept one for all
     return t > 0 && Date.now() - t < 14 * 86400000;
   }
   // an empty slot unless this phone can put the app on its home screen
@@ -1895,7 +1916,7 @@
     const ios = isIOS();
     if (!installPrompt && !ios) return;
     const later = el("button", { class: "btn quiet", type: "button", text: ios ? "Got it" : "Not now",
-      onclick: function () { lsSet("pr.installHide", String(Date.now())); paintInstall(); } });
+      onclick: function () { lsSet(installKey(), String(Date.now())); paintInstall(); } });
     const card = el("div", { class: "card stack tight install", id: "installCard" });
     const mineApp = S.code && S.slug ? S.brand : null;
     card.appendChild(el("div", { class: "row" }, [
@@ -2011,7 +2032,7 @@
     }
     if (S.gate === "join") { hideTabs(); return renderJoin(R); }
     if (S.gate === "admin") return renderAdmin(R);
-    if (!S.code) { hideTabs(); return renderGate(); }
+    if (!S.code || S.gate === "coach") { hideTabs(); return renderGate(); }
     const list = (isCoach() ? COACH_TABS : waitingMode() ? WAIT_TABS : PARENT_TABS)
       .filter(function (t) { return t[0] !== "game" || !isSwim(); });
     if (!list.some(function (t) { return t[0] === S.tab; })) S.tab = list[0][0];
@@ -3264,7 +3285,12 @@
     body.appendChild(installCard());
   }
 
-  function backToGate() { S.gate = ""; render(); window.scrollTo(0, 0); }
+  function backToGate() {
+    S.gate = "";
+    // in an academy's own app, back goes to that academy's page, not another academy's sign-in
+    if (S.homeSlug && S.slug !== S.homeSlug) { S.join = { slug: S.homeSlug }; S.gate = "join"; }
+    render(); window.scrollTo(0, 0);
+  }
 
   /* ================= admin: every academy ================= */
 
@@ -3517,7 +3543,8 @@
         const list = (d.academies || []);
         if (!list.length) throw new Error("no_coach");
         list.slice().reverse().forEach(function (a) { rememberAccount(a.token, "coach", a.slug, a.name); });
-        const first = list.find(function (a) { return a.status !== "suspended"; });
+        const first = list.find(function (a) { return a.status !== "suspended" && a.slug === S.homeSlug; })
+          || list.find(function (a) { return a.status !== "suspended"; });
         if (!first) throw new Error("academy_suspended");
         await joinAcademy(first.token);
         S.gate = ""; S.tab = "home";
@@ -3550,10 +3577,12 @@
       const code = inp.value.trim().toUpperCase();
       if (code.length < 6) { inp.focus(); return; }
       go.disabled = true; go.textContent = "Checking…"; msg.textContent = "";
+      const was = S.code;
       try {
         const d = await joinAcademy(code);
         if (d.role !== "coach") {
           S.code = ""; saveCode("");
+          if (was) { try { await joinAcademy(was); } catch (e) { /* stays signed out */ } }
           throw new Error("unknown_code");
         }
         S.gate = ""; S.tab = "home";
@@ -3714,7 +3743,7 @@
     if (!mine) stack.push(el("p", { class: "center small", id: "signInCard" }, ["Joined before? ",
       el("button", { class: "linklike", type: "button", text: "Sign in with your email", onclick: function () { keep(); J.mode = "login"; J.step = ""; render(); window.scrollTo(0, 0); } })]));
     view.appendChild(el("div", { class: "pad stack" }, standalone() && !S.code ? [phoneCodeCard()].concat(stack) : stack));
-    if (!S.code) view.appendChild(el("p", { class: "center small" }, [el("button", { class: "linklike coachlink", type: "button", text: "I'm a coach here: sign in",
+    if (!S.code || S.homeSlug) view.appendChild(el("p", { class: "center small" }, [el("button", { class: "linklike coachlink", type: "button", text: "I'm a coach here: sign in",
       onclick: function () { S.join = null; S.gate = "coach"; render(); window.scrollTo(0, 0); } })]));
     setTimeout(function () { (J.child ? (email || phone) : child).focus(); }, 60);
   }
@@ -3730,7 +3759,7 @@
     card.appendChild(el("button", { class: "btn big block", type: "button", id: "choiceJoin", onclick: function () { J.mode = "join"; J.step = ""; render(); window.scrollTo(0, 0); } },
       [el("span", { text: "No, we're new here" })]));
     view.appendChild(el("div", { class: "pad stack" }, standalone() && !S.code ? [phoneCodeCard(), card] : [card]));
-    if (!S.code) view.appendChild(el("p", { class: "center small" }, [el("button", { class: "linklike coachlink", type: "button", text: "I'm a coach here: sign in",
+    if (!S.code || S.homeSlug) view.appendChild(el("p", { class: "center small" }, [el("button", { class: "linklike coachlink", type: "button", text: "I'm a coach here: sign in",
       onclick: function () { S.join = null; S.gate = "coach"; render(); window.scrollTo(0, 0); } })]));
   }
 
@@ -6931,6 +6960,8 @@
     // Android they share this site's storage. The app was opened at /a/<academy>/: open the
     // sign-in for that academy, not whichever one was used last.
     const own = onSite() ? location.pathname.match(/^\/a\/([a-z0-9-]+)/i) : null;
+    // installed from /a/<academy>/: this app is that academy's, and its switch button stays inside it
+    if (own && standalone()) S.homeSlug = own[1].toLowerCase();
     if (own) {
       const want = own[1].toLowerCase(), all = accounts();
       const cur = all.find(function (a) { return a.code === saved; });
