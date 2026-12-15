@@ -148,10 +148,16 @@
 .post p{color:var(--paper-muted);font-size:15.5px}
 
 /* steps, pricing, questions */
-.steps{padding:110px 0}
-.steps ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
-.steps li{counter-increment:s;background:var(--night-2);border:1px solid var(--line);border-radius:var(--r);padding:28px}
-.steps li:before{content:counter(s);font:400 72px/1 var(--display);display:block;margin-bottom:12px;color:transparent;-webkit-text-stroke:1.5px rgba(242,246,249,.55)}
+.steps{position:relative;padding:110px 0 120px;overflow:hidden;background:radial-gradient(60% 70% at 50% 45%,rgba(79,224,238,.08),transparent 70%),var(--night)}
+.steps h2{text-align:center}
+.steps .sub{text-align:center;color:var(--muted);max-width:520px;margin:16px auto 0}
+#steps3d{position:relative;height:400px;margin:10px 0 -20px;pointer-events:none}
+#steps3d canvas{width:100%!important;height:100%!important;display:block}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.steps li{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:var(--r);padding:30px 28px 32px;backdrop-filter:blur(8px)}
+.steps li:before{content:"";position:absolute;left:28px;right:28px;top:-1px;height:3px;border-radius:0 0 3px 3px;background:var(--c)}
+.steps .n{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);margin-bottom:14px}
+.steps li h3{font-size:24px}
 .steps li p{color:var(--muted);margin-top:8px}
 .pricing{padding:0 0 110px}
 .price-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
@@ -189,7 +195,9 @@
   .split,.quotes,.posts{grid-template-columns:1fr}
   .sport{min-height:460px}
   .sport .obj{width:170px;height:170px;top:-40px}
-  .steps ol,.tiers{grid-template-columns:1fr 1fr}
+  .tiers{grid-template-columns:1fr 1fr}
+  .steps ol{grid-template-columns:1fr}
+  #steps3d{height:230px}
 }
 @media (max-width:560px){
   .hero .wrap{padding-top:430px}
@@ -402,10 +410,12 @@
   <section class="steps">
     <div class="wrap">
       <h2 class="rise">Up and running tonight.</h2>
+      <p class="sub rise">Three steps, one evening. No app store and no training day.</p>
+      <div id="steps3d" aria-hidden="true"></div>
       <ol>
-        <li class="rise"><h3>Create your club</h3><p>Pick your sport, add your colours, and add your players or swimmers. It takes about a minute.</p></li>
-        <li class="rise"><h3>Send families the link</h3><p>Parents open it, install your club's app and ask to join. You approve each family once.</p></li>
-        <li class="rise"><h3>Run the next session</h3><p>Take the register, grade skills, and send the month's bills from the same app.</p></li>
+        <li class="rise tilt" data-tilt="4" style="--c:var(--lime)"><span class="n">Step 1</span><h3>Create your club</h3><p>Pick your sport, add your colours, and add your players or swimmers. It takes about a minute.</p></li>
+        <li class="rise tilt" data-tilt="4" style="--c:var(--aqua)"><span class="n">Step 2</span><h3>Send families the link</h3><p>Parents open it, install your club's app and ask to join. You approve each family once.</p></li>
+        <li class="rise tilt" data-tilt="4" style="--c:var(--amber)"><span class="n">Step 3</span><h3>Run the next session</h3><p>Take the register, grade skills, and send the month's bills from the same app.</p></li>
       </ol>
     </div>
   </section>
@@ -482,5 +492,6 @@ window.KICK_QUOTES = [];
 <script type="module" src="/site/js/hero.js"></script>
 <script type="module" src="/site/js/books3d.js"></script>
 <script type="module" src="/site/js/sport3d.js"></script>
+<script type="module" src="/site/js/steps3d.js"></script>
 </body>
 </html>
