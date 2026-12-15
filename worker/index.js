@@ -375,7 +375,8 @@ async function academyPage(request, env, url) {
         const obj = await env.VIDEOS.get(`brand/${slug}/${info.brand.v}/${file}`);
         if (obj) return new Response(obj.body, { headers: { "content-type": "image/png", "cache-control": "public, max-age=86400" } });
       }
-      const std = await env.ASSETS.fetch(new Request(`${url.origin}/${file}`));   // the standard Bolt icon
+      // the standard Bolt icon; a swimming academy gets Bolt in his pool kit
+      const std = await env.ASSETS.fetch(new Request(`${url.origin}/${info && info.sport === "swimming" ? "swim-" : ""}${file}`));
       return new Response(std.body, { status: std.status, headers: { "content-type": "image/png", "cache-control": "public, max-age=3600" } });
     }
     if (file.includes(".") || p.length > 3) return new Response("Not found", { status: 404 });

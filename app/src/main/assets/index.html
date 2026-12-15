@@ -1370,8 +1370,11 @@
 
   // Bolt, the Kickademy mascot: one small picture (about 25 KB), drawn at the height asked for.
   // The site serves it from /media; the Android app loads it next to this page.
+  // At a swimming academy Bolt wears his pool kit: goggles, swim shorts and sliders.
   function bolt(h, cls, alt) {
-    return el("img", { src: asset("media/bolt-300.webp"), width: String(Math.round(h * 213 / 300)), height: String(h),
+    const swim = isSwim() || document.documentElement.classList.contains("swim");
+    return el("img", { src: asset(swim ? "media/bolt-swim-300.webp" : "media/bolt-300.webp"),
+      width: String(Math.round(h * (swim ? 201 : 213) / 300)), height: String(h),
       alt: alt || "", class: "bolt" + (cls ? " " + cls : ""), decoding: "async" });
   }
 
@@ -3243,7 +3246,7 @@
     if (standalone()) body.appendChild(phoneCodeCard());
 
     body.appendChild(el("div", { class: "bolt-hello" }, [bolt(124, "", "Bolt, the Kickademy mascot, giving a thumbs up"),
-      el("p", {}, [el("b", { text: "Hey, I'm Bolt!" }), el("span", { text: "Let's get you on the pitch." })])]));
+      el("p", {}, [el("b", { text: "Hey, I'm Bolt!" }), el("span", { text: document.documentElement.classList.contains("swim") ? "Let's get you in the pool." : "Let's get you on the pitch." })])]));
     body.appendChild(el("h2", { class: "section-title", text: "Who's using this phone?" }));
     [["coach", "i-whistle", "I'm a coach", "Take the register at training and follow every player."],
      ["parent", "i-team", "I'm a parent", "Do the evening check-in and see your child's progress."]
