@@ -2,7 +2,7 @@
 
 Two surfaces, one brand:
 
-- **The landing page** (`landing.html`, served at `/`) is the night-match look
+- **The soccer page** (`soccer.html`, served at `/soccer`; `/swim` is its pool twin) is the night-match look
   from the Pitch Ready v5 design: floodlit photos, lime on near-black, Anton
   headlines, Bolt the mascot. Its tokens are in the next section.
 - **The app** (`index.html`, served at `/app` and inside the Android app) is the
@@ -103,3 +103,66 @@ Sections: 128px apart on desktop, 80px on phones. Content width 1180px with
 - Shirt avatars with numbers, the same drawing the app uses, mark steps and the
   logo.
 - Icons: the app's own line icons (whistle, team, chart, moon), 2px stroke.
+
+## The club site (`home.html` at `/`, and `/blog`)
+
+The marketing site for the club app. The app itself keeps its own look (v2/style.css);
+the site shares its logo, the Anton display face and the sport accents.
+
+### Direction: matchday clubhouse at night
+
+A dark, floodlit clubhouse: deep navy, real photos of kids playing and swimming, and the
+app shown on real devices. One sport accent per thing, never mixed in one element.
+
+### Colour
+
+| Token | Value | Role |
+|---|---|---|
+| `--night` | `#08131D` | page background |
+| `--night-2` | `#0E1D2B` | cards and panels on night |
+| `--night-3` | `#15283A` | raised parts inside cards, inputs |
+| `--line` | `rgba(255,255,255,.11)` | borders on night |
+| `--ink` | `#F2F6F9` | text on night |
+| `--muted` | `#9DB0C2` | secondary text on night (5.9:1 on night) |
+| `--paper` | `#F2F5F7` | light sections |
+| `--paper-ink` | `#0A1824` | text on paper |
+| `--paper-muted` | `#475B6C` | secondary text on paper (6.6:1) |
+| `--lime` | `#C8FF38` | soccer: buttons, chips and marks for soccer only |
+| `--aqua` | `#4FE0EE` | swimming: the same, for swimming only |
+| `--amber` | `#FFB547` | the books (accounting) module |
+| `--white-cta` | `#FFFFFF` on `--night` text | the main call to action, sport-neutral |
+
+Status in screenshots comes from the app itself. No gradients as decoration; light comes
+from photos and the 3D scenes.
+
+### Type
+
+- Display: **Anton**, uppercase, for h1/h2 and big numbers. h1 clamp(58px, 7vw, 112px), h2 clamp(42px, 5.4vw, 80px), line-height .95.
+- Body: **Inter** 400/600/800. 17px body (16px on phones), line-height 1.6, measure 60–70ch.
+- Scale: 13 / 15 / 17 / 20 / 24 / 32 / h2 / h1.
+
+### Spacing and shape
+
+- 8px base: 8, 12, 16, 24, 32, 48, 72, 112 (section padding 112 desktop, 72 phone).
+- Content width min(1240px, 90%).
+- Radius: 12 small parts, 22 cards, 999 buttons and chips. Devices have their own radius.
+- Shadow: one deep shadow for floating devices only (`0 40px 80px -20px rgba(0,0,0,.6)`).
+
+### Components
+
+- Buttons: primary white pill on night (`--ink` bg, `--night` text); ghost pill with a 1px light border; sport buttons in lime or aqua only inside that sport's card. Hover lifts 2px; focus ring 3px `--amber`.
+- Chips: pill, 1px line, a coloured dot for the sport.
+- Cards: `--night-2`, 22px radius, 1px line; photo cards have the photo full-bleed with a bottom shade for words. Cards tilt slightly in 3D under the pointer (off with reduced motion).
+- Devices: real screenshots of the app at their true ratio inside a phone or laptop frame, never stretched; a "sample data" note beside them.
+- Navigation: sticky, blurred night; links, Sign in, primary button.
+
+### Imagery and 3D
+
+- Photos: real-looking photos of youth soccer and swimming (in /media). Each section has at least one.
+- 3D (Three.js, /site/js): the hero (pitch meets pool, ball, ring buoy, the app), the books scene (laptop with the Books page, floating cards and coins), the sport objects (ball, buoy). All pause off-screen and slow down with reduced motion; a still image stands in when WebGL is missing.
+- Graphic textures (chalk playbook lines, pool lane lines) are drawn once as images in /site/img.
+- Icons: one stroke set, 2px, round caps.
+
+### Writing
+
+Plain words for busy head coaches. No invented testimonials, numbers or logos: real quotes only, with name and role.

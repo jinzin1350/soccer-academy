@@ -26,6 +26,8 @@ const OIDC_AUDIENCE = "kickademy-videos";
 
 // the articles on tornado.kickademy.ca/blog/<name>
 const TORNADO_POSTS = ["soccer-ball-control-games", "first-soccer-practice", "choose-youth-soccer-program", "4-vs-8-soccer-sessions"];
+// the articles on kickademy.ca/blog/<name> (built by blog_build.py)
+const KICK_POSTS = ["collect-monthly-fees", "hst-for-small-clubs", "evening-check-in", "swim-skills-level-by-level"];
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -50,6 +52,10 @@ export default {
       }
       if (url.pathname === "/app" || url.pathname === "/join") return Response.redirect("https://kickademy.ca/" + (url.pathname === "/app" ? "a" : "join") + "/tornado-soccer-academy" + (url.pathname === "/app" ? "/" : ""), 302);
     }
+    // the club blog: the list, and each article; an unknown article goes back to the list
+    if (url.pathname === "/blog/") return Response.redirect(`${url.origin}/blog`, 301);
+    const kpost = url.pathname.match(/^\/blog\/([a-z0-9-]+)\/?$/);
+    if (kpost && !KICK_POSTS.includes(kpost[1])) return Response.redirect(`${url.origin}/blog`, 302);
     if (url.pathname === "/") {
       url.pathname = "/home";               // home.html: the club app for every sport, without the .html redirect
       return env.ASSETS.fetch(new Request(url, request));
