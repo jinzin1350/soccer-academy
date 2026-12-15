@@ -2838,7 +2838,10 @@
   // Short games kids play at home (one per sport). Each finished game sends the moves
   // picked to the server, which works out the points; the board ranks the academy.
   // each sport has its own game: Keep Ball on the pitch, Swim IQ at the pool
-  const FOOTBALL_GAMES = [{ id: "keep-ball", title: "Keep Ball", sub: "Football IQ quiz · 24 plays in 8 sets · a short lesson after each",
+  const FOOTBALL_GAMES = [
+    { id: "pitch-crew", title: "Pitch Crew", sub: "Take the field with your team. Play 8 missions or a free match. Your coach’s grades add training XP.",
+      src: "/game/pitch-crew/index.html?v=2", img: "/game/pitch-crew/cover.svg", pitch: "Play 3D soccer" },
+    { id: "keep-ball", title: "Keep Ball", sub: "Football IQ quiz · 24 plays in 8 sets · a short lesson after each",
     src: "/game/keep-ball/index.html?v=24", img: "/game/keep-ball/pitch1.webp", pitch: "24 football moves" }];
   const SWIM_GAMES = [
     { id: "aqua-rush", title: "Aqua Rush", sub: "Explore islands, race and train. Pool grades add XP automatically in your family account.",
@@ -2895,12 +2898,14 @@
     }
 
     games().forEach(function (g) {
-      if (g.id === "aqua-rush") {
+      if (g.id === "aqua-rush" || g.id === "pitch-crew") {
         const play = el("button", { class: "btn primary big block", type: "button", "data-game": g.id,
-          onclick: function () { openRush(g, p, wait); } }, [icon("i-game"), el("span", { text: coach || wait ? "Try Aqua Rush" : "Play Aqua Rush" })]);
-        const desc = coach ? "Your session grades sync to each swimmer. Try the game in practice mode."
+          onclick: function () { openRush(g, p, wait); } }, [icon("i-game"), el("span", { text: (coach || wait ? "Try " : "Play ") + g.title })]);
+        const desc = g.id === "pitch-crew"
+          ? (coach ? "Try the soccer missions in practice mode. Your grades sync to each player’s family account." : wait ? "Play in practice mode while you wait for approval." : g.sub)
+          : coach ? "Your session grades sync to each swimmer. Try the game in practice mode."
           : wait ? "Practise while you wait. Pool XP starts with an approved swimmer." : g.sub;
-        const art = location.protocol === "file:" ? "game/aqua-rush/cover.svg" : g.img;
+        const art = location.protocol === "file:" ? g.img.slice(1) : g.img;
         body.appendChild(el("div", { class: "card flush game-card" }, [
           el("img", { src: art, alt: "", class: "game-art", style: "background:#0c69b8;object-position:center" }),
           el("div", { class: "game-info stack" }, [el("h2", { text: g.title }), el("p", { class: "lede", text: desc }), play])]));
@@ -2915,7 +2920,7 @@
           coach ? el("p", { class: "small muted", text: "You can play it too. Coach games are practice and don't go on the board." }) : null, play])]));
     });
 
-    if (wait) body.appendChild(el("div", { class: "card stack" }, [el("div", { class: "row ghead" }, [icon("i-trophy"), el("h3", { class: "grow", text: isSwim() ? "Swim IQ board" : "Challenge board" })]),
+    if (wait) body.appendChild(el("div", { class: "card stack" }, [el("div", { class: "row ghead" }, [icon("i-trophy"), el("h3", { class: "grow", text: isSwim() ? "Swim IQ board" : "Keep Ball board" })]),
       el("p", { class: "small muted", text: "The academy's board opens once you're approved, with your saved points on it." })]));
     else {
       const board = el("div", { class: "card stack", id: "gameBoard" });
@@ -2923,7 +2928,7 @@
       paintBoard(board, R, S.gamePeriod || "week");
     }
 
-    const how = el("div", { class: "card stack" }, [el("h3", { text: isSwim() ? "How to earn Swim IQ points" : "How to earn points" })]);
+    const how = el("div", { class: "card stack" }, [el("h3", { text: isSwim() ? "How to earn Swim IQ points" : "How to earn Keep Ball points" })]);
     const list = el("ul", { class: "earn" });
     earnList().forEach(function (e) { list.appendChild(el("li", {}, [el("b", { text: e[0] }), el("span", { text: e[1] })])); });
     how.appendChild(list);
@@ -2948,7 +2953,7 @@
       tabs.appendChild(el("button", { type: "button", text: t[1], "data-period": t[0], "aria-pressed": t[0] === period ? "true" : "false",
         onclick: function () { paintBoard(box, R, t[0]); } }));
     });
-    box.appendChild(el("div", { class: "row ghead" }, [icon("i-trophy"), el("h3", { class: "grow", text: isSwim() ? "Swim IQ board" : "Challenge board" })]));
+    box.appendChild(el("div", { class: "row ghead" }, [icon("i-trophy"), el("h3", { class: "grow", text: isSwim() ? "Swim IQ board" : "Keep Ball board" })]));
     box.appendChild(tabs);
     const list = el("ol", { class: "board-list", id: "boardList" }, [el("li", { class: "loading", text: "Loading the board…" })]);
     box.appendChild(list);
@@ -2973,9 +2978,9 @@
     });
   }
 
-  // Aqua Rush uses the family's existing season report. No grade writes from a game.
+  // Each 3D game (Aqua Rush, Pitch Crew) uses the family's existing season report. No grade writes from a game.
   let activeRush = null;
-  function poolSnapshot(report, skills) {
+  function poolSnapshot(report, skills, soccer) {
     if (!report || typeof report !== "object" || Array.isArray(report) || !("grades" in report)) throw Error("missing_report");
     const grades = report.grades || {};
     const rows = [];
@@ -2999,28 +3004,32 @@
       });
     }
     rows.sort((a,b)=>b.date.localeCompare(a.date) || b.order.localeCompare(a.order,"en",{numeric:true}));
-    const badges = [(best.get("front_crawl")||0)>=4,(best.get("breathing")||0)>=4,(best.get("kicking")||0)>=4,best.size>=5,best.size>=10];
+    const ids = soccer ? ["passing", "control", "shooting"] : ["front_crawl", "breathing", "kicking"];
+    const badges = [(best.get(ids[0])||0)>=4,(best.get(ids[1])||0)>=4,(best.get(ids[2])||0)>=4,best.size>=5,best.size>=10];
     // the reward rules use the academy's own names for these skills, as the coach sees them
     const nameOf = function (id) { const k = skills.find(function (x) { return String(x.id) === id; }); return k ? String(k.name || id).slice(0, 40) : ""; };
     return { status:"live", xp:xp, total:rows.length, badges:badges, skills:best.size,
-      names: [nameOf("front_crawl"), nameOf("breathing"), nameOf("kicking")],
+      names: ids.map(nameOf),
       rows: rows.map(({label,grade,date})=>({label,grade,date})) };
   }
 
   function openRush(g, p, wait) {
-    if (!isSwim() || activeRush) return;
+    const soccer = g.id === "pitch-crew";
+    if (isSwim() === soccer || activeRush) return;
     const coach = isCoach(), account = S.code, role = S.role, slug = S.slug;
     const linked = !!(account && role === "parent" && p && !wait);
     const scope = JSON.stringify([slug,linked ? "player" : coach ? "practice" : "waiting",linked ? p.id : wait ? wait.id : null]);
     const local = location.protocol === "file:";
-    const frame = el("iframe", { name:"rush/"+encodeURIComponent(scope), title:g.title, allow:"autoplay; fullscreen", class:"game-frame" });
-    const close = el("button", { class:"game-close",type:"button","aria-label":"Close Aqua Rush" },[icon("i-x"),el("span",{text:"Close"})]);
-    const status = el("button", { type:"button", class:"rushStatus",text:linked ? "Connecting to coach…" : "Practice mode", "aria-label":"View swim scores" });
+    const frame = el("iframe", { name:(soccer?"pitch/":"rush/")+encodeURIComponent(scope), title:g.title, allow:"autoplay; fullscreen", class:"game-frame" });
+    const close = el("button", { class:"game-close",type:"button","aria-label":"Close "+g.title },[icon("i-x"),el("span",{text:"Close"})]);
+    const status = el("button", { type:"button", class:"rushStatus",text:linked ? "Connecting to coach…" : "Practice mode", "aria-label":soccer?"View soccer scores":"View swim scores" });
     const header = el("div",{class:"rushBar"},[status,close]);
     const shade = el("div",{class:"game-over rushGame",role:"dialog","aria-modal":"true","aria-label":g.title},[header,frame]);
-    let done=false, timer=0, running=false, channel, last, asked=false, controller;
+    let done=false, timer=0, running=false, channel, last, asked=false, controller, okAt=0;
+    // coaches grade after class, a couple of times a week: one read when the game opens is enough.
+    // After that only the Scores button reads again (at most once a minute), or a retry after a failed read.
     function current() {
-      return !done && account===S.code && role===S.role && slug===S.slug && isSwim() && S.tab==="game" &&
+      return !done && account===S.code && role===S.role && slug===S.slug && isSwim()!==soccer && S.tab==="game" &&
         (!linked || (p.id===S.child && S.players.some(x=>x.id===p.id)));
     }
     function shut() {
@@ -3043,7 +3052,7 @@
       if (signature===last) return;
       last=signature;
       channel.postMessage(payload);
-      status.textContent = payload.status==="live" ? "Pool · "+payload.xp+" XP  ·  Scores" :
+      status.textContent = payload.status==="live" ? (soccer?"Training · ":"Pool · ")+payload.xp+" XP  ·  Scores" :
         payload.status==="offline" ? "Reconnecting…" : payload.status==="denied" ? "Check family access" : "Practice mode";
     }
     async function update() {
@@ -3055,21 +3064,22 @@
       try {
         const report=await rpc("pr_player_report",{p_code:account,p_player:p.id},controller.signal);
         if (!current()) return shut();
-        const snapshot=poolSnapshot(report,skillList());
-        send(snapshot);
+        const snapshot=poolSnapshot(report,skillList(),soccer);
+        send(snapshot); okAt=Date.now();
       } catch(e) {
         if (done) return;
         const denied=/unknown_code|wrong_player|coach_only|player_not_found|unauthori[sz]ed|forbidden|permission|not_yours|http_40[13]/i.test(String(e.message));
         send({status:denied?"denied":"offline"});
       } finally {
         running=false;clearTimeout(timeout);
-        if (!done && !document.hidden) {timer=setTimeout(update,asked?0:15000);asked=false;}
+        if (!done && !document.hidden && (asked || !okAt)) {timer=setTimeout(update,asked?0:30000);asked=false;}
       }
     }
-    function wake(){
-      clearTimeout(timer);
+    function wake(force){
       if(!current()) return shut();
       if(document.hidden || !channel || !linked) return;
+      if(okAt && (force!==true || Date.now()-okAt<60000)) return;   // fresh enough
+      clearTimeout(timer);
       if(running) asked=true; else update();
     }
     function connect(){
@@ -3079,7 +3089,7 @@
       channel.onmessage=function(e) {
         if(!current()) return shut();
         if(e.data==="close") return shut();
-        if(e.data==="refresh") wake();
+        if(e.data==="refresh") wake(true);
       };
       frame.contentWindow.postMessage("rush-connect-v1",local?"*":location.origin,[pair.port2]);
       if (!linked) send({status:"practice"}); else wake();
@@ -3093,7 +3103,7 @@
     document.addEventListener("visibilitychange",wake);
     document.addEventListener("keydown",escapeGame);
     frame.addEventListener("load",connect);
-    frame.src=local ? "game/aqua-rush/index.html" : g.src;
+    frame.src=local ? "game/"+g.id+"/index.html" : g.src;
     document.body.appendChild(shade);document.body.classList.add("gaming");close.focus();
   }
 

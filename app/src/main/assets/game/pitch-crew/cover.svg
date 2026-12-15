@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1675f6"/><stop offset="1" stop-color="#80fafb"/></linearGradient>
+ <pattern id="net" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 13V0H13" fill="none" stroke="#fff" opacity=".6" stroke-width="2"/></pattern>
+ <pattern id="fans" width="36" height="15" patternUnits="userSpaceOnUse"><path fill="#5eeaff" d="M0 4h10v11H0z"/><path fill="#ffce52" d="M12 4h10v11H12z"/><path fill="#ff5967" d="M24 4h10v11H24z"/><path stroke="#ffe5b6" stroke-width="5" stroke-dasharray="6 6" d="M2 4h36"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h760v300H0z"/><path fill="#a5e7ff" d="M0 124V64h62v42h51V48h74v43h63V32h46v78h203V58h74v38h33V48h58v55h39V31h57v100z"/>
+<path fill="#063574" d="M0 102h760v82H0z"/><path fill="url(#fans)" d="M0 105h760v48H0z"/><path fill="#24bc68" d="M0 175h760v125H0z"/><path fill="#139e5a" d="M92 175h69L16 300H0v-37zm164 0h85l-21 125H146zm185 0h88l91 125H490zm181 0h89l49 41v84z"/>
+<path stroke="#fff" stroke-width="6" d="M440 176V76h235v100z" fill="url(#net)"/><path d="M415 179h260l68 65H337z" fill="none" stroke="#dcffe0" stroke-width="4"/>
+<g transform="translate(512 98) rotate(-10)"><ellipse cy="145" rx="71" ry="10" fill="#127e61"/><path stroke="#13275b" stroke-width="30" fill="none" d="m-15 77-14 60m40-58 64-12"/><path stroke="white" stroke-width="21" d="m-23 103-4 21m60-51 28-4"/><path stroke="#ffbb78" stroke-width="23" d="m-20 45-46 25m85-22 47-26"/><path fill="#1264fa" d="M-32 30h64v57h-64zm0 0-25 13 13 24 16-9zm64 0 20-13 11 22-31 20z"/><path d="M-12 47h22L-2 73" fill="none" stroke="#fff" stroke-width="8"/>
+<rect x="-38" y="-39" width="76" height="72" rx="4" fill="#ffc175"/><path fill="#40243b" d="M-42 3v-45h15v-12h49v9h20v30H31v-7h-60V3z"/><path stroke="#15284e" stroke-width="7" d="M-13 -5v11M17 -5v11M-6 17h16"/></g>
+<g transform="translate(642 155) rotate(25)"><circle r="41" fill="white" stroke="#123052" stroke-width="3"/><path fill="#0a2455" d="M0-16 17-5 10 13h-20L-17-5zM-16-38h32L0-27zM34-22l-7 17 13 12zM-34-22l7 17-13 12zM8 39l6-15 18 2zM-8 39l-6-15-18 2z"/></g>
+<g transform="translate(233 137) skewX(-10)" font-family="Arial,sans-serif" font-size="92" font-weight="1000" text-anchor="middle" stroke-linejoin="round" stroke="#082755" stroke-width="16" paint-order="stroke"><text fill="#fff" y="0">PITCH</text><text y="82" fill="#ffdf28">CREW</text></g></svg>
