@@ -6541,6 +6541,15 @@
     if (!sub && create) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(VAPID_PUBLIC_KEY) });
     return sub;
   }
+  async function dropOtherEndpoints(code, keep) {
+    let regs = [];
+    try { regs = await navigator.serviceWorker.getRegistrations(); } catch (e) { return; }
+    for (const r of regs) {
+      let sub = null;
+      try { sub = await r.pushManager.getSubscription(); } catch (e) { sub = null; }
+      if (sub && sub.endpoint !== keep) { try { await rpc("pr_push_unsubscribe", { p_code: code, p_endpoint: sub.endpoint }); } catch (e) { /* tried */ } }
+    }
+  }
   async function pushOn() {
     const code = S.code;
     const perm = await Notification.requestPermission();
@@ -6548,6 +6557,7 @@
     const j = (await phoneSubscription(true)).toJSON();
     await rpc("pr_push_subscribe", { p_code: code, p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
     lsSet(pushFlag(code), "1");
+    dropOtherEndpoints(code, j.endpoint);
   }
   async function pushOff() {
     const code = S.code;
@@ -6566,6 +6576,9 @@
       if (!sub) return;
       const j = sub.toJSON();
       await rpc("pr_push_subscribe", { p_code: code, p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
+      // this sign-in's notifications come only through this page's worker: an older address
+      // (the site's worker, or another academy's app) stops getting them, or a tap could open the wrong app
+      await dropOtherEndpoints(code, j.endpoint);
     } catch (e) { /* notifications are a bonus */ }
   }
   function fmtClock(m) {
@@ -6952,7 +6965,10 @@
     // an academy's own page arrives already in its colours: keep them until it loads
     applyKit("pitch"); applySport(document.documentElement.classList.contains("swim") ? "swimming" : "football");
     if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
-      navigator.serviceWorker.register("/sw.js").catch(function () { /* the app works without it */ });
+      // an academy's own app gets its own worker, so its notifications belong to it
+      const ownSw = location.pathname.match(/^\/a\/[a-z0-9-]+\//i);
+      navigator.serviceWorker.register(ownSw ? ownSw[0].toLowerCase() + "sw.js" : "/sw.js", ownSw ? { scope: ownSw[0].toLowerCase() } : undefined)
+        .catch(function () { /* the app works without it */ });
     }
     if (/^https?:$/.test(location.protocol) && /^\/admin\/?$/.test(location.pathname)) { S.gate = "admin"; S.ready = true; render(); return; }
     let saved = savedCode();

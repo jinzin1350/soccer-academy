@@ -348,6 +348,12 @@ async function academyPage(request, env, url) {
     if (p.length === 2 && !url.pathname.endsWith("/")) return Response.redirect(`${url.origin}${base}${url.search}`, 301);
     const file = p.length === 3 ? p[2] : "";
     const wantTag = url.searchParams.get("v") || "";
+    // the academy's own service worker, so its notifications belong to its own installed app
+    // (Android shows them under that app and a tap opens it, not the other academy's app)
+    if (file === "sw.js") {
+      const sw = await env.ASSETS.fetch(new Request(`${url.origin}/sw.js`));
+      return new Response(sw.body, { status: sw.status, headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "no-cache" } });
+    }
     if (file === "manifest.webmanifest") {
       const info = await brandInfo(env, slug, wantTag);
       if (!info) return new Response("Not found", { status: 404 });

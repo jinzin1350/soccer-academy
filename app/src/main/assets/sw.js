@@ -4,7 +4,9 @@
 // (/) is the landing page; every other page (/app, /join/<academy>, ...) is the app.
 // Fonts, icons and pictures come from the cache and refresh in the background.
 // Calls to the academy's database are never cached.
-const CACHE = "pitch-ready-v10";
+const CACHE = "pitch-ready-v11";
+// "/a/<academy>/" when this copy runs as one academy's own worker, "" for the site's
+const ACADEMY = (new URL(self.registration.scope).pathname.match(/^\/a\/[a-z0-9-]+\/$/i) || [""])[0];
 const SHELL = ["/app", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png",
   "/media/bolt-300.webp", "/media/logo.webp", "/media/app-coach.webp", "/media/app-family.webp"];
 
@@ -61,7 +63,7 @@ self.addEventListener("push", function (event) {
     try {
       await self.registration.showNotification(d.title || "Kickademy", {
         body: d.body || "",
-        icon: "/icon-192.png",
+        icon: ACADEMY ? ACADEMY + "icon-192.png" : "/icon-192.png",
         badge: "/badge-96.png",
         tag: d.tag || undefined,
         renotify: !!d.tag,
