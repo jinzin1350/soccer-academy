@@ -2833,7 +2833,7 @@
   const FOOTBALL_GAMES = [{ id: "keep-ball", title: "Keep Ball", sub: "Football IQ quiz · 24 plays in 8 sets · a short lesson after each",
     src: "/game/keep-ball/index.html?v=24", img: "/game/keep-ball/pitch1.webp", pitch: "24 football moves" }];
   const SWIM_GAMES = [{ id: "swim-iq", title: "Swim IQ", sub: "Freestyle quiz · 8 skills · a 30-second lesson after each",
-    src: "/game/swim-iq/index.html?v=1", img: "/game/swim-iq/question1.webp", pitch: "8 freestyle skills" }];
+    src: "/game/swim-iq/index.html?v=2", img: "/game/swim-iq/question1.webp", pitch: "8 freestyle skills" }];
   function games() { return isSwim() ? SWIM_GAMES : FOOTBALL_GAMES; }
   function earnList() {
     return isSwim()
@@ -2913,7 +2913,7 @@
     const stat = function (v, l, id) { return el("div", { class: "gstat" }, [el("b", { text: String(v), id: id }), el("span", { text: l })]); };
     return el("div", { class: "card game-me" }, [
       el("div", { class: "row" }, [shirt(p, 44), el("div", { class: "grow" }, [el("h3", { text: firstName(p.name) }),
-        el("p", { class: "small muted", text: d.played_today ? "Played today. New sets still earn points." : "Today's game is waiting." })])]),
+        el("p", { class: "small muted", text: d.played_today ? (isSwim() ? "Played today. Skills not answered yet still earn points." : "Played today. New sets still earn points.") : "Today's game is waiting." })])]),
       el("div", { class: "gstats" }, [stat(d.week_points, "points this week", "gWeek"), stat(rank, "rank this week", "gRank"),
         stat(d.streak, d.streak === 1 ? "day in a row" : "days in a row", "gStreak"), stat(d.all_points, "points in all", "gAll")])]);
   }
@@ -2956,25 +2956,34 @@
     const frame = el("iframe", { src: g.src, title: g.title, allow: "autoplay; fullscreen", class: "game-frame" });
     const close = el("button", { type: "button", class: "game-close", "aria-label": "Close the game" }, [icon("i-x"), el("span", { text: "Close" })]);
     const shade = el("div", { class: "game-over", role: "dialog", "aria-modal": "true", "aria-label": g.title }, [close, frame]);
-    let saved = false;
+    let saved = false, earned = 0, streak7 = 0;    // points from answers saved one by one (Swim IQ)
+    let queue = Promise.resolve();     // saves run one after another, in the order they were sent
     function reply(text) { try { frame.contentWindow.postMessage({ type: "kb-points", text: text }, location.origin); } catch (e) {} }
-    async function onMsg(e) {
+    function onMsg(e) {
       if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data || e.data.type !== "kb-result") return;
+      queue = queue.then(function () { return handle(e); });
+    }
+    async function handle(e) {
+      const partial = !!e.data.partial;
       if (wait) {
         try {
-          const w = await rpc("pr_game_save_waiting", { p_code: S.code, p_request: wait.id, p_game: g.id, p_picks: e.data.picks, p_set: String(e.data.set || "") });
+          const w = await rpc("pr_game_save_waiting", { p_code: S.code, p_request: wait.id, p_game: g.id, p_picks: e.data.picks, p_set: partial ? "" : String(e.data.set || "") });
           saved = true;
-          reply(w.counted ? "+" + w.points + " points saved!" + (w.perfect_bonus ? (isSwim() ? " Perfect round!" : " Perfect set!") : "") + " They go on the board once the coach approves."
+          if (partial) { earned += w.points || 0; return; }
+          const tw = earned + (w.points || 0); earned = 0;
+          reply(tw > 0 ? "+" + tw + " points saved!" + (w.perfect_bonus ? (isSwim() ? " Perfect round!" : " Perfect set!") : "") + " They go on the board once the coach approves."
             : (isSwim() ? "Practice round: you already answered these today. Come back tomorrow!" : "Practice round: you already played these today. Try another set!"));
         } catch (err) { reply("Couldn't save the points. Check the connection."); }
         return;
       }
-      if (coach || !p) { reply("Coach practice: no points"); return; }
+      if (coach || !p) { if (!partial) reply("Coach practice: no points"); return; }
       try {
-        const r = await rpc("pr_game_save", { p_code: S.code, p_player: p.id, p_game: g.id, p_picks: e.data.picks, p_set: String(e.data.set || "") });
+        const r = await rpc("pr_game_save", { p_code: S.code, p_player: p.id, p_game: g.id, p_picks: e.data.picks, p_set: partial ? "" : String(e.data.set || "") });
         saved = true;
-        if (!r.counted) reply((isSwim() ? "Practice round: you already answered these today. Come back tomorrow for more points!" : "Practice round: you already played these today. Try another set, or come back tomorrow!"));
-        else reply("+" + r.points + " points!" + (r.perfect_bonus ? (isSwim() ? " Perfect round!" : " Perfect set!") : "") + (r.streak_bonus ? " (+" + r.streak_bonus + " for 7 days in a row)" : "")
+        if (partial) { earned += r.points || 0; streak7 += r.streak_bonus || 0; return; }
+        const total = earned + (r.points || 0), s7 = streak7 + (r.streak_bonus || 0); earned = 0; streak7 = 0;
+        if (total <= 0) reply((isSwim() ? "Practice round: you already answered these today. Come back tomorrow for more points!" : "Practice round: you already played these today. Try another set, or come back tomorrow!"));
+        else reply("+" + total + " points!" + (r.perfect_bonus ? (isSwim() ? " Perfect round!" : " Perfect set!") : "") + (s7 ? " (+" + s7 + " for 7 days in a row)" : "")
           + (r.week_rank ? " You're #" + r.week_rank + " this week." : ""));
       } catch (err) { reply("Couldn't save the points. Check the connection."); }
     }

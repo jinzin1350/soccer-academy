@@ -71,7 +71,10 @@ function openRound(n){
   $('zoom').innerHTML=close?icon('small')+'Zoom out':icon('big')+'Zoom in';
   $('zoom').setAttribute('aria-pressed',String(close));
  };
- game.querySelectorAll('.pick').forEach((b,i)=>b.onclick=()=>{if(screen==='quiz'){picks[n]=i;movie()}});
+ game.querySelectorAll('.pick').forEach((b,i)=>b.onclick=()=>{if(screen==='quiz'){picks[n]=i;
+  // each answer is saved the moment it is picked, so stopping early keeps the points
+  if(window.parent!==window)window.parent.postMessage({type:'kb-result',game:'swim-iq',set:'',partial:true,picks:[{id:n+1,pick:i}]},location.origin);
+  movie()}});
  topPage();
 }
 function movie(){
