@@ -27,5 +27,9 @@
   "triggers": { "crons": ["* * * * *"] },
   "r2_buckets": [
     { "binding": "VIDEOS", "bucket_name": "kickademy-videos" }
+  ],
+  // Road to Glory: the free-kick game's wallets, unlocks and weekly cup (worker/glory)
+  "d1_databases": [
+    { "binding": "GLORY", "database_name": "road-to-glory", "database_id": "e94ef36c-3ecc-443e-9791-8bcb77fe7aea" }
   ]
 }

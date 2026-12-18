@@ -1787,6 +1787,7 @@
   // leave the current sign-in on this phone, without going anywhere yet
   function resetSession() {
     if (activeRush) activeRush.shut();
+    if (activeGlory) activeGlory.shut();
     // uploads stop here and stay saved on this phone; they carry on when this coach signs in again
     UP.jobs.forEach(function (j) { j.state = "stopped"; });
     if (UP.xhr) UP.xhr.abort();
@@ -2112,6 +2113,7 @@
 
   function render() {
     if (activeRush && !activeRush.current()) activeRush.shut();
+    if (activeGlory && !activeGlory.current()) activeGlory.shut();
     const R = ++S.rid;
     view.textContent = "";
     document.body.classList.remove("chatting");
@@ -2929,7 +2931,9 @@
   // each sport has its own game: Keep Ball on the pitch, Swim IQ at the pool
   const FOOTBALL_GAMES = [
     { id: "pitch-crew", title: "Pitch Crew", sub: "Take the field with your team. Each mission you win puts 20 points on the board. Your coach’s grades add training XP.",
-      src: "/game/pitch-crew/index.html?v=5", img: "/game/pitch-crew/cover.svg", pitch: "Play 3D soccer" },
+      src: "/game/pitch-crew/index.html?v=6", img: "/game/pitch-crew/cover.svg", pitch: "Play 3D soccer" },
+    { id: "road-to-glory", title: "Road to Glory", sub: "Free kicks over the wall: 50 levels, Wall Rush and a weekly cup with your academy. Coach grades unlock boots and kits.",
+      src: "/game/road-to-glory/index.html?v=1", img: "/game/road-to-glory/cover.svg", pitch: "3D free kicks" },
     { id: "keep-ball", title: "Keep Ball", sub: "Football IQ quiz · 24 plays in 8 sets · a short lesson after each",
     src: "/game/keep-ball/index.html?v=24", img: "/game/keep-ball/pitch1.webp", pitch: "24 football moves" }];
   const SWIM_GAMES = [
@@ -2987,6 +2991,16 @@
     }
 
     games().forEach(function (g) {
+      if (g.id === "road-to-glory") {
+        const linked = !coach && !wait && !!p;
+        const play = el("button", { class: "btn primary big block", type: "button", "data-game": g.id,
+          onclick: function () { openGlory(g, p, linked); } }, [icon("i-game"), el("span", { text: (linked ? "Play " : "Try ") + g.title })]);
+        const desc = coach ? "Try the free kicks in practice mode. Each family's wallet and cup are their own." : wait ? "Play in practice mode while you wait for approval." : g.sub;
+        body.appendChild(el("div", { class: "card flush game-card" }, [
+          el("img", { src: location.protocol === "file:" ? g.img.slice(1) : g.img, alt: "", class: "game-art", style: "background:#0a1e44;object-position:center" }),
+          el("div", { class: "game-info stack" }, [el("h2", { text: g.title }), el("p", { class: "lede", text: desc }), play])]));
+        return;
+      }
       if (g.id === "aqua-rush" || g.id === "pitch-crew") {
         const play = el("button", { class: "btn primary big block", type: "button", "data-game": g.id,
           onclick: function () { openRush(g, p, wait); } }, [icon("i-game"), el("span", { text: (coach || wait ? "Try " : "Play ") + g.title })]);
@@ -3067,6 +3081,64 @@
     });
   }
 
+  // Road to Glory: a family's wallet, unlocks and weekly cup are kept on the server (/api/road-to-glory),
+  // so they follow the child to any phone. The frame talks to this page through a private channel and
+  // this page adds the sign-in to each request; the game itself never sees it. Coaches and families
+  // still waiting play a practice copy saved on the phone.
+  let activeGlory = null;
+  async function openGlory(g, p, linked) {
+    if (activeGlory || document.querySelector(".gloryGame")) return;
+    const code = S.code, player = p ? p.id : "", slug = S.slug;
+    // the frame's name picks this child's save in the game; it must be set before the frame exists
+    let fname = "glory-practice";
+    if (linked) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify([slug, player])));
+      fname = "glory/" + Array.from(new Uint8Array(buf), function (n) { return n.toString(16).padStart(2, "0"); }).join("");
+      if (activeGlory || S.code !== code) return;
+    }
+    const shade = el("div", { class: "game-over rushGame gloryGame", role: "dialog", "aria-modal": "true", "aria-label": g.title });
+    const close = el("button", { class: "game-close", type: "button", "aria-label": "Close " + g.title }, [icon("i-x"), el("span", { text: "Close" })]);
+    const frame = el("iframe", { class: "game-frame", title: g.title, allow: "autoplay", name: fname });
+    shade.appendChild(el("div", { class: "rushBar" }, [close, el("span", { class: "rushStatus", text: linked ? "Your academy cup" : "Practice copy" })]));
+    shade.appendChild(frame);
+    let port = null, done = false;
+    function shut() {
+      if (done) return; done = true;
+      try { if (port) port.close(); } catch (e) { /* closed */ }
+      document.removeEventListener("keydown", esc);
+      trGame("");
+      shade.remove(); document.body.classList.remove("gaming"); activeGlory = null;
+    }
+    function esc(e) { if (e.key === "Escape") shut(); }
+    function current() { return S.code === code && (!linked || S.child === player); }
+    activeGlory = { shut: shut, current: current };
+    close.onclick = shut;
+    document.addEventListener("keydown", esc);
+    if (linked) {
+      frame.onload = function () {
+        if (done || !frame.contentWindow) return;
+        const pair = new MessageChannel();
+        if (port) port.close();
+        port = pair.port1;
+        port.onmessage = async function (e) {
+          const data = e.data || {};
+          if (data.type === "close" || !current()) { shut(); return; }
+          const id = data.id;
+          try {
+            const res = await fetch("/api/road-to-glory", { method: "POST", redirect: "error", cache: "no-store",
+              headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: code, player: player, cmd: data.cmd }) });
+            if (!res.ok) throw new Error("http_" + res.status);
+            const body = await res.json();
+            if (!done) port.postMessage(Object.assign({ id: id }, body));
+          } catch (err) { if (!done) port.postMessage({ id: id, error: true }); }
+        };
+        frame.contentWindow.postMessage("glory-connect-v1", location.origin, [pair.port2]);
+      };
+    }
+    frame.src = location.protocol === "file:" ? "game/road-to-glory/index.html" : g.src;
+    trGame(g.title);
+    document.body.appendChild(shade); document.body.classList.add("gaming"); close.focus();
+  }
   // Each 3D game (Aqua Rush, Pitch Crew) uses the family's existing season report. No grade writes from a game.
   let activeRush = null;
   function poolSnapshot(report, skills, soccer) {

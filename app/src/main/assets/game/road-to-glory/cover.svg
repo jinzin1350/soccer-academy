@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 456">
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1e44"/><stop offset="1" stop-color="#173f7a"/></linearGradient>
+  <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f8a45"/><stop offset="1" stop-color="#0f5c2c"/></linearGradient>
+  <radialGradient id="light" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff6c9" stop-opacity=".55"/><stop offset="1" stop-color="#fff6c9" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="660" height="456" fill="url(#sky)"/>
+ <rect width="660" height="300" fill="url(#light)"/>
+ <path d="M0 250 L660 250 L660 456 L0 456Z" fill="url(#grass)"/>
+ <g fill="#2a9d55" opacity=".5"><path d="M0 300h660v26H0zM0 352h660v30H0zM0 410h660v46H0z"/></g>
+ <!-- goal -->
+ <g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"><path d="M178 250V118h304v132"/></g>
+ <g stroke="#ffffff" stroke-opacity=".35" stroke-width="2">
+  <path d="M200 118v132M226 118v132M252 118v132M278 118v132M304 118v132M330 118v132M356 118v132M382 118v132M408 118v132M434 118v132M460 118v132"/>
+  <path d="M178 140h304M178 162h304M178 184h304M178 206h304M178 228h304"/>
+ </g>
+ <!-- the wall -->
+ <g fill="#e8463c"><rect x="262" y="214" width="26" height="62" rx="12"/><rect x="294" y="210" width="26" height="66" rx="12"/><rect x="326" y="212" width="26" height="64" rx="12"/><rect x="358" y="214" width="26" height="62" rx="12"/></g>
+ <g fill="#f2c9a0"><circle cx="275" cy="204" r="11"/><circle cx="307" cy="200" r="11"/><circle cx="339" cy="202" r="11"/><circle cx="371" cy="204" r="11"/></g>
+ <!-- curling shot -->
+ <path d="M330 420 C 150 330, 200 190, 446 140" fill="none" stroke="#ffe16b" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/>
+ <circle cx="446" cy="140" r="12" fill="#fff"/>
+ <!-- ball -->
+ <circle cx="330" cy="420" r="22" fill="#fff"/>
+ <path d="M330 406l10 7-4 12h-12l-4-12z" fill="#16213a"/>
+</svg>

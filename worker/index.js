@@ -11,6 +11,7 @@
 //   compressor:    /api/jobs/* (a GitHub Actions run, proven by GitHub's own signed token)
 //   watching:      GET /v/<pass>/<id>.mp4 and /v/<pass>/<id>.jpg
 
+import { glory } from "./glory/bridge/handler.mjs";
 import { runPush, dbKey, sendTest, VAPID_PUBLIC_KEY } from "./push.js";
 import { sendCode } from "./email.js";
 import { ask } from "./ask.js";
@@ -63,6 +64,12 @@ export default {
     if (url.pathname.startsWith("/a/") || url.pathname.startsWith("/join/")) {
       try { return await academyPage(request, env, url); }
       catch (e) { console.log("academy page error", e && e.stack || e); return env.ASSETS.fetch(request); }
+    }
+    // Road to Glory: the free-kick game's own wallet, unlocks and weekly cup (D1 database GLORY).
+    // The game frame and this API are on the same origin; the handler checks the parent's sign-in.
+    if (url.pathname === "/api/road-to-glory") {
+      if (!env.GLORY) return json({ error: "unavailable" }, 503);
+      return glory(request, { GLORY: env.GLORY, SUPABASE_URL: env.SUPABASE_URL || SUPABASE_URL, SUPABASE_ANON_KEY: env.SUPABASE_KEY || SUPABASE_KEY });
     }
     if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/v/")) {
       if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
