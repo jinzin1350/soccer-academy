@@ -1002,6 +1002,9 @@
 .act-item .chev { width: 18px; height: 18px; opacity: .6; flex: none; }
 .act-day { display: flex; flex-direction: column; gap: 2px; padding: 9px 0; border-top: 1px solid var(--line); }
 .act-rounds tr.muted td { opacity: .55; }
+.kid-row { display: flex; gap: 8px; align-items: center; }
+.kid-row input { flex: 1; min-width: 0; }
+.add-kid { align-self: flex-start; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -4194,6 +4197,11 @@
   }
 
   // a family arrives through the academy's link
+  // "Tiam and Aiden", "Tiam & Aiden", "Tiam, Aiden": one name field holding two children
+  function splitKids(name) {
+    const parts = String(name || "").split(/\s*(?:,|&|\+|\/|\band\b|\bو\b)\s*/i).map(function (x) { return x.trim(); }).filter(Boolean);
+    return parts.length > 1 ? parts.map(function (x) { return x.charAt(0).toUpperCase() + x.slice(1); }) : null;
+  }
   async function renderJoin(R) {
     const J = S.join || (S.join = { slug: S.slug });
     if (!J.info && !J.error) {
@@ -4232,7 +4240,26 @@
       card.appendChild(f);
       return i;
     }
-    const child = field("childIn", "Child's name", "", { type: "text", autocomplete: "off", maxlength: "60", placeholder: "First and last name", value: J.child || "" });
+    // one field per child; families with two or more children add each one
+    if (!J.kids) J.kids = [J.child || ""];
+    const kidsBox = el("div", { class: "stack tight", id: "kidsBox" });
+    card.appendChild(kidsBox);
+    const kidInputs = [];
+    J.kids.forEach(function (v, i) {
+      const f = el("div", { class: "field" });
+      const lab = J.kids.length > 1 ? "Child " + (i + 1) + "'s name" : "Child's name";
+      f.appendChild(el("label", { for: i ? "childIn" + (i + 1) : "childIn", text: lab }));
+      const inp = el("input", { id: i ? "childIn" + (i + 1) : "childIn", type: "text", autocomplete: "off", maxlength: "60", placeholder: "First and last name", value: v || "" });
+      inp.addEventListener("input", function () { J.kids[i] = inp.value; });
+      kidInputs.push(inp);
+      const row = i ? el("div", { class: "kid-row" }, [inp, el("button", { class: "btn small quiet", type: "button", text: "Remove", "aria-label": "Remove child " + (i + 1),
+        onclick: function () { keep(); J.kids.splice(i, 1); render(); } })]) : inp;
+      f.appendChild(row);
+      kidsBox.appendChild(f);
+    });
+    if (J.kids.length < 5) kidsBox.appendChild(el("button", { class: "btn quiet small add-kid", type: "button", id: "addKid", text: "+ Add another child",
+      onclick: function () { keep(); J.kids.push(""); render(); setTimeout(function () { const l = document.getElementById("childIn" + J.kids.length); if (l) l.focus(); }, 60); } }));
+    const child = kidInputs[0];
     const parent = field("parentIn", "Your name", "Shown to the coach, and in the academy chat.", { type: "text", autocomplete: "name", maxlength: "60", value: J.parent || "" });
     const phone = field("phoneIn", "Your phone number", "Only the coach sees it, to reach you about your child.", { type: "tel", inputmode: "tel", autocomplete: "tel", maxlength: "20", placeholder: "416 555 0123", value: J.phone || "" });
     const email = mine ? null : field("emailIn", "Your email", "You sign in with it on any phone. Only the coach sees it.", { type: "email", inputmode: "email", autocomplete: "email", maxlength: "200", placeholder: "name@example.com", value: J.email || "" });
@@ -4240,10 +4267,20 @@
 
     const msg = el("div");
     const go = el("button", { class: "btn primary big block", type: "button", id: "joinGo", text: mine ? "Send request" : "Email me a code" });
-    function keep() { J.child = child.value; J.parent = parent.value; J.phone = phone.value; if (email) J.email = email.value; }
+    function keep() { kidInputs.forEach(function (inp, i) { J.kids[i] = inp.value; }); J.child = J.kids[0] || ""; J.parent = parent.value; J.phone = phone.value; if (email) J.email = email.value; }
     async function submit() {
       msg.textContent = "";
-      if (!child.value.trim()) { child.focus(); return; }
+      keep();
+      const empty = kidInputs.find(function (inp) { return !inp.value.trim(); });
+      if (empty) { empty.focus(); return; }
+      // two children in one name: ask for one name per child
+      const both = J.kids.map(function (k, i) { return { i: i, parts: splitKids(k) }; }).find(function (x) { return x.parts; });
+      if (both) {
+        msg.appendChild(msgBox("warn", "“" + J.kids[both.i].trim() + "” looks like more than one child. Each child needs their own name, so the coach can follow each one."));
+        msg.appendChild(el("button", { class: "btn block", type: "button", id: "splitKids", text: "Add them as " + both.parts.length + " children",
+          onclick: function () { J.kids.splice.apply(J.kids, [both.i, 1].concat(both.parts)); render(); } }));
+        return;
+      }
       if (!parent.value.trim()) { parent.focus(); return; }
       if (!phoneOk(phone.value)) { msg.appendChild(msgBox("warn", friendly(new Error("bad_phone")))); phone.focus(); return; }
       if (email && !emailOk(email.value)) { msg.appendChild(msgBox("warn", friendly(new Error("bad_email")))); email.focus(); return; }
@@ -4251,7 +4288,8 @@
       go.disabled = true; go.textContent = mine ? "Sending…" : "Sending the code…";
       try {
         if (mine) {
-          const d = await rpc("pr_request_join", { p_slug: info.slug, p_child: child.value.trim(), p_parent: parent.value.trim(), p_phone: phone.value.trim(), p_token: S.code });
+          let d;
+          for (const k of J.kids) d = await rpc("pr_request_join", { p_slug: info.slug, p_child: k.trim(), p_parent: parent.value.trim(), p_phone: phone.value.trim(), p_token: S.code });
           forget(); await joinAcademy(d.token);
           S.join = null; S.gate = ""; S.tab = "home"; cleanUrl(); render(); window.scrollTo(0, 0);
           return;
@@ -4265,10 +4303,18 @@
       }
     }
     if (J.step === "code" && !mine) return joinCode(R, info, "join", function (codeVal) {
-      return rpc("pr_email_join", { p_slug: info.slug, p_email: J.sentTo, p_code: codeVal, p_child: J.child.trim(), p_parent: J.parent.trim(), p_phone: J.phone.trim() });
+      return rpc("pr_email_join", { p_slug: info.slug, p_email: J.sentTo, p_code: codeVal, p_child: J.kids[0].trim(), p_parent: J.parent.trim(), p_phone: J.phone.trim() })
+        .then(async function (d) {
+          // the other children join the same family, each with their own request
+          for (const k of J.kids.slice(1)) {
+            try { await rpc("pr_request_join", { p_slug: info.slug, p_child: k.trim(), p_parent: J.parent.trim(), p_phone: J.phone.trim(), p_token: d.token }); }
+            catch (e) { /* the family can add a child later from the app */ }
+          }
+          return d;
+        });
     });
     go.addEventListener("click", submit);
-    [child, parent, phone].concat(email ? [email] : []).forEach(function (inp, i, all) {
+    kidInputs.concat([parent, phone]).concat(email ? [email] : []).forEach(function (inp, i, all) {
       inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { if (all[i + 1]) all[i + 1].focus(); else submit(); } });
     });
     card.appendChild(go);
@@ -6063,7 +6109,17 @@
         try { await rpc("pr_decline", { p_code: S.code, p_request: r.id }); load(); }
         catch (e) { yes.disabled = no.disabled = false; no.textContent = "Decline"; msg.appendChild(msgBox("warn", friendly(e))); }
       });
+      const parts = splitKids(r.child);
+      const split = parts ? el("div", { class: "stack tight split-note" }, [
+        msgBox("info", "This looks like " + parts.length + " children in one request: " + parts.join(", ") + "."),
+        el("button", { class: "btn block", type: "button", "data-split": r.id, text: "Make it " + parts.length + " requests, one per child",
+          onclick: async function (ev) {
+            ev.currentTarget.disabled = true;
+            try { await rpc("pr_split_request", { p_code: S.code, p_request: r.id, p_names: parts }); load(); }
+            catch (e) { ev.currentTarget.disabled = false; msg.appendChild(msgBox("warn", friendly(e))); }
+          } })]) : null;
       return el("div", { class: "req" }, [
+        split,
         el("div", {}, [el("b", { text: r.child, style: "font-size:17px" }),
           el("div", { class: "small muted", text: (r.parent ? "Asked by " + r.parent + " on " : "Asked on ") + prettyDate(r.d) }),
           r.phone ? phoneLink(r.phone) : null]),
