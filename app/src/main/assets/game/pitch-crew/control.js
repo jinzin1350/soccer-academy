@@ -11,6 +11,8 @@ function finish(m,win){
   if(earned===50)player.bank+=15;
   player.stars[m.n]=3;if(m.n<6)club.skills[m.n]=1;
   award(earned,0)
+  // the app puts a won mission on the academy board (counted once a day per mission)
+  if(port&&m.n<8)port.postMessage({type:'win',mission:m.n});
  }
  clearControls();setTimeout(()=>{
   if(match!==m)return;
