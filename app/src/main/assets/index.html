@@ -3032,8 +3032,11 @@
       return !done && account===S.code && role===S.role && slug===S.slug && isSwim()!==soccer && S.tab==="game" &&
         (!linked || (p.id===S.child && S.players.some(x=>x.id===p.id)));
     }
+    let scored=false;   // a mission went on the board while the game was open
     function shut() {
       if (done) return;
+      // closing the game (not a sign-out or tab change): show the new points straight away
+      const refresh = scored && current();
       done=true; clearTimeout(timer);
       if (controller) controller.abort();
       if (channel) channel.close();
@@ -3043,6 +3046,7 @@
       document.removeEventListener("visibilitychange",wake);
       document.removeEventListener("keydown",escapeGame);
       shade.remove(); document.body.classList.remove("gaming"); activeRush=null;
+      if (refresh) render();
     }
     function accountChanged(e){ if(e.key==="pr.code" && e.newValue!==account) shut(); }
     function escapeGame(e){ if(e.key==="Escape") shut(); }
@@ -3096,6 +3100,7 @@
         } catch(e) { r=null; }
         if(!r || !current() || !channel) return;
         const pts=(r.points||0);
+        if (pts>0) scored=true;
         channel.postMessage({type:"points",text: pts>0 ? "+"+pts+" points on the academy board!" + (r.streak_bonus ? " (+"+r.streak_bonus+" for 7 days)" : "")
           : "Board points for this mission already counted today"});
       });
