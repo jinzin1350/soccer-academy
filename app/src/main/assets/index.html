@@ -1005,6 +1005,8 @@
 .kid-row { display: flex; gap: 8px; align-items: center; }
 .kid-row input { flex: 1; min-width: 0; }
 .add-kid { align-self: flex-start; }
+.kid-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 32px; }
+.kid-row input { flex: 1 1 0; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2134,6 +2136,11 @@
     if (S.gate === "join") { hideTabs(); return renderJoin(R); }
     if (S.gate === "admin") return renderAdmin(R);
     if (!S.code || S.gate === "coach") { hideTabs(); return renderGate(); }
+    // every child needs a first and a last name, so coaches never mix up two Ryans
+    if (S.role === "parent" && !inAdminView()) {
+      const noLast = S.players.find(function (p) { return !hasLastName(p.name); });
+      if (noLast) { hideTabs(); return renderLastName(noLast, R); }
+    }
     const list = isCoach() ? COACH_TABS : waitingMode() ? WAIT_TABS : PARENT_TABS;
     if (!list.some(function (t) { return t[0] === S.tab; })) S.tab = list[0][0];
     trackView();
@@ -4197,6 +4204,38 @@
   }
 
   // a family arrives through the academy's link
+  function hasLastName(name) { return String(name || "").trim().split(/\s+/).filter(Boolean).length >= 2; }
+  function titleName(w) { return String(w || "").trim().replace(/\s+/g, " ").replace(/(^|[\s-])(\S)/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+  // asked once, the first time a family opens the app after this change; it can't be skipped
+  function renderLastName(p, R) {
+    view.appendChild(header({ brand: true, title: "One quick thing", sub: S.settings.academy || "" }));
+    const card = el("div", { class: "card stack", id: "lastNameCard" });
+    card.appendChild(el("h2", { text: "What's " + firstName(p.name) + "'s last name?" }));
+    card.appendChild(el("p", { class: "lede", text: "The coach grades many players. A first and last name makes sure each grade goes to the right child." }));
+    const first = el("input", { id: "kidFirst", type: "text", autocomplete: "off", maxlength: "40", value: titleName(p.name) });
+    const last = el("input", { id: "kidLast", type: "text", autocomplete: "off", maxlength: "40", placeholder: "Last name" });
+    card.appendChild(el("div", { class: "field" }, [el("label", { for: "kidFirst", text: "First name" }), first]));
+    card.appendChild(el("div", { class: "field" }, [el("label", { for: "kidLast", text: "Last name" }), last]));
+    const msg = el("div");
+    const go = el("button", { class: "btn primary big block", type: "button", id: "kidNameGo", text: "Save" });
+    async function save() {
+      msg.textContent = "";
+      if (!first.value.trim()) { first.focus(); return; }
+      if (!last.value.trim()) { last.focus(); msg.appendChild(msgBox("warn", "Please add the last name.")); return; }
+      go.disabled = true; go.textContent = "Saving…";
+      try {
+        const d = await rpc("pr_set_child_name", { p_code: S.code, p_player: p.id, p_first: titleName(first.value), p_last: titleName(last.value) });
+        p.name = d.name;
+        rememberAccount(S.code, "parent", S.slug, listNames(S.players.map(function (x) { return firstName(x.name); })));
+        render(); window.scrollTo(0, 0);
+      } catch (e) { go.disabled = false; go.textContent = "Save"; msg.appendChild(msgBox("warn", friendly(e))); }
+    }
+    go.addEventListener("click", save);
+    last.addEventListener("keydown", function (e) { if (e.key === "Enter") save(); });
+    card.appendChild(go); card.appendChild(msg);
+    view.appendChild(el("div", { class: "pad stack" }, [card]));
+    setTimeout(function () { last.focus(); }, 60);
+  }
   // "Tiam and Aiden", "Tiam & Aiden", "Tiam, Aiden": one name field holding two children
   function splitKids(name) {
     const parts = String(name || "").split(/\s*(?:,|&|\+|\/|\band\b|\bو\b)\s*/i).map(function (x) { return x.trim(); }).filter(Boolean);
@@ -4240,25 +4279,32 @@
       card.appendChild(f);
       return i;
     }
+    function fullKid(i) { return titleName(J.kids[i]) + " " + titleName(J.lasts[i]); }
     // one field per child; families with two or more children add each one
     if (!J.kids) J.kids = [J.child || ""];
+    if (!J.lasts) J.lasts = J.kids.map(function () { return ""; });
+    while (J.lasts.length < J.kids.length) J.lasts.push(J.lasts[0] || "");
     const kidsBox = el("div", { class: "stack tight", id: "kidsBox" });
     card.appendChild(kidsBox);
-    const kidInputs = [];
+    const kidInputs = [], lastInputs = [];
     J.kids.forEach(function (v, i) {
+      const n = i ? String(i + 1) : "";
       const f = el("div", { class: "field" });
-      const lab = J.kids.length > 1 ? "Child " + (i + 1) + "'s name" : "Child's name";
-      f.appendChild(el("label", { for: i ? "childIn" + (i + 1) : "childIn", text: lab }));
-      const inp = el("input", { id: i ? "childIn" + (i + 1) : "childIn", type: "text", autocomplete: "off", maxlength: "60", placeholder: "First and last name", value: v || "" });
+      const lab = J.kids.length > 1 ? "Child " + (i + 1) : "Your child";
+      const head = el("div", { class: "kid-head" }, [el("b", { text: lab })]);
+      if (i) head.appendChild(el("button", { class: "btn small quiet", type: "button", text: "Remove", "aria-label": "Remove child " + (i + 1),
+        onclick: function () { keep(); J.kids.splice(i, 1); J.lasts.splice(i, 1); render(); } }));
+      f.appendChild(head);
+      const inp = el("input", { id: "childIn" + n, type: "text", autocomplete: "off", maxlength: "40", placeholder: "First name", "aria-label": lab + ": first name", value: v || "" });
+      const ln = el("input", { id: "childLast" + n, type: "text", autocomplete: "off", maxlength: "40", placeholder: "Last name", "aria-label": lab + ": last name", value: J.lasts[i] || "" });
       inp.addEventListener("input", function () { J.kids[i] = inp.value; });
-      kidInputs.push(inp);
-      const row = i ? el("div", { class: "kid-row" }, [inp, el("button", { class: "btn small quiet", type: "button", text: "Remove", "aria-label": "Remove child " + (i + 1),
-        onclick: function () { keep(); J.kids.splice(i, 1); render(); } })]) : inp;
-      f.appendChild(row);
+      ln.addEventListener("input", function () { J.lasts[i] = ln.value; });
+      kidInputs.push(inp); lastInputs.push(ln);
+      f.appendChild(el("div", { class: "kid-row" }, [inp, ln]));
       kidsBox.appendChild(f);
     });
     if (J.kids.length < 5) kidsBox.appendChild(el("button", { class: "btn quiet small add-kid", type: "button", id: "addKid", text: "+ Add another child",
-      onclick: function () { keep(); J.kids.push(""); render(); setTimeout(function () { const l = document.getElementById("childIn" + J.kids.length); if (l) l.focus(); }, 60); } }));
+      onclick: function () { keep(); J.kids.push(""); J.lasts.push(J.lasts[0] || ""); render(); setTimeout(function () { const l = document.getElementById("childIn" + J.kids.length); if (l) l.focus(); }, 60); } }));
     const child = kidInputs[0];
     const parent = field("parentIn", "Your name", "Shown to the coach, and in the academy chat.", { type: "text", autocomplete: "name", maxlength: "60", value: J.parent || "" });
     const phone = field("phoneIn", "Your phone number", "Only the coach sees it, to reach you about your child.", { type: "tel", inputmode: "tel", autocomplete: "tel", maxlength: "20", placeholder: "416 555 0123", value: J.phone || "" });
@@ -4267,18 +4313,21 @@
 
     const msg = el("div");
     const go = el("button", { class: "btn primary big block", type: "button", id: "joinGo", text: mine ? "Send request" : "Email me a code" });
-    function keep() { kidInputs.forEach(function (inp, i) { J.kids[i] = inp.value; }); J.child = J.kids[0] || ""; J.parent = parent.value; J.phone = phone.value; if (email) J.email = email.value; }
+    function keep() { kidInputs.forEach(function (inp, i) { J.kids[i] = inp.value; J.lasts[i] = lastInputs[i].value; }); J.child = J.kids[0] || ""; J.parent = parent.value; J.phone = phone.value; if (email) J.email = email.value; }
     async function submit() {
       msg.textContent = "";
       keep();
-      const empty = kidInputs.find(function (inp) { return !inp.value.trim(); });
-      if (empty) { empty.focus(); return; }
+      const empty = kidInputs.concat(lastInputs).find(function (inp) { return !inp.value.trim(); });
+      if (empty) { empty.focus(); msg.appendChild(msgBox("warn", "Please add each child's first and last name.")); return; }
       // two children in one name: ask for one name per child
       const both = J.kids.map(function (k, i) { return { i: i, parts: splitKids(k) }; }).find(function (x) { return x.parts; });
       if (both) {
         msg.appendChild(msgBox("warn", "“" + J.kids[both.i].trim() + "” looks like more than one child. Each child needs their own name, so the coach can follow each one."));
         msg.appendChild(el("button", { class: "btn block", type: "button", id: "splitKids", text: "Add them as " + both.parts.length + " children",
-          onclick: function () { J.kids.splice.apply(J.kids, [both.i, 1].concat(both.parts)); render(); } }));
+          onclick: function () {
+            J.kids.splice.apply(J.kids, [both.i, 1].concat(both.parts));
+            J.lasts.splice.apply(J.lasts, [both.i, 1].concat(both.parts.map(function () { return J.lasts[both.i] || ""; })));
+            render(); } }));
         return;
       }
       if (!parent.value.trim()) { parent.focus(); return; }
@@ -4289,7 +4338,7 @@
       try {
         if (mine) {
           let d;
-          for (const k of J.kids) d = await rpc("pr_request_join", { p_slug: info.slug, p_child: k.trim(), p_parent: parent.value.trim(), p_phone: phone.value.trim(), p_token: S.code });
+          for (let i = 0; i < J.kids.length; i++) d = await rpc("pr_request_join", { p_slug: info.slug, p_child: fullKid(i), p_parent: parent.value.trim(), p_phone: phone.value.trim(), p_token: S.code });
           forget(); await joinAcademy(d.token);
           S.join = null; S.gate = ""; S.tab = "home"; cleanUrl(); render(); window.scrollTo(0, 0);
           return;
@@ -4303,18 +4352,18 @@
       }
     }
     if (J.step === "code" && !mine) return joinCode(R, info, "join", function (codeVal) {
-      return rpc("pr_email_join", { p_slug: info.slug, p_email: J.sentTo, p_code: codeVal, p_child: J.kids[0].trim(), p_parent: J.parent.trim(), p_phone: J.phone.trim() })
+      return rpc("pr_email_join", { p_slug: info.slug, p_email: J.sentTo, p_code: codeVal, p_child: fullKid(0), p_parent: J.parent.trim(), p_phone: J.phone.trim() })
         .then(async function (d) {
           // the other children join the same family, each with their own request
-          for (const k of J.kids.slice(1)) {
-            try { await rpc("pr_request_join", { p_slug: info.slug, p_child: k.trim(), p_parent: J.parent.trim(), p_phone: J.phone.trim(), p_token: d.token }); }
+          for (let i = 1; i < J.kids.length; i++) {
+            try { await rpc("pr_request_join", { p_slug: info.slug, p_child: fullKid(i), p_parent: J.parent.trim(), p_phone: J.phone.trim(), p_token: d.token }); }
             catch (e) { /* the family can add a child later from the app */ }
           }
           return d;
         });
     });
     go.addEventListener("click", submit);
-    kidInputs.concat([parent, phone]).concat(email ? [email] : []).forEach(function (inp, i, all) {
+    kidInputs.reduce(function (o, k, i) { return o.concat([k, lastInputs[i]]); }, []).concat([parent, phone]).concat(email ? [email] : []).forEach(function (inp, i, all) {
       inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { if (all[i + 1]) all[i + 1].focus(); else submit(); } });
     });
     card.appendChild(go);
