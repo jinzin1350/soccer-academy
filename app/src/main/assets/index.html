@@ -979,6 +979,29 @@
   .photo-banner.stacked > img { position: static; display: block; height: auto; aspect-ratio: 1080 / 528; z-index: auto; }
   .photo-banner.stacked::after { display: none; }
   .photo-banner.stacked .words { padding-top: 14px; }
+/* admin activity reports */
+.admin-switch { margin-bottom: 2px; }
+.act-days button { padding: 8px 6px; font-size: 14px; }
+.act-metrics .mv span { font-size: 24px; }
+.act-title { margin: 0; font-size: 26px; }
+.act-back { align-self: flex-start; display: inline-flex; gap: 6px; align-items: center; }
+.act-back svg.back { transform: rotate(180deg); width: 16px; height: 16px; }
+.act-row { display: grid; gap: 4px; }
+.act-label { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.act-label b { font-weight: 700; }
+.act-bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.act-bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+.act-chart { display: flex; align-items: flex-end; gap: 3px; height: 150px; padding-top: 4px; }
+.act-col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; }
+.act-col i { display: block; width: 100%; max-width: 26px; border-radius: 5px 5px 2px 2px; background: var(--accent); }
+.act-col em { font-style: normal; font-size: 11px; opacity: .7; min-height: 13px; }
+.act-col span { font-size: 11px; min-height: 13px; }
+.act-chart.dense { gap: 1px; } .act-chart.dense .act-col span { display: none; }
+.act-item { display: flex; gap: 10px; align-items: center; text-align: start; width: 100%; background: none; border: 0; border-top: 1px solid var(--line); padding: 11px 2px; color: inherit; font: inherit; cursor: pointer; }
+.act-item .grow { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.act-item .chev { width: 18px; height: 18px; opacity: .6; flex: none; }
+.act-day { display: flex; flex-direction: column; gap: 2px; padding: 9px 0; border-top: 1px solid var(--line); }
+.act-rounds tr.muted td { opacity: .55; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1471,7 +1494,7 @@
     ready: false, bootError: "",
     code: "", role: "parent", slug: "", gate: "", join: null, justCreated: null,
     waiting: [], declined: [], expired: [], waitingKids: [], waitChild: "", requests: 0,
-    players: [], settings: { academy: "", habit: "bed", kit: "pitch" }, skills: null, academyView: "",
+    players: [], settings: { academy: "", habit: "bed", kit: "pitch" }, skills: null, academyView: "", adminTab: "", actDays: 7, actAcademy: "", actPlayer: "",
     tab: "", sub: "month",
     child: lsGet("pr.player") || "",     // the child a family is looking at
     open: "",                            // the player a coach has open
@@ -2023,6 +2046,70 @@
 
   /* ================= router ================= */
 
+  /* ================= activity: what families and coaches use, for the admin's reports =================
+     Seconds and counts are added up here and sent about once a minute (and when the app is hidden).
+     Only time while the app is on screen counts. The admin's own "open as coach" visits are not counted. */
+  const TR = { buf: new Map(), who: "", tab: "", game: "", place: "", at: 0, hiddenAt: 0, timer: 0 };
+  function trWho() {
+    if (!S.code || S.gate || inAdminView() || !/^https?:$/.test(location.protocol)) return "";
+    const kid = !isCoach() && S.players.some(function (p) { return p.id === S.child; }) ? S.child : "";
+    return S.code + "|" + kid;
+  }
+  function trAdd(k, name, secs, n) {
+    if (!TR.who || !name) return;
+    const key = k + "\u0001" + name;
+    const o = TR.buf.get(key) || { k: k, name: String(name).slice(0, 40), secs: 0, n: 0 };
+    o.secs += secs; o.n += n; TR.buf.set(key, o);
+  }
+  // add the time since the last look to whatever is running now: the app, and the tab or the game (and its place)
+  function trSettle() {
+    const now = Date.now();
+    if (TR.who && TR.at) {
+      const dt = Math.min((now - TR.at) / 1000, 120);
+      if (dt > 0) {
+        trAdd("app", "visit", dt, 0);
+        if (TR.game) { trAdd("game", TR.game, dt, 0); if (TR.place) trAdd("place", TR.place, dt, 0); }
+        else if (TR.tab) trAdd("tab", TR.tab, dt, 0);
+      }
+    }
+    TR.at = document.hidden ? 0 : now;
+  }
+  function trFlush(leaving) {
+    if (!TR.who || !TR.buf.size) return;
+    const items = [];
+    TR.buf.forEach(function (o) { const v = Math.round(o.secs); if (v > 0 || o.n > 0) items.push({ k: o.k, name: o.name, secs: v, n: o.n }); });
+    TR.buf.clear();
+    if (!items.length) return;
+    const parts = TR.who.split("|");
+    const body = JSON.stringify({ p_code: parts[0], p_player: parts[1] || null, p_items: items.slice(0, 60) });
+    try {
+      fetch(SUPA.url + "/rest/v1/rpc/pr_activity_log", { method: "POST", keepalive: !!leaving, body: body,
+        headers: { "apikey": SUPA.key, "Authorization": "Bearer " + SUPA.key, "Content-Type": "application/json" } }).catch(function () { /* a report, not the app */ });
+    } catch (e) { /* a report, not the app */ }
+  }
+  function trackView() {
+    const who = trWho();
+    if (who !== TR.who) {
+      trSettle(); trFlush(); TR.who = who; TR.tab = ""; TR.game = ""; TR.place = "";
+      if (who) trAdd("app", "visit", 0, 1);
+    }
+    const tab = who && !S.gate ? (S.tab || "home") : "";
+    const name = tab ? tab.charAt(0).toUpperCase() + tab.slice(1) : "";
+    if (name !== TR.tab) { trSettle(); TR.tab = name; if (name) trAdd("tab", name, 0, 1); }
+    if (who && !TR.timer) TR.timer = setInterval(function () { trSettle(); trFlush(); }, 60000);
+  }
+  function trGame(title) { trSettle(); TR.game = title || ""; TR.place = ""; if (title) trAdd("game", title, 0, 1); }
+  function trPlace(name) { if (!TR.game) return; trSettle(); TR.place = String(name || "").slice(0, 40); }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { trSettle(); trFlush(true); TR.hiddenAt = Date.now(); }
+    else {
+      // back after ten minutes or more counts as a new visit
+      if (TR.who && TR.hiddenAt && Date.now() - TR.hiddenAt > 600000) trAdd("app", "visit", 0, 1);
+      TR.at = Date.now();
+    }
+  });
+  window.addEventListener("pagehide", function () { trSettle(); trFlush(true); });
+
   function render() {
     if (activeRush && !activeRush.current()) activeRush.shut();
     const R = ++S.rid;
@@ -2038,11 +2125,13 @@
       view.appendChild(c);
       return;
     }
+    trackView();
     if (S.gate === "join") { hideTabs(); return renderJoin(R); }
     if (S.gate === "admin") return renderAdmin(R);
     if (!S.code || S.gate === "coach") { hideTabs(); return renderGate(); }
     const list = isCoach() ? COACH_TABS : waitingMode() ? WAIT_TABS : PARENT_TABS;
     if (!list.some(function (t) { return t[0] === S.tab; })) S.tab = list[0][0];
+    trackView();
     if (!isCoach() && !S.players.length && !waitingMode()) { hideTabs(); return renderWaiting(); }
     paintTabs(list);
     saveView();
@@ -2840,12 +2929,12 @@
   // each sport has its own game: Keep Ball on the pitch, Swim IQ at the pool
   const FOOTBALL_GAMES = [
     { id: "pitch-crew", title: "Pitch Crew", sub: "Take the field with your team. Each mission you win puts 20 points on the board. Your coach’s grades add training XP.",
-      src: "/game/pitch-crew/index.html?v=4", img: "/game/pitch-crew/cover.svg", pitch: "Play 3D soccer" },
+      src: "/game/pitch-crew/index.html?v=5", img: "/game/pitch-crew/cover.svg", pitch: "Play 3D soccer" },
     { id: "keep-ball", title: "Keep Ball", sub: "Football IQ quiz · 24 plays in 8 sets · a short lesson after each",
     src: "/game/keep-ball/index.html?v=24", img: "/game/keep-ball/pitch1.webp", pitch: "24 football moves" }];
   const SWIM_GAMES = [
     { id: "aqua-rush", title: "Aqua Rush", sub: "Explore islands, race and train. Pool grades add XP automatically in your family account.",
-      src: "/game/aqua-rush/index.html?v=2", img: "/game/aqua-rush/cover.svg", pitch: "Your swimming adventure" },
+      src: "/game/aqua-rush/index.html?v=3", img: "/game/aqua-rush/cover.svg", pitch: "Your swimming adventure" },
     { id: "swim-iq", title: "Swim IQ", sub: "Freestyle quiz · 8 skills · a 30-second lesson after each",
     src: "/game/swim-iq/index.html?v=2", img: "/game/swim-iq/question1.webp", pitch: "8 freestyle skills" }];
   function games() { return isSwim() ? SWIM_GAMES : FOOTBALL_GAMES; }
@@ -3045,6 +3134,7 @@
       window.removeEventListener("storage",accountChanged);
       document.removeEventListener("visibilitychange",wake);
       document.removeEventListener("keydown",escapeGame);
+      trGame("");
       shade.remove(); document.body.classList.remove("gaming"); activeRush=null;
       if (refresh) render();
     }
@@ -3115,6 +3205,7 @@
         if(e.data==="close") return shut();
         if(e.data==="refresh") wake(true);
         if(soccer && e.data && e.data.type==="win") saveWin(e.data.mission);
+        if(e.data && e.data.type==="where" && typeof e.data.place==="string") trPlace(e.data.place);
       };
       frame.contentWindow.postMessage("rush-connect-v1",local?"*":location.origin,[pair.port2]);
       if (!linked) send({status:"practice"}); else wake();
@@ -3129,6 +3220,7 @@
     document.addEventListener("keydown",escapeGame);
     frame.addEventListener("load",connect);
     frame.src=local ? "game/"+g.id+"/index.html" : g.src;
+    trGame(g.title);
     document.body.appendChild(shade);document.body.classList.add("gaming");close.focus();
   }
 
@@ -3171,6 +3263,7 @@
     function shut() {
       window.removeEventListener("message", onMsg);
       document.removeEventListener("keydown", esc);
+      trGame("");
       shade.remove(); document.body.classList.remove("gaming");
       if (saved && alive(R)) render();
     }
@@ -3178,6 +3271,7 @@
     close.onclick = shut;
     window.addEventListener("message", onMsg);
     document.addEventListener("keydown", esc);
+    trGame(g.title);
     document.body.appendChild(shade);
     document.body.classList.add("gaming");
     close.focus();
@@ -3523,6 +3617,171 @@
     return card;
   }
 
+  /* ---------- admin: activity reports (Kickademy, one academy, one child) ---------- */
+  function dur(secs) {
+    secs = Math.round(Number(secs) || 0);
+    if (secs < 60) return secs + "s";
+    const m = Math.round(secs / 60);
+    return m < 60 ? m + " min" : Math.floor(m / 60) + "h " + (m % 60) + "m";
+  }
+  const MISSIONS = ["First goal", "Gate dribble", "Keep possession", "Corner shots", "Ball hunter", "One on one", "Team finish", "Comeback Cup"];
+  const GAME_NAMES = { "keep-ball": "Keep Ball", "swim-iq": "Swim IQ", "pitch-crew": "Pitch Crew", "aqua-rush": "Aqua Rush" };
+  function actMetrics(list) {
+    return el("div", { class: "metrics act-metrics" }, list.map(function (m) {
+      return el("div", { class: "metric" }, [el("div", { class: "mk", text: m[0] }), el("div", { class: "mv" }, [el("span", { text: String(m[1]) })]),
+        m[2] ? el("div", { class: "small muted", text: m[2] }) : null].filter(Boolean));
+    }));
+  }
+  // a ranked list with a bar for each row: tabs, games or places
+  function actTop(title, rows, empty, people) {
+    const card = el("div", { class: "card stack tight act-top" }, [el("h3", { text: title })]);
+    if (!rows || !rows.length) { card.appendChild(el("p", { class: "small muted", text: empty })); return card; }
+    const max = Math.max.apply(null, rows.map(function (r) { return r.secs || 0; }).concat([1]));
+    rows.slice(0, 12).forEach(function (r) {
+      card.appendChild(el("div", { class: "act-row" }, [
+        el("div", { class: "act-label" }, [el("b", { text: r.name }),
+          el("span", { class: "small muted", text: dur(r.secs) + (r.n ? " · " + r.n + (r.n === 1 ? " time" : " times") : "") + (people && r.people ? " · " + r.people + (r.people === 1 ? " person" : " people") : "") })]),
+        el("div", { class: "act-bar" }, [el("i", { style: "width:" + Math.max(2, Math.round(100 * (r.secs || 0) / max)) + "%" })])]));
+    });
+    return card;
+  }
+  // people and minutes for each day of the period
+  function actSeries(series, days, from) {
+    const map = {}; (series || []).forEach(function (d) { map[String(d.day).slice(0, 10)] = d; });
+    const list = [];
+    const start = new Date(String(from).slice(0, 10) + "T12:00:00");
+    for (let i = 0; i < days; i++) { const d = new Date(start); d.setDate(start.getDate() + i); const k = d.toISOString().slice(0, 10); list.push({ day: k, people: (map[k] || {}).people || 0, secs: (map[k] || {}).secs || 0 }); }
+    const max = Math.max.apply(null, list.map(function (d) { return d.secs; }).concat([60]));
+    const card = el("div", { class: "card stack tight" }, [el("h3", { text: "Each day" }),
+      el("p", { class: "small muted", text: "Bar: minutes families spent in the app. Number: how many families or kids used it." })]);
+    const chart = el("div", { class: "act-chart" + (days > 31 ? " dense" : "") });
+    list.forEach(function (d) {
+      chart.appendChild(el("div", { class: "act-col", title: prettyDate(d.day) + ": " + dur(d.secs) + ", " + d.people + " people" }, [
+        el("span", { class: "small", text: d.people ? String(d.people) : "" }),
+        el("i", { style: "height:" + Math.max(d.secs ? 3 : 0, Math.round(100 * d.secs / max)) + "%" }),
+        el("em", { text: days <= 31 ? d.day.slice(8) : "" })]));
+    });
+    card.appendChild(chart);
+    return card;
+  }
+  function actDays(R) {
+    return el("div", { class: "seg act-days" }, [[7, "7 days"], [30, "30 days"], [90, "90 days"]].map(function (o) {
+      return el("button", { type: "button", "aria-pressed": String(S.actDays === o[0]), text: o[1],
+        onclick: function () { S.actDays = o[0]; render(); } });
+    }));
+  }
+  function actBack(text, fn) {
+    return el("button", { class: "btn small quiet act-back", type: "button", onclick: fn }, [icon("i-chev", "back"), el("span", { text: text })]);
+  }
+  async function renderActivity(body, token, R) {
+    S.actDays = S.actDays || 7;
+    const host = el("div", { class: "stack", id: "activity" }, [el("p", { class: "loading", text: "Loading…" })]);
+    body.appendChild(host);
+    let d;
+    try {
+      d = S.actPlayer ? await rpc("pr_admin_activity_player", { p_token: token, p_player: S.actPlayer, p_days: S.actDays })
+        : S.actAcademy ? await rpc("pr_admin_activity_academy", { p_token: token, p_academy: S.actAcademy, p_days: S.actDays })
+        : await rpc("pr_admin_activity", { p_token: token, p_days: S.actDays });
+    } catch (e) { if (alive(R)) { host.textContent = ""; host.appendChild(msgBox("warn", friendly(e))); } return; }
+    if (!alive(R)) return;
+    host.textContent = "";
+    if (S.actPlayer) return actPlayerView(host, d);
+    if (S.actAcademy) return actAcademyView(host, d);
+    return actAllView(host, d);
+  }
+  function actAllView(host, d) {
+    const t = d.totals || {};
+    host.appendChild(actDays());
+    host.appendChild(actMetrics([
+      ["Kids active", t.kids || 0, (t.families || 0) + " families"],
+      ["Time in app", dur(t.secs - (t.coach_secs || 0)), (t.visits || 0) + " visits"],
+      ["Coaches", dur(t.coach_secs), (t.academies || 0) + " academies active"]]));
+    host.appendChild(actSeries(d.series, d.days, d.from));
+    host.appendChild(actTop("Most used pages", d.tabs, "No visits yet.", true));
+    host.appendChild(actTop("Games", d.games, "No games played yet.", true));
+    host.appendChild(actTop("Where kids go in the 3D games", d.places, "No 3D game time yet.", true));
+    const card = el("div", { class: "card stack tight" }, [el("h3", { text: "Academies" }), el("p", { class: "small muted", text: "Tap an academy to see each child." })]);
+    (d.academies || []).forEach(function (a) {
+      card.appendChild(el("button", { class: "act-item", type: "button", "data-academy": a.id, onclick: function () { S.actAcademy = a.id; S.actPlayer = ""; render(); window.scrollTo(0, 0); } }, [
+        el("div", { class: "grow" }, [el("b", { text: a.name }),
+          el("span", { class: "small muted", text: a.kids + " of " + a.players + " kids active · " + dur(a.secs) + " · " + a.points + " game points" + (a.last_day ? " · last " + prettyDate(String(a.last_day).slice(0, 10)) : "") })]),
+        icon("i-chev", "chev")]));
+    });
+    host.appendChild(card);
+  }
+  function actAcademyView(host, d) {
+    const a = d.academy || {};
+    host.appendChild(actBack("All academies", function () { S.actAcademy = ""; S.actPlayer = ""; render(); window.scrollTo(0, 0); }));
+    host.appendChild(el("h2", { class: "act-title", text: a.name }));
+    host.appendChild(actDays());
+    const kids = d.kids || [];
+    const active = kids.filter(function (k) { return k.secs > 0 || k.rounds > 0; });
+    const total = kids.reduce(function (n, k) { return n + (Number(k.secs) || 0); }, 0);
+    const c = d.coach || {};
+    host.appendChild(actMetrics([
+      ["Kids active", active.length + " / " + kids.length, d.waiting_secs ? dur(d.waiting_secs) + " from waiting families" : ""],
+      ["Family time", dur(total), active.length ? dur(total / active.length) + " a child" : ""],
+      ["Coaches", dur(c.secs), (c.days || 0) + " days, " + (c.visits || 0) + " visits"]]));
+    const card = el("div", { class: "card stack tight" }, [el("h3", { text: "Each child" }), el("p", { class: "small muted", text: "Most time first. Tap a child for the full history." })]);
+    kids.forEach(function (k) {
+      card.appendChild(el("button", { class: "act-item", type: "button", "data-player": k.id, onclick: function () { S.actPlayer = k.id; render(); window.scrollTo(0, 0); } }, [
+        el("div", { class: "grow" }, [el("b", { text: k.name }),
+          el("span", { class: "small muted", text: (k.secs ? dur(k.secs) + " in the app on " + k.days + (k.days === 1 ? " day" : " days") : "No app time") +
+            " · " + k.points + " points from " + k.rounds + (k.rounds === 1 ? " round" : " rounds") +
+            (k.top_tab ? " · mostly " + k.top_tab : "") + (k.last_day ? " · last " + prettyDate(String(k.last_day).slice(0, 10)) : "") })]),
+        icon("i-chev", "chev")]));
+    });
+    host.appendChild(card);
+    host.appendChild(actTop("Most used pages", d.tabs, "No visits yet.", true));
+    host.appendChild(actTop("Games", d.games, "No games played yet.", true));
+    host.appendChild(actTop("Where kids go in the 3D games", d.places, "No 3D game time yet.", true));
+    host.appendChild(actTop("Coach pages", c.tabs, "Coaches haven't used the app in this period.", false));
+  }
+  function actPlayerView(host, d) {
+    const p = d.player || {};
+    host.appendChild(actBack(p.academy || "Back", function () { S.actPlayer = ""; render(); window.scrollTo(0, 0); }));
+    host.appendChild(el("h2", { class: "act-title", text: p.name }));
+    host.appendChild(actDays());
+    const daily = d.daily || [], rounds = d.rounds || [];
+    const secs = daily.reduce(function (n, x) { return n + (Number(x.secs) || 0); }, 0);
+    const pts = rounds.reduce(function (n, r) { return n + (r.counted ? Number(r.points) || 0 : 0); }, 0);
+    host.appendChild(actMetrics([
+      ["Time in app", dur(secs), daily.length + (daily.length === 1 ? " day" : " days")],
+      ["Game points", pts, rounds.length + (rounds.length === 1 ? " round" : " rounds")],
+      ["Visits", daily.reduce(function (n, x) { return n + (Number(x.visits) || 0); }, 0), ""]]));
+    host.appendChild(actTop("Pages", d.tabs, "No visits yet.", false));
+    host.appendChild(actTop("Games", d.games, "No games played yet.", false));
+    host.appendChild(actTop("Where in the 3D games", d.places, "No 3D game time yet.", false));
+    const dayCard = el("div", { class: "card stack tight", id: "actDaily" }, [el("h3", { text: "Day by day" })]);
+    if (!daily.length) dayCard.appendChild(el("p", { class: "small muted", text: "No app time in this period." }));
+    daily.forEach(function (x) {
+      const items = Object.keys(x.items || {}).map(function (k) { return { k: k, v: x.items[k] }; })
+        .sort(function (a, b) { return b.v[0] - a.v[0]; }).slice(0, 6)
+        .map(function (o) { const i = o.k.indexOf(":"); return o.k.slice(i + 1) + " " + dur(o.v[0]); });
+      dayCard.appendChild(el("div", { class: "act-day" }, [
+        el("b", { text: prettyDate(String(x.day).slice(0, 10)) }),
+        el("span", { class: "small", text: dur(x.secs) + " · " + x.visits + (x.visits === 1 ? " visit" : " visits") + (x.points ? " · " + x.points + " points" : "") }),
+        items.length ? el("span", { class: "small muted", text: items.join(" · ") }) : null].filter(Boolean)));
+    });
+    host.appendChild(dayCard);
+    const rc = el("div", { class: "card stack tight", id: "actRounds" }, [el("h3", { text: "Every game round" }),
+      el("p", { class: "small muted", text: "A round with no points was a replay (each play counts once a day)." })]);
+    if (!rounds.length) rc.appendChild(el("p", { class: "small muted", text: "No rounds in this period." }));
+    else {
+      const tbl = el("table", { class: "ai-table act-rounds" }, [el("thead", {}, [el("tr", {}, ["When", "Game", "What", "Right", "Points"].map(function (h) { return el("th", { text: h }); }))])]);
+      const tb = el("tbody");
+      rounds.forEach(function (r) {
+        const what = r.game === "pitch-crew" ? (MISSIONS[Number(r.plays) - 1] || "Mission " + r.plays) : (r.set_name || ("Plays " + r.plays));
+        tb.appendChild(el("tr", { class: r.counted ? "" : "muted" }, [
+          el("td", { text: prettyDate(String(r.day).slice(0, 10)) + " " + r.time }), el("td", { text: GAME_NAMES[r.game] || r.game }),
+          el("td", { text: what }), el("td", { text: r.game === "pitch-crew" ? "Won" : r.correct + "/" + r.of }),
+          el("td", { text: r.counted ? "+" + r.points : "0" })]));
+      });
+      tbl.appendChild(tb);
+      rc.appendChild(el("div", { class: "table-wrap" }, [tbl]));
+    }
+    host.appendChild(rc);
+  }
   async function renderAdmin(R) {
     hideTabs();
     const token = lsGet("pr.admin");
@@ -3535,16 +3794,23 @@
         done: async function (d) { lsSet("pr.admin", d.token); render(); } }));
       return;
     }
-    body.appendChild(el("p", { class: "loading", text: "Loading…" }));
+    const which = el("div", { class: "seg admin-switch", id: "adminSwitch" }, [["list", "Academies"], ["activity", "Activity"]].map(function (o) {
+      return el("button", { type: "button", "aria-pressed": String((S.adminTab || "list") === o[0]), text: o[1], "data-v": o[0],
+        onclick: function () { S.adminTab = o[0]; S.actAcademy = ""; S.actPlayer = ""; render(); window.scrollTo(0, 0); } });
+    }));
+    body.appendChild(which);
+    if (S.adminTab === "activity") return renderActivity(body, token, R);
+    const loading = el("p", { class: "loading", text: "Loading…" });
+    body.appendChild(loading);
     let d;
     try { d = await rpc("pr_admin_academies", { p_token: token }); }
     catch (e) {
       if ((e && e.message) === "not_admin") { lsSet("pr.admin", ""); return render(); }
-      if (alive(R)) { body.textContent = ""; body.appendChild(msgBox("warn", friendly(e))); }
+      if (alive(R)) { loading.replaceWith(msgBox("warn", friendly(e))); }
       return;
     }
     if (!alive(R)) return;
-    body.textContent = "";
+    loading.remove();
     const list = d.academies || [];
     const tot = function (k) { return list.reduce(function (n, a) { return n + (Number(a[k]) || 0); }, 0); };
     body.appendChild(el("div", { class: "metrics", id: "adminTotals" }, [
