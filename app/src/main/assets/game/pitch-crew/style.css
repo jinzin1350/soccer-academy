@@ -118,3 +118,5 @@ p{margin:11px 0;font-size:17px;line-height:1.35}
 }
 @media(max-width:350px){.stats{font-size:13px;padding:6px}.tools button{font-size:14px}.items{gap:4px}.categories button{font-size:12px}}
 
+
+.board-note{color:#fff985;font-weight:800}

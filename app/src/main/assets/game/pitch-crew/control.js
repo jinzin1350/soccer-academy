@@ -4,6 +4,7 @@ function clearControls(){
  clearStick()
 }
 function backWorld(){clearControls();if(speaker)try{speaker.stop()}catch{}explore()}
+let boardNote='';   // what happened to the academy board points for the last mission won
 function finish(m,win){
  if(m.end)return;m.win=win;m.end=true;
  let earned=player.stars[m.n]?10:50;
@@ -12,12 +13,14 @@ function finish(m,win){
   player.stars[m.n]=3;if(m.n<6)club.skills[m.n]=1;
   award(earned,0)
   // the app puts a won mission on the academy board (counted once a day per mission)
+  boardNote=m.n<8?(port&&connection!=='practice'?'Saving board points…':port?'':'Practice copy · no board points'):'';
   if(port&&m.n<8)port.postMessage({type:'win',mission:m.n});
  }
  clearControls();setTimeout(()=>{
   if(match!==m)return;
   talk(win?14:18,true);
-  modal(closeBtn()+'<small>'+gamesList[m.n][0]+'</small><h2>'+(win?'Mission complete!':'Full time')+'</h2><p>'+(win?'★  +'+earned+' XP'+(earned===50?' · 🪙 +15':''):'You can try again whenever you like.')+'</p><p class="mission">'+(m.n>=1&&m.n<=4?gamesList[m.n][2]+' ✓<br>':'Blue '+m.blue+' – '+m.red+' Red<br>')+m.passes+(m.passes===1?' pass':' passes')+' · '+m.shots+(m.shots===1?' shot':' shots')+' · '+m.tackles+(m.tackles===1?' steal':' steals')+'</p>'+btn('out','Back to the world')+btn('again','Play again','secondary')+btn('next','All games','plain'),{close:backWorld,out:backWorld,again:()=>startField(m.n),next:()=>{backWorld();academy()}})
+  modal(closeBtn()+'<small>'+gamesList[m.n][0]+'</small><h2>'+(win?'Mission complete!':'Full time')+'</h2><p>'+(win?'★  +'+earned+' XP'+(earned===50?' · 🪙 +15':''):'You can try again whenever you like.')+'</p><p class="mission">'+(m.n>=1&&m.n<=4?gamesList[m.n][2]+' ✓<br>':'Blue '+m.blue+' – '+m.red+' Red<br>')+m.passes+(m.passes===1?' pass':' passes')+' · '+m.shots+(m.shots===1?' shot':' shots')+' · '+m.tackles+(m.tackles===1?' steal':' steals')+'</p>'+(win&&boardNote?'<p class="mini board-note" id="boardNote"></p>':'')+btn('out','Back to the world')+btn('again','Play again','secondary')+btn('next','All games','plain'),{close:backWorld,out:backWorld,again:()=>startField(m.n),next:()=>{backWorld();academy()}});
+  if($('boardNote'))$('boardNote').textContent=boardNote
  },1250)
 }
 function pauseGame(){

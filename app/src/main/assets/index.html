@@ -2840,7 +2840,7 @@
   // each sport has its own game: Keep Ball on the pitch, Swim IQ at the pool
   const FOOTBALL_GAMES = [
     { id: "pitch-crew", title: "Pitch Crew", sub: "Take the field with your team. Each mission you win puts 20 points on the board. Your coach’s grades add training XP.",
-      src: "/game/pitch-crew/index.html?v=3", img: "/game/pitch-crew/cover.svg", pitch: "Play 3D soccer" },
+      src: "/game/pitch-crew/index.html?v=4", img: "/game/pitch-crew/cover.svg", pitch: "Play 3D soccer" },
     { id: "keep-ball", title: "Keep Ball", sub: "Football IQ quiz · 24 plays in 8 sets · a short lesson after each",
     src: "/game/keep-ball/index.html?v=24", img: "/game/keep-ball/pitch1.webp", pitch: "24 football moves" }];
   const SWIM_GAMES = [
@@ -3098,11 +3098,12 @@
           r = linked ? await rpc("pr_game_save",{p_code:account,p_player:p.id,p_game:"pitch-crew",p_picks:picks,p_set:""})
             : wait ? await rpc("pr_game_save_waiting",{p_code:account,p_request:wait.id,p_game:"pitch-crew",p_picks:picks,p_set:""}) : null;
         } catch(e) { r=null; }
-        if(!r || !current() || !channel) return;
+        if(!current() || !channel) return;
+        if(!r){ if(linked || wait) channel.postMessage({type:"points",text:"Couldn’t save board points. Check the connection and win it again."}); return; }
         const pts=(r.points||0);
         if (pts>0) scored=true;
         channel.postMessage({type:"points",text: pts>0 ? "+"+pts+" points on the academy board!" + (r.streak_bonus ? " (+"+r.streak_bonus+" for 7 days)" : "")
-          : "Board points for this mission already counted today"});
+          : "Board points for this mission already counted today. Try another mission!"});
       });
     }
     function connect(){

@@ -70,7 +70,7 @@ function stadiumName(){
  F.font='1000 '+clamp(d*view.f*.58,12,23)+'px Nunito, sans-serif';F.textAlign='center';F.fillStyle='#ffffff';F.fillText('S T A D I U M',x,y+5)
 }
 function receiveCoach(data){
- if(data?.type==='points'){if(typeof data.text==='string')toast(data.text.slice(0,80));return}
+ if(data?.type==='points'){if(typeof data.text!=='string')return;boardNote=data.text.slice(0,80);toast(boardNote);if($('boardNote'))$('boardNote').textContent=boardNote;return}
  if(data?.status==='open'){if(screenName==='field'&&match.end)return;clearControls();school();return}
  if(data?.status==='live'){
   if(!Number.isSafeInteger(data.xp)||data.xp<0||!Array.isArray(data.rows)||!Array.isArray(data.badges))return;
