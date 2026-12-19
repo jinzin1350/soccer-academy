@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1650 1140">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071327"/>
+      <stop offset=".62" stop-color="#123a6b"/>
+      <stop offset="1" stop-color="#0d5a3a"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f8a4c"/>
+      <stop offset="1" stop-color="#0f5c33"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff7d6" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff7d6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="net" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M0 0L34 34M34 0L0 34" stroke="#ffffff" stroke-opacity=".28" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1650" height="1140" fill="url(#sky)"/>
+  <circle cx="250" cy="160" r="170" fill="url(#glow)"/>
+  <circle cx="1400" cy="160" r="170" fill="url(#glow)"/>
+  <path d="M0 700H1650V1140H0z" fill="url(#grass)"/>
+  <g fill="#ffffff" fill-opacity=".06">
+    <path d="M0 700H1650V770H0z"/><path d="M0 850H1650V940H0z"/><path d="M0 1040H1650V1140H0z"/>
+  </g>
+  <path d="M120 1140L430 700M1530 1140L1220 700" stroke="#fff" stroke-opacity=".55" stroke-width="8"/>
+  <rect x="455" y="330" width="740" height="370" fill="url(#net)"/>
+  <path d="M455 700V330H1195V700" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round"/>
+  <g transform="translate(1000 470) rotate(-28)">
+    <path d="M-54 -78q-20 0-20 22v74q0 52 64 66q64-14 64-66v-74q0-22-20-22z" fill="#d6ff3a"/>
+    <path d="M-30 -78v-36a12 12 0 0 1 24 0v36M-2 -78v-46a12 12 0 0 1 24 0v46M26 -78v-36a12 12 0 0 1 24 0v40" fill="#d6ff3a"/>
+  </g>
+  <ellipse cx="825" cy="1000" rx="120" ry="22" fill="#000" fill-opacity=".25"/>
+  <g transform="translate(825 930)">
+    <circle r="80" fill="#fff"/>
+    <path d="M0 -30l29 21-11 34h-36l-11-34z" fill="#0b1830"/>
+    <path d="M0 -30v-50M29 -9l46-16M18 25l29 40M-18 25l-29 40M-29 -9l-46-16" stroke="#0b1830" stroke-width="8"/>
+  </g>
+  <path d="M760 1000q-180 -260 230 -520" fill="none" stroke="#d6ff3a" stroke-width="10" stroke-dasharray="4 26" stroke-linecap="round"/>
+</svg>

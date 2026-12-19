@@ -1007,6 +1007,18 @@
 .add-kid { align-self: flex-start; }
 .kid-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 32px; }
 .kid-row input { flex: 1 1 0; }
+.earn-box { padding: 0; }
+.earn-box > summary { display: flex; align-items: center; gap: 10px; padding: 16px 18px; cursor: pointer; list-style: none;
+  font-weight: 700; font-size: 1.02rem; border-radius: inherit; }
+.earn-box > summary::-webkit-details-marker { display: none; }
+.earn-box > summary::after { content: ""; width: 9px; height: 9px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor;
+  transform: rotate(45deg); margin: -4px 4px 0 0; transition: transform .2s; opacity: .75; }
+.earn-box[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.earn-box > summary:focus-visible { outline: 3px solid var(--focus, #d6ff3a); outline-offset: 2px; }
+.earn-box > .earn { padding: 0 18px 16px; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .earn-box > summary::after { transition: none; } }
+.earn-box > summary svg { width: 22px; height: 22px; flex: none; color: var(--accent, #d6ff3a); }
+.earn-box > summary .grow { flex: 1 1 auto; min-width: 0; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1793,6 +1805,7 @@
   function resetSession() {
     if (activeRush) activeRush.shut();
     if (activeGlory) activeGlory.shut();
+    if (activeDuel) activeDuel.shut();
     // uploads stop here and stay saved on this phone; they carry on when this coach signs in again
     UP.jobs.forEach(function (j) { j.state = "stopped"; });
     if (UP.xhr) UP.xhr.abort();
@@ -2119,6 +2132,7 @@
   function render() {
     if (activeRush && !activeRush.current()) activeRush.shut();
     if (activeGlory && !activeGlory.current()) activeGlory.shut();
+    if (activeDuel && !activeDuel.current()) activeDuel.shut();
     const R = ++S.rid;
     view.textContent = "";
     document.body.classList.remove("chatting");
@@ -2942,7 +2956,9 @@
   const FOOTBALL_GAMES = [
     { id: "pitch-crew", title: "Pitch Crew", sub: "Take the field with your team. Each mission you win puts 20 points on the board. Your coach’s grades add training XP.",
       src: "/game/pitch-crew/index.html?v=6", img: "/game/pitch-crew/cover.svg", pitch: "Play 3D soccer" },
-    { id: "road-to-glory", title: "Road to Glory", sub: "Free kicks over the wall: 50 levels, Wall Rush and a weekly cup with your academy. Coach grades unlock boots and kits.",
+    { id: "penalty-duel", title: "Penalty Duel", sub: "A 3D penalty shootout: shoot, then dive to save. Beat the CPU for 20 points on the board, up to 3 wins a day.",
+      src: "/game/penalty-duel/index.html?v=1", img: "/game/penalty-duel/cover.svg", pitch: "3D penalty shootout" },
+    { id: "road-to-glory", title: "Road to Glory", sub: "Free kicks over the wall: 50 levels, Wall Rush and a weekly cup. Each new level you clear puts 20 points on the board.",
       src: "/game/road-to-glory/index.html?v=1", img: "/game/road-to-glory/cover.svg", pitch: "3D free kicks" },
     { id: "keep-ball", title: "Keep Ball", sub: "Football IQ quiz · 24 plays in 8 sets · a short lesson after each",
     src: "/game/keep-ball/index.html?v=24", img: "/game/keep-ball/pitch1.webp", pitch: "24 football moves" }];
@@ -2952,12 +2968,37 @@
     { id: "swim-iq", title: "Swim IQ", sub: "Freestyle quiz · 8 skills · a 30-second lesson after each",
     src: "/game/swim-iq/index.html?v=2", img: "/game/swim-iq/question1.webp", pitch: "8 freestyle skills" }];
   function games() { return isSwim() ? SWIM_GAMES : FOOTBALL_GAMES; }
+  // what each game is worth comes from the server (public.game_rules): a new game shows up here
+  // as soon as its row is added. Quiz games keep their own lines below.
+  let gameRules = null, rulesAsked = false;
+  function loadRules(R) {
+    if (gameRules || rulesAsked) return;
+    rulesAsked = true;
+    rpc("pr_game_rules", {}).then(function (d) {
+      gameRules = Array.isArray(d) ? d : [];
+      const box = document.getElementById("earnList");
+      if (box && alive(R)) fillEarn(box);
+    }).catch(function () { rulesAsked = false; });
+  }
+  function ruleLines() {
+    const sport = isSwim() ? "swim" : "football";
+    return (gameRules || []).filter(function (r) { return r.sport === sport; }).map(function (r) { return [String(r.points), r.earn]; });
+  }
+  function fillEarn(list) {
+    list.replaceChildren();
+    earnList().forEach(function (e) { list.appendChild(el("li", {}, [el("b", { text: e[0] }), el("span", { text: e[1] })])); });
+  }
   function earnList() {
+    if (gameRules && !isSwim()) return ruleLines().concat([["10", "for every right Keep Ball move"], ["+10", "for a perfect Keep Ball set (every move right)"],
+      ["+20", "for playing 7 days in a row"], ["1×", "each mission, level and play counts once a day. Replays are practice, so try a new one!"]]);
+    if (gameRules && isSwim()) return ruleLines().concat([["10", "for every right Swim IQ answer"], ["+10", "for a perfect round (all 8 skills right)"],
+      ["+20", "for playing 7 days in a row"], ["1×", "each skill counts once a day, the first time you answer it. Replays are practice, so come back tomorrow!"]]);
     return isSwim()
       ? [["10", "for every right answer"], ["+10", "for a perfect round (all 8 skills right)"],
          ["+20", "for playing 7 days in a row"], ["1×", "each skill counts once a day, the first time you answer it. Replays are practice, so come back tomorrow!"]]
-      : [["20", "for each Pitch Crew mission you win"], ["10", "for every right Keep Ball move"], ["+10", "for a perfect Keep Ball set (every move right)"],
-         ["+20", "for playing 7 days in a row"], ["1×", "each mission and each play counts once a day. Replays are practice, so try a new one!"]];
+      : [["20", "for each Pitch Crew mission you win"], ["20", "for each Penalty Duel win against the CPU (up to 3 a day)"],
+         ["20", "for each new Road to Glory level you clear (up to 5 a day)"], ["10", "for every right Keep Ball move"], ["+10", "for a perfect Keep Ball set (every move right)"],
+         ["+20", "for playing 7 days in a row"], ["1×", "each mission, level and play counts once a day. Replays are practice, so try a new one!"]];
   }
 
   function renderGame(R) {
@@ -3001,6 +3042,16 @@
     }
 
     games().forEach(function (g) {
+      if (g.id === "penalty-duel") {
+        const play = el("button", { class: "btn primary big block", type: "button", "data-game": g.id,
+          onclick: function () { openDuel(g, p, wait); } }, [icon("i-game"), el("span", { text: (coach || wait ? "Try " : "Play ") + g.title })]);
+        const desc = coach ? "Try the shootout. Coach games are practice and don't go on the board."
+          : wait ? "Play while you wait. Wins are saved and go on the board once the coach approves." : g.sub;
+        body.appendChild(el("div", { class: "card flush game-card" }, [
+          el("img", { src: location.protocol === "file:" ? g.img.slice(1) : g.img, alt: "", class: "game-art", style: "background:#071327;object-position:center" }),
+          el("div", { class: "game-info stack" }, [el("h2", { text: g.title }), el("p", { class: "lede", text: desc }), play])]));
+        return;
+      }
       if (g.id === "road-to-glory") {
         const linked = !coach && !wait && !!p;
         const play = el("button", { class: "btn primary big block", type: "button", "data-game": g.id,
@@ -3041,9 +3092,11 @@
       paintBoard(board, R, S.gamePeriod || "week");
     }
 
-    const how = el("div", { class: "card stack" }, [el("h3", { text: isSwim() ? "How to earn Swim IQ points" : "How to earn board points" })]);
-    const list = el("ul", { class: "earn" });
-    earnList().forEach(function (e) { list.appendChild(el("li", {}, [el("b", { text: e[0] }), el("span", { text: e[1] })])); });
+    // closed until tapped: the rules are there for whoever wants them
+    const how = el("details", { class: "card earn-box", id: "earnBox" }, [
+      el("summary", {}, [icon("i-trophy"), el("span", { class: "grow", text: isSwim() ? "How to earn Swim IQ points" : "How to earn board points" })])]);
+    const list = el("ul", { class: "earn", id: "earnList" });
+    fillEarn(list); loadRules(R);
     how.appendChild(list);
     body.appendChild(how);
   }
@@ -3109,15 +3162,19 @@
     const shade = el("div", { class: "game-over rushGame gloryGame", role: "dialog", "aria-modal": "true", "aria-label": g.title });
     const close = el("button", { class: "game-close", type: "button", "aria-label": "Close " + g.title }, [icon("i-x"), el("span", { text: "Close" })]);
     const frame = el("iframe", { class: "game-frame", title: g.title, allow: "autoplay", name: fname });
-    shade.appendChild(el("div", { class: "rushBar" }, [close, el("span", { class: "rushStatus", text: linked ? "Your academy cup" : "Practice copy" })]));
+    const status = el("span", { class: "rushStatus", role: "status", text: linked ? "Your academy cup" : "Practice copy" });
+    shade.appendChild(el("div", { class: "rushBar" }, [close, status]));
     shade.appendChild(frame);
-    let port = null, done = false;
+    let port = null, done = false, scored = false, statusTimer = 0;
     function shut() {
-      if (done) return; done = true;
+      if (done) return;
+      const refresh = scored && current() && S.tab === "game";
+      done = true; clearTimeout(statusTimer);
       try { if (port) port.close(); } catch (e) { /* closed */ }
       document.removeEventListener("keydown", esc);
       trGame("");
       shade.remove(); document.body.classList.remove("gaming"); activeGlory = null;
+      if (refresh) render();
     }
     function esc(e) { if (e.key === "Escape") shut(); }
     function current() { return S.code === code && (!linked || S.child === player); }
@@ -3139,6 +3196,13 @@
               headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: code, player: player, cmd: data.cmd }) });
             if (!res.ok) throw new Error("http_" + res.status);
             const body = await res.json();
+            const won = body.academy_points || 0;
+            if (won > 0) {
+              scored = true;
+              status.textContent = "+" + won + " points on the academy board!";
+              clearTimeout(statusTimer); statusTimer = setTimeout(function () { if (!done) status.textContent = "Your academy cup"; }, 5000);
+            }
+            delete body.academy_points;
             if (!done) port.postMessage(Object.assign({ id: id }, body));
           } catch (err) { if (!done) port.postMessage({ id: id, error: true }); }
         };
@@ -3146,6 +3210,81 @@
       };
     }
     frame.src = location.protocol === "file:" ? "game/road-to-glory/index.html" : g.src;
+    trGame(g.title);
+    document.body.appendChild(shade); document.body.classList.add("gaming"); close.focus();
+  }
+  // One points system for every game. A game reports an achievement (a mission, a level, a win);
+  // the server's game_rules decide what it is worth and how many count a day. Coaches play for practice.
+  async function awardPoints(game, ref, who) {
+    if (who.coach || !(who.linked || who.wait)) return { text: "Practice game: coach wins don’t go on the board.", points: 0 };
+    const args = { p_game: game, p_ref: ref || "" };
+    let r;
+    try {
+      r = who.linked ? await rpc("pr_game_award", Object.assign({ p_code: who.code, p_player: who.player }, args))
+        : await rpc("pr_game_award_waiting", Object.assign({ p_code: who.code, p_request: who.wait.id }, args));
+    } catch (e) { return { text: "Couldn’t save the points. Check the connection and try again.", points: 0, failed: true }; }
+    if (r.counted) return { points: r.points || 0, text: "+" + (r.points || 0) + " points " + (who.linked ? "on the academy board!" : "saved for the board!")
+      + (r.streak_bonus ? " (+" + r.streak_bonus + " for 7 days)" : "") };
+    if (r.reason === "done_today") return { points: 0, text: "Already counted today. Try a new one for more points!" };
+    if (r.reason === "daily_cap") return { points: 0, text: "That’s today’s points for this game (" + r.daily_cap + " a day). Come back tomorrow!" };
+    return { points: 0, text: "Practice game: no board points." };
+  }
+
+  // Penalty Duel: the game says when a shootout against the CPU was won; this page saves it.
+  // Wins go in as play 1, 2 or 3, so at most three count a day (20 points each).
+  let activeDuel = null;
+  // Opens any "award" game: a full-screen frame with one MessagePort (see GAMES.md).
+  function openDuel(g, p, wait) {
+    if (activeDuel || isSwim()) return;
+    const coach = isCoach(), code = S.code, player = p ? p.id : "";
+    const linked = !!(code && S.role === "parent" && p && !wait);
+    const shade = el("div", { class: "game-over rushGame duelGame", role: "dialog", "aria-modal": "true", "aria-label": g.title });
+    const close = el("button", { class: "game-close", type: "button", "aria-label": "Close " + g.title }, [icon("i-x"), el("span", { text: "Close" })]);
+    const frame = el("iframe", { class: "game-frame", title: g.title, allow: "autoplay; fullscreen" });
+    shade.appendChild(el("div", { class: "rushBar" }, [close, el("span", { class: "rushStatus",
+      text: linked ? "Wins go on the board" : wait ? "Wins saved for approval" : "Practice" })]));
+    shade.appendChild(frame);
+    let port = null, done = false, scored = false, queue = Promise.resolve();
+    function current() { return !done && S.code === code && S.tab === "game" && (!linked || S.child === player); }
+    function shut() {
+      if (done) return;
+      const refresh = scored && current();
+      done = true;
+      try { if (port) port.close(); } catch (e) { /* closed */ }
+      document.removeEventListener("keydown", esc);
+      trGame("");
+      shade.remove(); document.body.classList.remove("gaming"); activeDuel = null;
+      if (refresh) render();
+    }
+    function esc(e) { if (e.key === "Escape") shut(); }
+    function reply(text) { if (!done && port) port.postMessage({ type: "points", text: text }); }
+    function saveWin(ref) {
+      queue = queue.then(async function () {
+        if (!current()) return;
+        const a = await awardPoints(g.id, ref, { coach: coach, linked: linked, wait: wait, code: code, player: player });
+        if (!current()) return;
+        if (a.points > 0) scored = true;
+        reply(a.text);
+      });
+    }
+    activeDuel = { shut: shut, current: current };
+    close.onclick = shut;
+    document.addEventListener("keydown", esc);
+    frame.onload = function () {
+      if (done || !frame.contentWindow) return;
+      const pair = new MessageChannel();
+      if (port) port.close();
+      port = pair.port1;
+      port.onmessage = function (e) {
+        if (!current()) return shut();
+        const d = e.data || {};
+        // any game: {type:"award", ref}; ref names the achievement (a-z, 0-9, -) or is left out for a plain win
+        if (d.type === "award" || d.type === "win") saveWin(typeof d.ref === "string" && /^[a-z0-9-]{1,40}$/.test(d.ref) ? d.ref : "");
+        if (d.type === "where" && typeof d.place === "string") trPlace(d.place);
+      };
+      frame.contentWindow.postMessage("kickademy-connect-v1", location.protocol === "file:" ? "*" : location.origin, [pair.port2]);
+    };
+    frame.src = location.protocol === "file:" ? "game/penalty-duel/index.html" : g.src;
     trGame(g.title);
     document.body.appendChild(shade); document.body.classList.add("gaming"); close.focus();
   }
@@ -3264,18 +3403,11 @@
       if(!Number.isInteger(n) || n<0 || n>7 || coach) return;
       wins=wins.then(async function(){
         if(!current()) return;
-        const picks=[{id:n+1,pick:0}];
-        let r;
-        try {
-          r = linked ? await rpc("pr_game_save",{p_code:account,p_player:p.id,p_game:"pitch-crew",p_picks:picks,p_set:""})
-            : wait ? await rpc("pr_game_save_waiting",{p_code:account,p_request:wait.id,p_game:"pitch-crew",p_picks:picks,p_set:""}) : null;
-        } catch(e) { r=null; }
+        const a=await awardPoints("pitch-crew","mission-"+(n+1),{coach:coach,linked:linked,wait:wait,code:account,player:p&&p.id});
         if(!current() || !channel) return;
-        if(!r){ if(linked || wait) channel.postMessage({type:"points",text:"Couldn’t save board points. Check the connection and win it again."}); return; }
-        const pts=(r.points||0);
-        if (pts>0) scored=true;
-        channel.postMessage({type:"points",text: pts>0 ? "+"+pts+" points on the academy board!" + (r.streak_bonus ? " (+"+r.streak_bonus+" for 7 days)" : "")
-          : "Board points for this mission already counted today. Try another mission!"});
+        if(a.points>0) scored=true;
+        channel.postMessage({type:"points",text: a.failed ? "Couldn’t save board points. Check the connection and win it again."
+          : a.points>0 ? a.text : /tomorrow/.test(a.text) ? a.text : "Board points for this mission already counted today. Try another mission!"});
       });
     }
     function connect(){
@@ -3707,7 +3839,19 @@
     return m < 60 ? m + " min" : Math.floor(m / 60) + "h " + (m % 60) + "m";
   }
   const MISSIONS = ["First goal", "Gate dribble", "Keep possession", "Corner shots", "Ball hunter", "One on one", "Team finish", "Comeback Cup"];
-  const GAME_NAMES = { "keep-ball": "Keep Ball", "swim-iq": "Swim IQ", "pitch-crew": "Pitch Crew", "aqua-rush": "Aqua Rush" };
+  // award games and how a round reads in the admin report ('mission-3' → the mission's name)
+  // every game that isn't a quiz is an award game (new games need no change here)
+  const QUIZ_GAMES = { "keep-ball": 1, "swim-iq": 1 };
+  function isAward(game) { return !QUIZ_GAMES[game]; }
+  function awardWhat(r) {
+    const m = /^(mission|level)-(\d+)$/.exec(r.set_name || "");
+    if (r.game === "pitch-crew") { const n = m ? Number(m[2]) : Number(r.plays); return MISSIONS[n - 1] || "Mission " + n; }
+    if (m) return (m[1] === "level" ? "Level " : "Mission ") + m[2];
+    if (r.game === "penalty-duel") return "Shootout vs CPU";
+    if (isAward(r.game)) return r.set_name || "Win";
+    return r.set_name || ("Plays " + r.plays);
+  }
+  const GAME_NAMES = { "keep-ball": "Keep Ball", "swim-iq": "Swim IQ", "pitch-crew": "Pitch Crew", "aqua-rush": "Aqua Rush", "penalty-duel": "Penalty Duel", "road-to-glory": "Road to Glory" };
   function actMetrics(list) {
     return el("div", { class: "metrics act-metrics" }, list.map(function (m) {
       return el("div", { class: "metric" }, [el("div", { class: "mk", text: m[0] }), el("div", { class: "mv" }, [el("span", { text: String(m[1]) })]),
@@ -3853,10 +3997,10 @@
       const tbl = el("table", { class: "ai-table act-rounds" }, [el("thead", {}, [el("tr", {}, ["When", "Game", "What", "Right", "Points"].map(function (h) { return el("th", { text: h }); }))])]);
       const tb = el("tbody");
       rounds.forEach(function (r) {
-        const what = r.game === "pitch-crew" ? (MISSIONS[Number(r.plays) - 1] || "Mission " + r.plays) : (r.set_name || ("Plays " + r.plays));
+        const what = awardWhat(r);
         tb.appendChild(el("tr", { class: r.counted ? "" : "muted" }, [
           el("td", { text: prettyDate(String(r.day).slice(0, 10)) + " " + r.time }), el("td", { text: GAME_NAMES[r.game] || r.game }),
-          el("td", { text: what }), el("td", { text: r.game === "pitch-crew" ? "Won" : r.correct + "/" + r.of }),
+          el("td", { text: what }), el("td", { text: isAward(r.game) ? "Won" : r.correct + "/" + r.of }),
           el("td", { text: r.counted ? "+" + r.points : "0" })]));
       });
       tbl.appendChild(tb);

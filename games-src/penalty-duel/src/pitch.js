@@ -1,0 +1,217 @@
+import * as T from 'three';
+import {buildWorld} from './world.js';
+import {makePlayer,numberPatch} from './people.js';
+import {kickerIdle,kickerAt,planKick,fitPlan,waitSpot,KICK_AT} from './kicker.js';
+import {makeBallMesh,makeTrail,makeBurst} from './fx.js';
+import {sfx} from './audio.js';
+import {spot,duel,launch} from './match.js';
+import {pose,clamp} from './dive.js';
+const V=T.Vector3,Q=T.Quaternion,vec=a=>new V(...a);
+const down=new V(0,-1,0),rad=Math.PI/180;
+const segment=(a,b)=>new Q().setFromUnitVectors(down,vec(b).sub(vec(a)).normalize());
+function orientKeeper(P,p){
+ const {j,root}=P;
+ root.position.set(...p.base);
+ root.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(vec(p.right),vec(p.up),vec(p.front)));
+ const inv=root.quaternion.clone().invert();
+ j.pelvis.position.set(0,0,0);
+ j.head.rotation.set(-.13,0,-p.right[1]*.4);
+ for(let i=0;i<2;i++){
+  const k=i?'R':'L',a=p.arms[i],l=p.legs[i];
+  const thigh=segment(l.hip,l.knee),shin=segment(l.knee,l.foot);
+  j['hip'+k].quaternion.copy(inv).multiply(thigh);
+  j['kn'+k].quaternion.copy(thigh).invert().multiply(shin);
+  const ankle=new Q().setFromEuler(new T.Euler(l.tilt*.27,l.s*(.19+l.tilt*.31),l.s*l.tilt*.86));
+  j['boot'+k].quaternion.copy(shin).invert().multiply(ankle);
+  const shoulder=segment(a.shoulder,a.elbow),elbow=segment(a.elbow,a.palm);
+  j['sh'+k].quaternion.copy(inv).multiply(shoulder);
+  j['el'+k].quaternion.copy(shoulder).invert().multiply(elbow);
+ }
+}
+function athlete(team,keeper){
+ const color=keeper?(team?0xffab19:0x22e6ac):(team?0xf04136:0x1460db);
+ const trim=keeper?0x111a33:team?0xffebc5:0xf4ffff;
+ const kit={kicker:true,shirt:color,socks:color,shorts:keeper?0x111832:team?0x650f29:0x081d5b,
+ trim,boots:keeper?0xecf5fc:team?0xaffb54:0xff511e,gloves:keeper?0xfeffff:undefined,
+ skin:keeper?0xc48659:team?0x8d492c:0xc98e66,hair:0x201722};
+ const P=makePlayer(kit);
+ const num=numberPatch(keeper?'1|KEEPER':team?'7|STORM':'10|BLAZE','#000',keeper?'#10152e':'white');
+ num.position.set(0,.248,-.157);num.rotation.y=Math.PI;P.j.torso.add(num);
+ return P;
+}
+export function build(canvas,onOutcome,onFinish,tick){
+ const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+ renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.NeutralToneMapping;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
+ const W=buildWorld(renderer,{shadows:true,shadowSize:1024}),scene=W.scene;
+ W.setSky('night');W.aimShadow(new V(0,0,6),11);
+ const fill=new T.DirectionalLight(0xfff3df,1.3);fill.position.set(-3,4,6);scene.add(fill);
+ const rim=new T.DirectionalLight(0xb3eafa,1.34);rim.position.set(3,3,-5);scene.add(rim);
+ const cam=new T.PerspectiveCamera(48,1,.05,600);
+ const players=[athlete(0,false),athlete(1,false)],gks=[athlete(0,true),athlete(1,true)];
+ const ball=makeBallMesh(),trail=makeTrail(),burst=makeBurst();
+ for(const P of players.concat(gks))scene.add(P.root);
+ scene.add(ball,trail.mesh,burst.mesh);
+ const forward=new V(0,0,-1);
+ let striker,keeper,foot=1,state='menu',clock=0,t=0,sequence,angle=0,replay=false,reported=false,keeperView=false;
+ let ratio=Math.min(devicePixelRatio,1.65),previous=performance.now(),slow=0;
+ function teams(team){
+  striker=players[team];keeper=gks[1-team];
+  for(const p of [...players,...gks])p.root.visible=p===striker||p===keeper;
+ }
+ function camera(x,y,z,tx,ty,tz,width,height){
+  cam.near=.05;
+  const dist=Math.hypot(x-tx,y-ty,z-tz);
+  cam.position.set(x,y,z);cam.lookAt(tx,ty,tz);
+  cam.fov=2*Math.atan(Math.max(height,width/cam.aspect)*.5/dist)/rad;
+  cam.updateProjectionMatrix();cam.updateMatrixWorld();
+ }
+ function aimView(){
+  const portrait=cam.aspect<.94;
+  W.screen.visible=W.goal.userData.mesh.visible=!keeperView;
+  if(keeperView){
+   // Look through the back net, keeping the run and ball above the bar.
+   camera(0,5.35,-8.75,0,1.50,0,8.94,6.05);return;
+  }
+  const z=keeperView?10.15:portrait?18.65:20.2;
+  const pitch=keeperView?1.35:portrait?2.45:2.27;
+  const width=keeperView?8.5:portrait?9.22:11.4;
+  const height=keeperView?5.1:portrait?7:8.9;
+  const center=keeperView?1.13:portrait?-.53:-.25;
+  camera(keeperView?0:-.79*foot,pitch,z,0,center,0,width,height);
+ }
+ function rect(){
+  const a=new V(-3.66,2.44,0).project(cam),b=new V(3.66,0,0).project(cam);
+  const c=new V(0,1.08,0).project(cam);
+  return {x:(Math.min(a.x,b.x)+1)*innerWidth/2,y:(1-a.y)*innerHeight/2,w:Math.abs(b.x-a.x)*innerWidth/2,h:(a.y-b.y)*innerHeight/2,cx:(1+c.x)*innerWidth/2,cy:(1-c.y)*innerHeight/2};
+ }
+ function resize(){
+  cam.aspect=innerWidth/innerHeight;renderer.setPixelRatio(ratio);renderer.setSize(innerWidth,innerHeight,false);
+  if(state==='aim'||state==='live')aimView();
+ }
+ function clear(){
+  ball.position.set(...spot);ball.rotation.set(0,0,0);trail.clear();W.cheer.value=0;reported=false;
+ }
+ function aim(team,asKeeper,s){
+  teams(team);keeperView=asKeeper;foot=s;state='aim';clear();aimView();
+  striker.root.visible=true;
+ }
+ function tracking(team,asKeeper,s){
+  aim(team,asKeeper,s);state='live';replay=false;angle=-1;t=-KICK_AT;sequence=null;
+ }
+ function sample(time,kick,block,seed,flight){
+  if(state!=='live')return;
+  t=time;foot=kick[3];
+  const id=kick.join('/')+'/'+seed;
+  if(sequence?.id!==id){
+   const shot=launch(kick,seed),from=waitSpot(spot,forward,foot);
+   const plan=fitPlan(striker,planKick(spot,shot,foot,from),spot);
+   sequence={id,plan,event:0,shot};
+  }
+  const S=sequence;
+  if(t<-KICK_AT)kickerIdle(striker,S.plan.from,spot,clock,foot);
+  else kickerAt(striker,S.plan,t+KICK_AT);
+  orientKeeper(keeper,pose(t,block,kick));
+  if(t>=0&&flight){
+   const f=t*240,i=Math.floor(f);
+   ball.position.fromArray(flight.frames[i]).lerp(vec(flight.frames[i+1]),f-i);
+   ball.rotation.set(-t*14,t*S.shot.wy,0);trail.push(ball.position);trail.fade=.42;
+  }
+ }
+ function carry(v,team,at){
+  const q=ball.quaternion.clone();prepare(v,team);t=at;state='play';angle=-1;replay=false;
+  ball.quaternion.copy(q);ball.position.fromArray(sequence.frames[Math.floor(at*240)]);
+ }
+
+
+ function prepare(v,team){
+  teams(team);clear();foot=v.kick[3];
+  const info=duel(v.kick,v.block,v.seed,true),from=waitSpot(spot,forward,foot);
+  sequence={...info,...v,plan:fitPlan(striker,planKick(spot,info.shot,foot,from),spot),event:0};
+ }
+ function menu(){
+  prepare({kick:[2.95,2.02,0,1],block:[2.88,2.08],seed:314159},0);state='menu';t=.355;
+ }
+ function play(v,team,view=-1){
+  angle=view;replay=view!==-1;prepare(v,team);state='play';t=-KICK_AT-.23;
+  if(!replay)sfx.tension();
+ }
+ function animate(dt){
+  const S=sequence,hero=state==='menu',prev=t;
+  if(hero){
+   t+=dt*.076;
+   if(t>.662){t=.331;clear()}
+  }else if(state==='play'){
+   const slowmo=t>=-.102&&t<.092||t>=S.decide-.125&&t<S.decide+.13;
+   const speed=replay?(slowmo?.16:.54):slowmo?.39:1;
+   t=Math.min(1.8,t+dt*speed);
+   if(prev<0&&t>=0){t=0;sfx.kick(S.shot.speed/28)}
+  }
+  if(t<-KICK_AT)kickerIdle(striker,S.plan.from,spot,clock,foot);
+  else kickerAt(striker,S.plan,t+KICK_AT);
+  const p=pose(t,S.block,S.kick);orientKeeper(keeper,p);
+  const f=Math.max(0,t)*240,i=Math.floor(f),frames=S.frames;
+  ball.position.fromArray(frames[i]).lerp(vec(frames[i+1]),f-i);
+  ball.rotation.set(-Math.max(0,t)*14,Math.max(0,t)*S.shot.wy,0);
+  if(t>0&&t<1.2&&state!=='still')trail.push(ball.position);
+  trail.fade=clamp(1-(t-S.decide)*2)*.59;
+  const side=S.kick[0]<0?-1:1;
+  if(hero||replay)W.screen.visible=W.goal.userData.mesh.visible=true;
+  if(hero){
+   striker.root.visible=false;
+   const focus=1.93+Math.sin(clock*.85)*.15;
+   camera(4.7,1.53,5.2,focus,1.26,0,5.2,4.52);
+  }else if(!replay&&angle===-1){
+   aimView();
+  }else if(angle===1){
+   const progress=clamp(t/S.decide),lead=clamp(-t/.85);
+   const focusZ=Math.max(.06,ball.position.z+1.15*lead);
+   camera(-foot*(4.5+progress*1.6),1.13,focusZ+2.0+1.4*progress,ball.position.x*.52-foot*.46*lead,Math.max(.9,ball.position.y*.65),focusZ,4.38+progress*.56,4.18);
+  }else if(angle===2){
+   camera(side*3.3,1.25,-1.74,ball.position.x*.54,Math.max(.91,ball.position.y),Math.max(.6,ball.position.z*.68),5.9,4.8);
+  }else{
+   const portrait=cam.aspect<.94;
+   const k=clamp((t+KICK_AT)/KICK_AT),zoom=k*k*(3-2*k);
+   const v=clamp((t-.008)/Math.max(.38,S.decide+.015)),u=v*v*(3-2*v);
+   const behind=angle===0||!keeperView||t<.075;
+   if(behind){
+    const z=((portrait?18.65:20.2)-(portrait?2.8:3.55)*zoom)*(1-u)+u*7.4;
+    const x=foot*(-.79+1.86*zoom)*(1-u)+(S.kick[0]*.35)*u;
+    const lookZ=(portrait?6.8:8.1)*zoom*(1-u);
+    const h0=portrait?-.53:-.25;
+    const cHeight=h0+(1.01-h0)*zoom;
+    const w0=portrait?9.22:11.4,hBase=portrait?7:8.9;
+    camera(x,(portrait?2.45:2.27)*(1-zoom)+zoom*(1.65-.2*u),z,.48*S.kick[0]*u,cHeight,lookZ,
+     (w0-2.84*zoom)*(1-u)+u*6.85,hBase-(portrait?1.8:2.08)*zoom-1.36*u);
+   }else{
+    striker.root.visible=false;
+    camera(-.95*side*(1-u),1.4,10.9-4.9*u,S.kick[0]*u*.49,1.04,0,8.66-2.28*u,4.35);
+   }
+  }
+  if(!hero&&state==='play'){
+   while(S.event<S.events.length&&S.events[S.event].t<=t){
+    const e=S.events[S.event++];
+    if(e.type==='goal'){sfx.goal();W.cheer.value=1;burst.fire(new V(ball.position.x,2.38,-1),82)}
+    else if(e.type==='net'){sfx.net();W.netHit(e.p,e.v)}
+    else if(e.type==='save'){sfx.glove();sfx.ooh()}
+    else if(e.type==='post'||e.type==='bar')sfx.post();
+    else if(e.type==='bounce')sfx.bounce(.5);
+   }
+   if(!reported&&t>S.decide+.1){reported=true;onOutcome(S,replay)}
+   if(t>Math.max(1.45,S.decide+.76)){state='still';onFinish(replay)}
+  }
+ }
+ function frame(now){
+  requestAnimationFrame(frame);const elapsed=(now-previous)/1000;if(document.hidden||state==='menu'&&elapsed<.032)return;previous=now;
+  const dt=clamp(elapsed,0,.074);clock+=dt;
+  if(elapsed>.05&&++slow>45){if(ratio>1){ratio=Math.max(1,ratio-.3);resize()}else if(renderer.shadowMap.enabled){renderer.shadowMap.enabled=false;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true})}slow=0}
+  if(state==='live'){tick(now)}else if(state==='aim'){
+   kickerIdle(striker,waitSpot(spot,forward,foot),spot,clock,foot);
+   orientKeeper(keeper,pose(-4+clock%1.7136,[0,1.08]));
+  }else animate(dt);
+  W.update(clock,dt);trail.update(cam);burst.update(dt,clock);renderer.render(scene,cam);
+ }
+ resize();menu();requestAnimationFrame(frame);
+ return {aim,play,menu,resize,rect,tracking,sample,carry};
+}
+

@@ -29,11 +29,16 @@ export async function glory(request,env){
   for(let n=0;n<3;n++){
    const r=await query('SELECT * FROM glory_profiles WHERE academy=? AND player=?',academy,child).first();
    const p=JSON.parse(r.state),news=coach(p,rpt.grades,course?.completed===1);
-   let action=r.last_action,conflict=false;
+   let action=r.last_action,conflict=false,cleared=0;
    if(cmd.type!=='read'&&cmd.key!==action){
     if(cmd.rev!==r.revision||typeof cmd.key!=='string'||!/^[a-f0-9-]{36}$/.test(cmd.key))conflict=true;
     else{
-     try{apply(p,cmd);action=cmd.key}catch{conflict=true}
+     try{
+      const before=cmd.type==='round'&&cmd.mode==='career'&&Number.isInteger(cmd.i)?(p.stars[cmd.i]||0):1;
+      apply(p,cmd);action=cmd.key;
+      // a level cleared for the first time: points on the Kickademy board (the shots were re-simulated above)
+      if(!before&&p.stars[cmd.i]>0)cleared=cmd.i+1;
+     }catch{conflict=true}
     }
    }
    if(JSON.stringify(p)!==r.state||action!==r.last_action){
@@ -43,7 +48,12 @@ export async function glory(request,env){
    }
    const age=p.cup.week===week()?p.cup.age:p.age;
    const {results}=await query("SELECT nickname AS alias, json_extract(state,'$.cup.best') AS score, player=? AS me FROM glory_profiles WHERE academy=? AND json_extract(state,'$.cup.week')=? AND json_extract(state,'$.cup.age')=? ORDER BY score DESC,nickname LIMIT 20",child,academy,week(),age).all();
-   return response({player:p,news,conflict,board:results});
+   let academy_points=0;
+   if(cleared){
+    try{const a=await rpc('pr_game_award',{p_code:code,p_player:player,p_game:'road-to-glory',p_ref:'level-'+cleared});if(a&&a.counted)academy_points=a.points||0}
+    catch{} // the level is saved either way; board points are a bonus
+   }
+   return response({player:p,news,conflict,board:results,academy_points});
   }
   return response({},409);
  }catch(e){console.log('road-to-glory error',e&&e.message);return response({},503)}
