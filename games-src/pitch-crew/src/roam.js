@@ -42,7 +42,7 @@ export class Roam{
  give(p,x,z,yaw){ Object.assign(p,{x,z,yaw,vx:0,vz:0,v:0,act:null,cool:0}); }
  // ---- starting and stopping
  start(kind,look){ const h=this.hero,b=this.ball;this.end();const g={gates:Gates,aim:Targets,pass:Rondo}[kind];this.game=new g(this);b.owner=h;b.shot=b.target=null;b.x=h.x+sin(h.yaw)*.4;b.z=h.z+cos(h.yaw)*.4;b.y=R;this.energy=1;return this.game }
- end(){ if(this.game){this.p=this.p.filter(p=>!p.game);this.game=null;const b=this.ball;if(b.owner&&b.owner.game||!b.owner)b.owner=this.hero;b.target=b.shot=null} }
+ end(){ if(this.game){this.p=this.p.filter(p=>!p.game);this.game=null;this.hero.look=null;const b=this.ball;if(b.owner&&b.owner.game||!b.owner)b.owner=this.hero;b.target=b.shot=null} }
 }
 // dribble through ten gates; three defenders wait on the way and only a trick gets past them safely
 class Gates{ constructor(r){this.kind='gates';this.r=r;this.t=0;this.n=0;this.over=false;r.give(r.hero,-.6,-34.2,PI/2);this.guards=GUARD.map(([x,z],i)=>r.add(20+i,x,z,PI,{game:true,team:1,hx:x,hz:z}))}
@@ -53,7 +53,7 @@ class Targets{ constructor(r){this.kind='aim';this.r=r;this.balls=10;this.score=
  zone(){return {x:MURAL.x-.02,z:(MURAL.z0+MURAL.z1)/2}}
  next(){ const n=10-this.balls,r=this.r.rand,pick=n<3?[0,1,2]:n<6?[1,2,3,4]:[3,4,5,6,7];let i=pick[r()*pick.length|0];if(i===this.last)i=pick[(pick.indexOf(i)+1)%pick.length];this.last=i;const [u,y,q]=BULL[i];this.live=[{u,y,q,move:n>=5?1:0,t0:this.t,pts:n<6?1:2}];this.gone=0;this.fired=false }
  pos(k){return {u:k.u+(k.move?sin((this.t-k.t0)*1.5)*1.3:0),y:k.y}}
- step(dt){ this.t+=dt;const r=this.r,h=r.hero,b=r.ball;h.x=max(6.9,min(10.2,h.x));h.z=max(-27.5,min(-14.5,h.z)); if(this.over)return; if(!b.owner)this.fired=true;if(this.fired){this.gone+=dt;if(this.gone>1.25||this.scored&&this.gone>1.0){ if(!this.scored){this.streak=0;r.say('missed')} this.scored=false;this.balls--; if(this.balls<=0){this.over=true;const s=this.score;r.say('done',{score:s,stars:s>=AIM_STARS[2]?3:s>=AIM_STARS[1]?2:s>=AIM_STARS[0]?1:0});b.owner=h;return} b.owner=h;b.x=h.x+.4;b.z=h.z;b.y=R;b.shot=null;b.curl=0;b.free=0;this.next() }} }
+ step(dt){ this.t+=dt;const r=this.r,h=r.hero,b=r.ball;h.x=max(6.9,min(10.2,h.x));h.z=max(-27.5,min(-14.5,h.z)); h.look={x:MURAL.x,z:h.z}; if(this.over)return; if(!b.owner)this.fired=true;if(this.fired){this.gone+=dt;if(this.gone>1.25||this.scored&&this.gone>1.0){ if(!this.scored){this.streak=0;r.say('missed')} this.scored=false;this.balls--; if(this.balls<=0){this.over=true;const s=this.score;r.say('done',{score:s,stars:s>=AIM_STARS[2]?3:s>=AIM_STARS[1]?2:s>=AIM_STARS[0]?1:0});b.owner=h;return} b.owner=h;h.act=null;h.yaw=PI/2;h.vx=h.vz=0;b.x=h.x+.4;b.z=h.z;b.y=R;b.vx=b.vy=b.vz=0;b.shot=null;b.curl=0;b.free=0;this.next() }} }
  ball(b){ if(b.x>MURAL.x-R-.05&&b.vx>0&&!this.scored&&!this.over){const z=this.zone().z;for(const k of this.live){const p=this.pos(k);if(hypot(b.z-(z-p.u),b.y-p.y)<k.q+R*.9){const c=hypot(b.z-(z-p.u),b.y-p.y)<k.q*.45;this.scored=true;this.streak++;const n=k.pts+(c?1:0);this.score+=n;this.live=[];this.gone=0;b.shot=null;this.r.say('hit',{n,bull:c,x:b.x,y:b.y,z:b.z,streak:this.streak})}}} return false }
  got(){} }
 // keep the ball in the circle: two mates, then a second chaser
