@@ -76,6 +76,7 @@ const scene = W.scene;
 const fill=new THREE.DirectionalLight(0xfff1e4,.5);fill.position.set(-1,2,4);scene.add(fill);
 const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 900);
 
+let lens = 1;
 function resize() {
   const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h, false);
@@ -83,13 +84,15 @@ function resize() {
   // keep the goal and the wall in view on a tall phone: at least 46 degrees across
   const hf = (camera.aspect < 1 ? 37 : 48) * Math.PI / 180;
   const vf = 2 * Math.atan(Math.tan(hf / 2) / camera.aspect) * 180 / Math.PI;
-  camera.fov = Math.max(42, Math.min(72, vf));
+  // a wide phone gets a longer lens from further back: a bigger goal, and room for the ball at the bottom
+  lens = camera.aspect > 1.2 ? 1.5 : 1;
+  camera.fov = lens > 1 ? 29 : Math.max(42, Math.min(72, vf));
   camera.updateProjectionMatrix();
   swipe.width = w * Math.min(2, window.devicePixelRatio || 1); swipe.height = h * Math.min(2, window.devicePixelRatio || 1);
 }
 const swipe = document.getElementById("swipe");
 const sg = swipe.getContext("2d");
-window.addEventListener("resize", resize);
+window.addEventListener("resize", () => { resize(); if (G.state === "aim" && G.L) aimCamera(true); });
 
 /* ---------------- actors ---------------- */
 
@@ -233,9 +236,12 @@ function layout(L) {
 function aimCamera(snap) {
   const b = new THREE.Vector3(...G.L.ball), f = forward(G.L.ball), r = rightOf(f);
   const portrait = camera.aspect < 1;
-  const back = portrait ? 6.55 : 5.0, up = portrait ? 2.55 : 2.1;
+  const wide = lens > 1, back = portrait ? 6.55 : wide ? 7.6 : 5.0, up = portrait ? 2.55 : wide ? 2.45 : 2.1;
   const p = b.clone().addScaledVector(f, -back); p.y = up;
   const look = b.clone().lerp(goalC, portrait ? 0.5 : 0.55); look.y = portrait ? 0.55 : 0.35;
+  if (wide) { // ball low on the screen, whatever the distance
+    const down = Math.atan2(up - 0.11, back) - 9.2 * Math.PI / 180; look.copy(p).addScaledVector(f, 10); look.y = up - 10 * Math.tan(down);
+  }
   if (snap) { camPos.copy(p); camLook.copy(look); }
   G.aimCam = { p, look };
 }
@@ -261,7 +267,7 @@ function shotFromSwipe(pts, final) {
   let s = 0;
   while (s < pts.length - 1 && Math.hypot(pts[s].x - pts[0].x, pts[s].y - pts[0].y) < 6) s++;
   s = Math.max(0, s - 1);
-  const a = pts[s], b = pts[pts.length - 1], H = window.innerHeight;
+  const a = pts[s], b = pts[pts.length - 1], H = window.innerHeight * (lens > 1 ? 2.05 : 1); // on a wide phone a swipe to the top of the goal still means the top of the goal
   const cx = b.x - a.x, cy = b.y - a.y, L = Math.hypot(cx, cy);
   if (L < H * 0.06) return final ? { error: "Swipe further, from the ball towards the goal" } : null;
   if (cy > -L * 0.3) return { error: "Swipe up towards the goal" };
@@ -501,7 +507,7 @@ function updateCamera(dt) {
     // drift to the kicking foot's side and closer, to watch the strike
     const f = forward(G.L.ball), r = new THREE.Vector3(-f.z, 0, f.x);
     const bp = new THREE.Vector3(G.L.ball[0], 0, G.L.ball[2]);
-    const tp = bp.clone().addScaledVector(f, -3.75).addScaledVector(r, save.foot * 1.72); tp.y = 1.28;
+    const tp = bp.clone().addScaledVector(f, -3.75 * lens).addScaledVector(r, save.foot * 1.72 * lens); tp.y = lens > 1 ? 1.5 : 1.28;
     const tl = bp.clone().addScaledVector(f, 0.32).addScaledVector(r, -save.foot * 0.20); tl.y = 0.75;
     const kk = 1 - Math.exp(-dt * 2.2);
     camPos.lerp(tp, kk); camLook.lerp(tl, kk);
@@ -509,14 +515,14 @@ function updateCamera(dt) {
     const b = ballMesh.position;
     const f = forward(G.L.ball);
     // follow from behind, never going past the edge of the box
-    const tp = new THREE.Vector3(b.x, 0, b.z).addScaledVector(f, -6.5);
+    const tp = new THREE.Vector3(b.x, 0, b.z).addScaledVector(f, -6.5 * lens);
     // keep to the kicking foot's side early on, so the camera doesn't pass through the kicker
     const gone = Math.min(1, Math.hypot(b.x - G.L.ball[0], b.z - G.L.ball[2]) / 12);
     tp.addScaledVector(new THREE.Vector3(-f.z, 0, f.x), save.foot * 0.9 * (1 - gone));
     tp.y = 2.4 + b.y * 0.35;
-    if (tp.z < 9) tp.z = 9;
+    if (tp.z < 9 * lens) tp.z = 9 * lens;
     const goalView = G.S.result && G.S.result.kind === "goal";
-    if (goalView) tp.set(b.x * 0.4 + (b.x > 0 ? -2 : 2), 1.9, 7.5);
+    if (goalView) tp.set(b.x * 0.4 + (b.x > 0 ? -2 : 2), 1.9, 7.5 * lens);
     camPos.lerp(tp, 1 - Math.exp(-dt * (goalView ? 1.2 : 2.2)));
     const tl = b.clone(); tl.y = Math.max(0.8, b.y * 0.8 + 0.3);
     if (goalView) tl.set(b.x * 0.6, 1.2, -1);
@@ -607,7 +613,7 @@ function render(){
  if($('#road .selected')){const b=$('#road .selected');$('#road').scrollLeft=b.offsetLeft-$('#road').clientWidth*.5+b.offsetWidth*.5}
  if(news.length){const msg='Coach reward • '+news.join(' + ');news=[];toast(msg);speak(msg)}
 }
-window.addEventListener('resize',()=>{if(G.state==='hub')heroRect=$('#hero').getBoundingClientRect()});
+window.addEventListener('resize',()=>{if(G.state==='hub'&&$('#hero'))heroRect=$('#hero').getBoundingClientRect()});
 function journey(L,total){
  const start=region?finals[region-1]:0,end=finals[region];
  const locked=L.n>save.unlocked;
@@ -705,7 +711,7 @@ function dance(dt){
  G.dt+=dt;const t=Math.min(1,G.dt/1.45);
  const p=new THREE.Vector3(...G.L.ball);p.y=0;
  blink(kicker,dt);celebrate(kicker,kit.Moves||0,t,p.x,p.z,0);
- camera.position.set(p.x+Math.sin(t*2)*.76,1.14,p.z+Math.max(2.8,2.15/camera.aspect));camera.lookAt(p.x,1.04,p.z);
+ camera.position.set(p.x+Math.sin(t*2)*.76,1.14,p.z+Math.max(2.8*lens,2.15/camera.aspect));camera.lookAt(p.x,1.04,p.z);
  W.update(time,dt);W.render(scene,camera);
  if(t>=1)advance();
 }
@@ -749,8 +755,8 @@ function replayStep(dt){
  const idx=Math.min(R.frames.length-1,Math.max(0,Math.floor(R.t*60))),fr=R.frames[idx];
  kickerAt(kicker,R.plan,KICK_AT+R.t,time);keeperPose(keeper,fr.k,time,R.t,{p:fr.p},R.t>R.frames.length/60-.2);
  const b=ballMesh.position;b.set(...fr.p);ballMesh.rotation.x=-R.t*20;trail.push(b);
- if(R.angle===0)camPos.set(b.x+1,2.2,b.z+6);
- if(R.angle===1)camPos.set(b.x+6,1.7,b.z+1);
+ if(R.angle===0)camPos.set(b.x+1,2.2,b.z+6*lens);
+ if(R.angle===1)camPos.set(b.x+6*lens,1.7,b.z+1);
  if(R.angle===2)camPos.set(-3.2,1.4,-1.75);
  camLook.copy(b);camLook.y=Math.max(.62,b.y);
  if(R.t>R.frames.length/60+.38){R.t=-KICK_AT;trail.clear()}

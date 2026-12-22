@@ -929,7 +929,7 @@
   .game-close { align-self: flex-end; margin: calc(env(safe-area-inset-top) + 8px) 10px 8px; display: inline-flex; gap: 6px; align-items: center;
     background: var(--raised); color: var(--text, #fff); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 15px; }
   .game-close svg { width: 18px; height: 18px; }
-  .rushGame { background: #062657; }
+  .rushGame { background: #062657; touch-action: none; }
   .rushGame .game-frame { min-height: 0; background: #062657; }
   .rushBar { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: calc(env(safe-area-inset-top) + 3px) 10px 3px; }
   .rushBar .game-close { margin: 0; min-height: 42px; background: #123e79; border-color: #84d9ff; color: #fff; }
@@ -3056,13 +3056,13 @@
   // each sport has its own game: Keep Ball on the pitch, Swim IQ at the pool
   const FOOTBALL_GAMES = [
     { id: "street-3v3", title: "Street 3v3", sub: "Real 3D street football: dribble, pass, curl it into the corner. Easy, medium or hard. Win a match for 20 points on the board, up to 3 a day.",
-      src: "/game/street-3v3/index.html?v=3", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
+      src: "/game/street-3v3/index.html?v=4", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
     { id: "pitch-crew", title: "Pitch Crew", sub: "Take the field with your team. Each mission you win puts 20 points on the board. Your coach’s grades add training XP.",
       src: "/game/pitch-crew/index.html?v=6", img: "/game/pitch-crew/cover.svg", pitch: "Play 3D soccer" },
     { id: "penalty-duel", title: "Penalty Duel", sub: "A 3D penalty shootout: shoot, then dive to save. Beat the CPU for 20 points on the board, up to 3 wins a day.",
       src: "/game/penalty-duel/index.html?v=4", img: "/game/penalty-duel/cover.webp", pitch: "3D penalty shootout" },
     { id: "road-to-glory", title: "Road to Glory", sub: "Free kicks over the wall: 50 levels, Wall Rush and a weekly cup. Each new level you clear puts 20 points on the board.",
-      src: "/game/road-to-glory/index.html?v=4", img: "/game/road-to-glory/cover.webp", pitch: "3D free kicks" },
+      src: "/game/road-to-glory/index.html?v=5", img: "/game/road-to-glory/cover.webp", pitch: "3D free kicks" },
     { id: "keep-ball", title: "Keep Ball", sub: "Football IQ quiz · 24 plays in 8 sets · a short lesson after each",
     src: "/game/keep-ball/index.html?v=24", img: "/game/keep-ball/pitch1.webp", pitch: "24 football moves" }];
   const SWIM_GAMES = [
@@ -3408,6 +3408,15 @@
   // and the child turns the phone; when the screen is already wide nothing is turned.
   // The button on the rail puts it back upright, and that choice is remembered on the phone.
   function wideGame(shade, bar) {
+    // two thumbs on a game must never zoom the page: that pushes the buttons and the ball off the screen
+    const vp = document.querySelector('meta[name="viewport"]'), was = vp ? vp.content : "";
+    if (vp) {
+      vp.content = was + ", maximum-scale=1, user-scalable=no";
+      const back = new MutationObserver(function () { if (!document.body.contains(shade)) { back.disconnect(); vp.content = was; } });
+      setTimeout(function () { back.observe(document.body, { childList: true }); }, 0);
+    }
+    const inner = shade.querySelector("iframe");
+    inner.addEventListener("load", function () { try { inner.contentDocument.documentElement.style.touchAction = "pan-x pan-y"; } catch (e) { /* opened from a file */ } });
     let wide = true;
     try { wide = localStorage.getItem("pr.gameTurn") !== "tall"; } catch (e) { /* private mode */ }
     const turn = el("button", { class: "game-close game-turn", type: "button" }, [icon("i-turn")]);
