@@ -1089,6 +1089,19 @@
 .kq-burst .kq-chest-img { animation: kq-pop .6s cubic-bezier(.3,1.6,.5,1) both; }
 @media (prefers-reduced-motion: reduce) { .kq-chest-img.wiggle, .kq-burst .kq-chest-img { animation: none; } .kq-go, .kq-claim { transition: none; } }
 @media (max-width: 360px) { .kq-art { width: 58px; height: 58px; } .kq-go { padding: 0 10px 0 12px; font-size: 16px; } .kq-name { font-size: 16px; } }
+/* the Board tab: a podium for the top three */
+.podium { display: grid; grid-template-columns: 1fr 1.12fr 1fr; align-items: end; gap: 8px; padding: 6px 2px 0; }
+.pod { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; text-align: center; }
+.pod-crown { height: 22px; font-size: 22px; line-height: 22px; color: #FFD23F; text-shadow: 0 2px 0 #B98600; }
+.pod-name { font: 400 16px/1.1 "Lilita One", system-ui, sans-serif; letter-spacing: .2px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pod-pts { font-size: 13px; font-weight: 800; color: var(--muted); }
+.pod-step { width: 100%; display: grid; place-items: start center; padding-top: 6px; border-radius: 14px 14px 6px 6px; margin-top: 4px;
+  font: 400 30px/1 "Lilita One", system-ui, sans-serif; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.pod1 .pod-step { height: 86px; background: linear-gradient(180deg, #FFD23F, #F2A900); box-shadow: 0 4px 0 #B98600; }
+.pod2 .pod-step { height: 62px; background: linear-gradient(180deg, #E4ECF4, #AEBBC8); box-shadow: 0 4px 0 #7F8C99; }
+.pod3 .pod-step { height: 46px; background: linear-gradient(180deg, #F2A672, #C9733A); box-shadow: 0 4px 0 #94501F; }
+.pod.mine .pod-name { color: var(--accent); }
+.pod1 .pod-name { font-size: 18px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2093,7 +2106,7 @@
   }
 
   const COACH_TABS = [["home", "Home", "i-home"], ["sessions", "Sessions", "i-whistle"], ["players", "Players", "i-team"], ["chat", "Chat", "i-chat"], ["videos", "Videos", "i-play"], ["game", "Game", "i-game"], ["team", "Team", "i-chart"], ["ask", "Ask", "i-ask"], ["academy", "Academy", "i-gear"]];
-  const PARENT_TABS = [["home", "Home", "i-home"], ["tonight", "Tonight", "i-moon"], ["game", "Game", "i-game"], ["progress", "Progress", "i-trend"], ["chat", "Chat", "i-chat"], ["videos", "Videos", "i-play"]];
+  const PARENT_TABS = [["home", "Home", "i-home"], ["tonight", "Tonight", "i-moon"], ["game", "Game", "i-game"], ["board", "Board", "i-trophy"], ["progress", "Progress", "i-trend"], ["chat", "Chat", "i-chat"], ["videos", "Videos", "i-play"]];
 
   function paintTabs(list) {
     tabsEl.hidden = false;
@@ -2236,6 +2249,7 @@
     if (waitingMode()) return S.tab === "home" ? renderWaitHome(R) : renderLocked(S.tab);
     if (S.tab === "videos") return renderVideos(R);
     if (S.tab === "chat") return renderChat(R);
+    if (S.tab === "board" && !isCoach()) return renderBoard(R);
     if (isCoach()) {
       if (S.tab === "home") return renderCoachHome(R);
       if (S.tab === "sessions") return renderSessions(R);
@@ -3160,14 +3174,23 @@
           coach ? el("p", { class: "small muted", text: "You can play it too. Coach games are practice and don't go on the board." }) : null, play])]));
     });
 
+    // the board has its own tab for families (coaches don't get one)
     if (wait) body.appendChild(el("div", { class: "card stack" }, [el("div", { class: "row ghead" }, [icon("i-trophy"), el("h3", { class: "grow", text: isSwim() ? "Swim IQ board" : "Challenge board" })]),
       el("p", { class: "small muted", text: "The academy's board opens once you're approved, with your saved points on it." })]));
-    else {
-      const board = el("div", { class: "card stack", id: "gameBoard" });
-      body.appendChild(board);
-      paintBoard(board, R, S.gamePeriod || "week");
-    }
+  }
 
+  // The Board tab: who's on top this week, for the families (kids) only.
+  function renderBoard(R) {
+    const p = S.players.find(function (x) { return x.id === S.child; }) || S.players[0];
+    view.appendChild(header({ title: isSwim() ? "Swim IQ board" : "Challenge board", sub: "Who’s on top? Play games and finish missions to climb!", role: "Parent" }));
+    const body = el("div", { class: "pad stack" });
+    view.appendChild(body);
+    if (p && S.players.length > 1) body.appendChild(childSwitch(p));
+    const board = el("div", { class: "card stack", id: "gameBoard" });
+    body.appendChild(board);
+    paintBoard(board, R, S.gamePeriod || "week");
+    if (p) body.appendChild(el("button", { class: "btn primary big block", type: "button", id: "boardPlay", onclick: function () { go("game"); } },
+      [icon("i-game"), el("span", { text: "Play and climb the board" })]));
     // closed until tapped: the rules are there for whoever wants them
     const how = el("details", { class: "card earn-box", id: "earnBox" }, [
       el("summary", {}, [icon("i-trophy"), el("span", { class: "grow", text: isSwim() ? "How to earn Swim IQ points" : "How to earn board points" })])]);
@@ -3317,7 +3340,6 @@
       tabs.appendChild(el("button", { type: "button", text: t[1], "data-period": t[0], "aria-pressed": t[0] === period ? "true" : "false",
         onclick: function () { paintBoard(box, R, t[0]); } }));
     });
-    box.appendChild(el("div", { class: "row ghead" }, [icon("i-trophy"), el("h3", { class: "grow", text: isSwim() ? "Swim IQ board" : "Challenge board" })]));
     box.appendChild(tabs);
     const list = el("ol", { class: "board-list", id: "boardList" }, [el("li", { class: "loading", text: "Loading the board…" })]);
     box.appendChild(list);
@@ -3330,6 +3352,22 @@
       list.appendChild(el("li", { class: "board-empty", text: isCoach() ? (period === "week" ? "No points yet this week. Families see the game in their app." : "No points yet.")
         : period === "week" ? "No points yet this week. The first game puts you at the top!" : "No points yet. Be the first on the board!" }));
       return;
+    }
+    const ranked = []; let rk = 0, lp = null;
+    d.players.forEach(function (x, i) { if (x.points !== lp) { rk = i + 1; lp = x.points; } ranked.push(Object.assign({ place: rk }, x)); });
+    const top = ranked.filter(function (x) { return x.place <= 3; }).slice(0, 3);
+    if (top.length >= 2) {
+      const pod = el("div", { class: "podium", id: "podium", role: "list", "aria-label": "Top players" });
+      [1, 0, 2].forEach(function (k) {
+        const x = top[k]; if (!x) return;
+        pod.appendChild(el("div", { class: "pod pod" + (k + 1) + (x.mine ? " mine" : ""), role: "listitem" }, [
+          el("span", { class: "pod-crown", "aria-hidden": "true", text: k === 0 ? "★" : "" }),
+          shirt({ jersey: x.jersey }, k === 0 ? 58 : 48),
+          el("b", { class: "pod-name", text: x.name || "Player" }),
+          el("span", { class: "pod-pts", text: x.points + " pts" }),
+          el("div", { class: "pod-step" }, [el("span", { text: String(x.place) })])]));
+      });
+      box.insertBefore(pod, list);
     }
     let place = 0, last = null;
     d.players.forEach(function (x, i) {
