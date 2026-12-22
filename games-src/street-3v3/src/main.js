@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js'; import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js'; import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'; import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
-import {loadPlayer,Player,kitTexture} from './player.js'; import {F,defaultPose,HEAD} from './rig.js'; import * as A from './anim.js'; import {Sim,RIVALS,LEVELS,W,L,GW,GH,R} from './sim.js'; import {makeWorld,makeBall,makeTrail,makeSparks,SKY} from './world.js'; import {Actor,stage} from './actor.js'; import * as au from './audio.js';
+import {loadPlayer,Player,kitTexture} from './player.js'; import {F,defaultPose,HEAD} from './rig.js'; import * as A from './anim.js'; import {across,Sim,RIVALS,LEVELS,W,L,GW,GH,R} from './sim.js'; import {makeWorld,makeBall,makeTrail,makeSparks,SKY} from './world.js'; import {Actor,stage} from './actor.js'; import * as au from './audio.js';
 const {ss,sat,mix,angle}=A,{sin,cos,abs,min,max,PI,hypot,atan2,exp}=Math,$=s=>document.querySelector(s),TEST=location.hash.includes('test'),sfx=au.sfx;
 const KEY='kickademy.street3v3.'+(window.name||'me'); let S={open:1,stars:{},wins:0,skin:1,hair:0,hairColor:0,kit:0,number:10,name:'',sound:true,music:true,level:0}; try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{} const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 // ---- the Kickademy app: a win goes on the academy board; the app answers with a line to show
@@ -37,7 +37,7 @@ function aimCam(p,tx){ const y=atan2(tx*.5-p.x,L-p.z),s=sin(y),c=cos(y),d=hypot(
 // ---- input
 const inp={mx:0,mz:0,aim:false},aim={on:false,t:0,dx:0,dy:0,tx:0,ty:.5,pow:.35,sideX:1},keys={}; let slow=1,joy=null,auto=false;
 function startAim(){ const p=sim.p[sim.ctl]; if(sim.phase!=='play'||sim.ball.owner!==p||sim.busy(p))return false; const k=sim.p[7]; aim.on=true;aim.t=0;aim.dx=aim.dy=0;aim.base=abs(inp.mx)>.35?Math.sign(inp.mx)*1.25:(k.x>p.x*.25?-1:1)*1.05;aim.sideX=p.x>0?1:-1;return true }
-function aimNow(){ aim.tx=max(-2.7,min(2.7,aim.base-aim.dx/62));aim.ty=max(.14,min(2.7,.55-aim.dy/62));aim.pow=min(1,.30+aim.t*.95);if(abs(aim.tx)>GW-.22&&abs(aim.tx)<GW+.25)aim.tx=Math.sign(aim.tx)*(GW-.24);if(aim.ty>GH-.24&&aim.ty<GH+.22)aim.ty=GH-.26 }
+function aimNow(){ aim.tx=across(aim.base,aim.dx);aim.ty=max(.14,min(2.7,.55-aim.dy/62));aim.pow=min(1,.30+aim.t*.95);if(abs(aim.tx)>GW-.22&&abs(aim.tx)<GW+.25)aim.tx=Math.sign(aim.tx)*(GW-.24);if(aim.ty>GH-.24&&aim.ty<GH+.22)aim.ty=GH-.26 }
 function endAim(go=true){ if(!aim.on)return;const quick=aim.t<.16;aimNow();aim.on=false;const p=sim.p[sim.ctl];if(!go)return;if(quick){aim.tx=Math.sign(aim.base)*1.62;aim.ty=.35+Math.random()*.7;aim.pow=.78}sim.shoot(p,aim.tx,aim.ty,aim.pow) }
 const own=()=>sim&&sim.ball.owner===sim.p[sim.ctl];
 function bind(){ const st=$('#stick'),kn=$('#knob'); for(const n of ['pointerdown','pointerup','touchend','keydown'])addEventListener(n,()=>au.unlock(),{passive:true});

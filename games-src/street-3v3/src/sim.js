@@ -4,6 +4,8 @@ import {CONTACT,KICKLEN,DIVE_AT,angle,ss,sat,mix} from './anim.js';
 const {sin,cos,abs,min,max,hypot,atan2,PI,sign,sqrt,exp}=Math;
 export let W=8,L=14; export const setCourt=(w,l)=>{W=w;L=l}; // half width and length
 export const GW=2.05,GH=2.0,R=.115,G=9.8,WALL=1.05,POST=.05,NETZ=1.15;
+// The button sits by the right edge, so there is little room to slide right: a slide picks the side, and a thumb's width reaches the corner
+export const across=(base,dx)=>{const d=Math.abs(dx);if(d<14)return base;return -Math.sign(dx)*(d<112?Math.min(1.81,.45+(d-14)/33):Math.min(2.7,1.81+(d-112)/30))};
 export const RIVALS=[ // speed, reaction, tackling, shot aim, keeper
  {id:'rookies',name:'Park Rookies',stars:1,sp:.78,think:.85,tackle:.18,aim:.22,gk:.40,press:.5},
  {id:'alley',name:'Alley Cats',stars:2,sp:.85,think:.66,tackle:.28,aim:.34,gk:.55,press:.65},

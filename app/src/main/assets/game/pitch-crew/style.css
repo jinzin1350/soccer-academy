@@ -29,4 +29,4 @@ h1{font:400 50px/.92 "Lilita One",sans-serif;text-shadow:0 4px 0 #0b102e}h1 em{f
 #pass{overflow:hidden;--cd:0}#pass:after{content:"";position:absolute;inset:auto 0 0;height:calc(var(--cd)*100%);background:#0b102e88}.mid #pass{right:0;bottom:0;width:112px;height:112px;font-size:23px}.mid #skill{right:112px;bottom:52px;width:84px;height:84px}
 @media (max-height:480px){#prompt{bottom:14px}.stars{font-size:50px}#say p{font-size:18px}}@media (max-aspect-ratio:8/10){#chip{top:calc(max(10px,env(safe-area-inset-top)) + 64px);right:12px;font-size:13px;padding:9px 12px}#prompt{bottom:auto;top:34%}#obj{max-width:calc(100% - 80px)}}
 @media (max-height:480px){.room{width:min(560px,67%)!important}.room .sw{gap:6px}.room .sw button{width:33px;height:33px}.room .row{margin-top:0}.room .big,.room .alt{min-height:54px}}
-[data-ui=aim] #aim,[data-ui=roam] #aim{top:auto;bottom:max(12px,env(safe-area-inset-bottom));padding:8px 16px;gap:6px}
+#aim{top:auto;bottom:max(12px,env(safe-area-inset-bottom));padding:8px 16px;gap:6px}@media (max-aspect-ratio:1/1){#aim{bottom:max(150px,env(safe-area-inset-bottom))}}
