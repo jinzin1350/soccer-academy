@@ -934,6 +934,22 @@
   .rushBar { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: calc(env(safe-area-inset-top) + 3px) 10px 3px; }
   .rushBar .game-close { margin: 0; min-height: 42px; background: #123e79; border-color: #84d9ff; color: #fff; }
   .rushStatus { margin: 0; background: none; border: 0; min-height: 42px; color: #a5ffec; font: 800 15px/1.15 system-ui, sans-serif; text-align: left; }
+  .rushBar .game-turn { order: 2; min-width: 44px; justify-content: center; padding: 0; }
+  .wide { flex-direction: row; }
+  .wide .rushBar { order: 0; flex-direction: column; justify-content: flex-start; width: 50px; flex: none; padding: 8px 0 8px 4px; }
+  .wide .rushBar .game-close { order: 0; width: 44px; min-height: 44px; padding: 0; justify-content: center; }
+  .wide .rushBar .game-turn { order: 2; }
+  .wide .rushBar .game-close span { display: none; }
+  .wide .rushStatus { order: 3; margin-top: auto; min-height: 0; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; white-space: nowrap; overflow: hidden; }
+  .wide .game-frame { order: 1; width: auto; min-width: 0; height: 100%; }
+  .turn-tip { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; gap: 10px; align-items: center; padding: 14px 20px; border-radius: 16px;
+    background: #ffd23f; color: #10142e; font: 800 18px/1.2 system-ui, sans-serif; white-space: nowrap; pointer-events: none; animation: tipOut .4s 3.1s forwards; }
+  .turn-tip svg { width: 26px; height: 26px; }
+  @keyframes tipOut { to { opacity: 0; } }
+  @media (orientation: portrait) {
+    .wide { inset: auto; top: 0; left: 0; width: 100vh; width: 100dvh; height: 100vw; transform-origin: 0 0; transform: translateX(100vw) rotate(90deg); }
+    .wide .rushBar { width: calc(50px + env(safe-area-inset-top)); padding-left: calc(env(safe-area-inset-top) + 4px); }
+  }
   body.gaming { overflow: hidden; }
   @media (max-width: 400px) { .tabs .in { gap: 1px; } .tabs button { font-size: 10.5px; padding-left: 0; padding-right: 0; } .tabs button svg { width: 21px; height: 21px; } }
   .ghead > svg { width: 26px; height: 26px; color: var(--accent); flex: none; }
@@ -1181,6 +1197,7 @@
   <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.2 9.2v5.6l4.6-2.8z" fill="currentColor"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4.5 14.5v3.9c0 .9.7 1.6 1.6 1.6h11.8c.9 0 1.6-.7 1.6-1.6v-3.9"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-turn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="12.5" width="17" height="8" rx="2"/><path d="M4.5 9.5a7.5 7.5 0 0 1 13-3.6M17.8 2.6v3.6h-3.6"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2c.1.8.7 1.3 1.5 1.3h6.2c.8 0 1.4-.5 1.5-1.3L17.5 7"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5h2.6l1.4 4.2-2 1.4a11.5 11.5 0 0 0 6.3 6.3l1.4-2 4.2 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></symbol>
   <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3.5 7.5 7 11M3.5 7.5h13M17 13l3.5 3.5L17 20M20.5 16.5h-13"/></symbol>
@@ -3039,7 +3056,7 @@
   // each sport has its own game: Keep Ball on the pitch, Swim IQ at the pool
   const FOOTBALL_GAMES = [
     { id: "street-3v3", title: "Street 3v3", sub: "Real 3D street football: dribble, pass, curl it into the corner. Easy, medium or hard. Win a match for 20 points on the board, up to 3 a day.",
-      src: "/game/street-3v3/index.html?v=2", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
+      src: "/game/street-3v3/index.html?v=3", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
     { id: "pitch-crew", title: "Pitch Crew", sub: "Take the field with your team. Each mission you win puts 20 points on the board. Your coach’s grades add training XP.",
       src: "/game/pitch-crew/index.html?v=6", img: "/game/pitch-crew/cover.svg", pitch: "Play 3D soccer" },
     { id: "penalty-duel", title: "Penalty Duel", sub: "A 3D penalty shootout: shoot, then dive to save. Beat the CPU for 20 points on the board, up to 3 wins a day.",
@@ -3387,6 +3404,30 @@
   // this page adds the sign-in to each request; the game itself never sees it. Coaches and families
   // still waiting play a practice copy saved on the phone.
   let activeGlory = null;
+  // The 3D games are wide games. The app itself stays upright, so the game is laid out sideways
+  // and the child turns the phone; when the screen is already wide nothing is turned.
+  // The button on the rail puts it back upright, and that choice is remembered on the phone.
+  function wideGame(shade, bar) {
+    let wide = true;
+    try { wide = localStorage.getItem("pr.gameTurn") !== "tall"; } catch (e) { /* private mode */ }
+    const turn = el("button", { class: "game-close game-turn", type: "button" }, [icon("i-turn")]);
+    function paint() {
+      shade.classList.toggle("wide", wide);
+      turn.setAttribute("aria-label", wide ? "Play upright" : "Play sideways");
+    }
+    turn.onclick = function () {
+      wide = !wide;
+      try { localStorage.setItem("pr.gameTurn", wide ? "wide" : "tall"); } catch (e) { /* private mode */ }
+      paint();
+    };
+    bar.appendChild(turn);
+    paint();
+    if (wide && innerHeight > innerWidth) {
+      const tip = el("div", { class: "turn-tip", role: "status" }, [icon("i-turn"), el("span", { text: "Turn your phone sideways" })]);
+      shade.appendChild(tip);
+      setTimeout(function () { tip.remove(); }, 3600);
+    }
+  }
   async function openGlory(g, p, linked) {
     if (activeGlory || document.querySelector(".gloryGame")) return;
     const code = S.code, player = p ? p.id : "", slug = S.slug;
@@ -3401,8 +3442,10 @@
     const close = el("button", { class: "game-close", type: "button", "aria-label": "Close " + g.title }, [icon("i-x"), el("span", { text: "Close" })]);
     const frame = el("iframe", { class: "game-frame", title: g.title, allow: "autoplay", name: fname });
     const status = el("span", { class: "rushStatus", role: "status", text: linked ? "Your academy cup" : "Practice copy" });
-    shade.appendChild(el("div", { class: "rushBar" }, [close, status]));
+    const bar = el("div", { class: "rushBar" }, [close, status]);
+    shade.appendChild(bar);
     shade.appendChild(frame);
+    wideGame(shade, bar);
     let port = null, done = false, scored = false, statusTimer = 0;
     function shut() {
       if (done) return;
@@ -3479,9 +3522,11 @@
     const shade = el("div", { class: "game-over rushGame duelGame", role: "dialog", "aria-modal": "true", "aria-label": g.title });
     const close = el("button", { class: "game-close", type: "button", "aria-label": "Close " + g.title }, [icon("i-x"), el("span", { text: "Close" })]);
     const frame = el("iframe", { class: "game-frame", title: g.title, allow: "autoplay; fullscreen" });
-    shade.appendChild(el("div", { class: "rushBar" }, [close, el("span", { class: "rushStatus",
-      text: linked ? "Wins go on the board" : wait ? "Wins saved for approval" : "Practice" })]));
+    const bar = el("div", { class: "rushBar" }, [close, el("span", { class: "rushStatus",
+      text: linked ? "Wins go on the board" : wait ? "Wins saved for approval" : "Practice" })]);
+    shade.appendChild(bar);
     shade.appendChild(frame);
+    wideGame(shade, bar);
     let port = null, done = false, scored = false, queue = Promise.resolve();
     function current() { return !done && S.code === code && S.tab === "game" && (!linked || S.child === player); }
     function shut() {
@@ -3573,6 +3618,7 @@
     const status = el("button", { type:"button", class:"rushStatus",text:linked ? "Connecting to coach…" : "Practice mode", "aria-label":soccer?"View soccer scores":"View swim scores" });
     const header = el("div",{class:"rushBar"},[status,close]);
     const shade = el("div",{class:"game-over rushGame",role:"dialog","aria-modal":"true","aria-label":g.title},[header,frame]);
+    wideGame(shade, header);
     let done=false, timer=0, running=false, channel, last, asked=false, controller, okAt=0;
     // coaches grade after class, a couple of times a week: one read when the game opens is enough.
     // After that only the Scores button reads again (at most once a minute), or a retry after a failed read.

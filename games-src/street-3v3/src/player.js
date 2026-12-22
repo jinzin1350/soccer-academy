@@ -14,7 +14,7 @@ export function loadPlayer(buf){
 export const playerGeometry=n=>geo[n];
 const VS=`attribute vec2 za; varying vec3 vRest; varying vec3 vRestN; varying vec2 vZA;`;
 const FS=`varying vec3 vRest; varying vec3 vRestN; varying vec2 vZA;
-uniform vec3 cSkin,cA,cB,cShorts,cSock,cBoot,cSole,cHair,cIris,cBand; uniform sampler2D kit; uniform float blink,smile,brow; uniform vec2 look; uniform float girl; uniform vec3 rimC; uniform float rimP; uniform float glow;
+uniform vec3 cSkin,cA,cB,cShorts,cSock,cBoot,cSole,cHair,cIris,cBand; uniform sampler2D kit; uniform float blink,smile,brow; uniform vec2 look; uniform float girl; uniform vec3 rimC; uniform float rimP; uniform float glow; uniform vec3 cGlove; uniform float gloved,sleeves;
 float gRough; float sst(float a,float b,float x){return smoothstep(a,b,x);}
 float seg(vec2 p,vec2 a,vec2 b){vec2 d=b-a;float t=clamp(dot(p-a,d)/dot(d,d),0.,1.);return length(p-a-t*d);}
 float n3(vec3 p){return sin(p.x+1.7*sin(p.y*.9+p.z))*sin(p.y*1.1+1.3*sin(p.z*1.2))*cos(p.z+.6*sin(p.x));}
@@ -30,7 +30,7 @@ vec3 paint(){ float z=floor(vZA.x+.5); vec3 p=vRest; vec3 c; float ax=abs(p.x); 
    float my=1.3475+ax*ax*7.5*(.35+smile); float open=smile*.0155*sst(.040,.006,ax); float half_=.031+.010*smile; float inM=step(ax,half_);
    vec3 lipC=c*vec3(1.02,.66,.66); float lt=sst(.0062,.003,abs(p.y-(my-open*.5))-open*.5)*sst(half_+.004,half_-.004,ax); c=mix(c,lipC,front*lt*.8);
    float m=(abs(p.y-(my-open*.5))-open*.5-.0009); vec3 mc=mix(vec3(.25,.05,.06),vec3(.97,.96,.93),sst(.0,.0015,p.y-(my-open*.72))); if(open<.002)mc=c*.35; c=mix(c,mc,front*inM*sst(fw*.8,-fw*.4,m));
-  } else { float nail=0.; c*=1.; } }
+  } else if(ax>.17&&p.y<1.2) { vec3 r=vec3(ax-.4041,p.y-.8034,p.z); float al=dot(r,vec3(.5736,-.8192,0.)); if(sleeves>.5&&al<-.012){c=al>-.035?cB:cA;gRough=.74;} if(gloved>.5&&al>-.030){c=mix(cGlove,cB,smoothstep(.0,.0015,.007-abs(al+.012))); c=mix(c,cA,smoothstep(.001,.0,length(vec2(al-.052,p.z))-.016)); gRough=.62;} } }
  else if(z<1.5){ gRough=.74; vec2 uv=vec2(clamp((p.x*(vRestN.z>0.?1.:-1.)+.30)/.60,0.,1.)*.5+(vRestN.z>0.?0.:.5),(p.y-.76)/.51); c=textureGrad(kit,uv,vec2(dFdx(p.x)*.83,dFdx(p.y)*1.96),vec2(dFdy(p.x)*.83,dFdy(p.y)*1.96)).rgb; c=mix(c,cA,sst(.118,.124,ax)); float t=dot(vec3(ax,p.y,p.z)-vec3(.146,1.172,0.),vec3(.5736,-.8192,0.)); if(ax>.155&&t>-.03&&p.y>1.0){ c=t>.130?cB:cA; }
   if(p.y>1.15&&length(vec2(p.x,p.z+.008-(p.y-1.185)*.177))<.0735+(p.y-1.185)*.06)c=cB; c*=.97+.03*sin(p.x*1500.)*sin(p.y*1500.)*sst(.0012,.0004,fw); }
  else if(z<2.5){ gRough=.76; c=cShorts; float sd=sst(.0,.004,.022-abs(p.z+.004))*step(.11,ax); c=mix(c,cB,sd); if(p.y<.558-.10*(ax-.1)+.0)c=mix(c,cB,.0); }
@@ -47,14 +47,14 @@ vec3 paint(){ float z=floor(vZA.x+.5); vec3 p=vRest; vec3 c; float ax=abs(p.x); 
 let program=0;
 export function playerMaterial(look){
  const u={cSkin:{value:new T.Color(look.skin)},cA:{value:new T.Color(look.a)},cB:{value:new T.Color(look.b)},cShorts:{value:new T.Color(look.shorts)},cSock:{value:new T.Color(look.socks)},cBoot:{value:new T.Color(look.boots)},cSole:{value:new T.Color(look.sole||'#f4f7fb')},cHair:{value:new T.Color(look.hairColor)},cIris:{value:new T.Color(look.iris||'#5b3a1e')},cBand:{value:new T.Color(look.band||'#ffffff')},
-  kit:{value:look.kit},blink:{value:0},smile:{value:.15},brow:{value:0},look:{value:new T.Vector2},girl:{value:look.girl?1:0},rimC:{value:new T.Color('#9cc8ff')},rimP:{value:.55},glow:{value:0}};
+  kit:{value:look.kit},blink:{value:0},smile:{value:.15},brow:{value:0},look:{value:new T.Vector2},girl:{value:look.girl?1:0},cGlove:{value:new T.Color(look.gloves||'#ffffff')},gloved:{value:look.gloves?1:0},sleeves:{value:look.sleeves?1:0},rimC:{value:new T.Color('#9cc8ff')},rimP:{value:.55},glow:{value:0}};
  const m=new T.MeshStandardMaterial({roughness:.6,metalness:0,envMapIntensity:.9}); m.userData.u=u;
  m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\n'+VS).replace('#include <begin_vertex>','#include <begin_vertex>\n vRest=position; vRestN=normal; vZA=vec2(za.x,za.y/255.);');
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+FS).replace('#include <color_fragment>','diffuseColor.rgb=paint();').replace('#include <roughnessmap_fragment>','float roughnessFactor=gRough;')
    .replace('#include <lights_fragment_end>','#include <lights_fragment_end>\n float aoV=vZA.y; reflectedLight.indirectDiffuse*=aoV; reflectedLight.indirectSpecular*=aoV*aoV; reflectedLight.directDiffuse*=mix(1.,aoV,.45); float isSkin=step(vZA.x,.5); reflectedLight.directDiffuse+=isSkin*diffuseColor.rgb*vec3(.12,.03,.015)*aoV; float rim=pow(1.-saturate(dot(normal,normalize(vViewPosition))),3.2)*saturate(normal.y*.6+.5); reflectedLight.indirectSpecular+=rimC*rim*rimP*aoV*(.35+.65*diffuseColor.rgb+.12);')
    .replace('#include <opaque_fragment>','outgoingLight+=glow*diffuseColor.rgb;\n#include <opaque_fragment>');
- }; m.customProgramCacheKey=()=>'player'; return m}
+ }; m.customProgramCacheKey=()=>'player2'; return m}
 // front (left half) and back (right half) of the shirt
 export function kitTexture(o){
  const S=512,c=document.createElement('canvas');c.width=S*2;c.height=S;const g=c.getContext('2d');
