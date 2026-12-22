@@ -3057,8 +3057,8 @@
   const FOOTBALL_GAMES = [
     { id: "street-3v3", title: "Street 3v3", sub: "Real 3D street football: dribble, pass, curl it into the corner. Easy, medium or hard. Win a match for 20 points on the board, up to 3 a day.",
       src: "/game/street-3v3/index.html?v=4", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
-    { id: "pitch-crew", title: "Pitch Crew", sub: "Take the field with your team. Each mission you win puts 20 points on the board. Your coach’s grades add training XP.",
-      src: "/game/pitch-crew/index.html?v=6", img: "/game/pitch-crew/cover.svg", pitch: "Play 3D soccer" },
+    { id: "pitch-crew", title: "Pitch Crew", sub: "Walk a Toronto block with the ball, win three street games, then beat Captain Juno in the cage. Each win puts 20 points on the board. Your coach’s grades add training XP.",
+      src: "/game/pitch-crew/index.html?v=7", img: "/game/pitch-crew/cover.webp", pitch: "3D street adventure" },
     { id: "penalty-duel", title: "Penalty Duel", sub: "A 3D penalty shootout: shoot, then dive to save. Beat the CPU for 20 points on the board, up to 3 wins a day.",
       src: "/game/penalty-duel/index.html?v=4", img: "/game/penalty-duel/cover.webp", pitch: "3D penalty shootout" },
     { id: "road-to-glory", title: "Road to Glory", sub: "Free kicks over the wall: 50 levels, Wall Rush and a weekly cup. Each new level you clear puts 20 points on the board.",
@@ -3099,7 +3099,7 @@
     return isSwim()
       ? [["10", "for every right answer"], ["+10", "for a perfect round (all 8 skills right)"],
          ["+20", "for playing 7 days in a row"], ["1×", "each skill counts once a day, the first time you answer it. Replays are practice, so come back tomorrow!"]]
-      : [["20", "for each Street 3v3 match you win (up to 3 a day)"], ["20", "for each Pitch Crew mission you win"], ["20", "for each Penalty Duel win against the CPU (up to 3 a day)"],
+      : [["20", "for each Street 3v3 match you win (up to 3 a day)"], ["20", "for each Pitch Crew game you win"], ["20", "for each Penalty Duel win against the CPU (up to 3 a day)"],
          ["20", "for each new Road to Glory level you clear (up to 5 a day)"], ["10", "for every right Keep Ball move"], ["+10", "for a perfect Keep Ball set (every move right)"],
          ["+20", "for playing 7 days in a row"], ["1×", "each mission, level and play counts once a day. Replays are practice, so try a new one!"]];
   }
@@ -3175,7 +3175,7 @@
         const play = el("button", { class: "btn primary big block", type: "button", "data-game": g.id,
           onclick: function () { openRush(g, p, wait); } }, [icon("i-game"), el("span", { text: (coach || wait ? "Try " : "Play ") + g.title })]);
         const desc = g.id === "pitch-crew"
-          ? (coach ? "Try the soccer missions in practice mode. Your grades sync to each player’s family account." : wait ? "Play in practice mode while you wait for approval." : g.sub)
+          ? (coach ? "Try the street games in practice mode. Your grades sync to each player’s family account." : wait ? "Play in practice mode while you wait for approval." : g.sub)
           : coach ? "Your session grades sync to each swimmer. Try the game in practice mode."
           : wait ? "Practise while you wait. Pool XP starts with an approved swimmer." : g.sub;
         const art = location.protocol === "file:" ? g.img.slice(1) : g.img;
@@ -3223,10 +3223,10 @@
   // The server works out progress from what the app already saves; finishing them all opens the
   // treasure chest (a bonus on the board). This card is for the kids, so it looks like a game.
   const QUEST_ART = {
-    "keep-ball": "game/keep-ball/pitch1.webp", "pitch-crew": "game/pitch-crew/cover.svg", "penalty-duel": "game/penalty-duel/cover.webp",
+    "keep-ball": "game/keep-ball/pitch1.webp", "pitch-crew": "game/pitch-crew/cover.webp", "penalty-duel": "game/penalty-duel/cover.webp",
     "road-to-glory": "game/road-to-glory/cover.webp", "street-3v3": "game/street-3v3/cover.webp", "swim-iq": "game/swim-iq/question1.webp", "aqua-rush": "game/aqua-rush/cover.svg"
   };
-  const QUEST_FOCUS = { "pitch-crew": "78% 40%", "penalty-duel": "60% 35%", "road-to-glory": "35% 70%", "keep-ball": "50% 55%", "street-3v3": "36% 50%" };
+  const QUEST_FOCUS = { "pitch-crew": "50% 45%", "penalty-duel": "60% 35%", "road-to-glory": "35% 70%", "keep-ball": "50% 55%", "street-3v3": "36% 50%" };
   const QUEST_COLOR = { points: "gold", tonight: "night", video: "pink", "keep-ball": "green", "pitch-crew": "blue",
     "penalty-duel": "orange", "street-3v3": "blue", "road-to-glory": "red", "swim-iq": "blue" };
   function questArt(q) {
@@ -3692,15 +3692,15 @@
     }
     // a mission won goes on the academy board like Keep Ball points: each mission counts once a day
     let wins=Promise.resolve();
-    function saveWin(n){
-      if(!Number.isInteger(n) || n<0 || n>7 || coach) return;
+    function saveWin(ref){
+      if(typeof ref!=="string" || !PITCH_WINS[ref] || coach) return;
       wins=wins.then(async function(){
         if(!current()) return;
-        const a=await awardPoints("pitch-crew","mission-"+(n+1),{coach:coach,linked:linked,wait:wait,code:account,player:p&&p.id});
+        const a=await awardPoints("pitch-crew",ref,{coach:coach,linked:linked,wait:wait,code:account,player:p&&p.id});
         if(!current() || !channel) return;
         if(a.points>0) scored=true;
         channel.postMessage({type:"points",text: a.failed ? "Couldn’t save board points. Check the connection and win it again."
-          : a.points>0 ? a.text : /tomorrow/.test(a.text) ? a.text : "Board points for this mission already counted today. Try another mission!"});
+          : a.points>0 ? a.text : /tomorrow/.test(a.text) ? a.text : "Board points for this one already counted today. Try another game!"});
       });
     }
     function connect(){
@@ -3711,7 +3711,7 @@
         if(!current()) return shut();
         if(e.data==="close") return shut();
         if(e.data==="refresh") wake(true);
-        if(soccer && e.data && e.data.type==="win") saveWin(e.data.mission);
+        if(soccer && e.data && e.data.type==="win") saveWin(e.data.ref);
         if(e.data && e.data.type==="where" && typeof e.data.place==="string") trPlace(e.data.place);
       };
       frame.contentWindow.postMessage("rush-connect-v1",local?"*":location.origin,[pair.port2]);
@@ -4131,6 +4131,8 @@
     const m = Math.round(secs / 60);
     return m < 60 ? m + " min" : Math.floor(m / 60) + "h " + (m % 60) + "m";
   }
+  const PITCH_WINS = { slalom: "Street Slalom", wall: "Paint the Wall", keep: "Keep It", juno: "Beat Captain Juno" };
+  // the first Pitch Crew's missions, still in the older rounds of the report
   const MISSIONS = ["First goal", "Gate dribble", "Keep possession", "Corner shots", "Ball hunter", "One on one", "Team finish", "Comeback Cup"];
   // award games and how a round reads in the admin report ('mission-3' → the mission's name)
   // every game that isn't a quiz is an award game (new games need no change here)
@@ -4138,7 +4140,7 @@
   function isAward(game) { return !QUIZ_GAMES[game]; }
   function awardWhat(r) {
     const m = /^(mission|level)-(\d+)$/.exec(r.set_name || "");
-    if (r.game === "pitch-crew") { const n = m ? Number(m[2]) : Number(r.plays); return MISSIONS[n - 1] || "Mission " + n; }
+    if (r.game === "pitch-crew") { if (PITCH_WINS[r.set_name]) return PITCH_WINS[r.set_name]; const n = m ? Number(m[2]) : Number(r.plays); return MISSIONS[n - 1] || "Mission " + n; }
     if (m) return (m[1] === "level" ? "Level " : "Mission ") + m[2];
     if (r.game === "penalty-duel") return "Shootout vs CPU";
     if (r.game === "street-3v3") return "Match won";
