@@ -3038,6 +3038,8 @@
   // picked to the server, which works out the points; the board ranks the academy.
   // each sport has its own game: Keep Ball on the pitch, Swim IQ at the pool
   const FOOTBALL_GAMES = [
+    { id: "street-3v3", title: "Street 3v3", sub: "Real 3D street football: dribble, pass, curl it into the corner. Win a match for 20 points on the board, up to 3 a day.",
+      src: "/game/street-3v3/index.html?v=1", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
     { id: "pitch-crew", title: "Pitch Crew", sub: "Take the field with your team. Each mission you win puts 20 points on the board. Your coach’s grades add training XP.",
       src: "/game/pitch-crew/index.html?v=6", img: "/game/pitch-crew/cover.svg", pitch: "Play 3D soccer" },
     { id: "penalty-duel", title: "Penalty Duel", sub: "A 3D penalty shootout: shoot, then dive to save. Beat the CPU for 20 points on the board, up to 3 wins a day.",
@@ -3080,7 +3082,7 @@
     return isSwim()
       ? [["10", "for every right answer"], ["+10", "for a perfect round (all 8 skills right)"],
          ["+20", "for playing 7 days in a row"], ["1×", "each skill counts once a day, the first time you answer it. Replays are practice, so come back tomorrow!"]]
-      : [["20", "for each Pitch Crew mission you win"], ["20", "for each Penalty Duel win against the CPU (up to 3 a day)"],
+      : [["20", "for each Street 3v3 match you win (up to 3 a day)"], ["20", "for each Pitch Crew mission you win"], ["20", "for each Penalty Duel win against the CPU (up to 3 a day)"],
          ["20", "for each new Road to Glory level you clear (up to 5 a day)"], ["10", "for every right Keep Ball move"], ["+10", "for a perfect Keep Ball set (every move right)"],
          ["+20", "for playing 7 days in a row"], ["1×", "each mission, level and play counts once a day. Replays are practice, so try a new one!"]];
   }
@@ -3132,10 +3134,10 @@
     }
 
     games().forEach(function (g) {
-      if (g.id === "penalty-duel") {
+      if (g.id === "penalty-duel" || g.id === "street-3v3") {
         const play = el("button", { class: "btn primary big block", type: "button", "data-game": g.id,
           onclick: function () { openDuel(g, p, wait); } }, [icon("i-game"), el("span", { text: (coach || wait ? "Try " : "Play ") + g.title })]);
-        const desc = coach ? "Try the shootout. Coach games are practice and don't go on the board."
+        const desc = coach ? g.tryIt || "Try the shootout. Coach games are practice and don't go on the board."
           : wait ? "Play while you wait. Wins are saved and go on the board once the coach approves." : g.sub;
         body.appendChild(el("div", { class: "card flush game-card" }, [
           el("img", { src: location.protocol === "file:" ? g.img.slice(1) : g.img, alt: "", class: "game-art", style: "background:#071327;object-position:center" }),
@@ -3205,11 +3207,11 @@
   // treasure chest (a bonus on the board). This card is for the kids, so it looks like a game.
   const QUEST_ART = {
     "keep-ball": "game/keep-ball/pitch1.webp", "pitch-crew": "game/pitch-crew/cover.svg", "penalty-duel": "game/penalty-duel/cover.webp",
-    "road-to-glory": "game/road-to-glory/cover.webp", "swim-iq": "game/swim-iq/question1.webp", "aqua-rush": "game/aqua-rush/cover.svg"
+    "road-to-glory": "game/road-to-glory/cover.webp", "street-3v3": "game/street-3v3/cover.webp", "swim-iq": "game/swim-iq/question1.webp", "aqua-rush": "game/aqua-rush/cover.svg"
   };
-  const QUEST_FOCUS = { "pitch-crew": "78% 40%", "penalty-duel": "60% 35%", "road-to-glory": "35% 70%", "keep-ball": "50% 55%" };
+  const QUEST_FOCUS = { "pitch-crew": "78% 40%", "penalty-duel": "60% 35%", "road-to-glory": "35% 70%", "keep-ball": "50% 55%", "street-3v3": "36% 50%" };
   const QUEST_COLOR = { points: "gold", tonight: "night", video: "pink", "keep-ball": "green", "pitch-crew": "blue",
-    "penalty-duel": "orange", "road-to-glory": "red", "swim-iq": "blue" };
+    "penalty-duel": "orange", "street-3v3": "blue", "road-to-glory": "red", "swim-iq": "blue" };
   function questArt(q) {
     if (q.kind === "points") return "media/quests/trophy.svg";
     if (q.kind === "tonight") return "media/quests/moon.svg";
@@ -3520,7 +3522,7 @@
       };
       frame.contentWindow.postMessage("kickademy-connect-v1", location.protocol === "file:" ? "*" : location.origin, [pair.port2]);
     };
-    frame.src = location.protocol === "file:" ? "game/penalty-duel/index.html" : g.src;
+    frame.src = location.protocol === "file:" ? "game/" + g.id + "/index.html" : g.src;
     trGame(g.title);
     document.body.appendChild(shade); document.body.classList.add("gaming"); close.focus();
   }
@@ -4084,11 +4086,12 @@
     if (r.game === "pitch-crew") { const n = m ? Number(m[2]) : Number(r.plays); return MISSIONS[n - 1] || "Mission " + n; }
     if (m) return (m[1] === "level" ? "Level " : "Mission ") + m[2];
     if (r.game === "penalty-duel") return "Shootout vs CPU";
+    if (r.game === "street-3v3") return "Match won";
     if (r.game === "daily-quest") return "All of today’s quests";
     if (isAward(r.game)) return r.set_name || "Win";
     return r.set_name || ("Plays " + r.plays);
   }
-  const GAME_NAMES = { "daily-quest": "Daily quests", "keep-ball": "Keep Ball", "swim-iq": "Swim IQ", "pitch-crew": "Pitch Crew", "aqua-rush": "Aqua Rush", "penalty-duel": "Penalty Duel", "road-to-glory": "Road to Glory" };
+  const GAME_NAMES = { "daily-quest": "Daily quests", "keep-ball": "Keep Ball", "swim-iq": "Swim IQ", "pitch-crew": "Pitch Crew", "aqua-rush": "Aqua Rush", "penalty-duel": "Penalty Duel", "street-3v3": "Street 3v3", "road-to-glory": "Road to Glory" };
   function actMetrics(list) {
     return el("div", { class: "metrics act-metrics" }, list.map(function (m) {
       return el("div", { class: "metric" }, [el("div", { class: "mk", text: m[0] }), el("div", { class: "mv" }, [el("span", { text: String(m[1]) })]),
