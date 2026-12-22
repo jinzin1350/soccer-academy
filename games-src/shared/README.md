@@ -5,3 +5,4 @@ Players, kicks, dives and the stadium. The player model and its walk come from `
 - `people.js` turns a kick plan, a dive or a wall into poses. It never decides a result: that is `physics.js` and `match.js` in each game.
 - `stadium.js` is the pitch, goal, crowd, lights and glow.
 - `boot.js` loads the model before the game starts and keeps any message the app sends meanwhile.
+- `kicks.json` holds the recorded kicks. The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. It is free to use, also in commercial products, but the motion data itself may not be resold.

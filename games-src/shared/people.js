@@ -22,43 +22,46 @@ export function blink(H,dt){H.P.face(0,dt);H.moodT=H.mood?H.moodT+dt:0}
 // ---- the kicker
 export const KICK_AT=.8512; const FWD=.42*U;
 export function strikeType(shot,s){ if(shot.chip)return 'chip'; if(shot.knuckle)return 'knuckle'; if(shot.top&&abs(shot.wy)<28)return 'dip'; if(shot.wy*s>12)return 'inside'; if(shot.wy*s<-12)return 'outside'; return 'laces' }
-const HOW={inside:['curl',34,.85],outside:['laces',12,.8],laces:['laces',24,1],dip:['laces',20,.75],knuckle:['laces',16,.6],chip:['chip',22,.6]};
-export const waitSpot=(ball,f,s)=>new T.Vector3(ball[0],0,ball[2]).addScaledVector(f,-2.35).addScaledVector(new T.Vector3(-f.z,0,f.x),-s*.78);
+// Every kick is a recorded one: players filmed with motion capture (CMU Graphics Lab Motion Capture Database),
+// fitted to our player in kicks.json. A style picks a recording and says how the foot meets the ball:
+// ankle to ball (fwd, side: towards the kicking side), its height, foot angles in degrees (pitch: toe down, yaw: toe out, roll). The run-up bends by itself to start where he stands.
+import KICKS from './kicks.json';
+const CLIP={}; for(const [k,c] of Object.entries(KICKS)){const b=atob(c.d),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);CLIP[k]={q0:c.q0,n:c.n,d:new Int16Array(u.buffer)}} const COL=44;
+const HOW={
+ inside: {clip:'wrap', run:'firm',fwd:-.128,side:.050,h:.150,pitch:12,yaw:56,roll:-12,knee:.30,across:.05,rise:.06},
+ outside:{clip:'power',fwd:-.145,side:-.056,h:.165,pitch:36,yaw:-44,roll:12,knee:-.46,hold:.12,across:.20,rise:-.12},
+ laces:  {clip:'power',fwd:-.150,side:.012,h:.180,pitch:44,yaw:10,roll:0,knee:0,across:0,rise:0},
+ dip:    {clip:'firm', fwd:-.150,side:.012,h:.180,pitch:40,yaw:12,roll:0,knee:0,across:0,rise:0},
+ knuckle:{clip:'low',  fwd:-.145,side:.020,h:.165,pitch:26,yaw:26,roll:0,knee:.05,across:-.04,rise:0},
+ chip:   {clip:'low',  fwd:-.135,side:.012,h:.112,pitch:10,yaw:18,roll:0,knee:0,across:-.05,rise:.05}};
+export const waitSpot=(ball,f,s)=>new T.Vector3(ball[0],0,ball[2]).addScaledVector(f,-2.1).addScaledVector(new T.Vector3(-f.z,0,f.x),-s*.82);
+// a frame of a recording as one of our poses, mirrored for a left-footed kick
+function frame(p,c,q,s){ const f=max(0,min(c.n-1.001,(q-c.q0)*60)),i=f|0,k=f-i,a=i*COL,b=a+COL,d=c.d,g=j=>(d[a+j]+(d[b+j]-d[a+j])*k)/4000; const r=s>0;
+ for(let j=0;j<41;j++)p[j]=0; for(let j=0;j<11;j++)p[j]=g(j); for(let j=0;j<7;j++){p[(r?F.L:F.R)+j]=g(11+j);p[(r?F.R:F.L)+j]=g(18+j)} for(let j=0;j<4;j++){p[(r?F.AL:F.AR)+j]=g(25+j);p[(r?F.AR:F.AL)+j]=g(29+j)}
+ if(!r)for(const j of [F.px,F.pyaw,F.proll,F.cyaw,F.croll,F.hyaw,F.L,F.R])p[j]=-p[j]; return [g(41)*s,g(42),g(43)*s] }
 // s: 1 right foot, -1 left foot
-export function planKick(ball,shot,s,from){
- const type=strikeType(shot,s),[style,app,pow]=HOW[type],yaw=atan2(shot.v[0],shot.v[2]),C=A.CONTACT[style],foot=-s,dx=sin(yaw),dz=cos(yaw),lx=dz,lz=-dx;
- const K={type,style,pow,yaw,C,foot,from:from.clone(),ball:[ball[0],ball[2]],h:sat((shot.v[1]/hypot(shot.v[0],shot.v[2])-.1)/.25),T:[]};
- // body behind the ball at contact, the ball just inside the kicking foot
- const ex=ball[0]-dx*FWD-lx*foot*.10*U,ez=ball[2]-dz*FWD-lz*foot*.10*U,a=yaw+foot*-app*PI/180,cx=ex-sin(a)*1.0,cz=ez-cos(a)*1.0;
- const at=u=>{const v=1-u;return [v*v*from.x+2*u*v*cx+u*u*ex,v*v*from.z+2*u*v*cz+u*u*ez]}; const arc=[0];let L=0,p=at(0);for(let i=1;i<=40;i++){const q=at(i/40);L+=hypot(q[0]-p[0],q[1]-p[1]);arc.push(L);p=q}
- const dt=1/120,shape=t=>{const q=t-KICK_AT;return ss(0,.26,t)*(1-.66*ss(-C*1.05,.02,q))*(1-ss(.02,.55,q))}; let D=0;for(let t=0;t<KICK_AT;t+=dt)D+=shape(t)*dt; const V=L/D; let d=0,ph=0;const rows=K.T;
- for(let i=0;i<=240;i++){ const t=i*dt,v=V*shape(t); let x,z,y; if(d<=L){let k=1;while(k<40&&arc[k]<d)k++;const u=(k-1+(d-arc[k-1])/(arc[k]-arc[k-1]||1))/40,q=at(sat(u)),n=at(sat(u+.02)),m=at(sat(u-.02));x=q[0];z=q[1];y=atan2(n[0]-m[0],n[1]-m[1])}else{x=ex+dx*(d-L);z=ez+dz*(d-L);y=yaw}
-  rows.push([x,z,y,v,ph]); d+=v*dt; ph+=A.strideRate(v/U)*dt*(v>.15?1:0) }
- // the kicking foot has just pushed off when the swing starts
- const i0=Math.round((KICK_AT-C)/dt),want=foot>0?.42:.92,off=want-rows[i0][4]; for(const r of rows)r[4]+=off; K.V=V; return K }
+// where the body is, measured from the kicking ankle at contact. A kick may borrow its run-up from another recording:
+// both are aligned at contact, and one turns into the other during the last stride
+function origin(c,s){ const p=defaultPose(),r=frame(p,c,0,s),k=s>0?F.R:F.L,co=cos(r[2]),si=sin(r[2]); return [-(r[0]+co*p[k]+si*p[k+2]),-(r[1]-si*p[k]+co*p[k+2])] }
+const tmp=defaultPose();
+function take(K,q,p){ const r=frame(p,K.c,q,K.s); r[0]+=K.o[0];r[1]+=K.o[1]; if(K.run&&q<-.12){ const w=1-ss(-.40,-.12,q),m=frame(tmp,K.run,q,K.s); lerpPose(p,p,tmp,w); r[0]=mix(r[0],m[0]+K.ro[0],w);r[1]=mix(r[1],m[1]+K.ro[1],w);r[2]=mix(r[2],m[2],w) } return r }
+export function planKick(ball,shot,s,from){ const type=strikeType(shot,s),W=HOW[type],c=CLIP[W.clip],yaw=atan2(shot.v[0],shot.v[2]),K={type,W,c,s,yaw,run:W.run&&CLIP[W.run],from:from.clone(),ball:[ball[0],ball[2]]}; const p=defaultPose(),r=frame(p,c,0,s),k=s>0?F.R:F.L,D=PI/180;
+ // what has to be added at contact so the foot meets the ball the way this kick asks for
+ K.fix={y:W.h-p[k+1],pitch:W.pitch*D-p[k+3],yaw:W.yaw*D-(p[k+4]+(s>0?-1:1)*r[2]),roll:W.roll*D-p[k+5]*.6,knee:W.knee}; K.o=origin(c,s); if(K.run)K.ro=origin(K.run,s); K.app=0; let a=rootAt(K,-KICK_AT,p); K.app=max(-.6,min(.6,angle(atan2(a[0]-ball[0],a[1]-ball[2]),atan2(from.x-ball[0],from.z-ball[2])))); a=rootAt(K,-KICK_AT,p); K.gap=[from.x-a[0],from.z-a[1]]; return K }
+function rootAt(K,q,p){ const {W,s,yaw}=K,r=take(K,q,p); let x=r[0]-s*W.side,z=r[1]+W.fwd; const b=K.app*(1-ss(-.66,-.15,q)),co=cos(b),si=sin(b),x1=co*x+si*z,z1=-si*x+co*z,c=cos(yaw),n=sin(yaw); return [K.ball[0]+(c*x1+n*z1)*U,K.ball[1]+(-n*x1+c*z1)*U,yaw+r[2]+b] }
 export const fitPlan=(H,K)=>K;
 export function kickerIdle(H,spot,ball,time,s){ const p=H.a,yaw=atan2(ball[0]-spot.x,ball[2]-spot.z); A.idle(p,time,s,.10);
  // light on the toes, eyes from the ball to the goal and back
  const b=max(0,sin(time*5.2))*.018; p[F.py]+=b-.01; p[F.L+3]=p[F.R+3]=b*6; const g=ss(.2,.5,sin(time*.8)); p[F.hpitch]=mix(.26,.02,g); p[F.hyaw]=s*.12*g; p[F.AL]=p[F.AR]=.2;p[F.AL+3]=p[F.AR+3]=.62;p[F.AL+1]=p[F.AR+1]=.30; p[F.L+2]=-s*.05;p[F.R+2]=s*.05;
  put(H,p,spot.x,0,spot.z,yaw); H.mood=null; smile(H,.12,.05) }
-export function kickerAt(H,K,t){ const n=K.T.length-1,f=max(0,min(n-.001,t*120)),i=f|0,k=f-i,r0=K.T[i],r1=K.T[i+1]; const x=mix(r0[0],r1[0],k),z=mix(r0[1],r1[1],k),v=mix(r0[3],r1[3],k),ph=mix(r0[4],r1[4],k); const q=t-KICK_AT,ts=q+K.C,len=A.KICKLEN[K.style]*1.06;
- // the body squares up to the shot during the last stride, and opens a little first
- const tan=r0[2]+angle(r0[2],r1[2])*k,yaw=tan+angle(tan,K.yaw)*ss(-K.C*1.15,.05,q); const a=H.a,b=H.b,c=H.c; A.idle(b,t,0,.05); A.run(a,v/U,0,1,((ph%1)+1)%1); lerpPose(a,b,a,ss(.2,1.0,v));
- a[F.hpitch]+=.30*ss(.05,.3,t)*(1-ss(.1,.3,q)); // watching the ball
- if(ts>0){ const wx=K.ball[0]-x,wz=K.ball[1]-z,co=cos(yaw),si=sin(yaw),bx=(wx*co-wz*si)/U,bz=(wx*si+wz*co)/U; b.set(a); const tt=min(ts,len); A.strike(b,{style:K.style,foot:K.foot,dir:angle(yaw,K.yaw),bx,bz,h:K.h,pow:K.pow,slip:0},tt);
-  if(K.type==='outside'){const o=K.foot>0?F.L:F.R,w=ss(.35,.9,tt/K.C)*(1-ss(1.5,2.4,tt/K.C));b[o+4]-=.42*w;b[o]+=K.foot*.16*ss(1,1.7,tt/K.C)*(1-ss(2,3,tt/K.C))}
-  power(b,K,tt/K.C);
-  // after the plant the standing foot lets go once the body has passed it
-  lerpPose(a,a,b,ss(0,.10,ts)*(1-ss(len-.26,len,ts))) }
- let turn=0; if(H.mood&&q>.5){ const w=ss(.5,.78,q)*ss(0,.28,H.moodT); mood(c,H.mood,H.moodT); lerpPose(a,a,c,w); if(H.mood==='jump')turn=K.foot*2.5*w*ss(.1,.75,H.moodT) }
+export function kickerAt(H,K,t){ const a=H.a,c=H.c,q=t-KICK_AT,{W,s}=K,X=K.fix; let [x,z,yaw]=rootAt(K,q,a); const go=ss(0,.30,t),lag=1-ss(.02,.44,t); x+=K.gap[0]*lag;z+=K.gap[1]*lag; if(go<1){ A.idle(c,t,0,.10);lerpPose(a,c,a,go) }
+ // the kicking foot: turned and locked for this kind of strike just before contact, released through the follow-through
+ const k=s>0?F.R:F.L,o=s>0?F.L:F.R,on=ss(-.13,-.015,q)*(1-ss(.05+(W.hold||0),.34+(W.hold||0),q)),hit=ss(-.075,-.005,q)*(1-ss(.0,.09,q)),lock=ss(-.13,-.015,q)*(1-ss(.10,.46,q)),fol=ss(.01,.20,q)*(1-ss(.34,.62,q));
+ a[k+1]+=X.y*hit+W.rise*fol; a[k+3]+=X.pitch*lock; a[k+4]+=X.yaw*on; a[k+5]=mix(a[k+5],W.roll*PI/180,on); a[k+6]+=X.knee*ss(-.16,-.02,q)*(1-ss(.10,.36,q)); a[k]+=s*W.across*fol; a[k+1]=max(a[k+1],ANK*.95+max(0,sin(a[k+3]))*.105);
+ if(K.type==='outside'){ a[F.cyaw]+=s*.16*fol;a[F.proll]+=0 } if(K.type==='chip'){a[F.cpitch]-=.14*ss(-.1,.02,q)*(1-ss(.2,.5,q));a[k+3]-=.5*ss(.0,.10,q)*(1-ss(.3,.5,q))}
+ const end=ss(1.0,1.3,q); if(end>0){A.idle(c,t,0,.05);lerpPose(a,a,c,end)}
+ let turn=0; if(H.mood&&q>.5){ const w=ss(.5,.78,q)*ss(0,.28,H.moodT); mood(c,H.mood,H.moodT); lerpPose(a,a,c,w); if(H.mood==='jump')turn=-s*2.5*w*ss(.1,.75,H.moodT) }
  put(H,a,x,0,z,yaw+turn); const e=ss(-.4,-.1,q)*(1-ss(.05,.2,q)); smile(H,H.mood==='sad'?0:H.mood?mix(.2,1,ss(.5,.8,q)):.15*(1-e),e*.12+(H.mood==='sad'?-.25*ss(.5,.9,q):0)); eyes(H,0,-.004*e) }
-// the free kick is a bigger strike than one in a street match: heel up to the hip, chest open, arms wide,
-// then a full follow-through that lifts him onto his toes
-function power(p,K,u){ const s=K.foot,k=s>0?F.L:F.R,o=s>0?F.R:F.L,ar=s>0?F.AR:F.AL,ak=s>0?F.AL:F.AR,w=K.pow,back=ss(.12,.55,u)*(1-ss(.60,.93,u)),thru=ss(1.05,1.6,u)*(1-ss(2.1,3,u));
- p[k+1]+=.20*w*back; p[k+2]-=.05*w*back; p[k+3]+=.35*w*back; p[F.cpitch]+=(-.26*back+.16*ss(.7,1.05,u)*(1-ss(1.3,2,u)))*w; p[F.cyaw]+=s*.24*w*back; p[F.croll]+=s*.13*w*ss(.3,.9,u)*(1-ss(1.6,2.6,u)); p[F.proll]+=s*.07*w*ss(.3,.9,u)*(1-ss(1.6,2.6,u)); p[F.py]-=.035*back*w;
- p[ar+1]=mix(p[ar+1],1.55,.8*w*back); p[ar]=mix(p[ar],-.35,.6*w*back); p[ar+3]=mix(p[ar+3],.25,w*back); p[ar]=mix(p[ar],1.25,.7*w*thru); p[ar+1]=mix(p[ar+1],.55,.6*w*thru);
- p[ak]=mix(p[ak],.85,.7*w*back); p[ak]=mix(p[ak],-1.15,.7*w*thru);p[ak+1]=mix(p[ak+1],.95,.7*w*thru);
- p[o+1]+=.035*w*thru; p[o+3]+=.42*w*thru; p[F.py]+=.03*w*thru; p[F.cpitch]+=.10*w*thru }
 function mood(p,m,t){ return A.cheer(p,m,t) }
 
 // ---- goal celebrations, one for each move in the shop. t runs 0..1 over about a second and a half
