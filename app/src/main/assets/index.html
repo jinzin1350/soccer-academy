@@ -1019,25 +1019,76 @@
 @media (prefers-reduced-motion: reduce) { .earn-box > summary::after { transition: none; } }
 .earn-box > summary svg { width: 22px; height: 22px; flex: none; color: var(--accent, #d6ff3a); }
 .earn-box > summary .grow { flex: 1 1 auto; min-width: 0; }
-/* today's quests on the Game tab */
-.quest-card { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
-.quest-head { align-items: center; gap: 12px; }
-.quest-count { font: italic 800 28px/1 var(--display); color: var(--accent); }
-.quest-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.quest { display: flex; align-items: center; gap: 12px; background: var(--raised); border-radius: 14px; padding: 10px 12px; min-height: 56px; }
-.quest-ic { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 10px;
-  background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
-.quest-ic svg { width: 20px; height: 20px; }
-.quest-main { display: grid; gap: 4px; min-width: 0; }
-.quest-main > b { font-size: 14.5px; font-weight: 700; line-height: 1.25; }
-.quest-bar { height: 6px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 14%, transparent); overflow: hidden; }
-.quest-bar i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
-.quest-go { flex: none; min-width: 52px; }
-.quest-tick { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--paper); }
-.quest-tick svg { width: 18px; height: 18px; }
-.quest.done .quest-main > b { color: var(--muted); }
-.quest-claimed { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent); }
-.quest-claimed svg { width: 18px; height: 18px; }
+/* today's quests on the Game tab: the kids' part of the app, so it plays like a game */
+@font-face { font-family: "Lilita One"; src: url("game/penalty-duel/lilita.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("game/penalty-duel/nunito.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+.kq { --kq-ink: #14224A; --kq-sun: #FFD23F; position: relative; border-radius: 28px; padding: 18px 14px 16px; margin-top: 6px;
+  background: linear-gradient(180deg, #2FA8FF 0%, #5CC3FF 58%, #8EDBFF 100%); color: var(--kq-ink);
+  font-family: "Nunito", system-ui, sans-serif; box-shadow: 0 6px 0 #1A7ED6; overflow: hidden; isolation: isolate; }
+.kq::before { content: ""; position: absolute; inset: auto -10% -30px; height: 90px; z-index: -1;
+  background: radial-gradient(120% 100% at 50% 100%, #46C86F 60%, transparent 61%); opacity: .9; }
+.kq-top { display: flex; align-items: flex-end; gap: 6px; margin: -4px 0 6px -4px; }
+.kq-bolt { flex: none; width: auto; height: 118px; filter: drop-shadow(0 4px 0 rgba(20,34,74,.18)); }
+.kq-bubble { position: relative; flex: 1; background: #fff; border-radius: 22px; padding: 12px 14px; margin-bottom: 14px;
+  box-shadow: 0 4px 0 rgba(20,34,74,.15); }
+.kq-bubble::before { content: ""; position: absolute; left: -9px; bottom: 18px; width: 20px; height: 20px; background: #fff; transform: rotate(45deg); border-radius: 4px; }
+.kq-bubble h3 { position: relative; font: 400 21px/1.1 "Lilita One", system-ui, sans-serif; color: var(--kq-ink); letter-spacing: .2px; }
+.kq-bubble p { position: relative; font-size: 14.5px; font-weight: 800; color: #3B4C78; margin-top: 4px; line-height: 1.3; }
+.kq-count { display: flex; align-items: baseline; gap: 6px; color: #fff; margin: 2px 4px 6px; text-shadow: 0 2px 0 rgba(20,34,74,.25); }
+.kq-count b { font: 400 30px/1 "Lilita One", system-ui, sans-serif; }
+.kq-count span { font-weight: 900; font-size: 15px; }
+.kq-path { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,.35); border-radius: 999px; padding: 6px 8px 6px 10px; margin-bottom: 14px; }
+.kq-dot { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; background: rgba(20,34,74,.14);
+  font: 400 15px/1 "Lilita One", system-ui, sans-serif; color: #fff; }
+.kq-dot.on { background: transparent; }
+.kq-dot .kq-ball { width: 34px; height: 34px; filter: drop-shadow(0 2px 0 rgba(20,34,74,.3)); }
+.kq-path-chest { width: 52px; height: 44px; margin-left: auto; object-fit: contain; }
+.kq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.kq-item { --c: #2F7BFF; --c2: #1F5FD6; display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 22px; padding: 10px 10px 10px 10px;
+  border: 3px solid var(--c); box-shadow: 0 5px 0 var(--c2); min-height: 92px; }
+.kq-gold { --c: #FFB627; --c2: #E08A0B; } .kq-night { --c: #7A5CFF; --c2: #5A3DD6; } .kq-pink { --c: #FF5C8A; --c2: #D93A66; }
+.kq-green { --c: #2BBE5A; --c2: #1E9445; } .kq-blue { --c: #2F7BFF; --c2: #1F5FD6; } .kq-orange { --c: #FF8A2B; --c2: #D9680E; } .kq-red { --c: #F2475B; --c2: #C92E41; }
+.kq-art { position: relative; width: 70px; height: 70px; flex: none; border-radius: 18px; overflow: hidden; background: var(--c); }
+.kq-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.kq-main { flex: 1; min-width: 0; display: grid; gap: 8px; }
+.kq-name { font: 400 17.5px/1.15 "Lilita One", system-ui, sans-serif; color: var(--kq-ink); letter-spacing: .15px; }
+.kq-prog { display: flex; align-items: center; gap: 16px; }
+.kq-bar { position: relative; flex: 1; height: 16px; border-radius: 999px; background: #E6EEF9; box-shadow: inset 0 2px 0 rgba(20,34,74,.08); }
+.kq-bar i { position: relative; display: block; height: 100%; border-radius: inherit; background: var(--c); min-width: 16px; }
+.kq-bar-ball { position: absolute; right: -9px; top: 50%; width: 24px; height: 24px; transform: translateY(-50%); filter: drop-shadow(0 2px 0 rgba(20,34,74,.25)); }
+.kq-num { font-weight: 900; font-size: 14px; color: #5B6B91; min-width: 30px; text-align: right; }
+.kq-go { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 14px 0 16px; border: 0; border-radius: 16px;
+  background: var(--c); color: #fff; font: 400 18px/1 "Lilita One", system-ui, sans-serif; letter-spacing: .3px; cursor: pointer;
+  box-shadow: 0 4px 0 var(--c2); text-shadow: 0 1px 0 rgba(0,0,0,.18); transition: transform .08s, box-shadow .08s; }
+.kq-go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--c2); }
+.kq-go:focus-visible, .kq-claim:focus-visible { outline: 4px solid var(--kq-ink); outline-offset: 3px; }
+.kq-play { width: 0; height: 0; border-left: 10px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.kq-item.is-done { --c: #2BBE5A; --c2: #1E9445; background: #EAFBEF; }
+.kq-item.is-done .kq-art img { filter: saturate(.9); }
+.kq-tick { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(30,148,69,.55); color: #fff; }
+.kq-tick svg { width: 38px; height: 38px; filter: drop-shadow(0 2px 0 rgba(0,0,0,.2)); }
+.kq-done { flex: none; font: 400 17px/1 "Lilita One", system-ui, sans-serif; color: #fff; background: #2BBE5A; border-radius: 14px; padding: 10px 12px;
+  transform: rotate(-6deg); box-shadow: 0 3px 0 #1E9445; }
+.kq-chest { display: flex; align-items: center; gap: 12px; margin-top: 16px; background: rgba(255,255,255,.92); border-radius: 22px; padding: 10px 14px 10px 8px;
+  box-shadow: 0 5px 0 rgba(20,34,74,.18); }
+.kq-chest-img { width: 96px; height: 80px; flex: none; object-fit: contain; }
+.kq-chest-img.locked { filter: saturate(.75); }
+.kq-chest-text { display: grid; gap: 2px; font-weight: 800; font-size: 14.5px; color: #3B4C78; line-height: 1.3; }
+.kq-chest-text > b { font: 400 19px/1.1 "Lilita One", system-ui, sans-serif; color: var(--kq-ink); }
+.kq-coin { justify-self: start; margin-top: 4px; font: 400 16px/1 "Lilita One", system-ui, sans-serif; color: #7A4A00; background: var(--kq-sun);
+  border-radius: 999px; padding: 6px 12px; box-shadow: 0 3px 0 #E0A800; }
+.kq-claim { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 16px 0 20px; border: 0; border-radius: 18px; cursor: pointer;
+  background: var(--kq-sun); color: #5A3500; font: 400 20px/1 "Lilita One", system-ui, sans-serif; box-shadow: 0 5px 0 #E0A800; white-space: nowrap; }
+.kq-claim b { font-weight: 400; background: #fff; border-radius: 999px; padding: 6px 10px; font-size: 17px; }
+.kq-claim:active { transform: translateY(3px); box-shadow: 0 2px 0 #E0A800; }
+.kq-won .kq-chest { background: #FFF6C9; }
+.kq-won .quest-claimed { color: #C25E00; font-size: 26px; }
+@keyframes kq-wiggle { 0%, 70%, 100% { transform: rotate(0); } 75% { transform: rotate(-7deg) scale(1.05); } 82% { transform: rotate(6deg) scale(1.05); } 89% { transform: rotate(-4deg); } }
+@keyframes kq-pop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); } }
+.kq-chest-img.wiggle { animation: kq-wiggle 1.8s ease-in-out infinite; transform-origin: 50% 90%; }
+.kq-burst .kq-chest-img { animation: kq-pop .6s cubic-bezier(.3,1.6,.5,1) both; }
+@media (prefers-reduced-motion: reduce) { .kq-chest-img.wiggle, .kq-burst .kq-chest-img { animation: none; } .kq-go, .kq-claim { transition: none; } }
+@media (max-width: 360px) { .kq-art { width: 58px; height: 58px; } .kq-go { padding: 0 10px 0 12px; font-size: 16px; } .kq-name { font-size: 16px; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -3127,8 +3178,21 @@
   }
 
   // Today's quests: a few tasks across the app, the same for everyone in the academy that day.
-  // The server works out progress from what the app already saves; finishing them all pays a bonus.
-  const QUEST_ICON = { points: "i-trophy", game_points: "i-game", wins: "i-game", video: "i-play", tonight: "i-moon" };
+  // The server works out progress from what the app already saves; finishing them all opens the
+  // treasure chest (a bonus on the board). This card is for the kids, so it looks like a game.
+  const QUEST_ART = {
+    "keep-ball": "game/keep-ball/pitch1.webp", "pitch-crew": "game/pitch-crew/cover.svg", "penalty-duel": "game/penalty-duel/cover.webp",
+    "road-to-glory": "game/road-to-glory/cover.webp", "swim-iq": "game/swim-iq/question1.webp", "aqua-rush": "game/aqua-rush/cover.svg"
+  };
+  const QUEST_FOCUS = { "pitch-crew": "78% 40%", "penalty-duel": "60% 35%", "road-to-glory": "35% 70%", "keep-ball": "50% 55%" };
+  const QUEST_COLOR = { points: "gold", tonight: "night", video: "pink", "keep-ball": "green", "pitch-crew": "blue",
+    "penalty-duel": "orange", "road-to-glory": "red", "swim-iq": "blue" };
+  function questArt(q) {
+    if (q.kind === "points") return "media/quests/trophy.svg";
+    if (q.kind === "tonight") return "media/quests/moon.svg";
+    if (q.kind === "video") return "media/quests/video.svg";
+    return QUEST_ART[q.game] || "media/quests/trophy.svg";
+  }
   function loadQuests(box, p, R) {
     rpc("pr_quests", { p_code: S.code, p_player: p.id }).then(function (d) {
       if (alive(R) && box.isConnected) box.replaceChildren(questCard(d, p, box, R));
@@ -3142,48 +3206,95 @@
     const first = document.querySelector(".game-card");
     if (first) first.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+  function ballIcon(cls) {
+    // a small football for the progress path and the bars
+    const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", cls || "");
+    // classic ball: a centre patch, five half patches at the rim, seams between them
+    svg.innerHTML = '<defs><clipPath id="kqb"><circle cx="12" cy="12" r="10.6"/></clipPath></defs>' +
+      '<circle cx="12" cy="12" r="11" fill="#fff" stroke="#14224A" stroke-width="1.5"/>' +
+      '<g clip-path="url(#kqb)" fill="#14224A"><path d="M12 7.6l4.2 3.05-1.6 4.95H9.4l-1.6-4.95z"/>' +
+      '<path d="M12 .2l3 2.2-1.2 3.4h-3.6L9 2.4z"/><path d="M23.8 9.2l-.3 3.7-3.4 1.2-2.2-2.9 2.1-3z"/>' +
+      '<path d="M19.6 22.6l-3.6.8-1.7-3.1 2.2-2.8 3.4 1z"/><path d="M4.4 22.6l3.6.8 1.7-3.1-2.2-2.8-3.4 1z"/>' +
+      '<path d="M.2 9.2l.3 3.7 3.4 1.2 2.2-2.9-2.1-3z"/></g>' +
+      '<g stroke="#14224A" stroke-width="1.1" fill="none" clip-path="url(#kqb)"><path d="M12 7.6V5.8M16.2 10.65l1.9-.7M14.6 15.6l1.6 1.9M9.4 15.6l-1.6 1.9M7.8 10.65l-1.9-.7"/></g>';
+    return svg;
+  }
   function questCard(d, p, box, R) {
     const list = d.quests || [];
     const done = list.filter(function (q) { return q.done; }).length;
-    const card = el("div", { class: "card quest-card stack", id: "questCard" });
-    card.appendChild(el("div", { class: "row quest-head" }, [
-      el("div", { class: "grow" }, [el("h3", { text: "Today’s quests" }),
-        el("p", { class: "small muted", text: d.claimed ? "All done today. New quests tomorrow!" : "Finish all " + list.length + " for +" + d.bonus + " bonus points" })]),
-      el("b", { class: "quest-count", id: "questCount", text: done + "/" + list.length })]));
-    const ul = el("ul", { class: "quest-list" });
+    const name = firstName(p.name);
+    const card = el("section", { class: "kq" + (d.claimed ? " kq-won" : d.all_done ? " kq-ready" : ""), id: "questCard", "aria-labelledby": "kqTitle" });
+
+    // the mascot says what to do
+    card.appendChild(el("div", { class: "kq-top" }, [
+      bolt(118, "kq-bolt"),
+      el("div", { class: "kq-bubble" }, [
+        el("h3", { id: "kqTitle", text: d.claimed ? "Great job, " + name + "!" : d.all_done ? "You did it, " + name + "!" : "Hi " + name + "! Today’s missions" }),
+        el("p", { text: d.claimed ? "You opened today’s chest. New missions tomorrow!"
+          : d.all_done ? "All missions done. Open your treasure chest!"
+          : "Do all " + list.length + " to open the treasure chest." })])]));
+
+    // a path of balls, one per mission, ending at the chest
+    const path = el("div", { class: "kq-path", role: "img", "aria-label": done + " of " + list.length + " missions done" });
+    list.forEach(function (q, i) {
+      path.appendChild(el("span", { class: "kq-dot" + (i < done ? " on" : "") }, [i < done ? ballIcon("kq-ball") : el("b", { text: String(i + 1) })]));
+    });
+    path.appendChild(el("img", { class: "kq-path-chest", alt: "", src: asset(d.claimed ? "media/quests/chest-open.svg" : "media/quests/chest.svg") }));
+    card.appendChild(el("div", { class: "kq-count" }, [el("b", { id: "questCount", text: done + "/" + list.length }), el("span", { text: "missions done" })]));
+    card.appendChild(path);
+
+    const ul = el("ul", { class: "kq-list" });
     list.forEach(function (q) {
       const pct = Math.round(100 * Math.min(q.progress, q.target) / q.target);
-      const right = q.done ? el("span", { class: "quest-tick", "aria-label": "Done" }, [icon("i-check")])
-        : el("button", { class: "btn small quest-go", type: "button", text: "Go", "aria-label": "Go: " + q.title, onclick: function () { questGo(q); } });
-      ul.appendChild(el("li", { class: "quest" + (q.done ? " done" : ""), "data-quest": q.key }, [
-        el("span", { class: "quest-ic" }, [icon(QUEST_ICON[q.kind] || "i-game")]),
-        el("div", { class: "grow quest-main" }, [el("b", { text: q.title }),
-          q.target > 1 ? el("div", { class: "quest-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(q.target), "aria-valuenow": String(q.progress),
-            "aria-label": q.title }, [el("i", { style: "width:" + pct + "%" })]) : null,
-          q.target > 1 ? el("span", { class: "small muted", text: q.progress + " / " + q.target }) : null]),
-        right]));
+      const colour = QUEST_COLOR[q.kind === "points" || q.kind === "tonight" || q.kind === "video" ? q.kind : q.game] || "blue";
+      const verb = q.kind === "video" ? "Watch" : q.kind === "tonight" ? "Open" : "Play";
+      const art = el("span", { class: "kq-art" }, [el("img", { src: asset(questArt(q)), alt: "", loading: "lazy",
+        style: QUEST_FOCUS[q.game] ? "object-position:" + QUEST_FOCUS[q.game] : "" })]);
+      if (q.done) art.appendChild(el("span", { class: "kq-tick", "aria-hidden": "true" }, [icon("i-check")]));
+      const main = el("div", { class: "kq-main" }, [el("b", { class: "kq-name", text: q.title })]);
+      if (q.target > 1 && !q.done) {
+        const bar = el("div", { class: "kq-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(q.target),
+          "aria-valuenow": String(q.progress), "aria-label": q.title }, [el("i", { style: "width:" + Math.max(pct, 6) + "%" }, [ballIcon("kq-bar-ball")])]);
+        main.appendChild(el("div", { class: "kq-prog" }, [bar, el("span", { class: "kq-num", text: q.progress + "/" + q.target })]));
+      }
+      const act = q.done ? el("span", { class: "kq-done", text: "Done!" })
+        : el("button", { class: "kq-go", type: "button", "aria-label": verb + ": " + q.title, onclick: function () { questGo(q); } }, [
+            el("span", { text: verb }), el("i", { class: "kq-play", "aria-hidden": "true" })]);
+      ul.appendChild(el("li", { class: "kq-item kq-" + colour + (q.done ? " is-done" : ""), "data-quest": q.key }, [art, main, act]));
     });
     card.appendChild(ul);
+
+    // the chest
     const msg = el("div", { "aria-live": "polite" });
+    const chest = el("div", { class: "kq-chest" });
     if (d.claimed) {
-      card.appendChild(el("p", { class: "quest-claimed" }, [icon("i-check"), el("span", { text: "+" + d.bonus + " bonus points on the board" })]));
+      chest.appendChild(el("img", { class: "kq-chest-img", alt: "An open treasure chest full of gold coins", src: asset("media/quests/chest-open.svg") }));
+      chest.appendChild(el("div", { class: "kq-chest-text" }, [el("b", { class: "quest-claimed", text: "+" + d.bonus + " points!" }), el("span", { text: "They’re on the board. See you tomorrow!" })]));
     } else if (d.all_done) {
-      const claim = el("button", { class: "btn primary big block quest-claim", type: "button", id: "questClaim", text: "Claim +" + d.bonus + " points" });
+      chest.appendChild(el("img", { class: "kq-chest-img wiggle", alt: "A treasure chest ready to open", src: asset("media/quests/chest.svg") }));
+      const claim = el("button", { class: "kq-claim", type: "button", id: "questClaim" }, [el("span", { text: "Open it!" }), el("b", { text: "+" + d.bonus })]);
       claim.addEventListener("click", async function () {
-        claim.disabled = true; claim.textContent = "Saving…";
+        claim.disabled = true; claim.firstChild.textContent = "Opening…";
         try {
           const r = await rpc("pr_quest_claim", { p_code: S.code, p_player: p.id });
           if (!alive(R)) return;
           box.replaceChildren(questCard(r, p, box, R));
+          const c = $("#questCard"); if (c) c.classList.add("kq-burst");
           const me = $("#gameMe"); if (me && r.week_points !== undefined) me.replaceChildren(gameMeCard(p, r));
-          const c = $("#questCard"); if (c) c.appendChild(el("div", { class: "bolt-cheer" }, [bolt(64), savedMark("Great work today! New quests tomorrow.")]));
         } catch (e) {
-          claim.disabled = false; claim.textContent = "Claim +" + d.bonus + " points";
+          claim.disabled = false; claim.firstChild.textContent = "Open it!";
           msg.replaceChildren(msgBox("warn", friendly(e)));
         }
       });
-      card.appendChild(claim);
+      chest.appendChild(el("div", { class: "kq-chest-text" }, [claim]));
+    } else {
+      chest.appendChild(el("img", { class: "kq-chest-img locked", alt: "A locked treasure chest", src: asset("media/quests/chest.svg") }));
+      chest.appendChild(el("div", { class: "kq-chest-text" }, [el("b", { text: "Treasure chest" }),
+        el("span", { text: (list.length - done) + (list.length - done === 1 ? " mission" : " missions") + " left to open it and win " }),
+        el("span", { class: "kq-coin", text: "+" + d.bonus + " points" })]));
     }
+    card.appendChild(chest);
     card.appendChild(msg);
     return card;
   }
