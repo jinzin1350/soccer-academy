@@ -1019,6 +1019,25 @@
 @media (prefers-reduced-motion: reduce) { .earn-box > summary::after { transition: none; } }
 .earn-box > summary svg { width: 22px; height: 22px; flex: none; color: var(--accent, #d6ff3a); }
 .earn-box > summary .grow { flex: 1 1 auto; min-width: 0; }
+/* today's quests on the Game tab */
+.quest-card { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.quest-head { align-items: center; gap: 12px; }
+.quest-count { font: italic 800 28px/1 var(--display); color: var(--accent); }
+.quest-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.quest { display: flex; align-items: center; gap: 12px; background: var(--raised); border-radius: 14px; padding: 10px 12px; min-height: 56px; }
+.quest-ic { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }
+.quest-ic svg { width: 20px; height: 20px; }
+.quest-main { display: grid; gap: 4px; min-width: 0; }
+.quest-main > b { font-size: 14.5px; font-weight: 700; line-height: 1.25; }
+.quest-bar { height: 6px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 14%, transparent); overflow: hidden; }
+.quest-bar i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+.quest-go { flex: none; min-width: 52px; }
+.quest-tick { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--paper); }
+.quest-tick svg { width: 18px; height: 18px; }
+.quest.done .quest-main > b { color: var(--muted); }
+.quest-claimed { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--accent); }
+.quest-claimed svg { width: 18px; height: 18px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2990,9 +3009,9 @@
   }
   function earnList() {
     if (gameRules && !isSwim()) return ruleLines().concat([["10", "for every right Keep Ball move"], ["+10", "for a perfect Keep Ball set (every move right)"],
-      ["+20", "for playing 7 days in a row"], ["1×", "each mission, level and play counts once a day. Replays are practice, so try a new one!"]]);
+      ["+50", "for finishing all of today’s quests"], ["+20", "for playing 7 days in a row"], ["1×", "each mission, level and play counts once a day. Replays are practice, so try a new one!"]]);
     if (gameRules && isSwim()) return ruleLines().concat([["10", "for every right Swim IQ answer"], ["+10", "for a perfect round (all 8 skills right)"],
-      ["+20", "for playing 7 days in a row"], ["1×", "each skill counts once a day, the first time you answer it. Replays are practice, so come back tomorrow!"]]);
+      ["+50", "for finishing all of today’s quests"], ["+20", "for playing 7 days in a row"], ["1×", "each skill counts once a day, the first time you answer it. Replays are practice, so come back tomorrow!"]]);
     return isSwim()
       ? [["10", "for every right answer"], ["+10", "for a perfect round (all 8 skills right)"],
          ["+20", "for playing 7 days in a row"], ["1×", "each skill counts once a day, the first time you answer it. Replays are practice, so come back tomorrow!"]]
@@ -3039,6 +3058,12 @@
       rpc("pr_game_me", { p_code: S.code, p_player: p.id }).then(function (d) {
         if (alive(R)) me.replaceChildren(gameMeCard(p, d));
       }).catch(function () { if (alive(R)) me.replaceChildren(msgBox("warn", "Couldn't load the points. Check the connection and try again.")); });
+    }
+
+    if (p) {
+      const quests = el("div", { id: "questBox" });
+      body.appendChild(quests);
+      loadQuests(quests, p, R);
     }
 
     games().forEach(function (g) {
@@ -3099,6 +3124,68 @@
     fillEarn(list); loadRules(R);
     how.appendChild(list);
     body.appendChild(how);
+  }
+
+  // Today's quests: a few tasks across the app, the same for everyone in the academy that day.
+  // The server works out progress from what the app already saves; finishing them all pays a bonus.
+  const QUEST_ICON = { points: "i-trophy", game_points: "i-game", wins: "i-game", video: "i-play", tonight: "i-moon" };
+  function loadQuests(box, p, R) {
+    rpc("pr_quests", { p_code: S.code, p_player: p.id }).then(function (d) {
+      if (alive(R) && box.isConnected) box.replaceChildren(questCard(d, p, box, R));
+    }).catch(function () { if (alive(R)) box.replaceChildren(); });
+  }
+  function questGo(q) {
+    if (q.kind === "tonight") return go("tonight");
+    if (q.kind === "video") return go("videos");
+    const b = q.game ? document.querySelector('[data-game="' + q.game + '"]') : null;
+    if (b) { b.click(); return; }
+    const first = document.querySelector(".game-card");
+    if (first) first.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function questCard(d, p, box, R) {
+    const list = d.quests || [];
+    const done = list.filter(function (q) { return q.done; }).length;
+    const card = el("div", { class: "card quest-card stack", id: "questCard" });
+    card.appendChild(el("div", { class: "row quest-head" }, [
+      el("div", { class: "grow" }, [el("h3", { text: "Today’s quests" }),
+        el("p", { class: "small muted", text: d.claimed ? "All done today. New quests tomorrow!" : "Finish all " + list.length + " for +" + d.bonus + " bonus points" })]),
+      el("b", { class: "quest-count", id: "questCount", text: done + "/" + list.length })]));
+    const ul = el("ul", { class: "quest-list" });
+    list.forEach(function (q) {
+      const pct = Math.round(100 * Math.min(q.progress, q.target) / q.target);
+      const right = q.done ? el("span", { class: "quest-tick", "aria-label": "Done" }, [icon("i-check")])
+        : el("button", { class: "btn small quest-go", type: "button", text: "Go", "aria-label": "Go: " + q.title, onclick: function () { questGo(q); } });
+      ul.appendChild(el("li", { class: "quest" + (q.done ? " done" : ""), "data-quest": q.key }, [
+        el("span", { class: "quest-ic" }, [icon(QUEST_ICON[q.kind] || "i-game")]),
+        el("div", { class: "grow quest-main" }, [el("b", { text: q.title }),
+          q.target > 1 ? el("div", { class: "quest-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(q.target), "aria-valuenow": String(q.progress),
+            "aria-label": q.title }, [el("i", { style: "width:" + pct + "%" })]) : null,
+          q.target > 1 ? el("span", { class: "small muted", text: q.progress + " / " + q.target }) : null]),
+        right]));
+    });
+    card.appendChild(ul);
+    const msg = el("div", { "aria-live": "polite" });
+    if (d.claimed) {
+      card.appendChild(el("p", { class: "quest-claimed" }, [icon("i-check"), el("span", { text: "+" + d.bonus + " bonus points on the board" })]));
+    } else if (d.all_done) {
+      const claim = el("button", { class: "btn primary big block quest-claim", type: "button", id: "questClaim", text: "Claim +" + d.bonus + " points" });
+      claim.addEventListener("click", async function () {
+        claim.disabled = true; claim.textContent = "Saving…";
+        try {
+          const r = await rpc("pr_quest_claim", { p_code: S.code, p_player: p.id });
+          if (!alive(R)) return;
+          box.replaceChildren(questCard(r, p, box, R));
+          const me = $("#gameMe"); if (me && r.week_points !== undefined) me.replaceChildren(gameMeCard(p, r));
+          const c = $("#questCard"); if (c) c.appendChild(el("div", { class: "bolt-cheer" }, [bolt(64), savedMark("Great work today! New quests tomorrow.")]));
+        } catch (e) {
+          claim.disabled = false; claim.textContent = "Claim +" + d.bonus + " points";
+          msg.replaceChildren(msgBox("warn", friendly(e)));
+        }
+      });
+      card.appendChild(claim);
+    }
+    card.appendChild(msg);
+    return card;
   }
 
   function gameMeCard(p, d) {
@@ -3848,10 +3935,11 @@
     if (r.game === "pitch-crew") { const n = m ? Number(m[2]) : Number(r.plays); return MISSIONS[n - 1] || "Mission " + n; }
     if (m) return (m[1] === "level" ? "Level " : "Mission ") + m[2];
     if (r.game === "penalty-duel") return "Shootout vs CPU";
+    if (r.game === "daily-quest") return "All of today’s quests";
     if (isAward(r.game)) return r.set_name || "Win";
     return r.set_name || ("Plays " + r.plays);
   }
-  const GAME_NAMES = { "keep-ball": "Keep Ball", "swim-iq": "Swim IQ", "pitch-crew": "Pitch Crew", "aqua-rush": "Aqua Rush", "penalty-duel": "Penalty Duel", "road-to-glory": "Road to Glory" };
+  const GAME_NAMES = { "daily-quest": "Daily quests", "keep-ball": "Keep Ball", "swim-iq": "Swim IQ", "pitch-crew": "Pitch Crew", "aqua-rush": "Aqua Rush", "penalty-duel": "Penalty Duel", "road-to-glory": "Road to Glory" };
   function actMetrics(list) {
     return el("div", { class: "metrics act-metrics" }, list.map(function (m) {
       return el("div", { class: "metric" }, [el("div", { class: "mk", text: m[0] }), el("div", { class: "mv" }, [el("span", { text: String(m[1]) })]),
