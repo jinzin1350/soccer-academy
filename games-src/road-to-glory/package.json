@@ -1,0 +1,18 @@
+{
+  "name": "road-to-glory",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "esbuild src/index.js --bundle --minify --format=iife --target=es2020 --outfile=../../app/src/main/assets/game/road-to-glory/game.js"
+  },
+  "keywords": [],
+  "author": "",
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "type": "module",
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "private": true
+}

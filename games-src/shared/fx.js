@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { R } from "./physics.js";
+const R = 0.11;
 
 /* the match ball: panels drawn in the shader from the shape of a truncated icosahedron */
 export function makeBallMesh() {

@@ -1,52 +1,27 @@
 import * as T from 'three';
-import {buildWorld} from './world.js';
-import {makePlayer,numberPatch} from './people.js';
-import {kickerIdle,kickerAt,planKick,fitPlan,waitSpot,KICK_AT} from './kicker.js';
-import {makeBallMesh,makeTrail,makeBurst} from './fx.js';
+import {buildWorld} from '../../shared/stadium.js';
+import {makePlayer,kickerIdle,kickerAt,planKick,fitPlan,waitSpot,keeperFrom,blink,smile,KICK_AT} from '../../shared/people.js';
+import {makeBallMesh,makeTrail,makeBurst} from '../../shared/fx.js';
 import {sfx} from './audio.js';
 import {spot,duel,launch} from './match.js';
 import {pose,clamp} from './dive.js';
 const V=T.Vector3,Q=T.Quaternion,vec=a=>new V(...a);
-const down=new V(0,-1,0),rad=Math.PI/180;
-const segment=(a,b)=>new Q().setFromUnitVectors(down,vec(b).sub(vec(a)).normalize());
-function orientKeeper(P,p){
- const {j,root}=P;
- root.position.set(...p.base);
- root.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(vec(p.right),vec(p.up),vec(p.front)));
- const inv=root.quaternion.clone().invert();
- j.pelvis.position.set(0,0,0);
- j.head.rotation.set(-.13,0,-p.right[1]*.4);
- for(let i=0;i<2;i++){
-  const k=i?'R':'L',a=p.arms[i],l=p.legs[i];
-  const thigh=segment(l.hip,l.knee),shin=segment(l.knee,l.foot);
-  j['hip'+k].quaternion.copy(inv).multiply(thigh);
-  j['kn'+k].quaternion.copy(thigh).invert().multiply(shin);
-  const ankle=new Q().setFromEuler(new T.Euler(l.tilt*.27,l.s*(.19+l.tilt*.31),l.s*l.tilt*.86));
-  j['boot'+k].quaternion.copy(shin).invert().multiply(ankle);
-  const shoulder=segment(a.shoulder,a.elbow),elbow=segment(a.elbow,a.palm);
-  j['sh'+k].quaternion.copy(inv).multiply(shoulder);
-  j['el'+k].quaternion.copy(shoulder).invert().multiply(elbow);
- }
-}
-function athlete(team,keeper){
- const color=keeper?(team?0xffab19:0x22e6ac):(team?0xf04136:0x1460db);
- const trim=keeper?0x111a33:team?0xffebc5:0xf4ffff;
- const kit={kicker:true,shirt:color,socks:color,shorts:keeper?0x111832:team?0x650f29:0x081d5b,
- trim,boots:keeper?0xecf5fc:team?0xaffb54:0xff511e,gloves:keeper?0xfeffff:undefined,
- skin:keeper?0xc48659:team?0x8d492c:0xc98e66,hair:0x201722};
- const P=makePlayer(kit);
- const num=numberPatch(keeper?'1|KEEPER':team?'7|STORM':'10|BLAZE','#000',keeper?'#10152e':'white');
- num.position.set(0,.248,-.157);num.rotation.y=Math.PI;P.j.torso.add(num);
- return P;
-}
+const rad=Math.PI/180;
+const orientKeeper=(P,p)=>keeperFrom(P,p);
+// two clubs, each with a striker and a keeper
+const CLUBS=[{shirt:'#1557d6',trim:'#ffd23f',shorts:'#0e2f7a',socks:'#1557d6',style:'stripes',boots:'#ff5a1f',skin:'#c98d5e',hair:'#17100c',cut:'curly',number:10,name:'Blaze'},
+ {shirt:'#e2263c',trim:'#ffffff',shorts:'#ffffff',socks:'#e2263c',style:'bolt',boots:'#b6ff2e',skin:'#7a4a2c',hair:'#17100c',cut:'flat',number:7,name:'Storm'}];
+const KEEPERS=[{shirt:'#19d3a2',trim:'#10142e',shorts:'#10142e',socks:'#19d3a2',boots:'#f4f7fb',gloves:'#ffffff',sleeves:1,skin:'#e8b48c',hair:'#3a2215',cut:'side',number:1,name:'Keeper',ink:'#10142e',outline:'#ffffff'},
+ {shirt:'#ffab19',trim:'#10142e',shorts:'#10142e',socks:'#ffab19',boots:'#f4f7fb',gloves:'#ffffff',sleeves:1,skin:'#a36a40',hair:'#17100c',cut:'short',number:1,name:'Keeper',ink:'#10142e',outline:'#ffffff'}];
+const athlete=(team,keeper)=>makePlayer((keeper?KEEPERS:CLUBS)[team]);
 export function build(canvas,onOutcome,onFinish,tick){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.NeutralToneMapping;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
- const W=buildWorld(renderer,{shadows:true,shadowSize:1024}),scene=W.scene;
+ const quality={shadows:true,shadowSize:2048,glow:(navigator.deviceMemory||8)>3};const W=buildWorld(renderer,quality,[['KICKADEMY','#1557d6','#ffffff'],['PENALTY DUEL','#ffd23f','#10142e'],['PLAY FAIR','#ff5d73','#ffffff'],['MATCH NIGHT','#10142e','#64ffe0']]),scene=W.scene;
  W.setSky('night');W.aimShadow(new V(0,0,6),11);
- const fill=new T.DirectionalLight(0xfff3df,1.3);fill.position.set(-3,4,6);scene.add(fill);
- const rim=new T.DirectionalLight(0xb3eafa,1.34);rim.position.set(3,3,-5);scene.add(rim);
+ const fill=new T.DirectionalLight(0xfff3df,.55);fill.position.set(-3,4,6);scene.add(fill);
+ const rim=new T.DirectionalLight(0x9fc8ff,1.5);rim.position.set(3,3,-5);scene.add(rim);
  const cam=new T.PerspectiveCamera(48,1,.05,600);
  const players=[athlete(0,false),athlete(1,false)],gks=[athlete(0,true),athlete(1,true)];
  const ball=makeBallMesh(),trail=makeTrail(),burst=makeBurst();
@@ -54,6 +29,7 @@ export function build(canvas,onOutcome,onFinish,tick){
  scene.add(ball,trail.mesh,burst.mesh);
  const forward=new V(0,0,-1);
  let striker,keeper,foot=1,state='menu',clock=0,t=0,sequence,angle=0,replay=false,reported=false,keeperView=false;
+ if(location.hash==='#test')window.__pitch={get s(){return {t,state,sequence,ball,striker,keeper,cam,W,scene,renderer}},step(dt){clock+=dt;animate(dt);W.update(clock,dt);trail.update(cam);burst.update(dt,clock);W.render(scene,cam)},look(...a){camera(...a);W.render(scene,cam)},prepare,set(v){t=v;state="still"}};
  let ratio=Math.min(devicePixelRatio,1.65),previous=performance.now(),slow=0;
  function teams(team){
   striker=players[team];keeper=gks[1-team];
@@ -90,6 +66,7 @@ export function build(canvas,onOutcome,onFinish,tick){
   if(state==='aim'||state==='live')aimView();
  }
  function clear(){
+  for(const P of [...players,...gks]){P.mood=null;smile(P,.05,0)}
   ball.position.set(...spot);ball.rotation.set(0,0,0);trail.clear();W.cheer.value=0;reported=false;
  }
  function aim(team,asKeeper,s){
@@ -104,7 +81,7 @@ export function build(canvas,onOutcome,onFinish,tick){
   t=time;foot=kick[3];
   const id=kick.join('/')+'/'+seed;
   if(sequence?.id!==id){
-   const shot=launch(kick,seed),from=waitSpot(spot,forward,foot);
+   const shot={...launch(kick,seed),chip:kick[2]===2},from=waitSpot(spot,forward,foot);
    const plan=fitPlan(striker,planKick(spot,shot,foot,from),spot);
    sequence={id,plan,event:0,shot};
   }
@@ -127,7 +104,7 @@ export function build(canvas,onOutcome,onFinish,tick){
  function prepare(v,team){
   teams(team);clear();foot=v.kick[3];
   const info=duel(v.kick,v.block,v.seed,true),from=waitSpot(spot,forward,foot);
-  sequence={...info,...v,plan:fitPlan(striker,planKick(spot,info.shot,foot,from),spot),event:0};
+  sequence={...info,...v,plan:fitPlan(striker,planKick(spot,{...info.shot,chip:v.kick[2]===2},foot,from),spot),event:0};
  }
  function menu(){
   prepare({kick:[2.95,2.02,0,1],block:[2.88,2.08],seed:314159},0);state='menu';t=.355;
@@ -197,19 +174,19 @@ export function build(canvas,onOutcome,onFinish,tick){
     else if(e.type==='post'||e.type==='bar')sfx.post();
     else if(e.type==='bounce')sfx.bounce(.5);
    }
-   if(!reported&&t>S.decide+.1){reported=true;onOutcome(S,replay)}
+   if(!reported&&t>S.decide+.1){reported=true;striker.mood=S.result==='Goal'?'jump':'sad';smile(keeper,S.result==='Goal'?0:.9,S.result==='Goal'?-.25:.1);onOutcome(S,replay)}
    if(t>Math.max(1.45,S.decide+.76)){state='still';onFinish(replay)}
   }
  }
  function frame(now){
   requestAnimationFrame(frame);const elapsed=(now-previous)/1000;if(document.hidden||state==='menu'&&elapsed<.032)return;previous=now;
   const dt=clamp(elapsed,0,.074);clock+=dt;
-  if(elapsed>.05&&++slow>45){if(ratio>1){ratio=Math.max(1,ratio-.3);resize()}else if(renderer.shadowMap.enabled){renderer.shadowMap.enabled=false;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true})}slow=0}
+  for(const P of [striker,keeper])blink(P,dt);if(elapsed>.05&&++slow>45){if(quality.glow){quality.glow=false}else if(ratio>1){ratio=Math.max(1,ratio-.3);resize()}else if(renderer.shadowMap.enabled){renderer.shadowMap.enabled=false;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true})}slow=0}
   if(state==='live'){tick(now)}else if(state==='aim'){
    kickerIdle(striker,waitSpot(spot,forward,foot),spot,clock,foot);
    orientKeeper(keeper,pose(-4+clock%1.7136,[0,1.08]));
   }else animate(dt);
-  W.update(clock,dt);trail.update(cam);burst.update(dt,clock);renderer.render(scene,cam);
+  W.update(clock,dt);trail.update(cam);burst.update(dt,clock);W.render(scene,cam);
  }
  resize();menu();requestAnimationFrame(frame);
  return {aim,play,menu,resize,rect,tracking,sample,carry};

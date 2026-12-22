@@ -1,0 +1,7 @@
+# Shared by Penalty Duel and Road to Glory
+
+Players, kicks, dives and the stadium. The player model and its walk come from `street-3v3`; the games load `../street-3v3/player.bin`, so that folder must be published next to them.
+
+- `people.js` turns a kick plan, a dive or a wall into poses. It never decides a result: that is `physics.js` and `match.js` in each game.
+- `stadium.js` is the pitch, goal, crowd, lights and glow.
+- `boot.js` loads the model before the game starts and keeps any message the app sends meanwhile.
