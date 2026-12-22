@@ -466,9 +466,9 @@ function frame(now) {
     const sdt = impactFrame ? 0 : dt * G.timeScale;
     physics(sdt);
     G.flightT += sdt;
-    ballMesh.position.set(...b.p);
+    const was=ballMesh.position.clone();ballMesh.position.set(...b.p);
     trail.push(ballMesh.position);
-    keeperPose(keeper, G.K, time);
+    keeperPose(keeper, G.K, time, G.flightT, b, G.S.result&&G.S.result.kind==="goal");if(G.K.caught)ballMesh.position.copy(was).lerp(keeper.ballAt,1-Math.exp(-dt*G.timeScale*18));
     if (G.state === "flight" && G.S.result) finish(G.S.result);
     if (G.state === "result") {
       G.resultT += dt;
@@ -478,7 +478,7 @@ function frame(now) {
   } else if (G.state === "replay") {
     replayStep(dt);
   } else {
-    keeperPose(keeper, G.K || { bx: 0, by: 0, th: 0, z: 0.45, mode: "ready", crouch: 0 }, time);
+    keeperPose(keeper, G.K || { bx: 0, by: 0, th: 0, z: 0.45, mode: "ready", crouch: 0 }, time, G.state==="runup"?G.kickT-KICK_AT:-9, G.ball||(G.L&&{p:G.L.ball}));
   }
 
   const brace=G.state==='runup'?Math.min(1,Math.max(0,(G.kickT-KICK_AT+.16)/.16)):G.state==='flight'?Math.max(0,1-G.flightT/.9):0;
@@ -747,7 +747,7 @@ function watch(i,angle=0){
 function replayStep(dt){
  const R=replay;R.t+=dt*.52;
  const idx=Math.min(R.frames.length-1,Math.max(0,Math.floor(R.t*60))),fr=R.frames[idx];
- kickerAt(kicker,R.plan,KICK_AT+R.t,time);keeperPose(keeper,fr.k,time);
+ kickerAt(kicker,R.plan,KICK_AT+R.t,time);keeperPose(keeper,fr.k,time,R.t,{p:fr.p},R.t>R.frames.length/60-.2);
  const b=ballMesh.position;b.set(...fr.p);ballMesh.rotation.x=-R.t*20;trail.push(b);
  if(R.angle===0)camPos.set(b.x+1,2.2,b.z+6);
  if(R.angle===1)camPos.set(b.x+6,1.7,b.z+1);
@@ -798,4 +798,4 @@ document.addEventListener('click',async e=>{
 resize();home(page);requestAnimationFrame(frame);
 
 
-if(location.hash==='#test')window.__glory={G,W,camera,scene,renderer,home,frame:dt=>{last=performance.now()-dt*1000;frame(performance.now())},get kicker(){return kicker},get keeper(){return keeper},get wall(){return wallMeshes},P,intent,startKick,planKick,pose:(k,q)=>kickerAt(kicker,k,KICK_AT+q),from:()=>G.kickFrom,get plan(){return G.plan}};
+if(location.hash==='#test')window.__glory={G,W,camera,scene,renderer,home,frame:dt=>{last=performance.now()-dt*1000;frame(performance.now())},get kicker(){return kicker},get keeper(){return keeper},keeperPose,time:()=>time,get wall(){return wallMeshes},P,intent,startKick,planKick,pose:(k,q)=>kickerAt(kicker,k,KICK_AT+q),from:()=>G.kickFrom,get plan(){return G.plan}};

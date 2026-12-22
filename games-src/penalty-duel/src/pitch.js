@@ -1,13 +1,16 @@
 import * as T from 'three';
 import {buildWorld} from '../../shared/stadium.js';
-import {makePlayer,kickerIdle,kickerAt,planKick,fitPlan,waitSpot,keeperFrom,blink,smile,KICK_AT} from '../../shared/people.js';
+import {makePlayer,kickerIdle,kickerAt,planKick,fitPlan,waitSpot,penaltyKeeper,blink,smile,KICK_AT} from '../../shared/people.js';
 import {makeBallMesh,makeTrail,makeBurst} from '../../shared/fx.js';
 import {sfx} from './audio.js';
 import {spot,duel,launch} from './match.js';
 import {pose,clamp} from './dive.js';
 const V=T.Vector3,Q=T.Quaternion,vec=a=>new V(...a);
 const rad=Math.PI/180;
-const orientKeeper=(P,p)=>keeperFrom(P,p);
+// where the keeper's gloves are when the ball reaches him, and when that is
+const mid=a=>a[0].palm.map((v,i)=>(v+a[1].palm[i])/2);
+function meet(S,block,kick,frames){ const key=block.join()+'/'+kick.join()+!!frames; if(S.meet?.key===key)return S.meet; let at=.5; if(frames){let i=0;while(i<frames.length-1&&frames[i][2]>.62)i++;at=i/240;if(S.decide)at=Math.min(at,S.decide)} const hands=mid(pose(at,block,kick).arms),b=frames&&frames[Math.round(at*240)];
+ const d=b?Math.hypot(b[0]-hands[0],b[1]-hands[1]):9,grab=b&&d<(S.result==='Save'?1.3:S.result?0:.34)?[b[0],Math.max(.12,b[1]),b[2]-.06]:null; if(grab){const w=clamp(1.7-d,.45,1);hands[0]+=(grab[0]-hands[0])*w;hands[1]+=(grab[1]-hands[1])*w} hands[2]=b?Math.min(1,Math.max(.35,b[2]-.06)):.52; return S.meet={key,at,hands,grab} }
 // two clubs, each with a striker and a keeper
 const CLUBS=[{shirt:'#1557d6',trim:'#ffd23f',shorts:'#0e2f7a',socks:'#1557d6',style:'stripes',boots:'#ff5a1f',skin:'#c98d5e',hair:'#17100c',cut:'curly',number:10,name:'Blaze'},
  {shirt:'#e2263c',trim:'#ffffff',shorts:'#ffffff',socks:'#e2263c',style:'bolt',boots:'#b6ff2e',skin:'#7a4a2c',hair:'#17100c',cut:'flat',number:7,name:'Storm'}];
@@ -88,7 +91,7 @@ export function build(canvas,onOutcome,onFinish,tick){
   const S=sequence;
   if(t<-KICK_AT)kickerIdle(striker,S.plan.from,spot,clock,foot);
   else kickerAt(striker,S.plan,t+KICK_AT);
-  orientKeeper(keeper,pose(t,block,kick));
+  penaltyKeeper(keeper,{t,time:clock,late:block[2],...meet(S,block,kick,flight?.frames),ball:ball.position});
   if(t>=0&&flight){
    const f=t*240,i=Math.floor(f);
    ball.position.fromArray(flight.frames[i]).lerp(vec(flight.frames[i+1]),f-i);
@@ -126,7 +129,7 @@ export function build(canvas,onOutcome,onFinish,tick){
   }
   if(t<-KICK_AT)kickerIdle(striker,S.plan.from,spot,clock,foot);
   else kickerAt(striker,S.plan,t+KICK_AT);
-  const p=pose(t,S.block,S.kick);orientKeeper(keeper,p);
+  penaltyKeeper(keeper,{t,time:clock,late:S.block[2],...meet(S,S.block,S.kick,S.frames),ball:ball.position,sad:S.result==='Goal'&&t>S.decide});
   const f=Math.max(0,t)*240,i=Math.floor(f),frames=S.frames;
   ball.position.fromArray(frames[i]).lerp(vec(frames[i+1]),f-i);
   ball.rotation.set(-Math.max(0,t)*14,Math.max(0,t)*S.shot.wy,0);
@@ -184,7 +187,7 @@ export function build(canvas,onOutcome,onFinish,tick){
   for(const P of [striker,keeper])blink(P,dt);if(elapsed>.05&&++slow>45){if(quality.glow){quality.glow=false}else if(ratio>1){ratio=Math.max(1,ratio-.3);resize()}else if(renderer.shadowMap.enabled){renderer.shadowMap.enabled=false;scene.traverse(o=>{if(o.material)o.material.needsUpdate=true})}slow=0}
   if(state==='live'){tick(now)}else if(state==='aim'){
    kickerIdle(striker,waitSpot(spot,forward,foot),spot,clock,foot);
-   orientKeeper(keeper,pose(-4+clock%1.7136,[0,1.08]));
+   penaltyKeeper(keeper,{t:-4,time:clock,at:0,hands:[0,1,1],ball:ball.position});
   }else animate(dt);
   W.update(clock,dt);trail.update(cam);burst.update(dt,clock);W.render(scene,cam);
  }

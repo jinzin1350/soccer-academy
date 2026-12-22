@@ -80,27 +80,4 @@ export function celebrate(H,v,t,x,z,yaw){ const p=H.a,T0=t*1.45,g=ss(0,.12,t); s
 export function wallAt(H,x,z,yaw,time,seed,brace=0){ const p=H.a; A.idle(p,time*.8,seed*1.7,.16+.2*brace); p[F.L]=.10;p[F.R]=-.10; p[F.hold]=1;p[F.hx]=(seed%2?.012:-.012);p[F.hy]=.80+.02*brace;p[F.hz]=.165;p[F.spread]=.035; p[F.AL+2]=p[F.AR+2]=.5; p[F.hpitch]=-.02+.22*brace;p[F.hyaw]=sin(time*.6+seed*2)*.12*(1-brace);p[F.croll]=brace*(seed%2?.08:-.08);
  put(H,p,x,0,z,yaw); smile(H,.02,brace?-.2:-.08); H.u.blink.value=max(H.u.blink.value,brace>.6?1:0) }
 
-// ---- free-kick keeper. k is the physics keeper: feet at (bx,by), body angle th, crouch, mode
-export function keeperPose(H,k,time){ const p=H.a,s=sign(k.th)||1,lean=abs(k.th),c=k.crouch||0; const fly=k.mode==='dive'?ss(.05,.7,lean):k.mode==='jump'?ss(0,.25,k.by+lean):0; const step=sin(time*6.5);
- A.idle(p,time,0,.72+.5*c); p[F.L]=.17;p[F.R]=-.17; const hop=max(0,step)*.02*(1-fly)*(1-c); p[F.py]+=hop; p[F.AL]=p[F.AR]=.75+.35*c;p[F.AL+1]=p[F.AR+1]=.62-.25*c;p[F.AL+3]=p[F.AR+3]=.95-.4*c;p[F.hpitch]=-.10; let ry=0;
- if(k.caught){ A.holdBall(p,1);p[F.hy]=1.0 }
- else if(fly>0||k.mode==='jump'){ const lay=fly*(k.mode==='dive'?1:.2),near=s>0?F.L:F.R,o=s>0?F.R:F.L; p[F.py]=mix(p[F.py],-.045,fly);p[F.cpitch]=mix(p[F.cpitch],.06,fly);p[F.ppitch]=mix(p[F.ppitch],0,fly);p[F.croll]=-s*.16*lay; p[near+1]=mix(ANK,.24,lay);p[near+2]=mix(0,-.20,lay);p[near+3]=mix(0,.8,fly);p[o+1]=mix(ANK,.42,lay);p[o]=mix(p[o],-s*.05,lay);p[o+2]=mix(0,.13,lay);p[o+3]=mix(0,.6,fly);
-  p[F.hold]=ss(0,.35,max(fly,k.by*2));p[F.hx]=s*.04*lay;p[F.hy]=mix(1.25,1.70,fly);p[F.hz]=mix(.3,.13,fly);p[F.spread]=.105; p[F.hpitch]=-.15*fly; ry=.115*lay*sin(min(PI/2,lean)) }
- else if(lean>.02){p[F.hold]=ss(.02,.2,lean);p[F.hx]=s*.10;p[F.hy]=mix(1.35,.35,c);p[F.hz]=.36;p[F.spread]=.10}
- p[F.rroll]=-k.th; p[F.ry]=ry+k.by/U; put(H,p,k.bx+(fly?0:step*.03*(1-c)),0,k.z,0); smile(H,.05,-.1); eyes(H,0,-.001) }
-
-// ---- penalty keeper: the skeleton the server tests saves against (dive.js), dressed in the skinned player
-const m=new T.Matrix4,V3=T.Vector3,Q=T.Quaternion,v=()=>new V3,X=new V3(1,0,0),Z=new V3(0,0,1),A35=35*PI/180; const q1=new Q,q2=new Q,t4=v(),t5=v(),t3=v();
-function basis(out,down,fwd){t4.copy(down).negate();t5.crossVectors(t4,fwd).normalize();t3.crossVectors(t5,t4).normalize();m.makeBasis(t5,t4,t3);return out.setFromRotationMatrix(m)}
-function bend(a,to,pole,l1,l2){ const d=v().subVectors(to,a);let l=d.length();const k=max(1,l/((l1+l2)*.998));l1*=k;l2*=k;d.divideScalar(l);const x=(l*l+l1*l1-l2*l2)/(2*l),h=Math.sqrt(max(0,l1*l1-x*x));pole.addScaledVector(d,-pole.dot(d)).normalize();return v().copy(a).addScaledVector(d,x).addScaledVector(pole,h)}
-export function keeperFrom(H,g,time=0){ const P=H.P,b=P.bones,n=Object.fromEntries(b.map((x,i)=>[x.name,i])),R0=P.rest||(P.rest=b.map(x=>x.position.clone())); if(!H.rest){const d=defaultPose();P.set(d,0,0,0);H.rest=REST} const R=H.rest;
- P.group.position.set(g.base[0],0,g.base[2]);P.group.rotation.set(0,0,0);P.tilt.position.set(0,0,0);P.tilt.rotation.set(0,0,0); const L=a=>new V3((a[0]-g.base[0])/U,a[1]/U,(a[2]-g.base[2])/U);
- const pq=new Q().setFromRotationMatrix(m.makeBasis(new V3(...g.right),new V3(...g.up),new V3(...g.front))),base=L(g.base),up=v().set(...g.up); const place=(i,par,from,q)=>{b[i].position.copy(R[i]).sub(R[par]).applyQuaternion(from).add(b[par].position);b[i].quaternion.copy(q)};
- // the torso is a little shorter than the skeleton: shoulders are what the arms need, so lift it by half the gap
- b[0].position.copy(base).addScaledVector(up,-.02);b[0].quaternion.copy(pq); place(1,0,pq,pq);place(2,1,pq,pq);b[2].position.addScaledVector(up,.03);place(3,2,pq,pq); const hq=new Q().copy(pq).slerp(new Q(),.35); place(4,3,pq,hq);
- for(const a of g.arms){ const k=a.s>0?'L':'R',s=a.s,i=n['arm'+k],sh=v().copy(R[i]).sub(R[2]).applyQuaternion(pq).add(b[2].position),elb=L(a.elbow),palm=L(a.palm),dir=v().subVectors(palm,elb).normalize(),wr=palm.addScaledVector(dir,-.05),pole=v().subVectors(elb,sh).add(new V3(0,-.02,-.02)); const LU=R[n['fore'+k]].distanceTo(R[i]),LF=R[n['hand'+k]].distanceTo(R[n['fore'+k]]),el=bend(sh,wr,pole,LU,LF);
-  const fw=v().set(...g.front),fix=q1.setFromAxisAngle(Z,-s*A35).clone(); b[i].position.copy(sh);basis(b[i].quaternion,v().subVectors(el,sh).normalize(),fw).multiply(fix); b[i+1].position.copy(el);basis(b[i+1].quaternion,v().subVectors(wr,el).normalize(),fw).multiply(fix); b[i+2].position.copy(wr);b[i+2].quaternion.copy(b[i+1].quaternion);b[i+2].scale.setScalar(1.28) }
- for(const l of g.legs){ const k=l.s>0?'L':'R',i=n['thigh'+k],hp=v().copy(R[i]).sub(R[0]).applyQuaternion(pq).add(b[0].position),an=L(l.foot),kn0=L(l.knee); const fq=new Q().setFromEuler(new T.Euler(l.tilt*.75,l.s*(.19+l.tilt*.31),l.s*l.tilt*.86)); an.add(new V3(0,ANK-.071/U,0).applyQuaternion(fq)); const pole=v().subVectors(kn0,hp).addScaledVector(v().set(...g.front),.12),kn=bend(hp,an,pole,R[i].distanceTo(R[i+1]),R[i+1].distanceTo(R[i+2])); const kf=v().copy(pole);
-  b[i].position.copy(hp);basis(b[i].quaternion,v().subVectors(kn,hp).normalize(),kf);b[i+1].position.copy(kn);basis(b[i+1].quaternion,v().subVectors(an,kn).normalize(),kf);b[i+2].position.copy(an);b[i+2].quaternion.copy(fq);b[i+3].position.copy(R[i+3]).sub(R[i+2]).applyQuaternion(fq).add(an);b[i+3].quaternion.copy(fq) } }
-import meta from './player-meta.json';
-const REST=meta.names.map(k=>new V3(...meta.bones[k]));
+export {keeperPose,penaltyKeeper} from './keeper.js';
