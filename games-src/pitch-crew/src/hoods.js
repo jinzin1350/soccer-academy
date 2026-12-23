@@ -50,6 +50,35 @@ export const TRAM=[-25.6,-999,1.25,6.65,3.4]; BOXES.push(TRAM);
 export const PEOPLE={}; for(const h of HOODS){ const [px,pz]=h.p,[mx,mz]=h.m; const L=(q,o)=>({skin:SK[q[1]],hair:q[2],hairColor:HC[q[3]],girl:q[4]||undefined,...h.kit,band:q[2]==='tail'?h.kit.b:undefined,name:q[0],...o});
  PEOPLE[h.id+'c']={id:200+h.i,hood:h.id,name:h.cap[0],x:px+2.1,z:pz-PL-1.6,yaw:PI,ring:[px,pz-PL-1.9],kind:'c-'+h.id,look:L(h.cap,{number:10,scale:1.05})}; if(!h.game)continue;
  const far=h.game==='aim'?[-4.6,-8.6]:h.game==='land'?[-7.6,-2.4]:[0,h.game==='race'?-12.6:h.game==='chase'?-13.2:-10.6]; const x=mx+far[0],z=mz+far[1]; PEOPLE[h.id]={id:100+h.i,hood:h.id,name:h.host[0],x:x+1.6,z:z-.9,yaw:PI,ring:[x,z],kind:h.id,look:L(h.host,{number:h.i+1,style:'plain',shorts:'#17151d'})} }
+// two more games in every neighbourhood: [id, kind, title, one line, how, host [name, skin, hair, colour, girl], look of its things]
+export const MORE=[
+ ['ken2','pins','Can Alley','Empty cans, full noise.','Three racks of cans, two balls for each. Hold SHOOT, slide to aim, let go and knock them all down.',['Paloma',2,'curly',0,1],'can'],
+ ['ken3','deliver','Mango Express','A friend is waiting for these mangoes!','Follow the beams of light through the streets and get there with the ball before the time runs out.',['Tariq',4,'short',0,0]],
+ ['chi2','paint','Dragon Floor','The dragon lost its colours.','Dribble over every square to paint it. The sweeper wipes the paint off, so keep moving.',['Lian',0,'tail',0,1],'#ffc23a'],
+ ['chi3','keepy','Lucky Touches','Eight is lucky. Can you do more?','Tap TOUCH when the shrinking ring meets the white one. Three drops and it is over.',['Bao',1,'flat',0,0]],
+ ['ita2','deliver','Pizza Run','Hot pizza! Run!','Follow the beams of light through the streets and get there with the ball before the time runs out.',['Luca',0,'curly',1,0]],
+ ['ita3','light','Stop at Red','On this street even footballers wait.','Run to the line and back with the ball. On RED stand still, or you go back.',['Sofia',1,'tail',1,1]],
+ ['hig2','herd','Goose Round-Up','Those geese own this park.','Geese run away from you. Get behind them and drive all eight into the pen.',['Wren',0,'short',3,1]],
+ ['hig3','pins','Pumpkin Bowling','It is pumpkin season!','Three racks of pumpkins, two balls for each. Hold SHOOT, slide to aim, let go.',['Otis',5,'curly',0,0],'pumpkin'],
+ ['nor2','keepy','Tower Touches','Do not look at the towers. Look at the ball.','Tap TOUCH when the shrinking ring meets the white one. Three drops and it is over.',['Shirin',1,'curly',0,1]],
+ ['nor3','paint','Tile Painter','Turquoise, every single square.','Dribble over every square to paint it. The sweeper wipes the paint off, so keep moving.',['Kaveh',2,'short',0,0],'#12c7c7'],
+ ['gre2','saves','Last Line','Somebody has to stand in goal.','Move left and right to stop the shots. The ring shows where the ball is going. DIVE reaches farther.',['Yanni',1,'flat',0,0]],
+ ['gre3','pins','Column Crash','Do not tell my grandmother.','Three racks of little columns, two balls for each. Hold SHOOT, slide to aim, let go.',['Thalia',0,'curly',1,1],'column'],
+ ['dis2','light','Night Watchman','The watchman sees everything that moves.','Run to the line and back with the ball. On RED stand still, or you go back.',['Angus',0,'side',5,0]],
+ ['dis3','deliver','Chocolate Run','It melts, so be quick.','Follow the beams of light through the streets and get there with the ball before the time runs out.',['Nora',3,'tail',0,1]],
+ ['har2','herd','Duck Parade','They only follow the wrong people.','Ducks run away from you. Get behind them and drive all eight into the pen.',['Jonah',4,'none',0,0]],
+ ['har3','saves','Dock Keeper','Nothing gets past the dock.','Move left and right to stop the shots. The ring shows where the ball is going. DIVE reaches farther.',['Odile',0,'side',4,1]],
+ ['bea2','keepy','Beach Touches','Sand under your feet, ball in the air.','Tap TOUCH when the shrinking ring meets the white one. Three drops and it is over.',['Kai',2,'curly',3,0]],
+ ['bea3','light','Lifeguard Says','When the flag is red, nobody moves.','Run to the line and back with the ball. On RED stand still, or you go back.',['Summer',1,'tail',4,1]],
+ ['blu2','saves','Wind Wall','The wind bends every shot up here.','Move left and right to stop the shots. The ring shows where the ball is going. DIVE reaches farther.',['Idris',5,'short',0,0]],
+ ['blu3','deliver','Cliff Run','From the cliffs to the city.','Follow the beams of light through the streets and get there with the ball before the time runs out.',['Maple',3,'curly',5,1]]];
+// open ground for the extra games; Chinatown's and the harbour's main ground is by a wall or the water
+const GROUND={chi:[-60,-13.5],har:[-127,63.4]}; for(const [id,kind,,,,host,art] of MORE){ const h=at[id.slice(0,3)],n=id[3],g=GROUND[h.id]||h.m; const L=(q,o)=>({skin:SK[q[1]],hair:q[2],hairColor:HC[q[3]],girl:q[4]||undefined,...h.kit,band:q[2]==='tail'?h.kit.b:undefined,name:q[0],...o});
+ const RP={chi:[[-61,2.6],[-67.6,-13.5]],har:[[-137.4,63.4],[-130.5,56.6]]}[h.id]||[[h.m[0]+(h.wide?2:1),h.m[1]+12.2],[h.p[0]+(h.wide?10.6:8.6),h.m[1]+1]],[x,z]=RP[n-2];
+ PEOPLE[id]={id:300+h.i*2+(n-2),hood:h.id,name:host[0],x:x+1.6,z:z+(n==='2'?.9:-.9),yaw:n==='2'?0:PI,ring:[x,z],kind:id,look:L(host,{number:h.i+11,style:'plain',shorts:'#17151d'})} }
+// the way a delivery can go: out to the street, along it, and into another neighbourhood's stop
+export const routes=h=>{ const X=c=>COL[c]+4.8,out=[],low=h.r===2,zs=h.r===0?-54:19,ze=low?h.z0+5:h.z1-4.6;for(const o of HOODS){if(o===h)continue;const same=o.c===h.c&&Math.abs(o.r-h.r)===1,next=o.r===h.r&&Math.abs(o.c-h.c)===1;if(!same&&!next)continue;
+ const P=!low&&o.c>h.c?[[h.m[0]+4,h.z1-1.5]]:[[h.p[0]+8.6,ze],[h.x0+1.8,ze]];if(same)P.push([X(h.c),(h.z0+h.z1+o.z0+o.z1)/4]);else{if(low||o.c<h.c)P.push([X(h.c),zs]);P.push([X(o.c),zs])}P.push(o.stop);out.push({to:o,P})}return out };
 // ---- what each game needs to know; stars: what one, two and three cost
 const ring=(m,l)=>l.map(([x,z,a])=>({x:m[0]+x,z:m[1]+z,a}));
 export const SPEC={ ken:{type:'collect',c:at.ken.m,start:[0,-9.6,0],items:[[-9,-9],[-1.6,-6.2],[8.6,-8],[10.4,3],[4.6,3.4],[-3.6,4.4],[-10,-1.6],[-10.6,8],[-3,10.4],[6.4,9.4],[3.4,-3.4],[-4,-2.6]],guards:[[0,-4.4],[6,6.4],[-7,6.2]],stars:[70,40,30]},
@@ -67,3 +96,4 @@ export const RIVALS=Object.fromEntries(HOODS.map(h=>[h.id,{id:h.id,name:h.cap[0]
 export const STICKERS=HOODS.flatMap(h=>[[h.x1-2.2,h.z0+(h.id==='hig'?6:2.2)],[h.p[0]-7.4,h.p[1]+9.6]]);
 // which neighbourhood is this? the streets belong to the nearest one
 export const hoodAt=(x,z)=>{ if(x>-30.6&&x<27.3&&z>-49&&z<19)return null; let b=null,d=1e9;for(const h of HOODS){const q=Math.hypot(Math.max(h.x0-x,0,x-h.x1),Math.max(h.z0-z,0,z-h.z1));if(q<d){d=q;b=h}} return b };
+for(const [id,type,,,,,art] of MORE){const h=at[id.slice(0,3)],c=GROUND[h.id]||h.m;SPEC[id]={type,art,hood:h.id,c,stars:{pins:[12,20,32],deliver:null,paint:[45,70,90],keepy:[10,26,45],light:[70,48,34],herd:[110,70,45],saves:[4,7,10]}[type]};if(type==='saves')SPEC[id].c=h.p;if(type==='pins'&&h.id==='ken')SPEC[id].c=[-137.4,-22.5]}

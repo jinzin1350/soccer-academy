@@ -9,7 +9,7 @@ with sync_playwright() as p:
     put(-17,-20.3,-1.5708); r=g.evaluate("()=>{__g.inp.jy=-1;__g.inp.run=true;for(let i=0;i<60*14;i++)__g.tick(1/60);__g.inp.jy=0;return [__g.roam.hero.x,__g.roam.hero.z]}"); check(r[0]<-27,f'walks out of the block across the streetcar street {r}')
     put(-25.6,40,3.1416); r=g.evaluate("()=>{let hit=0,near=99;for(let i=0;i<60*40;i++){__g.tick(1/60);const h=__g.roam.hero,z=__g.world().tram.position.z;if(__g.world().held)hit++;}return [hit,__g.roam.hero.x,__g.roam.hero.z,__g.world().tram.position.z]}"); check(r[0]>60 and abs(r[1]+25.6)<.5 and abs(r[2]-40)<.5,f'the streetcar waits for a child on the rails {r}')
     g.click('#map'); check(g.locator('.city button').count()==12,'the map has twelve places'); g.click('.city [data-g=ken]'); snap(g,30); check(g.evaluate("[__g.mode,Math.round(__g.roam.hero.x)]")==['roam',-159],'rides to Kensington Market')
-    g.wait_for_timeout(1300); f=g.evaluate("__g.FOLK.kenc.ring"); put(f[0],f[1]); snap(g,25); check('Win a star in Market Rush' in g.locator('#prompt').inner_text() and g.locator('#prompt button').count()==0,'the captain waits for a star first')
+    g.wait_for_timeout(1300); f=g.evaluate("__g.FOLK.kenc.ring"); put(f[0],f[1]); snap(g,25); check('Win a star in Kensington Market' in g.locator('#prompt').inner_text() and g.locator('#prompt button').count()==0,'the captain waits for a star first')
     f=g.evaluate("__g.FOLK.ken.ring"); put(*f); snap(g,25); g.locator('#prompt button').click(force=True)
     for i in range(2): g.click('#say',force=True); snap(g,2)
     check(g.evaluate("__g.roam.game.id")=='ken','Market Rush starts')
@@ -25,8 +25,8 @@ with sync_playwright() as p:
     c=g.locator('.card').inner_text(); check('Kensington Market is yours' in c and '1 of 10' in c,'beating Dez wins the neighbourhood: '+c.replace('\n',' ')[:130]); snap(g,1).save('shots/end_kenc.jpg'); g.click('.card [data-a=block]'); snap(g,20)
     r=g.evaluate("[__g.mode,__g.root.position.x,Math.round(__g.roam.hero.x),__g.S.crew.length]"); check(r[0]=='roam' and r[1]==0 and abs(r[2]+148)<4 and r[3]==0,f'back on the street there {r}')
     # every mission starts, can be left, and ends without an error
-    for i in ['chi','ita','hig','nor','gre','dis','har','bea','blu']:
-        g.evaluate("i=>{__g.ride(i);__g.startGame(i);for(let k=0;k<200;k++)__g.tick(1/60)}",i); m=g.evaluate("__g.mode"); g.evaluate("()=>{const r=__g.roam;if(__g.mode==='game'&&!r.game.over){r.game.over=true;__g.cur.events.push({type:'done',score:5,stars:2});__g.tick(1/60)}}"); g.wait_for_timeout(1650); t=g.locator('.card').inner_text().replace('\n',' '); 
+    for i in ['chi','ita','hig','nor','gre','dis','har','bea','blu','ken2','ken3','chi2','chi3','ita2','ita3','hig2','hig3','nor2','nor3','gre2','gre3','dis2','dis3','har2','har3','bea2','bea3','blu2','blu3']:
+        g.evaluate("i=>{__g.ride(i.slice(0,3));__g.startGame(i);for(let k=0;k<200;k++)__g.tick(1/60)}",i); m=g.evaluate("__g.mode"); g.evaluate("()=>{const r=__g.roam;if(__g.mode==='game'&&!r.game.over){r.game.over=true;__g.cur.events.push({type:'done',score:5,stars:2});__g.tick(1/60)}}"); g.wait_for_timeout(1650); t=g.locator('.card').inner_text().replace('\n',' '); 
         check(i in g.evaluate("Object.keys(__g.S.stars)") and 'undefined' not in t and 'NaN' not in t,f'{i}: {t[:110]}'); g.locator('.card [data-a=block]').click(); snap(g,4)
     check('Beat all 10' in g.evaluate("()=>{const f=__g.FOLK.towc;const r=__g.roam;__g.ride('tow');r.hero.x=f.ring[0];r.hero.z=f.ring[1];for(let i=0;i<20;i++)__g.tick(1/60);return document.querySelector('#prompt').textContent}"),'the City Final stays shut until ten captains are beaten')
     g.evaluate("()=>{for(const k of ['ken','chi','ita','hig','nor','gre','dis','har','bea','blu'])__g.S.stars['c-'+k]=3;__g.startDuel('towc')}"); snap(g,40).save('shots/final.jpg'); check(g.evaluate("document.querySelector('#n1').textContent")=='THE SIX','the City Final')
