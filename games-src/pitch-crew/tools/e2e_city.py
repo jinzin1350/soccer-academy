@@ -22,7 +22,7 @@ with sync_playwright() as p:
         r=g.evaluate(BOT,200); g.wait_for_timeout(2100); snap(g,3); print('  match',r,g.evaluate("__g.duel.score"))
         if g.evaluate("__g.S.stars['c-ken']"): break
         g.click('.card [data-a=again]')
-    c=g.locator('.card').inner_text(); check('Kensington Market is yours' in c and '1 of 10' in c,'beating Dez wins the neighbourhood: '+c.replace('\n',' ')[:130]); snap(g,1).save('shots/end_kenc.jpg'); g.click('.card [data-a=block]'); snap(g,20)
+    c=g.locator('.card').inner_text(); check('Dez joins your team' in c,'beating Dez wins the neighbourhood: '+c.replace('\n',' ')[:130]); snap(g,1).save('shots/end_kenc.jpg'); g.click('.card [data-a=block]'); snap(g,20)
     r=g.evaluate("[__g.mode,__g.root.position.x,Math.round(__g.roam.hero.x),__g.S.crew.length]"); check(r[0]=='roam' and r[1]==0 and abs(r[2]+148)<4 and r[3]==0,f'back on the street there {r}')
     # every mission starts, can be left, and ends without an error
     for i in ['chi','ita','hig','nor','gre','dis','har','bea','blu','ken2','ken3','chi2','chi3','ita2','ita3','hig2','hig3','nor2','nor3','gre2','gre3','dis2','dis3','har2','har3','bea2','bea3','blu2','blu3']:

@@ -3087,17 +3087,17 @@
   // each sport has its own game: Keep Ball on the pitch, Swim IQ at the pool
   const FOOTBALL_GAMES = [
     { id: "stadium-league", title: "Stadium League", sub: "Build your own club: choose the team, sign players and climb three divisions, each in its own stadium, and meet your academy’s clubs in the weekly cup. Win a match for 20 points on the board, up to 3 a day.",
-      src: "/game/stadium-league/index.html?v=2", img: "/game/stadium-league/cover.webp", pitch: "3D club football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
+      src: "/game/stadium-league/index.html?v=3", img: "/game/stadium-league/cover.webp", pitch: "3D club football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
     { id: "street-3v3", title: "Street 3v3", sub: "Real 3D street football: dribble, pass, curl it into the corner. Easy, medium or hard. Win a match for 20 points on the board, up to 3 a day.",
-      src: "/game/street-3v3/index.html?v=7", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
-    { id: "pitch-crew", title: "Pitch Crew", sub: "Explore twelve Toronto neighbourhoods with the ball. Each one has its own pitch, three different missions and a captain to beat. Each win puts 20 points on the board, up to 8 a day. Your coach’s grades add training XP.",
-      src: "/game/pitch-crew/index.html?v=13", img: "/game/pitch-crew/cover.webp", pitch: "3D street adventure" },
+      src: "/game/street-3v3/index.html?v=8", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
+    { id: "pitch-crew", title: "Pitch Crew", sub: "Explore twelve Toronto neighbourhoods with the ball. Each one has its own pitch, three different missions and a captain to beat. Missions make your player stronger, captains join your team, and your five play for the City Cup in three stadiums. Each win puts 20 points on the board, up to 8 a day. Your coach’s grades add training XP.",
+      src: "/game/pitch-crew/index.html?v=15", img: "/game/pitch-crew/cover.webp", pitch: "3D street adventure" },
     { id: "penalty-duel", title: "Penalty Duel", sub: "A 3D penalty shootout: shoot, then dive to save. Beat the computer, or another player from your academy live online, for 20 points on the board. Up to 3 wins a day.",
       src: "/game/penalty-duel/index.html?v=8", img: "/game/penalty-duel/cover.webp", pitch: "3D penalty shootout" },
     { id: "road-to-glory", title: "Road to Glory", sub: "Free kicks over the wall: 50 levels, Wall Rush and a weekly cup. Each new level you clear puts 20 points on the board.",
-      src: "/game/road-to-glory/index.html?v=7", img: "/game/road-to-glory/cover.webp", pitch: "3D free kicks" },
-    { id: "keep-ball", title: "Keep Ball", sub: "Football IQ quiz · 24 plays in 8 sets · a short lesson after each",
-    src: "/game/keep-ball/index.html?v=24", img: "/game/keep-ball/pitch1.webp", pitch: "24 football moves" }];
+      src: "/game/road-to-glory/index.html?v=8", img: "/game/road-to-glory/cover.webp", pitch: "3D free kicks" },
+    { id: "keep-ball", title: "Keep Ball", sub: "What would you do? 54 football moments in 3D, in 12 sets. Pick your move and watch it happen on the pitch. Each right answer is 10 points, once a day.",
+    src: "/game/keep-ball/index.html?v=25", img: "/game/keep-ball/cover.webp", pitch: "54 football moves" }];
   const SWIM_GAMES = [
     { id: "aqua-rush", title: "Aqua Rush", sub: "Explore islands, race and train. Pool grades add XP automatically in your family account.",
       src: "/game/aqua-rush/index.html?v=3", img: "/game/aqua-rush/cover.svg", pitch: "Your swimming adventure" },
@@ -3261,7 +3261,7 @@
   // The server works out progress from what the app already saves; finishing them all opens the
   // treasure chest (a bonus on the board). This card is for the kids, so it looks like a game.
   const QUEST_ART = {
-    "keep-ball": "game/keep-ball/pitch1.webp", "pitch-crew": "game/pitch-crew/cover.webp", "penalty-duel": "game/penalty-duel/cover.webp",
+    "keep-ball": "game/keep-ball/cover.webp", "pitch-crew": "game/pitch-crew/cover.webp", "penalty-duel": "game/penalty-duel/cover.webp",
     "road-to-glory": "game/road-to-glory/cover.webp", "street-3v3": "game/street-3v3/cover.webp", "stadium-league": "game/stadium-league/cover.webp", "swim-iq": "game/swim-iq/question1.webp", "aqua-rush": "game/aqua-rush/cover.svg"
   };
   const QUEST_FOCUS = { "pitch-crew": "50% 45%", "penalty-duel": "60% 35%", "road-to-glory": "35% 70%", "keep-ball": "50% 55%", "street-3v3": "36% 50%" };
@@ -3836,7 +3836,10 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     }
     function connect(){
       if (!current()) return shut();
-      if (channel) {shut();return}
+      if (channel) {               // Pitch Crew walks to the stadium and back: a new page in the same frame
+        if (!soccer) {shut();return}
+        channel.close(); last=undefined;
+      }
       const pair=new MessageChannel();channel=pair.port1;
       channel.onmessage=function(e) {
         if(!current()) return shut();
@@ -4263,12 +4266,13 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     return m < 60 ? m + " min" : Math.floor(m / 60) + "h " + (m % 60) + "m";
   }
   const PITCH_WINS = { slalom: "Street Slalom", wall: "Paint the Wall", keep: "Keep It", juno: "Beat Captain Juno",
-    ken: "Market Rush", chi: "Lantern Strike", ita: "Piazza Keep It", hig: "Raccoon Chase", nor: "Follow the Tiles",
+    ken: "Market Rush", chi: "Lantern Strike", ita: "Piazza Keep It", hig: "Park Free Kicks", nor: "Follow the Tiles",
     gre: "Win It Back", dis: "Barrel Run", har: "Boat Drop", bea: "Boardwalk Race", blu: "Shield It",
-    ken2: "Can Alley", ken3: "Mango Express", chi2: "Dragon Floor", chi3: "Lucky Touches", ita2: "Pizza Run", ita3: "Stop at Red", hig2: "Goose Round-Up", hig3: "Pumpkin Bowling", nor2: "Tower Touches", nor3: "Tile Painter", gre2: "Last Line", gre3: "Column Crash", dis2: "Night Watchman", dis3: "Chocolate Run", har2: "Duck Parade", har3: "Dock Keeper", bea2: "Beach Touches", bea3: "Lifeguard Says", blu2: "Wind Wall", blu3: "Cliff Run",
+    ken2: "Can Alley", ken3: "Mango Express", chi2: "Dragon Floor", chi3: "Lucky Touches", ita2: "Pizza Run", ita3: "Stop at Red", hig2: "Cross and Finish", hig3: "Pumpkin Bowling", nor2: "Tower Touches", nor3: "Tile Painter", gre2: "Last Line", gre3: "Column Crash", dis2: "Night Watchman", dis3: "Chocolate Run", har2: "Dock One-on-One", har3: "Dock Keeper", bea2: "Beach Touches", bea3: "Lifeguard Says", blu2: "Wind Wall", blu3: "Cliff Run",
     "c-ken": "Kensington Market captain", "c-chi": "Chinatown captain", "c-ita": "Little Italy captain", "c-hig": "High Park captain",
     "c-nor": "North York captain", "c-gre": "Greektown captain", "c-dis": "Distillery captain", "c-har": "Harbourfront captain",
-    "c-bea": "The Beaches captain", "c-blu": "Scarborough Bluffs captain", "c-tow": "City Final" };
+    "c-bea": "The Beaches captain", "c-blu": "Scarborough Bluffs captain", "c-tow": "City Final",
+    "stadium-1": "City Cup, first round", "stadium-2": "City Cup, second round", "stadium-3": "City Cup, last eight", "stadium-4": "City Cup quarter-final", "stadium-5": "City Cup semi-final", "stadium-6": "City Cup final" };
   // the first Pitch Crew's missions, still in the older rounds of the report
   const MISSIONS = ["First goal", "Gate dribble", "Keep possession", "Corner shots", "Ball hunter", "One on one", "Team finish", "Comeback Cup"];
   // award games and how a round reads in the admin report ('mission-3' → the mission's name)

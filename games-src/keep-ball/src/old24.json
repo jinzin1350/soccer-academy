@@ -1,0 +1,338 @@
+[
+ {
+  "id": 1,
+  "name": "Scan before you receive",
+  "heading": "A pass is coming!",
+  "clue": "You’re blue number 7. What should you do before the ball reaches you?",
+  "options": [
+   "Watch only the ball",
+   "Look over your shoulder",
+   "Run toward the defender",
+   "Stand still and look down"
+  ],
+  "key": 1,
+  "why": "A quick look shows you the defender on the left. Look back at the ball and guide it into space on the right."
+ },
+ {
+  "id": 2,
+  "name": "Shield the ball",
+  "heading": "Red is closing in!",
+  "clue": "You’re number 7. How can you protect the ball while your teammate gets free?",
+  "options": [
+   "Kick the ball far ahead",
+   "Turn to face the defender",
+   "Keep the ball next to red",
+   "Put your body between red and the ball"
+  ],
+  "key": 3,
+  "why": "Turn sideways and bend your knees. Use the foot farthest from the defender to keep the ball close. No pushing!"
+ },
+ {
+  "id": 3,
+  "name": "Pass and move",
+  "heading": "You pass to number 4.",
+  "clue": "The defender blocks your path. What should you do right after you pass?",
+  "options": [
+   "Run into space past red",
+   "Stay where you are",
+   "Follow the ball to number 4",
+   "Stand next to the defender"
+  ],
+  "key": 0,
+  "why": "Run around the defender so number 4 can see you. Call for the ball to complete a one-two."
+ },
+ {
+  "id": 4,
+  "name": "Escape the pressure",
+  "heading": "Two defenders trap you!",
+  "clue": "You’re number 7 by the sideline. Which move helps your team keep the ball?",
+  "options": [
+   "Dribble between both defenders",
+   "Kick it over the sideline",
+   "Pass back to number 4",
+   "Wait for red to get closer"
+  ],
+  "key": 2,
+  "why": "Number 4 has room to turn and pass across to number 9. A short pass back can open up the whole pitch."
+ },
+ {
+  "id": 5,
+  "name": "Cushion a fast pass",
+  "heading": "That pass is fast!",
+  "clue": "How do you stop the ball from bouncing away on your first touch?",
+  "options": [
+   "Hold your foot stiff",
+   "Swing hard at the ball",
+   "Let your foot move back a little",
+   "Jump over the ball"
+  ],
+  "key": 2,
+  "why": "A soft foot takes speed off the pass. Keep the ball within one step so you can look up."
+ },
+ {
+  "id": 6,
+  "name": "Meet the pass",
+  "heading": "A slow pass is coming.",
+  "clue": "Red is racing for the ball. How can you get there first?",
+  "options": [
+   "Step toward the pass",
+   "Wait where you are",
+   "Run away from the ball",
+   "Stand next to number 9"
+  ],
+  "key": 0,
+  "why": "Meet a slow pass before the defender can reach it. Take your next touch into open grass."
+ },
+ {
+  "id": 7,
+  "name": "Receive on the back foot",
+  "heading": "You have room to turn.",
+  "clue": "The pass is coming from your left. How can you face number 9 on your right quickly?",
+  "options": [
+   "Turn your back to nine",
+   "Stop it and face number 4",
+   "Kick it back without looking",
+   "Receive on the foot farther from four"
+  ],
+  "key": 3,
+  "why": "Turn halfway before the ball arrives. Let it roll across your body to the foot farther from the passer."
+ },
+ {
+  "id": 8,
+  "name": "Keep it in play",
+  "heading": "The ball might roll out!",
+  "clue": "You’re close to the bottom sideline. Where should your next touch go?",
+  "options": [
+   "Along the line toward red",
+   "Back inside the field",
+   "Over the white line",
+   "Straight at the defender"
+  ],
+  "key": 1,
+  "why": "A small touch toward the middle keeps the ball in play and gives you room to pass."
+ },
+ {
+  "id": 9,
+  "name": "The pullback",
+  "heading": "Your path is blocked.",
+  "clue": "You have space behind you. How can you turn back with the ball?",
+  "options": [
+   "Roll it back with your sole",
+   "Take a long touch toward red",
+   "Step over it and leave it",
+   "Try to jump past red"
+  ],
+  "key": 0,
+  "why": "Slow down, roll the ball back with the bottom of your foot and turn to find number 4."
+ },
+ {
+  "id": 10,
+  "name": "The inside cut",
+  "heading": "Red is running beside you.",
+  "clue": "The defender is moving fast along the line. How can you get into the open middle?",
+  "options": [
+   "Race closer to the line",
+   "Push it straight ahead",
+   "Cut inside with your foot",
+   "Leave the ball behind"
+  ],
+  "key": 2,
+  "why": "Touch the ball across your path with the inside of your foot. Red keeps going while you change direction."
+ },
+ {
+  "id": 11,
+  "name": "Change your pace",
+  "heading": "There’s a gap ahead!",
+  "clue": "You’ve kept the ball close. How can you use the open grass before red catches you?",
+  "options": [
+   "Stop and wait for red",
+   "Push it a step ahead and speed up",
+   "Kick it as far as you can",
+   "Run back toward red"
+  ],
+  "key": 1,
+  "why": "Use small touches in tight spaces. When you have room, take a slightly longer touch and catch up to it."
+ },
+ {
+  "id": 12,
+  "name": "Fake one way",
+  "heading": "Can you fool red?",
+  "clue": "You want to go right past one defender. What could get red moving left?",
+  "options": [
+   "Keep staring right",
+   "Run straight at red",
+   "Kick the ball left and leave it",
+   "Lean left, then tap the ball right"
+  ],
+  "key": 3,
+  "why": "A shoulder fake can make red step the wrong way. Keep the ball close until the gap opens."
+ },
+ {
+  "id": 13,
+  "name": "Make a triangle",
+  "heading": "You’re all in a line.",
+  "clue": "Red blocks the straight pass to number 9. Where can you move to help?",
+  "options": [
+   "Stand behind red",
+   "Move right next to four",
+   "Move out to form a triangle",
+   "Stay on the same line"
+  ],
+  "key": 2,
+  "why": "Moving to one side opens two passing lanes. Four can pass to you, then you can find nine."
+ },
+ {
+  "id": 14,
+  "name": "Give your team width",
+  "heading": "It’s crowded here!",
+  "clue": "Your team has the ball. How can you give number 4 more space to play?",
+  "options": [
+   "Move wide into open grass",
+   "Run up to four",
+   "Stand between the defenders",
+   "Follow nine into the crowd"
+  ],
+  "key": 0,
+  "why": "Spread out to make the pitch bigger for your team. Stay inside the line and call when you are free."
+ },
+ {
+  "id": 15,
+  "name": "Support from behind",
+  "heading": "Four needs help!",
+  "clue": "Two defenders are closing in on your teammate. How can you offer a safe pass back?",
+  "options": [
+   "Hide behind a defender",
+   "Run farther ahead",
+   "Stand beside number 9",
+   "Drop back at an angle"
+  ],
+  "key": 3,
+  "why": "Move behind the ball where four can see you. A diagonal pass back gives you room to switch sides."
+ },
+ {
+  "id": 16,
+  "name": "Lose your marker",
+  "heading": "Red follows you everywhere.",
+  "clue": "How can you lose the defender and get a pass from number 4?",
+  "options": [
+   "Stay beside the defender",
+   "Move away, then dart back",
+   "Walk slowly in one direction",
+   "Wait for red to leave"
+  ],
+  "key": 1,
+  "why": "Take your marker away from the ball. Change direction quickly and come back to meet the pass."
+ },
+ {
+  "id": 17,
+  "name": "Two against one",
+  "heading": "Two blues against one red.",
+  "clue": "You’re dribbling forward. When is the best time to pass to number 4?",
+  "options": [
+   "When red steps toward you",
+   "After red wins the ball",
+   "When red blocks four",
+   "When four stops running"
+  ],
+  "key": 0,
+  "why": "Draw red toward you, then pass while your teammate is free. Keep moving to help again."
+ },
+ {
+  "id": 18,
+  "name": "Lay it off",
+  "heading": "No room to turn!",
+  "clue": "Number 4 passes to you and stays free. Red is tight behind you. What’s the safest move?",
+  "options": [
+   "Turn straight into red",
+   "Wait for red to come closer",
+   "Gently pass it back to four",
+   "Flick the ball up high"
+  ],
+  "key": 2,
+  "why": "Meet the ball and lay it back into the path of your teammate. Then move sideways to get free."
+ },
+ {
+  "id": 19,
+  "name": "Use a third player",
+  "heading": "Red blocks number 9.",
+  "clue": "Nine is making a run. Who can help the ball get there without forcing a pass through red?",
+  "options": [
+   "Pass straight at red",
+   "Play through number 4",
+   "Wait until nine turns back",
+   "Run toward the sideline"
+  ],
+  "key": 1,
+  "why": "Use four as the link. While the ball moves to four, nine runs into a new passing lane."
+ },
+ {
+  "id": 20,
+  "name": "Lead a runner",
+  "heading": "Nine is on the move!",
+  "clue": "Your teammate is running right into open space. Where should you aim your pass?",
+  "options": [
+   "Behind their heels",
+   "Right at the defender",
+   "At the spot nine just left",
+   "A few steps ahead of nine"
+  ],
+  "key": 3,
+  "why": "Roll the ball into your teammate’s path. A well-timed pass lets nine keep running without stopping."
+ },
+ {
+  "id": 21,
+  "name": "A short corner",
+  "heading": "It’s your corner kick.",
+  "clue": "Red is crowding the goal area. Number 4 is free nearby. How can you keep the ball?",
+  "options": [
+   "Kick straight at the crowd",
+   "Dribble away without a pass",
+   "Play a short corner to four",
+   "Wait until four is marked"
+  ],
+  "key": 2,
+  "why": "A short corner uses the free player. Pass along the ground and move away from the flag to help again."
+ },
+ {
+  "id": 22,
+  "name": "Help at a throw-in",
+  "heading": "Four has a throw-in.",
+  "clue": "You’re marked. What should you do before your teammate throws the ball?",
+  "options": [
+   "Stand right beside red",
+   "Move into a gap and call",
+   "Step off the pitch",
+   "Turn away from the thrower"
+  ],
+  "key": 1,
+  "why": "Move before the throw to give four a target. Control the ball, then look for the return pass."
+ },
+ {
+  "id": 23,
+  "name": "Build from the back",
+  "heading": "Your keeper has the ball.",
+  "clue": "Red guards the middle. How can you help your keeper start a safe attack?",
+  "options": [
+   "Stand behind red",
+   "Run back into the goal",
+   "Join the crowd in the middle",
+   "Move wide to open a passing lane"
+  ],
+  "key": 3,
+  "why": "Move out where your keeper can see you. Turn toward the field and look up the wing for number 9."
+ },
+ {
+  "id": 24,
+  "name": "Keep a loose ball",
+  "heading": "You win a loose ball!",
+  "clue": "Red is rushing toward you. What should you do with your first touch?",
+  "options": [
+   "Take it away from red",
+   "Stop and wait for contact",
+   "Turn toward red",
+   "Kick it up in the air"
+  ],
+  "key": 0,
+  "why": "A first touch away from pressure gives you time to find a teammate. Make the next pass simple."
+ }
+]

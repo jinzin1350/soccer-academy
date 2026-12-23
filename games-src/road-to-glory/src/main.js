@@ -808,4 +808,4 @@ document.addEventListener('click',async e=>{
 resize();home(page);requestAnimationFrame(frame);
 
 
-if(location.hash==='#test')window.__glory={G,W,camera,scene,renderer,home,frame:dt=>{last=performance.now()-dt*1000;frame(performance.now())},get kicker(){return kicker},get keeper(){return keeper},keeperPose,time:()=>time,get wall(){return wallMeshes},P,intent,startKick,planKick,pose:(k,q)=>kickerAt(kicker,k,KICK_AT+q),from:()=>G.kickFrom,get plan(){return G.plan}};
+if(location.hash==='#test')window.__glory={G,W,ball:ballMesh,camera,scene,renderer,home,frame:dt=>{last=performance.now()-dt*1000;frame(performance.now())},get kicker(){return kicker},get keeper(){return keeper},keeperPose,time:()=>time,get wall(){return wallMeshes},P,intent,startKick,planKick,pose:(k,q)=>kickerAt(kicker,k,KICK_AT+q),from:()=>G.kickFrom,get plan(){return G.plan}};

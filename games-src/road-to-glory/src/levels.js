@@ -15,7 +15,7 @@ export function level(i,age='U12',ranked=false,miss=0){
  const ball=[Math.sin(angle)*dist,.11,Math.max(i<3?13:17.2,Math.cos(angle)*dist)];
  const color=[0xef3754,0x8e44f8,0xff7426,0xe62641,0x00a28e,0x322784][i%6];
  return {index:i,n,r,boss,aid,title:titles[i],tip:special[n]||tips[i%6],stage:[0,0,1,i%3,1,2][r],ball,empty:i<3,wallCount:Math.max(0,r-1),wallDist:9.15+(i%3-1)*.46,wallSide:Math.sign(ball[0])||1,
- keeper:{react:.51-.305*t,reach:.57+.45*t,read:.09+.71*t,track:.1+.65*t,quick:.63+.54*t},
+ keeper:{react:.34-.12*t,reach:.45+.33*t,read:.30+.5*t,track:.4+.4*t,quick:.58+.25*t,early:.24+.11*t},
  kit:{shirt:color,socks:color,shorts:0xffffff},kicks:3,guide:i<8||aid>0?'full':i<25?'short':'none'};
 }
 export const week=()=>Math.floor((Date.now()-345600000)/604800000);

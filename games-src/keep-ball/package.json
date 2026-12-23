@@ -1,0 +1,16 @@
+{
+  "name": "keep-ball",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --target=es2020 --format=iife --loader:.json=json --outfile=public/game.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}

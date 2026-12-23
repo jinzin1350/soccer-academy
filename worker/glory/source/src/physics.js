@@ -61,59 +61,69 @@ export function keeperSpot(ball, wallSide) {
 export function makeKeeper(spot, skill) {
   return {
     x0: spot.x, z: spot.z,
-    react: skill.react, reach: skill.reach, read: skill.read, quick: skill.quick, track: skill.track ?? 0.6,
+    react: skill.react, reach: skill.reach, read: skill.read, quick: skill.quick, track: skill.track ?? 0.6, early: skill.early ?? 0.42,
     plan: null, t: 0, side: 1,
     // pose: feet point B and body angle th (0 upright, + leans towards +x)
     bx: spot.x, by: 0, th: 0, crouch: 0, mode: "ready", caught: false,
   };
 }
 
-// fit the keeper's final dive pose so his hands reach (dx, h) as well as his legs allow
-function divePose(dx, h, k) {
-  const L = KEEPER_LEN;
-  const maxX = 1.15 * k.reach, maxY = 0.78 * k.reach;
-  const ax = Math.abs(dx), s = Math.sign(dx) || 1;
-  if (ax < 0.6 && h < 1.95) return { bx: dx * 0.45, by: 0, th: Math.asin(Math.max(-0.5, Math.min(0.5, dx / 1.6))), crouch: h < 0.7 ? 1 : 0, mode: "stand" };
-  if (ax < 0.75) return { bx: dx * 0.5, by: Math.max(0, Math.min(maxY, h - L + 0.2)), th: dx * 0.3, crouch: 0, mode: "jump" };
-  let best = null;
-  for (let d = 0; d <= 88; d += 2) {
-    const th = d * Math.PI / 180;
-    const bx = ax - L * Math.sin(th), by = h - L * Math.cos(th);
-    if (bx < -0.3 || bx > maxX || by < -0.05 || by > maxY) continue;
-    if (!best || by < best.by) best = { bx, by: Math.max(0, by), th };
+// Choose the whole body, feet to gloves, so that it is really in the way of a ball crossing at (dx, h): beside him he
+// leans and steps, farther out he dives, and he never throws himself over or past a ball he could have touched.
+const TH = Array.from({ length: 16 }, (_, i) => i * 0.1 + 0.02);
+// f: how much of a full dive he has time for (a far ball seen late can't be reached, and he is seen to fall short of it).
+function divePose(dx, h, k, f = 1) {
+  const s = Math.sign(dx) || 1, ax = Math.abs(dx), maxX = 1.15 * k.reach * f, maxY = 0.78 * k.reach * f, maxTh = 0.5 + 1.04 * f, L = KEEPER_LEN;
+  let best = null, low = 1e9;
+  for (const th of TH) {
+    if (th > maxTh) break;
+    const sn = Math.sin(th), cs = Math.cos(th);
+    for (let i = 0; i <= 8; i++) for (let j = 0; j <= 4; j++) {
+      const bx = maxX * i / 8, by = maxY * j / 4;
+      const px = ax - bx, py = h - by - 0.12, t = Math.max(0, Math.min(1, (px * sn * L + py * (cs * L - 0.12)) / (L * L)));
+      const d = Math.hypot(px - sn * L * t, py - (cs * L - 0.12) * t);
+      // touch it first of all, with the hands or chest rather than the shins, and no farther than needed
+      const cost = Math.max(0, d - 0.05) * 9 + Math.max(0, 0.5 - t) * 0.5 + bx * 0.22 + by * 0.4 + th * 0.16;
+      if (cost < low) { low = cost; best = { bx, by, th }; }
+    }
   }
-  if (!best) {   // can't get there: stretch as far as he can
-    const th = (h < 0.6 ? 86 : Math.min(82, 30 + ax * 14)) * Math.PI / 180;
-    best = { bx: maxX, by: Math.max(0, Math.min(maxY, h - L * Math.cos(th))), th };
-  }
-  return { bx: best.bx * s, by: best.by, th: best.th * s, crouch: 0, mode: "dive" };
+  const dive = best.th > 0.55 || best.bx > 0.75, mode = dive ? "dive" : best.by > 0.05 ? "jump" : "stand";
+  return { bx: best.bx * s, by: best.by, th: best.th * s, crouch: mode === "stand" && h < 0.7 ? 1 : 0, mode };
 }
 
 export function keeperStep(k, dt, ball, predict) {
   k.t += dt;
   if (k.caught) return;
-  if (k.t >= k.react && ball && !(k.plan && k.plan.pose)) {
+  k.n = (k.n || 0) + 1;
+  const near = c => ({ cx: Math.max(-HALF - 0.4, Math.min(HALF + 0.4, c.x)), cy: Math.max(0.15, Math.min(2.6, c.y)) });
+  if (k.t >= k.react && ball && !(k.plan && k.plan.pose) && (!k.plan || k.n % 4 === 0)) {
     // he keeps reading the flight until he commits, and sees more of the bend as it comes
     const seen = k.plan ? Math.min(1, (k.t - k.react) / Math.max(0.2, k.plan.tc - k.react)) : 0;
-    const c = predict(k.read + (1 - k.read) * k.track * seen);
-    const tc = c ? k.t + c.t : k.t + 0.8;
-    const cx = c ? Math.max(-HALF - 0.4, Math.min(HALF + 0.4, c.x)) : k.x0;
-    const cy = c ? Math.max(0.15, Math.min(2.6, c.y)) : 1;
-    k.plan = { cx, cy, tc, start: null, pose: null, dur: 0 };
+    const c = predict(k.read + (1 - k.read) * k.track * seen), at = c ? near(c) : { cx: k.x0, cy: 1 };
+    k.plan = { ...at, tc: c ? k.t + c.t : k.t + 0.8, start: null, pose: null, dur: 0 };
   }
   if (!k.plan) return;
   const P = k.plan;
   if (!P.pose) {
     // set his feet first, then go so that he arrives with the ball
     const far = P.cx - k.x0;
-    k.x0 += Math.sign(far) * Math.min(Math.abs(far) * 0.6, 1.8 * k.quick * dt);
-    const pose = divePose(P.cx - k.x0, P.cy, k);
-    const dur = (pose.mode === "stand" ? 0.2 : pose.mode === "jump" ? 0.32 : 0.3 + 0.08 * Math.abs(P.cx - k.x0)) / k.quick;
-    if (k.t >= P.tc - dur - 0.04 || k.t > k.react + 1.2) { P.pose = pose; P.start = k.t; P.dur = dur; k.mode = pose.mode; }
+    k.x0 += Math.sign(far) * Math.min(Math.abs(far) * 0.6, 2.1 * k.quick * dt);
+    const ax = Math.abs(P.cx - k.x0), dur = (ax < 0.6 ? 0.2 : 0.2 + 0.2 * (ax - 0.6)) / k.quick, go = Math.min(dur, k.early);
+    if (k.t >= P.tc - go - 0.03 || k.t > k.react + 1.2) { P.f = Math.min(1, Math.max(0.2, (P.tc - k.t) / dur)); P.pose = divePose(P.cx - k.x0, P.cy, k, P.f); P.start = k.t; P.dur = Math.max(0.16, Math.min(dur, P.tc - k.t - 0.02)); k.mode = P.pose.mode; }
     else { k.bx = k.x0; return; }
   }
   const p = P.pose;
   const u = Math.min(1, (k.t - P.start) / P.dur);
+  // on the way he still sees the ball, and his body bends towards where it is really going
+  if (ball && u < 0.8 && k.n % 4 === 0 && ball.v[2] < -3) {
+    const c = predict(1);
+    if (c) {
+      const q = near(c), m = 1.5 * k.quick * dt * 4, dx = q.cx - P.cx, dy = q.cy - P.cy, d = Math.hypot(dx, dy), g = d > m ? m / d : 1;
+      P.cx += dx * g; P.cy += dy * g; P.tc = k.t + c.t;
+      const n = divePose(P.cx - k.x0, P.cy, k, P.f), w = Math.min(1, dt * 4 * 16);
+      if (Math.sign(n.th) === Math.sign(p.th) || Math.abs(p.th) < 0.4) { p.bx += (n.bx - p.bx) * w; p.by += (n.by - p.by) * w; p.th += (n.th - p.th) * w; }
+    }
+  }
   const e = 1 - (1 - u) * (1 - u);
   if (p.mode === "stand") {
     k.bx = k.x0 + p.bx * e; k.by = 0; k.th = p.th * e; k.crouch = p.crouch * e;
