@@ -1,11 +1,10 @@
-// Penalty Duel online: one lobby per academy (a Durable Object). It pairs two children, runs the shootout
-// and decides every kick itself. There is no chat, and a rival is only ever a club name and a chosen player.
+// Penalty Duel online: one lobby per academy (a Durable Object). Children see who else
+// is here, invite one another by tapping a name, and the lobby runs the shootout and decides every kick itself.
+// There is no chat; others see a first name with the family name's first letter, and the chosen player.
 import { duel, legal, score } from "../games-src/penalty-duel/src/match.js";
 
-const LETTERS = "0123456789";   // four digits: the game has its own number pad, no keyboard
-const FIRST = ["Lake", "North", "Maple", "Storm", "River", "Golden", "Silver", "Thunder"], SECOND = ["Foxes", "Falcons", "Bears", "Wolves", "Comets", "Tigers", "Rockets", "United"];
 const HEROES = ["kian", "zuri", "mika", "ruby"];
-const RUN_UP = 2400, REACT = 3400, IDLE = 45000, READ = 14000, BACK = 25000;   // ms
+const RUN_UP = 2400, REACT = 3400, IDLE = 45000, READ = 14000, BACK = 25000, ANSWER = 25000, REST = 60000, QUIET = 60000;   // ms
 const middle = [0, 1.08, 0];
 const pick = (n) => crypto.getRandomValues(new Uint32Array(1))[0] % n;
 const secret = () => [...crypto.getRandomValues(new Uint8Array(24))].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -14,8 +13,8 @@ const round = () => ({ plays: [null, null], history: [], ready: [false, false], 
 export class DuelLobby {
   constructor(ctx) {
     this.ctx = ctx;
-    this.people = new Map();   // player id -> {ws, room, seat, wait, ...card}
-    this.rooms = new Map();    // code -> room
+    this.people = new Map();   // player id -> {ws, room, card, ref, away, ask, asked}
+    this.rooms = new Map();    // number -> room
   }
 
   async fetch(request) {
@@ -41,11 +40,12 @@ export class DuelLobby {
   enter(who, ws) {
     let p = this.people.get(who.player);
     if (p) { const was = p.ws; p.ws = ws; p.card = who.card; if (was) try { was.close(4001, "opened elsewhere"); } catch { /* gone */ } }
-    else this.people.set(who.player, p = { id: who.player, card: who.card, ws, room: null, seat: 0, wait: false });
-    p.count = 0; p.since = Date.now();
+    else this.people.set(who.player, p = { id: who.player, card: who.card, ws, room: null, ref: secret().slice(0, 12), away: false, ask: null, asked: null, no: new Map() });
+    p.count = 0; p.since = p.seen = Date.now(); p.away = false; this.unask(p);
     ws.addEventListener("message", (e) => {
       if (p.ws !== ws || typeof e.data !== "string" || e.data.length > 600) return;
       const now = Date.now();
+      p.seen = now;
       if (now - p.since > 10000) { p.since = now; p.count = 0; }
       if (++p.count > 80) return;
       let m; try { m = JSON.parse(e.data); } catch { return; }
@@ -57,13 +57,23 @@ export class DuelLobby {
   }
 
   say(p, data) { if (p && p.ws) try { p.ws.send(JSON.stringify(data)); } catch { /* closing */ } }
-  // how many others are here; never who
-  lobby() { let n = 0; for (const p of this.people.values()) if (p.ws && !p.room) n++; for (const p of this.people.values()) if (!p.room) this.say(p, { type: "lobby", waiting: p.wait, others: n - 1 }); }
+  free(p) { return !!p.ws && !p.room && !p.away && !p.ask && !p.asked; }
+  // everyone else who is here, for each one's list
+  lobby() {
+    const all = [...this.people.values()].filter((p) => p.ws), free = new Map(all.map((p) => [p, this.free(p)]));
+    all.sort((a, b) => free.get(b) - free.get(a) || a.card.name.localeCompare(b.card.name));
+    for (const p of all) if (!p.room) this.say(p, { type: "lobby", players: all.filter((x) => x !== p).slice(0, 40).map((x) => ({ ref: x.ref, ...x.card, free: free.get(x) })) });
+  }
+  // a phone that went quiet is no longer here
+  sweep() { const now = Date.now(); for (const p of [...this.people.values()]) if (p.ws && now - p.seen > QUIET) { const w = p.ws; p.ws = null; try { w.close(4000, "quiet"); } catch { /* gone */ } this.left(p); } }
+  // takes back p's invitation, given or received; the other one is told
+  unask(p, why = "") {
+    for (const [a, b] of [[p, p.ask], [p.asked, p]]) if (a && b) { clearTimeout(a.askT); a.ask = null; b.asked = null; const o = a === p ? b : a; this.say(o, { type: "unasked", why: o === a ? why : "" }); }
+  }
 
   left(p) {
-    p.wait = false;
+    this.unask(p, p.card.name + " has left.");
     if (!p.room) { this.people.delete(p.id); this.lobby(); return; }
-    if (p.room.stage === "invite") { this.close(p.room, ""); return; }
     this.tell(p.room);
     clearTimeout(p.timer); p.timer = setTimeout(() => { if (!p.ws && p.room) this.close(p.room, "Your rival left the match."); }, BACK);
   }
@@ -73,26 +83,32 @@ export class DuelLobby {
     this.lobby();
   }
   open(a, b) {
-    let code; do code = Array.from({ length: 4 }, () => LETTERS[pick(LETTERS.length)]).join(""); while (this.rooms.has(code));
-    const r = { ...round(), code, series: 1, who: [a, b], stage: b ? "choose" : "invite" };
-    this.rooms.set(code, r); a.room = r; a.wait = false; if (b) { b.room = r; b.wait = false; }
+    this.unask(a); this.unask(b);
+    let code; do code = pick(1e9); while (this.rooms.has(code));
+    const r = { ...round(), code, series: 1, who: [a, b] };
+    this.rooms.set(code, r); a.room = b.room = r;
     return r;
   }
 
   hear(p, m) {
+    if (m.op === "ping") return this.sweep();
     const r = p.room;
     if (!r) {
-      if (m.op === "find") {
-        const q = [...this.people.values()].find((x) => x !== p && x.wait && x.ws && !x.room);
-        if (q) this.start(pick(2) ? this.open(p, q) : this.open(q, p)); else p.wait = true;
+      const o = [...this.people.values()].find((x) => x !== p && x.ref === m.to);
+      if (m.op === "here" || m.op === "away") {
+        p.away = m.op === "away"; if (HEROES.includes(m.hero)) p.card.hero = m.hero;
+        if (p.away) this.unask(p, p.card.name + " can’t play right now.");
         this.lobby();
-      } else if (m.op === "stop") { p.wait = false; this.lobby(); }
-      else if (m.op === "create") { this.tell(this.open(p, null)); this.lobby(); }
-      else if (m.op === "join") {
-        const o = this.rooms.get(String(m.code || "").toUpperCase());
-        if (!o || o.stage !== "invite") return this.say(p, { type: "nocode" });
-        o.who[1] = p; p.room = o; p.wait = false; this.start(o); this.lobby();
-      }
+      } else if (m.op === "ask" && !p.ask) {
+        if (o && p.asked === o) return this.pair(p, o);              // they had just invited you too
+        if (p.asked || !o || !this.free(o) || (o.no.get(p.id) || 0) > Date.now()) return this.say(p, { type: "unasked", why: (o ? o.card.name : "That player") + " can’t play right now." });
+        p.ask = o; o.asked = p; p.away = false;
+        this.say(p, { type: "asking", ...o.card }); this.say(o, { type: "asked", ref: p.ref, ...p.card });
+        p.askT = setTimeout(() => { if (p.ask === o) { this.say(o, { type: "unasked", why: "" }); p.ask = null; o.asked = null; this.say(p, { type: "unasked", why: o.card.name + " didn’t answer." }); this.lobby(); } }, ANSWER);
+        this.lobby();
+      } else if (m.op === "unask" && p.ask) { this.unask(p); this.lobby(); }
+      else if (m.op === "yes" && p.asked && p.asked === o) this.pair(p, o);
+      else if (m.op === "no" && p.asked && p.asked === o) { p.no.set(o.id, Date.now() + REST); this.unask(p, p.card.name + " can’t play right now."); this.lobby(); }
       return;
     }
     const seat = r.who.indexOf(p), turn = r.history.length, shooter = turn % 2, now = Date.now();
@@ -116,6 +132,7 @@ export class DuelLobby {
       if (r.ready.every(Boolean)) this.next(r); else this.tell(r);
     }
   }
+  pair(a, b) { this.start(pick(2) ? this.open(a, b) : this.open(b, a)); this.lobby(); }
   later(r, ms, f) { clearTimeout(r.timer); r.timer = setTimeout(() => { if (this.rooms.get(r.code) === r) f(); }, ms); }
   start(r) { r.stage = "choose"; this.tell(r); this.later(r, IDLE, () => this.close(r, "The match ended: nobody took the kick.")); }
   settle(r) {
@@ -157,8 +174,8 @@ export async function duelRoute(request, env, url, { rpc, body, json, fail }) {
   if (request.method !== "POST") return json({ error: "method" }, 405);
   const b = await body(request);
   const d = await rpc(env, "pr_duel_pass", { p_code: String(b.code || ""), p_player: String(b.player || "") });
-  const hero = HEROES.includes(d.hero) ? d.hero : "kian", c = Array.isArray(d.club) ? d.club : null;
-  const card = { name: c && FIRST[c[0]] && SECOND[c[1]] ? FIRST[c[0]] + " " + SECOND[c[1]] : hero[0].toUpperCase() + hero.slice(1), hero, level: Number(d.level) || 1 };
+  const hero = HEROES.includes(d.hero) ? d.hero : "kian";
+  const card = { name: String(d.name || hero).slice(0, 24), hero, level: Number(d.level) || 1 };
   const id = env.DUEL.idFromName("academy:" + d.academy);
   const t = await (await env.DUEL.get(id).fetch("https://duel/ticket", { method: "POST", body: JSON.stringify({ player: String(b.player), card }) })).json();
   return json({ path: "/api/duel?l=" + id.toString() + "&t=" + t.ticket });

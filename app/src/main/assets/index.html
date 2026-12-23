@@ -3093,7 +3093,7 @@
     { id: "pitch-crew", title: "Pitch Crew", sub: "Walk a Toronto block with the ball, win three street games, then beat Captain Juno in the cage. Each win puts 20 points on the board. Your coach’s grades add training XP.",
       src: "/game/pitch-crew/index.html?v=11", img: "/game/pitch-crew/cover.webp", pitch: "3D street adventure" },
     { id: "penalty-duel", title: "Penalty Duel", sub: "A 3D penalty shootout: shoot, then dive to save. Beat the computer, or another player from your academy live online, for 20 points on the board. Up to 3 wins a day.",
-      src: "/game/penalty-duel/index.html?v=7", img: "/game/penalty-duel/cover.webp", pitch: "3D penalty shootout" },
+      src: "/game/penalty-duel/index.html?v=8", img: "/game/penalty-duel/cover.webp", pitch: "3D penalty shootout" },
     { id: "road-to-glory", title: "Road to Glory", sub: "Free kicks over the wall: 50 levels, Wall Rush and a weekly cup. Each new level you clear puts 20 points on the board.",
       src: "/game/road-to-glory/index.html?v=7", img: "/game/road-to-glory/cover.webp", pitch: "3D free kicks" },
     { id: "keep-ball", title: "Keep Ball", sub: "Football IQ quiz · 24 plays in 8 sets · a short lesson after each",
@@ -3685,7 +3685,7 @@
     function onlinePass() {
       const give = function (o) { if (!done && port) port.postMessage(Object.assign({ type: "online" }, o)); };
       if (!linked) return give({ off: true });
-siteApi("/api/duel", { code: code, player: player }).then(function (o) { give({ path: siteBase() + o.path }); }).catch(function () { give({ failed: true }); });
+siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.path ? { path: siteBase() + o.path } : { failed: true }); }).catch(function () { give({ failed: true }); });
     }
     activeDuel = { shut: shut, current: current };
     close.onclick = shut;
