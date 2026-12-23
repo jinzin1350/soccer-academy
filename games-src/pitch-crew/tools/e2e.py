@@ -31,5 +31,5 @@ with sync_playwright() as p:
     for i in range(3): g.click('#say',force=True) if g.locator('#say:not([hidden])').count() else 0; snap(g,2)
     d=g.evaluate("()=>{__g.inp.jy=-1;for(let i=0;i<240;i++)__g.tick(1/60);__g.inp.jy=0;for(let i=0;i<90;i++)__g.tick(1/60);const r=__g.roam,j=r.p.find(p=>p.friend),h=r.hero;return [Math.hypot(j.x-h.x,j.z-h.z),h.x,h.z]}"); check(d[0]<4,f'she follows {d}'); snap(g,1).save('shots/crew.jpg')
     q=g.evaluate("()=>{const r=__g.roam,s=[];__g.midDown(true);for(let i=0;i<240;i++){__g.tick(1/60);const o=r.ball.owner&&r.ball.owner.id;if(s[s.length-1]!==o)s.push(o)}return s}"); check(6 in q and q[-1]==1,f'one-two with Juno {q}')
-    g.reload(); g.wait_for_function('window.__g&&__g.mode==="title"',timeout=90000); check(g.evaluate("__g.S.crew[0]")=='juno' and g.locator('.big').inner_text()=='KEEP PLAYING','progress is kept')
+    g.reload(); g.wait_for_function('window.__g&&__g.mode==="title"',timeout=90000); check(g.evaluate("__g.S.crew[0]")=='juno' and g.locator('#menu .big').inner_text().startswith('Next:'),'progress is kept')
     print(sum(ok),'/',len(ok),e[:4])
