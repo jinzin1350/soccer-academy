@@ -1,6 +1,6 @@
 import {build} from './pitch.js';
-import {hero as pickedHero,heroPicker,pickHero} from '../../shared/hero.js';
-import {duel,bot,score} from './match.js';
+import {hero as pickedHero,powers,heroPicker,pickHero} from '../../shared/hero.js';
+import {duel,bot,score,steadySeed} from './match.js';
 import {clamp} from './dive.js';
 import {unlock,sfx,setSound,soundtrack,musicLevel,setMusic,pageAudio} from './audio.js';
 import song from './golden-hour.mp3';
@@ -79,7 +79,7 @@ function menu(){
  <div class="actions">
  ${resume&&hosted?btn('resume','Resume online match '+icon('arrow'),'resume'):''}
  ${btn('solo',icon('ball')+'<span>Play vs CPU<small>5 kicks each</small></span>'+icon('arrow'),'main primary')}
- <div class="extras">${btn('training',icon('train')+' Training')}${btn('hero','Player: '+pickedHero().name)}${btn('foot',foot===1?'Right foot':'Left foot')}</div></div>`);
+ <div class="extras">${btn('training',icon('train')+' Training')}${btn('hero',''+pickedHero().name+' · Lv '+powers().level)}${btn('foot',foot===1?'Right foot':'Left foot')}</div></div>`);
 }
 const choose=()=>modal(`<h2>Your player</h2><p>The same player in every Kickademy 3D game.</p>${heroPicker()}${btn('close','Done','primary')}`);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hero]');if(!b)return;pickHero(b.dataset.hero);pitch.dress();menu();choose()});
@@ -202,7 +202,7 @@ document.addEventListener('pointerdown',e=>{
  if(accepted())steer(e);else displayInput('Get ready','Swipe when the bar turns green');
  if(role&&phase==='aim'){
   if(mode==='online'){phase='launch';displayInput('Get set','Keep steering');$('.options').hidden=true;submit('start',{style,foot})}
-  else startRun(performance.now()+runMs,[...choice,style,foot]);
+  else {const kick=[...choice,style,foot];startRun(performance.now()+runMs,kick,steadySeed(kick,1+Math.round(4*Math.max(0,powers().shot)),randomSeed))}
  }
 });
 document.addEventListener('pointermove',e=>{if(finger?.id===e.pointerId&&accepted())steer(e)});

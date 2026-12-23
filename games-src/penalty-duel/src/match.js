@@ -14,6 +14,8 @@ export function launch(kick,seed){
  const v=solve(spot,target,speed,w),shot={speed,v,w,wy,top:0,knuckle:null};
  return shot;
 }
+// a steadier striker: of a few tries, the one that strays least from where it was aimed
+export const steadySeed=(kick,n,next)=>{let best=next(),off=9;for(let i=0;i<n;i++){const s=i?next():best,rand=rng(s),d=()=>rand()+rand()+rand()-1.5,e=Math.hypot(d(),d());if(e<off){off=e;best=s}}return best};
 export function duel(kick,block,seed,record=false){
  if(!legal(kick,true)||!legal(block,false))throw Error('Invalid play');
  const shot=launch(kick,seed),{v,w}=shot;

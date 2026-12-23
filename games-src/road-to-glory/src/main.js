@@ -2,7 +2,7 @@ import * as THREE from "three";
 import * as P from "./physics.js";
 import { level, LEVEL_COUNT, regions,finals,bosses,groups,week,weekly, STAGES } from "./levels.js";
 import { buildWorld } from "../../shared/stadium.js";
-import { hero as pickedHero, heroPicker, pickHero } from "../../shared/hero.js";
+import { hero as pickedHero, powers, heroPicker, pickHero } from "../../shared/hero.js";
 import { makePlayer, wallAt, keeperPose, celebrate, kickerIdle, kickerAt, planKick, fitPlan, waitSpot, blink, smile, KICK_AT } from "../../shared/people.js";
 import { makeBallMesh, makeTrail, makeGuide, makeBurst } from "../../shared/fx.js";
 import { sfx, unlock, setSound } from "./audio.js";
@@ -306,6 +306,7 @@ function shotFromSwipe(pts, final) {
     }
   }
   if(G.mode!=='cup'){
+    const grown=Math.max(0,powers().shot);wy=clamp(wy*(1+.25*grown),-62,62);speed=Math.min(34,speed+1.6*grown); // the player's own shot, brought on in every game
     if(skill(1))wy=clamp(wy*1.32,-62,62);
     if(skill(2)&&G.mode==='practice')speed=Math.min(36,speed+5);
     if(G.L.empty||G.L.aid>=2){tx=clamp(tx,-3.21,3.21);ty=clamp(ty,.22,2.09)}
@@ -632,7 +633,7 @@ function journey(L,total){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hero]');if(!b)return;pickHero(b.dataset.hero);unlock();sfx.click();render()});
 function shop(){
- if(cat==='Skin')return `<div id="cats">${['Skin',...Object.keys(catalog).filter(k=>k!=='Skin')].map(k=>btn('cat'+k,k==='Skin'?'Player':k,k===cat?'active':'')).join('')}</div><div class="between product"><h3>${pickedHero().name}</h3><small>THE ${pickedHero().role.toUpperCase()}</small></div><p>Your player in every Kickademy 3D game.</p>${heroPicker()}`;
+ if(cat==='Skin')return `<div id="cats">${['Skin',...Object.keys(catalog).filter(k=>k!=='Skin')].map(k=>btn('cat'+k,k==='Skin'?'Player':k,k===cat?'active':'')).join('')}</div><div class="between product"><h3>${pickedHero().name}</h3><small>LEVEL ${powers().level}</small></div><p>Your player in every Kickademy 3D game.</p>${heroPicker()}`;
  const row=catalog[cat][pick],isOwned=owns(save,cat,pick);
  const wearing=i=>cat==='Skills'?!!save.kit['skill'+i]:(save.kit[cat]||0)===i;
  const locked=!isOwned&&(row[1]<0||row[1]>save.coins);

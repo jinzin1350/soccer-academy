@@ -1,7 +1,7 @@
 // One against one in the cage, each with a keeper: the Street match with everyone else sent home.
 import {Sim,W,L} from '../../street-3v3/src/sim.js'; const {abs,sign}=Math; const IN=new Set([1,3,5,7]);
 export class Duel extends Sim{
- constructor(rival,rand,level=1,to=3){ super(rival,rand,level);this.to=to;this.clock=100;for(const p of this.p)p.out=!IN.has(p.id);this.park() }
+ constructor(rival,rand,level=1,to=3,grown){ super(rival,rand,level,grown);this.to=to;this.clock=100;for(const p of this.p)p.out=!IN.has(p.id);this.park() }
  park(){for(const p of this.p)if(p.out){p.x=60+p.id*3;p.z=60;p.vx=p.vz=p.v=0;p.act=null}}
  kickoff(t){super.kickoff(t);if(this.to)this.park();const a=this.p[1],b=this.p[5];(t?a:b).x=0;(t?a:b).z=(t?-1:1)*4}
  move(p,dt){if(!p.out)super.move(p,dt)}
