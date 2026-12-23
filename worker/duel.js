@@ -177,6 +177,6 @@ export async function duelRoute(request, env, url, { rpc, body, json, fail }) {
   const hero = HEROES.includes(d.hero) ? d.hero : "kian";
   const card = { name: String(d.name || hero).slice(0, 24), hero, level: Number(d.level) || 1 };
   const id = env.DUEL.idFromName("academy:" + d.academy);
-  const t = await (await env.DUEL.get(id).fetch("https://duel/ticket", { method: "POST", body: JSON.stringify({ player: String(b.player), card }) })).json();
+  const t = await (await env.DUEL.get(id).fetch("https://duel/ticket", { method: "POST", body: JSON.stringify({ player: String(d.player || b.player), card }) })).json();
   return json({ path: "/api/duel?l=" + id.toString() + "&t=" + t.ticket });
 }

@@ -15,6 +15,7 @@ import { glory } from "./glory/bridge/handler.mjs";
 import { runPush, dbKey, sendTest, VAPID_PUBLIC_KEY } from "./push.js";
 import { sendCode } from "./email.js";
 import { ask } from "./ask.js";
+import { play, tidyPlay } from "./play.js";
 import { duelRoute, DuelLobby } from "./duel.js";
 export { DuelLobby };   // Penalty Duel online: one lobby per academy
 
@@ -67,6 +68,19 @@ export default {
       try { return await academyPage(request, env, url); }
       catch (e) { console.log("academy page error", e && e.stack || e); return env.ASSETS.fetch(request); }
     }
+    // the free games: names, points, the public board and saves (their own D1 database, PLAY)
+    if (url.pathname === "/api/play") return play(request, env);
+    // the install file for a child's own tablet (kickademy.ca/kid). On an iPad the page adds a
+    // one-time code, so the app on the home screen can sign in by itself; that copy is never kept.
+    if (url.pathname === "/kid/app.webmanifest") {
+      const k = url.searchParams.get("k") || "", ok = /^[A-Za-z0-9]{8}$/.test(k);
+      const png = (src, size, purpose) => ({ src, sizes: size + "x" + size, type: "image/png", purpose });
+      return new Response(JSON.stringify({ id: "/kid", name: "Kickademy Kids", short_name: "Kickademy", description: "Soccer games, missions and the academy board.",
+        start_url: ok ? "/kid?k=" + k.toUpperCase() : "/kid", scope: "/kid", display: "standalone", orientation: "any",
+        background_color: "#071B16", theme_color: "#071B16", lang: "en", categories: ["games", "sports", "kids"],
+        icons: [png("/icon-192.png", 192, "any"), png("/icon-512.png", 512, "any"), png("/icon-maskable-512.png", 512, "maskable")] }),
+        { headers: { "content-type": "application/manifest+json; charset=utf-8", "cache-control": ok ? "private, no-store" : "public, max-age=3600" } });
+    }
     // Road to Glory: the free-kick game's own wallet, unlocks and weekly cup (D1 database GLORY).
     // The game frame and this API are on the same origin; the handler checks the parent's sign-in.
     if (url.pathname === "/api/road-to-glory") {
@@ -94,6 +108,7 @@ export default {
 
   // every minute: the reminders and coach news that are due go out as push notifications
   async scheduled(event, env, ctx) {
+    if (new Date(event.scheduledTime).toISOString().slice(11, 16) === "08:07") ctx.waitUntil(tidyPlay(env).catch((e) => console.log("tidy failed", e && e.message)));
     ctx.waitUntil(runPush(env, rpc).then(
       (r) => { if (r && (r.sent || r.gone || r.failed)) console.log("push", JSON.stringify(r)); },
       (e) => console.log("push run failed", e && e.message)));
@@ -105,6 +120,7 @@ const fail = (status, message) => { throw new HttpError(status, message); };
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...CORS } });
 }
+const KID_KEY = /^kid[0-9a-f]{64}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const keys = (id) => ({ raw: `raw/${id}`, video: `v/${id}/video.mp4`, poster: `v/${id}/poster.jpg`, job: `queue/${id}.json` });
 
@@ -457,6 +473,11 @@ async function body(request) {
 
 // Supabase function call, with the database's own refusal passed on
 async function rpc(env, fn, args) {
+  // a child's own tablet: its key goes through pr_kid, which knows the child by itself
+  if (KID_KEY.test(args.p_code || "")) {
+    const { p_code, p_player, ...rest } = args;
+    args = { p_token: p_code, p_fn: fn, p_args: rest }; fn = "pr_kid";
+  }
   const base = env.SUPABASE_URL || SUPABASE_URL, key = env.SUPABASE_KEY || SUPABASE_KEY;
   const r = await fetch(`${base}/rest/v1/rpc/${fn}`, {
     method: "POST", body: JSON.stringify(args),

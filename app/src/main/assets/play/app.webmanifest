@@ -1,0 +1,37 @@
+{
+ "id": "/play",
+ "name": "Kickademy soccer games",
+ "short_name": "Soccer games",
+ "description": "Free 3D soccer games for kids.",
+ "start_url": "/play",
+ "scope": "/play",
+ "display": "standalone",
+ "background_color": "#0b102e",
+ "theme_color": "#0b102e",
+ "lang": "en",
+ "categories": [
+  "games",
+  "sports",
+  "kids"
+ ],
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

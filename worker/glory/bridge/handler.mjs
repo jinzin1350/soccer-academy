@@ -10,6 +10,8 @@ export async function glory(request,env){
   const {code,player,cmd}=JSON.parse(text);
   if(typeof code!=='string'||!code||!player||!cmd)return response({},400);
   const rpc=async(name,args)=>{
+   // a child's own tablet: its key goes through pr_kid, which knows the child by itself
+   if(/^kid[0-9a-f]{64}$/.test(code)){const{p_code,p_player,...rest}=args;args={p_token:code,p_fn:name,p_args:rest};name='pr_kid'}
    const r=await fetch(env.SUPABASE_URL+'/rest/v1/rpc/'+name,{method:'POST',redirect:'manual',
     headers:{apikey:env.SUPABASE_ANON_KEY,Authorization:'Bearer '+env.SUPABASE_ANON_KEY,'Content-Type':'application/json'},
     body:JSON.stringify(args)});

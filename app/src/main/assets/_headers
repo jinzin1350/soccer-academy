@@ -1,0 +1,4 @@
+/game/*
+  X-Robots-Tag: noindex
+/play/img/*
+  Cache-Control: public, max-age=604800

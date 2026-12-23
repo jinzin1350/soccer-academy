@@ -10,7 +10,8 @@ import { sfx, unlock, setSound } from "./audio.js";
 import {makeShopArt,tier,NAMES} from './shop.js';
 import {rush,catalog,fresh,owns,intent,simulate,apply,gear,charges,fooled,TOP,BEND} from './rules.js';
 const linked=window.parent!==window&&window.name?.startsWith('glory/');
-const KEY='kickademy.roadToGlory.v1.'+(linked?window.name:'local');
+const open=!linked&&window.parent!==window&&!!window.name?.startsWith('play/');   // the free games page: each player name has its own save there
+const KEY='kickademy.roadToGlory.v1.'+(linked||open?window.name:'local');
 function read(key){try{return JSON.parse(localStorage.getItem(KEY+key))}catch{return null}}
 function write(key,data){try{localStorage.setItem(KEY+key,JSON.stringify(data));return true}catch{return false}}
 let save=Object.assign(fresh(),linked?{}:read('.player')||{}),clips=read('.clips')||[],sound=read('.sound')!==false;
@@ -691,7 +692,7 @@ function locker(total){
  <h3>Best goals</h3>${clips.length?clips.map((x,i)=>btn('replay'+i,icon('play')+' Level '+(x.L.index+1)+' · '+x.label+' · '+x.points,'row')).join(''):'<p>Score a goal to save your first replay on this device.</p>'}
  <h3>Trophy shelf</h3>${finals.map((n,i)=>`<div class="row ${save.stars[n-1]?'gold':''}">${icon('Cup')} ${regions[i]} <span>${save.stars[n-1]?'Won':'Level '+n}</span></div>`).join('')}
  <p>Perfect rounds · ${save.stars.filter(x=>x===3).length} gold medals</p>
- <h3>Coach rewards</h3><p>${linked?'Academy grades refresh in the lobby.':'Available through a linked academy profile.'}</p>
+ <h3>Coach rewards</h3><p>${linked?'Academy grades refresh in the lobby.':(open?'For players in a Kickademy academy: the coach’s grades unlock these.':'Available through a linked academy profile.')}</p>
  ${[['Boots1','Shooting 4 · Fire Boots'],['Balls6','Control 5 · Coach Star'],['Kits4','Passing 4 · Academy kit'],['Skills3','Focus 5 · Focus mode'],['growth','Improve 3 skills · 300 coins'],['academy','Course complete · Trophy']].map(([id,t])=>'<div class="row">'+(save.bonus.includes(id)?'✓ ':'○ ')+t+'</div>').join('')}`;
 }
 function cup(){
@@ -700,7 +701,7 @@ function cup(){
  <div class="stats"><b>${run.best}<small>BEST SCORE</small></b>${[0,1,2].map(i=>'<b>'+level(weekly(week(),i)).wallCount+'<small>WALL '+(i+1)+'</small></b>').join('')}</div>
  ${btn('cup',icon('play')+' Play cup','primary')}
  <h3>${linked?'Academy standings':'Personal challenge'}</h3>
- ${board.map((x,i)=>'<div class="row">'+(i+1)+' · '+x.alias+(x.me?' (you)':'')+'<span>'+x.score+'</span></div>').join('')||'<p>'+(linked?'No entries in your division yet.':'Link through the academy to compete using a generated player alias.')+'</p>'}`;
+ ${board.map((x,i)=>'<div class="row">'+(i+1)+' · '+x.alias+(x.me?' (you)':'')+'<span>'+x.score+'</span></div>').join('')||'<p>'+(linked?'No entries in your division yet.':(open?'Beat your own best score every week.':'Link through the academy to compete using a generated player alias.'))+'</p>'}`;
 }
 function modal(body){overlay.hidden=false;overlay.innerHTML='<article>'+body+'</article>'}
 function settings(){
@@ -776,7 +777,9 @@ async function advance(){
    if(prize-G.score>=500)extra+=(G.L.boss?'Boss +200 · ':'')+'Trophy +500';
   }
   modal('<h2>Saving round…</h2>');
+  const before=save.stars[G.levelIndex]||0;
   if(!await commit(cmd)){home();return}
+  if(open&&G.mode==='career'&&!before&&save.stars[G.levelIndex]>0)window.parent.postMessage({type:'glory-clear',n:G.levelIndex+1},location.origin);
  }
  if(G.goals)sfx.fanfare();
  const passed=G.mode==='career'&&G.goals>0;

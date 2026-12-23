@@ -1,0 +1,8 @@
+# Everyone is welcome to read our public pages, search engines and AI assistants alike.
+User-agent: *
+Disallow: /api/
+Disallow: /admin
+Disallow: /v/
+Disallow: /kid
+
+Sitemap: https://kickademy.ca/sitemap.xml

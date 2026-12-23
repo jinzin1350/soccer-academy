@@ -4,7 +4,7 @@
 // (/) is the landing page; every other page (/app, /join/<academy>, ...) is the app.
 // Fonts, icons and pictures come from the cache and refresh in the background.
 // Calls to the academy's database are never cached.
-const CACHE = "pitch-ready-v11";
+const CACHE = "pitch-ready-v12";
 // "/a/<academy>/" when this copy runs as one academy's own worker, "" for the site's
 const ACADEMY = (new URL(self.registration.scope).pathname.match(/^\/a\/[a-z0-9-]+\/$/i) || [""])[0];
 const SHELL = ["/app", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png",
@@ -28,6 +28,8 @@ self.addEventListener("fetch", function (event) {
   if (url.pathname.startsWith("/game/")) return;
 
   if (req.mode === "navigate" && url.origin === self.location.origin) {
+    // the free games, the blog and the other public pages are ordinary web pages: never kept as "the app"
+    if (/^\/(play|blog|manual|soccer|swim)(\/|$)/.test(url.pathname)) return;
     // each academy's app keeps its own copy (its own name, icon and colours), the rest share /app
     const own = url.pathname.match(/^\/a\/[a-z0-9-]+\//i);
     const key = url.pathname === "/" ? "/" : own ? own[0] : "/app";

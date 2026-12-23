@@ -20,7 +20,7 @@
     "not_found_handling": "single-page-application",
     // the front page, each academy's own app (/a/<academy>/ and its /join/ link) and the
     // training videos go through the router; everything else is served directly
-    "run_worker_first": ["/", "/a/*", "/join/*", "/api/*", "/v/*", "/blog", "/blog/*", "/app", "/index.html"]
+    "run_worker_first": ["/", "/a/*", "/join/*", "/api/*", "/v/*", "/blog", "/blog/*", "/app", "/index.html", "/kid/app.webmanifest"]
   },
   // training videos: a private bucket only this worker can reach
   // push notifications: each minute the worker sends the reminders that are due
@@ -33,6 +33,8 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DuelLobby"] }],
   // Road to Glory: the free-kick game's wallets, unlocks and weekly cup (worker/glory)
   "d1_databases": [
-    { "binding": "GLORY", "database_name": "road-to-glory", "database_id": "e94ef36c-3ecc-443e-9791-8bcb77fe7aea" }
+    { "binding": "GLORY", "database_name": "road-to-glory", "database_id": "e94ef36c-3ecc-443e-9791-8bcb77fe7aea" },
+    // the free games at /play (worker/play.js, tables in worker/play.sql)
+    { "binding": "PLAY", "database_name": "kickademy-play", "database_id": "4ecb74e1-7f50-4ecb-836b-06ff8191cd2f" }
   ]
 }
