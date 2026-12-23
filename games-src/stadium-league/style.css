@@ -40,3 +40,5 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{font-size:12px;color
 @media (max-width:480px) and (max-aspect-ratio:1/1){.sks{gap:5px}.sk{width:27px}.pr{min-width:44px;padding:8px 6px}.bench button{gap:8px;padding:8px}}
 #menu nav{grid-template-columns:repeat(6,1fr)!important}#menu nav button{font-size:15px;padding:0 2px}.cupb .stars{font-size:13px;white-space:nowrap}.cupb .crest{width:34px;height:34px}.pr.w{background:#7be495}.pr.l{background:#c4ceff}
 .bench.cupb{max-height:none;overflow:visible}.panel[data-t=cup]{max-height:min(62vh,430px);overflow-y:auto;touch-action:pan-y}@media (max-height:480px){.panel[data-t=cup]{max-height:calc(100vh - 112px)}}
+.pic{width:46px;height:46px;border-radius:14px;flex:none;display:block;object-fit:cover;background:#2b3676;box-shadow:0 0 0 2px #ffffff30}.slots .pic{width:min(100%,58px);height:auto;aspect-ratio:1}.sw button{width:56px!important;height:74px!important;padding:0;overflow:hidden;background:#2b3676}.sw .pic{width:100%;height:100%;border-radius:inherit;box-shadow:none}
+@media(max-height:480px){.pic{width:40px;height:40px}.slots .pic{width:44px}.sw button{width:48px!important;height:62px!important}}

@@ -7,6 +7,7 @@ import { makePlayer, wallAt, keeperPose, celebrate, kickerIdle, kickerAt, planKi
 import { makeBallMesh, makeTrail, makeGuide, makeBurst } from "../../shared/fx.js";
 import { sfx, unlock, setSound } from "./audio.js";
 
+import {makeShopArt,tier,NAMES} from './shop.js';
 import {rush,catalog,fresh,owns,intent,simulate,apply,gear,charges,fooled,TOP,BEND} from './rules.js';
 const linked=window.parent!==window&&window.name?.startsWith('glory/');
 const KEY='kickademy.roadToGlory.v1.'+(linked?window.name:'local');
@@ -118,7 +119,9 @@ const target=new THREE.Mesh(new THREE.TorusGeometry(.57,.055,8,48),new THREE.Mes
 scene.add(target);
 const room=new THREE.Scene(),roomCam=new THREE.PerspectiveCamera(35,1,.1,45);
 room.background=new THREE.Color(0x111e3b);
-room.add(new THREE.HemisphereLight(0xe8faff,0x829ad5,1.7));
+const roomSky=new THREE.HemisphereLight(0xe8faff,0x829ad5,1.7);room.add(roomSky);
+// a coloured spotlight behind whatever is for sale
+const halo=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{c:{value:new THREE.Color(0x2f6fd6)},t:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform vec3 c;uniform float t;void main(){float r=length(u),a=atan(u.y,u.x);float ray=.5+.5*sin(a*9.+t*.5);float k=smoothstep(1.,.05,r);gl_FragColor=vec4(c*(1.1+.5*ray*k)+vec3(.35)*smoothstep(.45,.0,r),k*(.62+.22*ray));}'}));halo.position.z=-.8;halo.visible=false;room.add(halo);
 const keyLight=new THREE.DirectionalLight(0xfff4e5,2.1);keyLight.position.set(2,3,4);room.add(keyLight);
 const rim=new THREE.DirectionalLight(0x3dffff,2);rim.position.set(-2,1,-3);room.add(rim);
 function box(x,y,z,w,h,d,c,glow=false){
@@ -143,17 +146,22 @@ for(let i=0;i<6;i++){
 }
 const spot=new THREE.Vector3(),look=[0,0,4];
 let kit={},turn=0;
+// everything the player has on, for a set of choices
+function outfit(kit){
+ const val=c=>catalog[c][kit[c]||0][2],shirt=val('Kits'),n=kit.Kits||0;
+ return {shirt,trim:['#ffffff','#ffffff','#c4fa46','#ff3d6e','#10142e'][n],style:['stripes','sash','chev','fade','bolt'][n],shorts:['#101d52','#ffffff','#19213b','#10142e','#10142e'][n],socks:shirt,boots:val('Boots'),bootKind:kit.Boots||0,...pickedHero().look,hair:kit.Hair?val('Hair'):pickedHero().look.hairColor,cut:pickedHero().look.hair,gloves:val('Gloves')||undefined,band:kit.Bands?val('Bands'):undefined,number:save.number,name:save.tag};
+}
+const art=makeShopArt(renderer,outfit);
+function picture(c,i){const row=catalog[c][i],me=c==='Shots'||c==='Balls'||c==='Skills'?'':pickedHero().id+save.number+save.tag+(c==='Kits'?'':c==='Moves'||c==='Gloves'?save.kit.Kits||0:''),key=(c+i+me).replace(/[^\w]/g,'_');
+ const src=art.get(key,{cat:c,i,cost:row[1],kit:c==='Shots'?{color:row[2]}:{...save.kit,Bands:c==='Hair'?0:save.kit.Bands,[c]:i}});return '<img class="art'+(src?' in':'')+'" data-art="'+key+'" alt="" '+(src?'src="'+src+'"':'')+'>'}
 function dress(preview=null){
  kit={...save.kit,...preview};
  if(kicker)kicker.free();
- const val=c=>catalog[c][kit[c]||0][2];
- const color=c=>val(c)?Number('0x'+val(c).slice(1)):undefined;
- const shirt=val('Kits'),style=['stripes','sash','chev','fade','bolt'][kit.Kits||0],trim=['#ffffff','#ffffff','#c4fa46','#ff3d6e','#10142e'][kit.Kits||0];
- kicker=makePlayer({shirt,trim,style,shorts:['#101d52','#ffffff','#19213b','#10142e','#10142e'][kit.Kits||0],socks:shirt,boots:val('Boots'),...pickedHero().look,hair:kit.Hair?val('Hair'):pickedHero().look.hairColor,cut:pickedHero().look.hair,gloves:val('Gloves')||undefined,band:kit.Bands?val('Bands'):undefined,number:save.number,name:save.tag});
- if(page==='Shop'&&cat==='Shots'&&G.state==='hub')ballMesh.material.color.set(catalog.Shots[pick][2]);else dressBall();
+ kicker=makePlayer(outfit(kit));
+ if(page==='Shop'&&cat==='Shots'&&G.state==='hub')tint(pick);else dressBall();
  cups.forEach((m,i)=>m.visible=!!save.stars[finals[i]-1]);
 }
-function colorCycle(){if(kit.Balls===5){ballMesh.material.color.setHSL(time*.5%1,1,.69);trail.mesh.material.uniforms.color.value.copy(ballMesh.material.color)}}
+function colorCycle(){ballMesh.material.userData.t.value=time;if(kit.Balls===5&&ballMesh.material.userData.skin.value===5)trail.mesh.material.uniforms.color.value.setHSL(time*.5%1,1,.6)}
 function view(cam,centerX,centerY,height){
  const w=window.innerWidth,h=window.innerHeight;
  cam.aspect=w/h;cam.fov=2*Math.atan(height/8)*180/Math.PI;
@@ -163,13 +171,28 @@ let heroRect;
 function drawRoom(dt){
  const {x,y,width:w,height:h}=heroRect;
  const home=page==='Journey',cam=roomCam;
- const height=window.innerHeight*2.27/Math.max(100,h);
+ const Z={Kits:[1.18,1.35],Boots:[.13,.62],Hair:[1.66,.86],Bands:[1.66,.86],Gloves:[1.12,1.25],Balls:[.15,.5],Shots:[.42,1.15],Skills:[.98,2.27],Moves:[1.05,2.75]}[page==='Shop'?cat:'']||[.94,2.27],height=window.innerHeight*Z[1]/Math.max(100,h),orbOnly=page==='Shop'&&(cat==='Balls'||cat==='Shots');
  view(cam,x+w*(home?.765:.5),y+h*.51,height);
- cam.position.set(0,1.16,4);cam.lookAt(0,.94,0);
+ cam.position.set(0,cat==='Boots'&&page==='Shop'?.75:1.16,4);cam.lookAt(0,Z[0],0);
  kickerIdle(kicker,spot,look,time,save.foot);
- const face=turn+(home?-.52:-.3)+.17*Math.sin(time*1.3);kicker.root.rotation.y=face;smile(kicker,.55,.05);blink(kicker,dt);
+ const face=turn+(home?-.52:page==='Shop'&&cat==='Boots'?-.95:-.3)+.17*Math.sin(time*1.3);kicker.root.rotation.y=face;smile(kicker,.55,.05);blink(kicker,dt);
  if(page==='Shop'&&cat==='Moves')celebrate(kicker,kit.Moves||0,(time%2)/2,spot.x,spot.z,face);
+ kicker.root.visible=!orbOnly;halo.visible=page==='Shop';roomSky.intensity=page==='Shop'?2.7:1.7;keyLight.position.x=page==='Shop'?-1.2:2;
+ if(halo.visible){halo.position.y=Z[0];halo.scale.setScalar(Z[1]*1.75);halo.material.uniforms.t.value=time;halo.material.uniforms.c.value.set(['#2f6fd6','#1fa57a','#8b46e0','#f0a51c','#12b7d8'][cat==='Skin'?0:tier(catalog[cat][pick][1])])}
+ ballMesh.visible=page!=='Shop'||orbOnly||cat==='Skills'||cat==='Moves';
  ballMesh.position.set(-.37,.143,.19);ballMesh.scale.setScalar(1.3);ballMesh.rotation.y=time*.75;
+ trail.mesh.visible=page==='Shop'&&cat==='Shots';
+ if(orbOnly&&cat==='Balls'){ballMesh.position.set(0,.16,0);ballMesh.rotation.x=.3}
+ if(orbOnly&&cat==='Shots'){ // the shot, flown again and again
+  const q=time%2.1/1.25,u=Math.min(1,q),b=ballMesh.position,W=.42;if(q<(drawRoom.q||0))trail.clear();drawRoom.q=q;
+  const X=-W+2*W*u,Y=.14;b.set(X,Y+.5*u,0);
+  if(pick===1)b.set(-W*.6+1.0*W*u-Math.sin(Math.PI*u)*.34,Y+.62*u,0);
+  if(pick===2){const v=Math.min(1,q*2.2);b.set(-W+2*W*v,Y+.55*v,0)}
+  if(pick===3)b.set(X,Y+Math.sin(Math.PI*Math.pow(u,.62))*.62,0);
+  if(pick===4)b.set(X+.07*Math.sin(u*22),Y+.52*u+.06*Math.cos(u*19),0);
+  if(pick>4){const v=Math.min(1,q*1.8);b.set(-W+2*W*v,Y+.34*v+.1*Math.sin(v*3),0)}
+  ballMesh.scale.setScalar(1.05);ballMesh.rotation.x=-time*9;for(let i=0;i<1;i++)trail.push(b);trail.fade=1;trail.update(cam);
+ }
  colorCycle();
  if(home){
   kicker.root.position.z=16;ballMesh.position.z+=16;
@@ -206,7 +229,7 @@ function layout(L) {
   const shirt=[0x26f598,0xef6834,0xf11487,0x40e9ff,0xffea35,0xffb40c][L.boss?L.r:0];
   if(keeper.shirt!==shirt){keeper.free();keeper=makeKeeper(shirt);}
   keeper.root.visible=!L.empty;
-  scene.add(kicker.root,ballMesh);ballMesh.scale.setScalar(1);
+  scene.add(kicker.root,ballMesh,trail.mesh);trail.mesh.visible=ballMesh.visible=kicker.root.visible=true;ballMesh.scale.setScalar(1);
   W.setSky(STAGES[L.stage].sky);
   // wall
   wallMeshes.forEach(m=>m.free()); wallMeshes = [];
@@ -407,8 +430,8 @@ function spinBall(dt) {
 }
 
 // ---- super shots
-function tint(s){const c=s?catalog.Shots[s][2]:null;ballMesh.scale.setScalar(s?1.12:1);if(c){trail.mesh.material.uniforms.color.value.set(c).multiplyScalar(1.7);ballMesh.material.color.set(c).lerp(new THREE.Color(0xffffff),.35)}else dressBall()}
-function dressBall(){const c=Number('0x'+catalog.Balls[kit.Balls||0][2].slice(1));ballMesh.material.color.setHex(c);trail.mesh.material.uniforms.color.value.setHex(c)}
+function tint(s){const c=s?catalog.Shots[s][2]:null;ballMesh.scale.setScalar(s?1.12:1);if(c){trail.mesh.material.uniforms.color.value.set(c).multiplyScalar(1.7);ballMesh.material.userData.skin.value=0;ballMesh.material.color.set(c).lerp(new THREE.Color(0xffffff),.35)}else dressBall()}
+function dressBall(){const n=kit.Balls||0;ballMesh.material.userData.skin.value=n;ballMesh.material.color.setHex(0xffffff);trail.mesh.material.uniforms.color.value.set(catalog.Balls[n][2])}
 function knock(i,v){const m=wallMeshes[i];if(m&&!m.down){const l=Math.hypot(v[0],v[2]);m.down={t:0,x:v[0]/l,z:v[2]/l,s:(i%2?1:-1)*(.5+i*.2)}}}
 function tumble(m,dt){const d=m.down;d.t+=dt;const k=Math.min(1,d.t/.75),q=1-(1-k)*(1-k),o=m.root;o.rotation.order='YXZ';o.position.x+=d.x*2.6*q-d.z*d.s*q;o.position.z+=d.z*2.6*q+d.x*d.s*q;o.position.y+=Math.sin(Math.PI*k)*.85+.12*k;o.rotation.x=-1.52*Math.min(1,k*1.25);o.rotation.y+=d.s*q*.9}
 const free=()=>G.mode==='practice';
@@ -461,7 +484,7 @@ function frame(now) {
   if(G.paused)return;
   colorCycle();
   time += dt;
-  if(G.state==='hub'){if(!document.hidden)drawRoom(dt);return}
+  if(G.state==='hub'){if(!document.hidden){if(art.busy())art.step();drawRoom(dt)}return}
   if(G.state==='over'){return}
   if(G.state==='dance'){dance(dt);return}
   if(G.state==='aim'&&target.visible)target.rotation.z=time;
@@ -610,7 +633,7 @@ function home(where='Journey',reset=true){
  render();
 }
 function render(){
- const sc=$('#body')?.scrollTop||0,left=$('#cats')?.scrollLeft||0;
+ const sc=$('#body')?.scrollTop||0,left=$('#cats')?.scrollLeft||0,strip=$('.cards'),sl=strip&&strip.dataset.c===cat?strip.scrollLeft:0;
  const L=level(selected),xp=save.xp,rank=1+Math.floor(xp/250);
  const total=save.stars.reduce((a,b)=>a+(b||0),0);
  const home=page==='Journey';
@@ -624,9 +647,10 @@ function render(){
  <nav>${tabs.map(name=>btn(name,icon(name)+name,name===page?'active':'')).join('')}</nav>`;
  heroRect=$('#hero').getBoundingClientRect();
  dress(page==='Shop'&&cat!=='Skills'?{[cat]:pick}:null);
- const place=home?scene:room;place.add(kicker.root,ballMesh);keeper.root.visible=false;wallMeshes.forEach(m=>m.root.visible=false);
+ const place=home?scene:room;place.add(kicker.root,ballMesh);(home?scene:room).add(trail.mesh);trail.clear();keeper.root.visible=false;wallMeshes.forEach(m=>m.root.visible=false);
  if(home){fill.intensity=.9;W.setSky(STAGES[L.stage].sky);W.crowd.forEach(m=>{m.visible=true;m.userData.share(1)});W.aimShadow(new THREE.Vector3(0,0,16),10)}
- if($('#cats'))$('#cats').scrollLeft=left;
+ if($('#cats')){const c=$('#cats'),on=c.querySelector('.active');c.scrollLeft=left;if(on&&(on.offsetLeft<c.scrollLeft||on.offsetLeft+on.offsetWidth>c.scrollLeft+c.clientWidth))c.scrollLeft=on.offsetLeft-40}
+ if($('.cards')){const c=$('.cards'),on=c.querySelector('.on');c.dataset.c=cat;c.scrollLeft=sl;if(on&&(on.offsetLeft<sl||on.offsetLeft+on.offsetWidth>sl+c.clientWidth))c.scrollLeft=on.offsetLeft-60}
  if(!home&&hub.dataset.last===page)$('#body').scrollTop=sc;hub.dataset.last=page;
  if($('#road .selected')){const b=$('#road .selected');$('#road').scrollLeft=b.offsetLeft-$('#road').clientWidth*.5+b.offsetWidth*.5}
  if(news.length){const msg='Coach reward • '+news.join(' + ');news=[];toast(msg);speak(msg)}
@@ -655,10 +679,10 @@ function shop(){
  const locked=!isOwned&&(row[1]<0||row[1]>save.coins);
  const label=isOwned&&cat==='Shots'?'Yours! Pick it before a kick':isOwned?(cat==='Skills'?(wearing(pick)?'Turn off':'Activate'):wearing(pick)?'Equipped':'Equip'):row[1]<0?'Coach reward':locked?'Earn '+(row[1]-save.coins)+' more coins':(cat==='Shots'||cat==='Skills'?'Buy ':'Buy & equip ')+amount(row[1]);
  return `<div id="cats">${['Skin',...Object.keys(catalog).filter(k=>k!=='Skin')].map(k=>btn('cat'+k,k==='Skin'?'Player':k,k===cat?'active':'')).join('')}</div>
- <div class="between product"><h3>${row[0]}</h3><small>${isOwned?'OWNED':'PREVIEW'}</small></div>
+ <div class="between product"><h3>${row[0]}</h3><small class="t${tier(row[1])}">${isOwned?'Yours':NAMES[tier(row[1])]}</small></div>
  <p>${row[3]|| (cat==='Moves'?'Your celebration after a goal.':cat==='Boots'&&pick===1?'Also unlock with Shooting 4/5.':'Try it on before you buy.')}</p>
  ${btn('buy',label,'primary',locked||label==='Equipped'||isOwned&&cat==='Shots'?'disabled':'')}${cat==='Shots'&&pick?btn('try',icon('play')+' Try it free','trybtn'):''}
- <div class="grid">${catalog[cat].map(([name,cost,color],i)=>btn('pick'+i,`<i style="background:${color||'#7ce8fe'}">${cat==='Shots'?orbs[i]:color?'':cat==='Moves'?'⚡':'✦'}</i>${name}<span>${wearing(i)?'✓ On':owns(save,cat,i)?'Owned':cost<0?'Coach':amount(cost)}</span>`,i===pick?'on':'')).join('')}</div>
+ <div class="cards">${catalog[cat].map(([name,cost],i)=>btn('pick'+i,`${picture(cat,i)}<b>${name}</b><span>${wearing(i)?'✓ On':owns(save,cat,i)?'Owned':cost<0?'From coach':amount(cost)}</span>${owns(save,cat,i)?'':cost>save.coins?'<u>'+icon('lock')+'</u>':''}`,'t'+tier(cost)+(i===pick?' on':''),'aria-pressed="'+(i===pick)+'"')).join('')}</div>
  <p>Coins come from play. Super shots, boots and skills are off in the Weekly Cup.</p>`;
 }
 function locker(total){

@@ -1,7 +1,7 @@
 import sys; sys.path.insert(0,'tools'); from shot import *
 serve(8821)
 with sync_playwright() as p:
-    b=p.chromium.launch(args=ARGS); g,e=open_(b,8821); g.evaluate("()=>{__g.S.met=true;__g.setLv(1)}"); g.click('[data-a=play]'); ims=[]
+    b=p.chromium.launch(args=ARGS); g,e=open_(b,8821); g.evaluate("()=>{__g.S.met=__g.S.free=true;for(const k in __g.GAME)__g.S.demo[k]=1;__g.setLv(1)}"); g.click('[data-a=play]'); ims=[]
     for i in sys.argv[1:] or ['hig','hig2','har2','nor','ita3','chi2','ken3']:
         g.evaluate("i=>{__g.ride(i.slice(0,3));const v=document.getElementById('ride');v&&v.remove();const f=__g.FOLK[i],h=__g.roam.hero;h.x=f.ring[0];h.z=f.ring[1];__g.roam.ball.x=h.x;__g.roam.ball.z=h.z}",i); snap(g,12)
         ims.append(snap(g,12)); g.evaluate("i=>{__g.startGame(i)}",i); snap(g,60); k=g.evaluate("__g.roam.game.kind")

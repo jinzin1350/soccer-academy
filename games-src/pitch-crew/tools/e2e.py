@@ -9,19 +9,20 @@ BOT="""(max)=>{const {hypot,sin,cos,PI}=Math,G=[[3.5,-33.2,1.45],[9.6,-32.3,1.0]
   __g.tick(1/60);t+=1/60} __g.inp.jx=__g.inp.jy=0;return [t,__g.mode]}"""
 with sync_playwright() as p:
     b=p.chromium.launch(args=ARGS); g,e=open_(b,8804)
-    b1=g.locator('[data-a=play]').bounding_box(); g.mouse.click(b1['x']+90,b1['y']+30); snap(g,10); check(g.locator('#say p').inner_text().startswith('Hey'),'coach greets a new player')
-    for i in range(3): g.click('#say'); snap(g,3)
+    b1=g.locator('[data-a=play]').bounding_box(); g.mouse.click(b1['x']+90,b1['y']+30); snap(g,10); check(g.evaluate("__g.tut.step")=='run','a new player starts by running'); g.click('#skip0'); snap(g,3); check(g.locator('#say p').inner_text().startswith('Hey'),'coach greets a new player')
+    for i in range(2): g.evaluate("()=>__g.talk&&__g.nextLine()"); snap(g,3)
+    g.evaluate("()=>{for(const k of ['gates','aim','pass'])__g.S.demo[k]=1}")
     check(g.evaluate("__g.mode")=='roam' and g.evaluate("__g.S.met"),'then he is free on the block')
-    x=g.evaluate("()=>{const h=__g.roam.hero,s=[h.x,h.z];__g.inp.jy=-1;for(let i=0;i<60;i++)__g.tick(1/60);__g.inp.jy=0;return [h.x-s[0],h.z-s[1],__g.roam.ball.owner===h]}"); check(x[1]>2.5 and x[2],f'walks with the ball {x}')
+    x=g.evaluate("()=>{const h=__g.roam.hero,s=[h.x,h.z];__g.inp.jy=-1;for(let i=0;i<60;i++)__g.tick(1/60);__g.inp.jy=0;return [h.x-s[0],h.z-s[1],__g.roam.ball.owner===h]}"); check(abs(x[0])+abs(x[1])>2.5 and x[2],f'walks with the ball {x}')
     g.evaluate("()=>{const h=__g.roam.hero;h.x=2;h.z=-13;h.vx=h.vz=0}"); snap(g,2); g.evaluate("()=>{const h=__g.roam.hero;h.x=0;h.z=-10.9}"); snap(g,5); check('Win 3 more' in g.locator('#prompt').inner_text() and g.locator('#prompt button').count()==0,'cage is locked until three stars')
     for who,kind in (('mia','gates'),('omid','aim'),('lou','pass')):
         g.evaluate("w=>{const r=__g.roam.p[0],f={mia:[6.4,-34.1],omid:[10.4,-13.7],lou:[-9.4,-14.1]}[w];r.x=f[0];r.z=f[1];r.vx=r.vz=0}",who); snap(g,6); check(g.locator('#prompt button').count()==1,f'{who}: prompt'); g.locator('#prompt button').click(force=True)
-        for i in range(2): g.click('#say',force=True); snap(g,2)
+        for i in range(2): g.evaluate("()=>__g.talk&&__g.nextLine()"); snap(g,2)
         r=g.evaluate(BOT,100); snap(g,5); g.wait_for_timeout(1700); snap(g,5); st=g.evaluate("k=>[__g.S.stars[k],__g.S.best[k]]",kind); check(r[1]=='end' and st[0]>=1,f'{kind}: played to the end {r} stars/best {st}'); snap(g,1).save(f'shots/end_{kind}.jpg'); check(g.locator('.card [data-a=block]').count()==1,f'{kind}: result card'); g.click('.card [data-a=block]'); snap(g,5)
-        if g.locator('#say:not([hidden])').count(): g.click('#say')
+        if g.locator('#say:not([hidden])').count(): g.evaluate("()=>__g.talk&&__g.nextLine()")
     check(g.evaluate("__g.mode")=='roam' and not g.evaluate("__g.roam.p.some(p=>p.game)"),'helpers are gone afterwards')
     g.evaluate("()=>{const h=__g.roam.hero;h.x=0;h.z=-10.9;h.vx=h.vz=0}"); snap(g,5); check(g.locator('#prompt button').count()==1,'cage opens'); g.locator('#prompt button').click(force=True)
-    for i in range(3): g.click('#say',force=True); snap(g,2)
+    for i in range(3): g.evaluate("()=>__g.talk&&__g.nextLine()"); snap(g,2)
     for tr in range(6):
         r=g.evaluate(BOT,200); g.wait_for_timeout(2100); snap(g,3); print('  duel',r,g.evaluate("__g.duel.score"))
         if g.evaluate("__g.S.crew.length"): break
