@@ -32,3 +32,4 @@ let started=false; async function startMusic(){ if(started)return;started=true;t
 function mix(){ if(!mA)return;const L={menu:[.30,.30],play:[.21,.10],hot:[.30,.22],goal:[.30,.32],end:[.24,.26]}[mode]||[.2,.1],t=now();mus.gain.setTargetAtTime(mOn?1:0,t,.08);mA.gain.setTargetAtTime(L[0],t,.35);mB.gain.setTargetAtTime(L[1],t,.35) }
 export function music(m){if(m!==mode){mode=m;mix()}}
 export function setMusic(v){mOn=v;mix()}
+export const note=i=>{const f=[392,494,587,784][i];tone(f,.32,.22,'triangle',f,0);tone(f*2,.2,.06,'sine',f*2,0)}; // the four tiles of the memory game
