@@ -3086,8 +3086,8 @@
   // picked to the server, which works out the points; the board ranks the academy.
   // each sport has its own game: Keep Ball on the pitch, Swim IQ at the pool
   const FOOTBALL_GAMES = [
-    { id: "stadium-league", title: "Stadium League", sub: "Build your own club: choose the team, sign players and climb three divisions, each in its own stadium. Win a match for 20 points on the board, up to 3 a day.",
-      src: "/game/stadium-league/index.html?v=1", img: "/game/stadium-league/cover.webp", pitch: "3D club football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
+    { id: "stadium-league", title: "Stadium League", sub: "Build your own club: choose the team, sign players and climb three divisions, each in its own stadium, and meet your academy’s clubs in the weekly cup. Win a match for 20 points on the board, up to 3 a day.",
+      src: "/game/stadium-league/index.html?v=2", img: "/game/stadium-league/cover.webp", pitch: "3D club football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
     { id: "street-3v3", title: "Street 3v3", sub: "Real 3D street football: dribble, pass, curl it into the corner. Easy, medium or hard. Win a match for 20 points on the board, up to 3 a day.",
       src: "/game/street-3v3/index.html?v=7", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
     { id: "pitch-crew", title: "Pitch Crew", sub: "Walk a Toronto block with the ball, win three street games, then beat Captain Juno in the cage. Each win puts 20 points on the board. Your coach’s grades add training XP.",
@@ -3664,6 +3664,23 @@
         reply(a.text);
       });
     }
+    // Stadium League: the club lives on the server, and the Academy Cup is played against other families' clubs
+    let clubQueue = Promise.resolve();
+    function clubWork(d) {
+      if (["club", "save", "cup"].indexOf(d.type) < 0) return;
+      if (!linked) { if (d.type === "club" && port) port.postMessage({ type: "club", off: true }); return; }
+      const who = { p_code: code, p_player: player };
+      clubQueue = clubQueue.then(async function () {
+        if (!current()) return;
+        try {
+          let out;
+          if (d.type === "club") out = Object.assign({ type: "club" }, await rpc("pr_club", who));
+          if (d.type === "save") out = Object.assign({ type: "saved" }, await rpc("pr_club_save", Object.assign({ p_state: d.state, p_rev: d.rev }, who)));
+          if (d.type === "cup") out = { type: "cup", cup: await rpc("pr_cup_result", Object.assign({ p_foe: String(d.foe), p_goals: d.goals, p_against: d.against }, who)) };
+          if (!done && port) port.postMessage(out);
+        } catch (e) { if (!done && port) port.postMessage({ type: "clubError", of: d.type }); }
+      });
+    }
     activeDuel = { shut: shut, current: current };
     close.onclick = shut;
     document.addEventListener("keydown", esc);
@@ -3678,7 +3695,9 @@
         // any game: {type:"award", ref}; ref names the achievement (a-z, 0-9, -) or is left out for a plain win
         if (d.type === "award" || d.type === "win") saveWin(typeof d.ref === "string" && /^[a-z0-9-]{1,40}$/.test(d.ref) ? d.ref : "");
         if (d.type === "where" && typeof d.place === "string") trPlace(d.place);
+        if (g.id === "stadium-league") clubWork(d);
       };
+      if (g.id === "stadium-league") clubWork({ type: "club" });
       frame.contentWindow.postMessage("kickademy-connect-v1", location.protocol === "file:" ? "*" : location.origin, [pair.port2]);
     };
     frame.src = location.protocol === "file:" ? "game/" + g.id + "/index.html" : g.src;

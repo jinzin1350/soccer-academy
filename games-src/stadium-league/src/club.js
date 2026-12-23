@@ -14,7 +14,7 @@ export const FIRST=['Lake','North','Maple','Storm','River','Golden','Silver','Th
 // three divisions, each in its own stadium
 export const DIVS=[{name:'Lakeside League',place:0,base:.4,coins:30},{name:'City League',place:1,base:2.0,coins:45},{name:'Northern Premier',place:2,base:3.3,coins:60}];
 const CLUBS=[['Harbour Hawks','Birch Bay','Parkdale Pumas','Union Rovers','Eastside Eels','High Park Hornets','Beaches Buccaneers'],['Metro Lions','Tower City','Danforth Dragons','King Street FC','Junction Giants','Queen West Queens','Capital Sharks'],['Northern Lights','Polar Kings','Icefield FC','Summit Stars','Glacier Town','Aurora Athletic','Frostbite FC']];
-export const fresh=()=>({v:1,name:[2,0],kit:0,number:10,squad:['sam','ines','theo','nora'],own:['sam','ines','theo','nora'],coins:0,div:0,cups:[0,0,0],played:0,won:0,season:null,sound:true,music:true,level:1,seen:false});
+export const fresh=()=>({v:1,name:[2,0],kit:0,number:10,squad:['sam','ines','theo','nora'],own:['sam','ines','theo','nora'],coins:0,rev:0,cupWeek:'',div:0,cups:[0,0,0],played:0,won:0,season:null,sound:true,music:true,level:1,seen:false});
 export function newSeason(S){ S.season={div:S.div,round:0,pts:Array(8).fill(0),gd:Array(8).fill(0),last:null}; return S.season }
 // round robin of eight: who meets whom in a round
 export function fixtures(round){ const a=[1,2,3,4,5,6,7],k=round%7,r=a.slice(k).concat(a.slice(0,k));return [[0,r[0]],[r[1],r[6]],[r[2],r[5]],[r[3],r[4]]] }
@@ -23,6 +23,15 @@ const strength=(div,i)=>DIVS[div].base+(i-1)/6*1.5; // 0 to about 5
 export const clubKit=(S,i,div=S.div)=>{const n=KITS.length,mine=S.kit;let k=(i*3+div*2)%n;if(k===mine||clash(KITS[k].a,KITS[mine].a))k=(k+1)%n;if(k===mine||clash(KITS[k].a,KITS[mine].a))k=(k+1)%n;return KITS[k]};
 const clash=(a,b)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),p=h(a),q=h(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])<120};
 export function rival(S,i){ const s=strength(S.season.div,i),mix=(a,b)=>a+(b-a)*Math.min(1,s/5); return {id:'club'+i,i,name:clubName(S,i,S.season.div),stars:Math.max(1,Math.min(5,Math.round(s+.6))),sp:mix(.76,.985),think:mix(.88,.39),tackle:mix(.16,.55),aim:mix(.20,.63),gk:mix(.36,.86),press:mix(.5,1)} }
+// ---- the Academy Cup: other families' clubs, with invented ones to make up five
+const GUESTS=[[5,4,1,1.2],[6,3,7,1.9],[1,6,5,2.6],[7,2,2,3.3],[4,1,4,4]];
+export function cupFoes(cup,S){ const out=(cup&&cup.foes||[]).filter(f=>f&&f.squad&&f.squad.every(mate)).slice(0,5).map(f=>({...f,real:true,name:FIRST[f.a]+' '+SECOND[f.b]})); for(let i=0;out.length<5;i++){const g=GUESTS[i];out.push({id:'guest-'+(i+1),a:g[0],b:g[1],kit:g[2],s:g[3],name:FIRST[g[0]]+' '+SECOND[g[1]]})} return out }
+const m01=(a,b,v)=>a+(b-a)*Math.max(0,Math.min(1,v));
+export function cupRival(f,S){ if(!f.real){const s=f.s/5;return {id:f.id,cup:f,name:f.name,stars:Math.max(1,Math.round(f.s)),sp:m01(.78,.98,s),think:m01(.85,.4,s),tackle:m01(.18,.54,s),aim:m01(.22,.62,s),gk:m01(.4,.86,s),press:m01(.5,1,s)}}
+ const q=f.squad.map(mate),k=f.skills||{},av=n=>(q.slice(0,3).reduce((t,p)=>t+p.sk[n],0)+(+k[n]||3))/4,v=n=>(av(n)-2.4)/4.2,all=(v('shot')+v('dribble')+v('pass')+v('speed'))/4; return {id:f.id,cup:f,name:f.name,stars:Math.max(1,Math.min(5,Math.round(1+all*4))),sp:m01(.80,.985,v('speed')),think:m01(.80,.40,v('pass')),tackle:m01(.22,.52,v('dribble')),aim:m01(.26,.62,v('shot')),gk:m01(.40,.88,(q[3].sk.save-2)/7),press:m01(.6,1,all)} }
+export const cupLine=f=>{const h=HEROES.find(x=>x.id===f.hero)||HEROES[0],[d,l,c,g]=f.squad.map(mate);return [d,{...h,you:true},l,c,g]};
+export const kitAgainst=(S,k)=>{const n=KITS.length;let i=0;while(i++<n&&(k===S.kit||clash(KITS[k].a,KITS[S.kit].a)))k=(k+1)%n;return KITS[k]};
+export function cupPaid(S,won,goals,first){const pay=(won?40:12)+goals*5+(first&&won?20:0);S.coins+=pay;S.played++;if(won)S.won++;return pay}
 const f=v=>Math.max(-.15,Math.min(1,(v-3)/7));
 export function line(S){ const h=HEROES.find(x=>x.id===heroId()),[d,l,c,g]=S.squad.map(mate); return [d,{id:h.id,name:h.name,you:true,look:h.look},l,c,g] }
 export const mights=S=>line(S).map(p=>p.you?powers():Object.fromEntries(Object.entries(p.sk).map(([k,v])=>[k,f(v)])));
