@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {buildWorld} from '../../shared/stadium.js';
-import {hero as pickedHero} from '../../shared/hero.js';
+import {hero as pickedHero,HEROES} from '../../shared/hero.js';
 import {makePlayer,kickerIdle,kickerAt,planKick,fitPlan,waitSpot,penaltyKeeper,blink,smile,KICK_AT} from '../../shared/people.js';
 import {makeBallMesh,makeTrail,makeBurst} from '../../shared/fx.js';
 import {sfx} from './audio.js';
@@ -17,8 +17,10 @@ const CLUBS=[{shirt:'#1557d6',trim:'#ffd23f',shorts:'#0e2f7a',socks:'#1557d6',st
  {shirt:'#e2263c',trim:'#ffffff',shorts:'#ffffff',socks:'#e2263c',style:'bolt',boots:'#b6ff2e',skin:'#7a4a2c',hair:'#17100c',cut:'flat',number:7,name:'Storm'}];
 const KEEPERS=[{shirt:'#19d3a2',trim:'#10142e',shorts:'#10142e',socks:'#19d3a2',boots:'#f4f7fb',gloves:'#ffffff',sleeves:1,skin:'#e8b48c',hair:'#3a2215',cut:'side',number:1,name:'Keeper',ink:'#10142e',outline:'#ffffff'},
  {shirt:'#ffab19',trim:'#10142e',shorts:'#10142e',socks:'#ffab19',boots:'#f4f7fb',gloves:'#ffffff',sleeves:1,skin:'#a36a40',hair:'#17100c',cut:'short',number:1,name:'Keeper',ink:'#10142e',outline:'#ffffff'}];
-const mine=()=>{const h=pickedHero().look;return {...CLUBS[0],...h,hair:h.hairColor,cut:h.hair,band:h.hair==='tail'?'#ffd23f':undefined}};
-const athlete=(team,keeper)=>makePlayer(keeper?KEEPERS[team]:team?CLUBS[1]:mine());
+// online both strikers are players the children chose; against the computer only yours is
+let cast=null; const dressed=(team,h)=>({...CLUBS[team],...h,hair:h.hairColor,cut:h.hair,band:h.hair==='tail'?(team?'#ffffff':'#ffd23f'):undefined});
+const lookOf=id=>(HEROES.find(h=>h.id===id)||HEROES[0]).look;
+const athlete=(team,keeper)=>makePlayer(keeper?KEEPERS[team]:cast?dressed(team,lookOf(cast[team])):team?CLUBS[1]:dressed(0,pickedHero().look));
 export function build(canvas,onOutcome,onFinish,tick){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.NeutralToneMapping;
@@ -31,7 +33,7 @@ export function build(canvas,onOutcome,onFinish,tick){
  const players=[athlete(0,false),athlete(1,false)],gks=[athlete(0,true),athlete(1,true)];
  const ball=makeBallMesh(),trail=makeTrail(),burst=makeBurst();
  for(const P of players.concat(gks))scene.add(P.root);
- const dress=()=>{const was=players[0],n=athlete(0,false);n.root.visible=was.root.visible;scene.add(n.root);players[0]=n;if(striker===was)striker=n;was.free()};
+ const dress=(who=null)=>{cast=who;for(const i of [0,1]){const was=players[i],n=athlete(i,false);n.root.visible=was.root.visible;scene.add(n.root);players[i]=n;if(striker===was)striker=n;was.free()}};
  scene.add(ball,trail.mesh,burst.mesh);
  const forward=new V(0,0,-1);
  let striker,keeper,foot=1,state='menu',clock=0,t=0,sequence,angle=0,replay=false,reported=false,keeperView=false;

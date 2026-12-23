@@ -38,7 +38,7 @@ window.addEventListener('message',e=>{
  if(e.source!==window.parent||e.data!=='kickademy-connect-v1'||!e.ports||!e.ports[0])return;
  if(location.protocol!=='file:'&&e.origin!==location.origin)return;
  appPort=e.ports[0];
- appPort.onmessage=m=>{const d=m.data;if(!d||d.type!=='points'||typeof d.text!=='string')return;
+ appPort.onmessage=m=>{const d=m.data;if(d&&d.type==='online'){gotPass(d);return}if(!d||d.type!=='points'||typeof d.text!=='string')return;
   boardText=d.text;message(d.text);const n=$('#boardNote');if(n)n.textContent=d.text};
 });
 function reportWin(goals){boardText='';if(appPort)try{appPort.postMessage({type:'award',goals:goals.slice()})}catch{}}
@@ -52,10 +52,8 @@ let pitch;
 try{pitch=build($('#field'),outcome,summary,tick)}catch(e){
  screen.innerHTML='<div class="wait">3D graphics unavailable. Open the game in a browser with WebGL 2 enabled.</div>';throw e
 }
-const hosted=false;
-const invite=location.hash.slice(1).toUpperCase().match(/^[A-HJ-NP-Z2-9]{7}$/)?.[0]||'';
 let mode='solo',phase='menu',history=[],seat=0,turn=0,matchWinner=-1,move=null,choice=null,style=0,view=0,round=0,role=true,practise=false;
-let auth=null,snapshot=null,interval,epoch=0,inflight=false,offline=false,lastKey='',failed=null;
+let snapshot=null,offline=false,lastKey='',failed=null;
 function soundPanel(){
  modal(`<div class="kicker">SOUNDTRACK</div><h2>Golden Hour</h2>
  <label class="mixrow" for="musicVolume">Music <output id="volLabel">${musicVolume}%</output></label>
@@ -72,13 +70,12 @@ function soundPanel(){
 function menu(){
  musicLevel('menu');
  close();finger=null;live=null;phase='menu';mode='solo';history=[];turn=0;seat=0;pitch.menu();
- const resume=get('.session',null);
  show('home',`<header>${logo()}<div>${small('help','tip','How to play')}${small('music','music','Music and commentary')}${audioBtn()}</div></header>
  <div class="title"><div class="eyebrow"><i></i>THE SHOOTOUT<i></i></div>
  <h1>PENALTY<br><em>DUEL</em></h1></div>
  <div class="actions">
- ${resume&&hosted?btn('resume','Resume online match '+icon('arrow'),'resume'):''}
  ${btn('solo',icon('ball')+'<span>Play vs CPU<small>5 kicks each</small></span>'+icon('arrow'),'main primary')}
+ ${btn('online',icon('web')+'<span>Play online<small>Live, against your academy</small></span>'+icon('arrow'),'main netplay')}
  <div class="extras">${btn('training',icon('train')+' Training')}${btn('hero',''+pickedHero().name+' · Lv '+powers().level)}${btn('foot',foot===1?'Right foot':'Left foot')}</div></div>`);
 }
 const choose=()=>modal(`<h2>Your player</h2><p>The same player in every Kickademy 3D game.</p>${heroPicker()}${btn('close','Done','primary')}`);
@@ -89,15 +86,46 @@ function help(){
  <div class="rule">${icon('cup')}<p><b>Win</b>Take five kicks each. A team wins early if the other cannot catch up. Tied? Play one kick each until someone leads.</p></div>
  ${btn('close','Got it','primary')}`)
 }
+// ---- online: a live rival from the same academy. No chat and no names of children, only clubs and players
+let ws=null,rival=null,wsWanted=false,wsTry=0,opening=false,waitT=0;
+const face=h=>`<img class="face" src="../street-3v3/hero-${h}.webp" alt="" width="76" height="76">`;
 function online(){
- if(!hosted){modal(`<h2>Online duel</h2><p>This file runs offline. Open the hosted Penalty Duel link on both phones to create or join a room.</p><p>The server edition comes with a launcher for a shared Wi-Fi network.</p>${btn('close','Back','primary')}`);return}
- if(get('.session',null))return modal(`<h2>Match in progress</h2>${btn('resume','Reconnect','primary')}${btn('abandon','Leave old room','link')}`);
- modal(`<div class="kicker">PRIVATE MATCH</div><h2>Online duel</h2><p>Create a room and share its code with a friend. No account needed.</p>
- ${btn('create',icon('web')+' Create room','primary')}
- <div class="sep">or enter a room code</div>
- <input id="code" aria-label="Room code" placeholder="7 letters or numbers" maxlength="7" spellcheck="false" autocomplete="off" value="${invite}">
- ${btn('join','Join room '+icon('arrow'),'secondary')}${btn('close','Cancel','link')}`);
+ if(!appPort)return modal(`<h2>Play online</h2><p>Open Penalty Duel from your family’s Kickademy app to play live against others from your academy.</p>${btn('close','Back','primary')}`);
+ phase='lobby';lobbyView();if(!ws)dial();
 }
+let hall={};
+function lobbyView(state=hall){
+ hall=state;if(phase!=='lobby')return; const w=state.waiting,n=state.others;
+ modal(`<h2>Play online</h2>${w?`<div class="progress"></div><p id="netline">Looking for a rival…</p><p class="soft">${n?'Someone else is here too.':'No one else is here right now. Ask a friend from your academy to open Penalty Duel.'}</p>${btn('stopfind','Stop looking','link')}${btn('solo','Play the computer instead','secondary')}`
+ :`<p id="netline">${ws&&ws.readyState===1?(n?`${n} other ${n===1?'player is':'players are'} here now.`:'Live, with players from your academy.'):'Connecting…'}</p>${btn('find',icon('ball')+' Find a rival','primary')}<div class="sep">or play a friend</div><div class="split">${btn('create','Get a code','secondary')}${btn('typecode','I have a code','secondary')}</div>${btn('offline','Back','link')}`}`);
+}
+let typed='';
+function codeView(){phase='code';modal(`<h2>Friend’s code</h2><div class="digits">${[0,1,2,3].map(i=>`<i>${typed[i]||''}</i>`).join('')}</div><div class="keys">${[1,2,3,4,5].map(d=>btn('d'+d,d)).join('')}${btn('del','Delete','del')}${[6,7,8,9,0].map(d=>btn('d'+d,d)).join('')}${btn('lobby','Back','del')}</div>`)}
+function dial(){ if(opening)return;opening=true;wsWanted=true;try{appPort.postMessage({type:'online'})}catch{} clearTimeout(waitT);waitT=setTimeout(()=>{if(opening){opening=false;fell()}},12000) }
+function gotPass(d){ clearTimeout(waitT); if(!wsWanted){opening=false;return}
+ if(d.off){opening=false;wsWanted=false;modal(`<h2>Play online</h2><p>Online matches are for approved players, from their family’s app.</p>${btn('offline','Back','primary')}`);return}
+ if(!d.path){opening=false;return fell()}
+ const base=appBase(d.path);const w=new WebSocket(base);ws=w;const t=setTimeout(()=>{if(w.readyState===0)w.close()},9000);
+ w.onopen=()=>{clearTimeout(t);opening=false;wsTry=0;offline=false;if(phase==='lobby')lobbyView()};
+ w.onmessage=e=>{if(ws===w){let d;try{d=JSON.parse(e.data)}catch{return}heard(d)}};
+ w.onclose=e=>{clearTimeout(t);if(ws!==w)return;ws=null;opening=false;if(e.code===4001){wsWanted=false;quitOnline('Penalty Duel was opened somewhere else.');return}fell()};
+}
+const appBase=path=>{const u=new URL(path,location.href);u.protocol=u.protocol==='http:'?'ws:':'wss:';return u.href};
+function fell(){ if(!wsWanted)return; if(++wsTry>6){wsWanted=false;wsTry=0;return quitOnline('Can’t reach the online game. Check the connection.')} offline=true;const n=$('#netline');if(n)n.textContent=mode==='online'?'Reconnecting…':'Connecting…';setTimeout(()=>{if(wsWanted&&!ws)dial()},Math.min(6000,500*wsTry*wsTry)) }
+function send(m){ if(ws&&ws.readyState===1){ws.send(JSON.stringify(m));return true}return false }
+function heard(d){
+ if(d.type==='lobby'){if(mode!=='online')lobbyView(d);return}
+ if(d.type==='nocode'){typed='';if(phase==='code')codeView();message('No match with that code. Check it with your friend.');return}
+ if(d.type==='closed'){const was=mode==='online'&&phase!=='invite';if(mode==='online')quitOnline(d.why);if(!was&&d.why)message(d.why);return}
+ if(d.type!=='match')return;
+ rival=d.rival||rival;
+ if(mode!=='online'){mode='online';practise=false;lastKey='';snapshot=null;close()}
+ const cast=[0,1].map(i=>i===d.seat?pickedHero().id:(rival?rival.hero:'kian')),k=cast.join()+(rival?'':'?');if(rival&&k!==castKey){castKey=k;pitch.dress(cast)}
+ update(d);
+}
+let castKey='';
+function quitOnline(text){ snapshot=null;lastKey='';rival=null;castKey='';finger=null;live=null; wsWanted=false;opening=false;{const w=ws;ws=null;if(w)try{w.close()}catch{}} pitch.dress();menu();if(text)message(text) }
+function leave(){ if(mode==='online')send({op:'leave'});quitOnline('') }
 function training(){modal(`<div class="kicker">NO SCOREBOARD</div><h2>Training</h2><p>Repeat one role and watch every move in slow motion.</p>${btn('shots',icon('ball')+' Take penalties','primary')}${btn('saves',icon('glove')+' Practise saves','secondary')}${btn('close','Back','link')}`)}
 function local(nextMode){
  close();mode=nextMode;practise=['shots','saves'].includes(mode);history=[];matchWinner=-1;seat=0;round=0;turn=mode==='saves'?1:0;begin();
@@ -106,7 +134,7 @@ function header(past=history){
  const points=score(past).goals;
  const team=i=>{
  const kicks=past.filter((_,j)=>j%2===i),start=past.length>10?Math.max(0,Math.ceil(past.length/2)-5):0;
- return `<div class="club team${i}"><b>${seat===i?'You':mode==='solo'?'CPU':'Rival'}</b><div>${Array.from({length:5},(_,j)=>'<i class="'+(kicks[j+start]?kicks[j+start].result==='Goal'?'in':'out':'')+'"></i>').join('')}</div></div>`};
+ return `<div class="club team${i}"><b>${seat===i?'You':mode==='solo'?'CPU':rival?rival.name:'Rival'}</b><div>${Array.from({length:5},(_,j)=>'<i class="'+(kicks[j+start]?kicks[j+start].result==='Goal'?'in':'out':'')+'"></i>').join('')}</div></div>`};
  const label=practise?'Training '+(round+1):turn>=10?'Sudden death':'Round '+(1+Math.floor(turn/2))+' / 5';
  return `<header>${small('exit','exit','Leave match')}<div class="score">${practise?'':team(0)}<div class="points">${practise?icon('train'):points.join(' – ')}<small>${label}</small></div>${practise?'':team(1)}</div>${audioBtn()}</header>`
 }
@@ -293,53 +321,56 @@ function outcome(S,replay){
  if($('#result'))$('#result').innerHTML=`<div class="verdict ${good?'yes':''}">${title}<small>${detail}</small></div>`;
  if(!replay){$('#screen header').outerHTML=header();say(title)}
 }
+let paid='';
 function summary(replay){
  queueMicrotask(()=>{const n=$('#boardNote');if(n)n.textContent=boardText||'Saving board points…'});
  if(!['play','replay'].includes(phase))return;
  phase='summary';musicLevel('result');
  const final=matchWinner!==-1,won=seat===matchWinner,success=role===(move.result==='Goal');
  let text=final?(won?'You win!':'Rival wins'):move.result==='Goal'?(role?'You scored!':'Rival scored'):move.result==='Save'?(role?'Saved!':'Great save!'):move.result+'!';
- if(final&&!replay){if(won)sfx.fanfare();say(text)}
+ if(final&&!replay){if(won)sfx.fanfare();say(text);if(won&&mode==='online'&&paid!==snapshot.room+snapshot.series){paid=snapshot.room+snapshot.series;reportWin(score(history).goals)}}
  const next=final?'Rematch':practise?'Try again':role?'Next · Save':'Next · Shoot';
  show('game',header()+`<div class="controls resultbar"><strong class="${(final?won:success)?'yes':''}">${text}</strong>
- ${final&&won&&mode==='solo'&&appPort?'<small id="boardNote" class="board-note" role="status"></small>':''}
+ ${final&&won&&['solo','online'].includes(mode)&&appPort?'<small id="boardNote" class="board-note" role="status"></small>':''}
  <div class="split">${btn('replay',icon('replay')+' Replay','secondary')}${btn('next',next+icon('arrow'),'primary')}</div>
  ${final?btn('leave','Back to menu','link'):''}</div>`)
 }
 function nextTurn(){
  if(phase!=='summary')return;
- if(mode==='online'){phase='sending';waitView('Waiting for your friend…');submit('ready');return}
+ if(mode==='online'){phase='sending';waitView('Waiting for your rival…');submit('ready');return}
  if(matchWinner!==-1){local('solo');return}
  if(practise)round++;else turn++;begin();
 }
 
 function waitView(title){
- show('game',header()+`<div class="controls resultbar"><div class="progress"></div><b>${title}</b><small id="netline">Room ${auth.room}</small></div>`)
+ show('game',header()+`<div class="controls resultbar"><div class="progress"></div><b>${title}</b><small id="netline"></small></div>`)
 }
 function lobby(){
- musicLevel('menu');
- phase='invite';show('lobby',`<header>${logo()}${small('leave','exit','Close room')}</header><article><div class="kicker">PRIVATE DUEL</div><h2>Invite a friend</h2>
- <p>Share this code with one friend. They can open Online duel and join your room.</p><div class="room">${auth.room}</div>
- ${btn('copy',icon('copy')+' Copy invite link','primary')}
- <div class="progress"></div><p id="netline">Waiting for player two…</p>${btn('leave','Cancel room','link')}</article>`)
+ musicLevel('menu');close();
+ phase='invite';show('lobby',`<header>${logo()}${small('leave','exit','Close')}</header><article><h2>Play a friend</h2>
+ <p>Tell your friend this code. They open Penalty Duel, tap Play online, then “I have a code”.</p><div class="room">${snapshot.room}</div>
+ <div class="progress"></div><p id="netline">Waiting for your friend…</p>${btn('leave','Cancel','link')}</article>`)
+}
+function meet(){ // who you are playing, before the first kick
+ const h=pickedHero();modal(`<h2>Rival found!</h2><div class="meet"><div>${face(h.id)}<b>You</b><small>${h.name} · Lv ${powers().level}</small></div><i>VS</i><div>${face(rival.hero)}<b>${rival.name.replace(/[<>&]/g,'')}</b><small>Lv ${rival.level}</small></div></div><p>${role?'You shoot first.':'You save first.'}</p>`);setTimeout(()=>{if(!layer.hidden&&$('.meet')){close();place()}},2600)
 }
 function update(data){
  const prev=snapshot;snapshot=data;
  const key=[data.series,data.turn,data.stage,data.ready,data.run?.contact].join('/');
  if(key!==lastKey){
   lastKey=key;seat=data.seat;history=data.history;matchWinner=data.winner;
-  if(data.stage==='closed')return disconnect('Your friend left the room.');
   if(data.stage==='invite')lobby();
   else if(data.stage==='choose'){
    turn=data.turn;begin();
    if(!role)displayInput('Your save','Waiting for the run-up…');
+   if(!data.turn&&data.series===1&&rival&&!prev?.turn&&!(prev&&prev.stage==='run'))meet();
   }else if(data.stage==='run'){
    turn=data.turn;
    if(!['launch','aim'].includes(phase)||!live)begin();else close();
    const r=data.run;
    startRun(performance.now()+r.contact-data.now,[0,1.18,r.style,r.foot],r.seed);
    if(r.kick&&role){live.kick=r.kick;live.shotSent=true}
-  }else if(data.ready){phase='locked';waitView(data.stage==='final'?'Rematch requested…':'Waiting for your friend…')}
+  }else if(data.ready&&prev?.stage===data.stage){phase='locked';waitView(data.stage==='final'?'Rematch requested…':'Waiting for your rival…')}
   else{
    turn=data.turn-1;role=seat===turn%2;
    if(prev?.stage==='run'&&live&&['run','react'].includes(phase)){
@@ -352,83 +383,13 @@ function update(data){
  if(data.stage==='run'&&data.run.kick&&live){
   live.kick=data.run.kick;live.confirmed=true;
  }
- if($('#netline')&&data.stage!=='invite')$('#netline').textContent=!data.connected?'Waiting for your friend to reconnect…':data.stage==='run'?'':'Room · '+auth.room;
- if(data.stage==='invite'&&$('#netline'))$('#netline').textContent='Waiting for player two…'
+ if(failed&&failed.turn===data.turn&&failed.series===data.series){const f=failed;failed=null;send(f)}else failed=null;
+ if($('#netline')&&data.stage!=='invite')$('#netline').textContent=data.connected?'':'Your rival lost connection. Waiting…';
+ if(data.stage==='invite'&&$('#netline'))$('#netline').textContent='Waiting for your friend…'
 }
 
 
-async function request(body){
- const c=new AbortController(),timer=setTimeout(()=>c.abort(),6500);
- try{
-  const r=await fetch('/duel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal,cache:'no-store'});
-  const d=await r.json();
-  if(!r.ok)throw Object.assign(Error(d.error),{status:r.status});return d;
- }finally{clearTimeout(timer)}
-}
-function disconnect(text){
- ++epoch;auth=null;put('.session',null);clearTimeout(interval);inflight=false;failed=null;lastKey='';snapshot=null;menu();if(text)message(text)
-}
-function leave(){
- const old=auth;disconnect();if(old)request({...old,op:'leave'}).catch(()=>{})
-}
-async function connect(op){
- if(inflight)return;
- const body={op};
- if(op==='resume'){
-  const saved=get('.session',null);if(!saved)return menu();
-  Object.assign(body,saved,{op:'sync'});
- }
- if(op==='join'){
-  body.room=$('#code').value.trim().toUpperCase();
-  if(!/^[A-HJ-NP-Z2-9]{7}$/.test(body.room))return message('Enter a valid 7-character room code');
- }
- const thisEpoch=++epoch;inflight=true;
- modal('<h2>Connecting…</h2><div class="progress"></div>'+btn('cancel','Cancel','link'));
- try{
-  const data=await request(body);
-  if(thisEpoch!==epoch)return;
-  auth={room:data.room,token:data.token||body.token};put('.session',auth);
-  mode='online';practise=false;offline=false;lastKey='';close();update(data);
-  if(auth)schedule();
- }catch(e){
-  if(epoch!==thisEpoch)return;
-  if(op==='resume'&&e.status===404)put('.session',null);
-  menu();message(e.status?e.message:'Cannot reach the game server. Try again.');
- }finally{if(thisEpoch===epoch)inflight=false}
-}
-function schedule(){
- clearTimeout(interval);if(!auth)return;
- interval=setTimeout(()=>submit('sync'),document.hidden?4500:offline?2100:snapshot?.stage==='run'?130:phase==='aim'?245:520)
-}
-async function submit(op,more={}){
- if(!auth)return;
- if(inflight){
-  if(op!=='sync'){const e=epoch,seq=snapshot.series,at=snapshot.turn;setTimeout(()=>{if(epoch===e&&snapshot?.series===seq&&snapshot?.turn===at)submit(op,more)},36)}
-  return;
- }
- clearTimeout(interval);
- const e=epoch;inflight=true;
- const body=failed||{...auth,op,turn:snapshot.turn,series:snapshot.series,...more};
- try{
-  const data=await request(body);
-  if(e!==epoch)return;
-  failed=null;offline=false;update(data);
- }catch(err){
-  if(e!==epoch)return;
-  if(err.status===400){failed=null;lastKey='';return}
-  if(err.status===404||err.status===403)return disconnect('Room closed. Start a new duel.');
-  if(body.op!=='sync')failed=body;
-  if(!offline)message('Connection lost. Retrying…');offline=true;
-  if($('#netline'))$('#netline').textContent='Reconnecting…'
- }finally{if(e===epoch){inflight=false;schedule()}}
-}
-async function copy(){
- const url=location.href.split('#')[0]+'#'+auth.room;
- try{await navigator.clipboard.writeText(url);message('Invite link copied!')}
- catch{
-  modal('<h2>Invite link</h2><p>Press and hold the link to copy it.</p><input id="share" readonly>'+btn('close','Done','primary'));$('#share').value=url;$('#share').select()
- }
-}
+function submit(op,more={}){ if(!snapshot)return; const m={op,turn:snapshot.turn,series:snapshot.series,...more}; if(!send(m)&&op!=='sync')failed=m }
 document.addEventListener('pointerup',e=>{
  if(phase==='menu'&&!e.target.closest('button'))unlock();
 });
@@ -454,16 +415,20 @@ document.addEventListener('click',e=>{
  if(id==='hero'){choose();return}
  if(id==='foot'){foot*=-1;put('.foot',foot);menu();return}
  if(id==='training')return training();
- if(id==='solo'||id==='shots'||id==='saves')return local(id);
+ if(id==='solo'||id==='shots'||id==='saves'){if(ws||wsWanted){send({op:'stop'});quitOnline('')}return local(id)}
  if(id==='online')return online();
- if(id==='abandon'){auth=get('.session',null);leave();online();return}
- if(id==='cancel'){++epoch;inflight=false;menu();return}
- if(['create','join','resume'].includes(id))return connect(id);
- if(id==='copy')return copy();
+ if(id==='find'){if(send({op:'find'}))lobbyView({waiting:true,others:0});else message('Connecting…');return}
+ if(id==='stopfind'){send({op:'stop'});return}
+ if(id==='create'){if(!send({op:'create'}))message('Connecting…');return}
+ if(id==='typecode'){typed='';return codeView()}
+ if(id==='lobby'){phase='lobby';return lobbyView()}
+ if(id==='del'){typed=typed.slice(0,-1);return codeView()}
+ if(/^d\d$/.test(id)){if(typed.length<4)typed+=id[1];codeView();if(typed.length===4){if(!send({op:'join',code:typed}))message('Connecting…')}return}
+ if(id==='offline'){quitOnline('');return}
  if(id==='close')return close();
  if(id==='exit'&&['run','react','launch'].includes(phase)){message('Finish this kick first');return}
- if(id==='exit')return modal(`<h2>Leave match?</h2><p>${auth?'This will close the room for both players.':'This shootout will end.'}</p>${btn('close','Keep playing','primary')}${btn('leave','Leave match','link')}`);
- if(id==='leave'){if(auth)leave();else menu();return}
+ if(id==='exit')return modal(`<h2>Leave match?</h2><p>${mode==='online'?'The match ends for both of you.':'This shootout will end.'}</p>${btn('close','Keep playing','primary')}${btn('leave','Leave match','link')}`);
+ if(id==='leave'){if(mode==='online')leave();else menu();return}
  if(id.startsWith('shot')){
   style=+id.slice(4);[...document.querySelectorAll('.options button')].forEach((b,i)=>b.classList.toggle('picked',i===style));
   message(['Accurate · 79 km/h','Fast · 106 km/h','Soft lift · 58 km/h'][style]);return
@@ -473,8 +438,7 @@ document.addEventListener('click',e=>{
  if(id.startsWith('view')){view=+id.slice(4);return animate(true)}
  if(id==='skip'){pitch.aim(turn%2,!role,foot);return summary(true)}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('#code'))connect('join')});
-document.addEventListener('visibilitychange',()=>{pageAudio();if(document.hidden)window.speechSynthesis?.cancel();else if(auth)submit('sync')});
-menu();if(hosted&&invite)online();
+document.addEventListener('visibilitychange',()=>{pageAudio();if(document.hidden)window.speechSynthesis?.cancel();else if(mode==='online')submit('sync')});
+menu();
 
 

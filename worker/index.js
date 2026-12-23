@@ -15,6 +15,8 @@ import { glory } from "./glory/bridge/handler.mjs";
 import { runPush, dbKey, sendTest, VAPID_PUBLIC_KEY } from "./push.js";
 import { sendCode } from "./email.js";
 import { ask } from "./ask.js";
+import { duelRoute, DuelLobby } from "./duel.js";
+export { DuelLobby };   // Penalty Duel online: one lobby per academy
 
 const SUPABASE_URL = "https://pklgynkyabqfyazmzuvu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_oT5pYRHhOP98QzbHu7fCsw_CyRCTKMC";   // public by design
@@ -71,6 +73,10 @@ export default {
       if (!env.GLORY) return json({ error: "unavailable" }, 503);
       return glory(request, { GLORY: env.GLORY, SUPABASE_URL: env.SUPABASE_URL || SUPABASE_URL, SUPABASE_ANON_KEY: env.SUPABASE_KEY || SUPABASE_KEY });
     }
+    // Penalty Duel online: the live connection (its answer must go back untouched)
+    if (url.pathname === "/api/duel" && request.method === "GET") {
+      try { return await duelRoute(request, env, url, { rpc, body, json, fail }); } catch (e) { return json({ error: "bad_lobby" }, 400); }
+    }
     if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/v/")) {
       if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
       try {
@@ -113,6 +119,7 @@ async function route(request, env, ctx, url) {
     catch (e) { database = false; }
     return json({ key: true, database, publicKey: VAPID_PUBLIC_KEY });
   }
+  if (p[0] === "api" && p[1] === "duel" && p.length === 2) return duelRoute(request, env, url, { rpc, body, json, fail });
   // a sign-in code by email
   if (p[0] === "api" && p[1] === "email" && p[2] === "code" && p.length === 3 && m === "POST") {
     const out = await sendCode(env, rpc, await body(request));

@@ -3092,8 +3092,8 @@
       src: "/game/street-3v3/index.html?v=7", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
     { id: "pitch-crew", title: "Pitch Crew", sub: "Walk a Toronto block with the ball, win three street games, then beat Captain Juno in the cage. Each win puts 20 points on the board. Your coach’s grades add training XP.",
       src: "/game/pitch-crew/index.html?v=11", img: "/game/pitch-crew/cover.webp", pitch: "3D street adventure" },
-    { id: "penalty-duel", title: "Penalty Duel", sub: "A 3D penalty shootout: shoot, then dive to save. Beat the CPU for 20 points on the board, up to 3 wins a day.",
-      src: "/game/penalty-duel/index.html?v=6", img: "/game/penalty-duel/cover.webp", pitch: "3D penalty shootout" },
+    { id: "penalty-duel", title: "Penalty Duel", sub: "A 3D penalty shootout: shoot, then dive to save. Beat the computer, or another player from your academy live online, for 20 points on the board. Up to 3 wins a day.",
+      src: "/game/penalty-duel/index.html?v=7", img: "/game/penalty-duel/cover.webp", pitch: "3D penalty shootout" },
     { id: "road-to-glory", title: "Road to Glory", sub: "Free kicks over the wall: 50 levels, Wall Rush and a weekly cup. Each new level you clear puts 20 points on the board.",
       src: "/game/road-to-glory/index.html?v=7", img: "/game/road-to-glory/cover.webp", pitch: "3D free kicks" },
     { id: "keep-ball", title: "Keep Ball", sub: "Football IQ quiz · 24 plays in 8 sets · a short lesson after each",
@@ -3132,7 +3132,7 @@
     return isSwim()
       ? [["10", "for every right answer"], ["+10", "for a perfect round (all 8 skills right)"],
          ["+20", "for playing 7 days in a row"], ["1×", "each skill counts once a day, the first time you answer it. Replays are practice, so come back tomorrow!"]]
-      : [["20", "for each Street 3v3 match you win (up to 3 a day)"], ["20", "for each Pitch Crew game you win"], ["20", "for each Penalty Duel win against the CPU (up to 3 a day)"],
+      : [["20", "for each Street 3v3 match you win (up to 3 a day)"], ["20", "for each Pitch Crew game you win"], ["20", "for each Penalty Duel win, against the CPU or online (up to 3 a day)"],
          ["20", "for each new Road to Glory level you clear (up to 5 a day)"], ["10", "for every right Keep Ball move"], ["+10", "for a perfect Keep Ball set (every move right)"],
          ["+20", "for playing 7 days in a row"], ["1×", "each mission, level and play counts once a day. Replays are practice, so try a new one!"]];
   }
@@ -3681,6 +3681,12 @@
         } catch (e) { if (!done && port) port.postMessage({ type: "clubError", of: d.type }); }
       });
     }
+    // Penalty Duel online: the site checks the family and gives the game a one-minute pass to the academy's lobby
+    function onlinePass() {
+      const give = function (o) { if (!done && port) port.postMessage(Object.assign({ type: "online" }, o)); };
+      if (!linked) return give({ off: true });
+siteApi("/api/duel", { code: code, player: player }).then(function (o) { give({ path: siteBase() + o.path }); }).catch(function () { give({ failed: true }); });
+    }
     activeDuel = { shut: shut, current: current };
     close.onclick = shut;
     document.addEventListener("keydown", esc);
@@ -3696,6 +3702,7 @@
         if (d.type === "award" || d.type === "win") saveWin(typeof d.ref === "string" && /^[a-z0-9-]{1,40}$/.test(d.ref) ? d.ref : "");
         if (d.type === "where" && typeof d.place === "string") trPlace(d.place);
         if (g.id === "stadium-league") clubWork(d);
+        if (d.type === "online" && g.id === "penalty-duel") onlinePass();
       };
       if (g.id === "stadium-league") clubWork({ type: "club" });
       frame.contentWindow.postMessage("kickademy-connect-v1", location.protocol === "file:" ? "*" : location.origin, [pair.port2]);

@@ -28,6 +28,9 @@
   "r2_buckets": [
     { "binding": "VIDEOS", "bucket_name": "kickademy-videos" }
   ],
+  // Penalty Duel online: a live lobby per academy (worker/duel.js); it keeps only one-minute entry tickets
+  "durable_objects": { "bindings": [{ "name": "DUEL", "class_name": "DuelLobby" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DuelLobby"] }],
   // Road to Glory: the free-kick game's wallets, unlocks and weekly cup (worker/glory)
   "d1_databases": [
     { "binding": "GLORY", "database_name": "road-to-glory", "database_id": "e94ef36c-3ecc-443e-9791-8bcb77fe7aea" }
