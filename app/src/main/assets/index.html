@@ -1149,6 +1149,18 @@
 .gp button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .gp-how { font-size: 13px; font-weight: 700; opacity: .92; line-height: 1.4; }
 @media (prefers-reduced-motion: no-preference) { .gp-up { animation: gpUp .6s ease-out; } @keyframes gpUp { 35% { transform: scale(1.04); background: rgba(255,210,63,.5); } } }
+
+  /* a child's own tablet */
+  .qr { width: min(240px, 72vw); margin: 4px auto; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid var(--line, #dfe6e2); aspect-ratio: 1; }
+  .qr svg { display: block; width: 100%; height: 100%; }
+  .kid-code { text-align: center; font-size: 30px; font-weight: 800; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+  .kid-device { gap: 12px; padding: 10px 0; border-top: 1px solid var(--line, #dfe6e2); }
+  .kid-door { max-width: 460px; margin: 0 auto; padding: max(34px, env(safe-area-inset-top)) 22px 40px; display: grid; gap: 16px; text-align: center; justify-items: center; }
+  .kid-door h1 { font-size: 34px; line-height: 1.05; color: inherit; }
+  .kid-door .codeinput, .kid-door .btn { width: 100%; }
+  .kid-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 4px 2px; }
+  .kid-door .codeinput { border-radius: 16px; border: 0; min-height: 64px; text-align: center; font-size: 28px; background: #fff; color: #071327; }
+  .kid-door a { color: var(--accent, #d4ff3a); }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1214,6 +1226,7 @@
     <path d="M27.5 23.2l3.7 2.7-1.4 4.35h-4.6l-1.4-4.35z" fill="currentColor"/>
   </symbol>
 
+  <symbol id="i-tablet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="2.6"/><path d="M10.5 18h3"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
   <symbol id="i-ask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5A2 2 0 0 1 6.5 4.5h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4 3.5v-3.5h-.5a2 2 0 0 1-2-2z"/><path d="M12 7.6l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></symbol>
@@ -1695,6 +1708,7 @@
   // the address and the page head follow who is signed in and what is on screen
   function syncAddress() {
     if (!onSite()) return;
+    if (S.kidApp) return kidHead();
     const J = S.gate === "join" ? S.join : null;
     const path = location.pathname;
     let want = path;
@@ -1790,8 +1804,13 @@
 
   // Every call carries the coach code or the family's private token. The
   // server checks it before doing anything, so this key alone opens nothing.
+  // A child's own tablet (S.kid) has its own key: everything it asks goes through one door, pr_kid.
   async function rpc(fn, args, signal) {
     let res;
+    if (S.kid && args && args.p_code === S.code) {
+      const rest = Object.assign({}, args); delete rest.p_code; delete rest.p_player;
+      args = { p_token: S.code, p_fn: fn, p_args: rest }; fn = "pr_kid";
+    }
     try {
       res = await fetch(SUPA.url + "/rest/v1/rpc/" + fn, {
         method: "POST",
@@ -1863,6 +1882,7 @@
     if (m === "not_yours") return "You can only delete your own messages.";
     if (m === "message_not_found") return "That message was already deleted.";
     if (m === "bad_subscription") return "This phone couldn't set up notifications. Try again.";
+    if (m === "bad_kid_code") return "That code doesn't work any more. Ask for a new one: each code works once, for 15 minutes.";
     if (m === "bad_phone") return "Enter a 10-digit phone number, for example 416 555 0123.";
     if (m === "empty_parent") return "Enter your name.";
     if (m === "video_not_found") return "That video was already deleted.";
@@ -1909,9 +1929,10 @@
       // a family only ever sees its own children: with one, there is nothing to pick
       if (!S.players.some(function (p) { return p.id === S.child; })) S.child = "";
       if (!S.child && S.players.length) S.child = S.players[0].id;
-      lsSet("pr.player", S.child);
+      if (!S.kid) lsSet("pr.player", S.child);
     }
     applyKit(S.settings.kit); applySport(S.settings.sport);
+    if (S.kid) return d;                       // the tablet keeps its own key; nothing of a parent's app is touched
     saveCode(code);
     const prev = accounts().find(function (x) { return x.code === code; });
     if (code !== lsGet("pr.adminView")) rememberAccount(code, d.role, S.slug, d.role === "coach" ? (S.settings.academy || "Your academy")
@@ -2101,7 +2122,7 @@
     const mineApp = S.code && S.slug ? S.brand : null;
     card.appendChild(el("div", { class: "row" }, [
       el("img", { src: appIconUrl(S.code ? S.slug : "", mineApp), alt: "", width: "48", height: "48", class: "appicon" }),
-      el("div", { class: "grow" }, [el("h3", { text: "Put " + appNameOf(mineApp) + " on your home screen" }),
+      el("div", { class: "grow" }, [el("h3", { text: "Put " + (S.kid ? "the games" : appNameOf(mineApp)) + " on your home screen" }),
         el("p", { class: "lede", text: "It opens like an app, and you stay signed in." })])
     ]));
     if (installPrompt) {
@@ -2120,6 +2141,7 @@
       steps.appendChild(el("li", {}, ["Tap the Share button ", icon("i-share", "inline"), " in Safari's toolbar."]));
       steps.appendChild(el("li", { text: "Choose Add to Home Screen." }));
       steps.appendChild(el("li", { text: "Tap Add, then open " + appNameOf(mineApp) + " from your home screen." }));
+      if (S.kid) steps.appendChild(el("li", {}, ["If it asks for a code, type ", el("b", { class: "handoff-code kid-hand", text: prettyHandoff(S.kidHand || "") }), "."]));
       if (S.code && S.handoff) steps.appendChild(el("li", {}, ["If it asks for a code, type ", el("b", { class: "handoff-code", text: prettyHandoff(S.handoff) }), "."]));
       card.appendChild(steps);
       card.appendChild(later);
@@ -2139,9 +2161,11 @@
     if (o.back) top.appendChild(el("button", { class: "iconbtn", type: "button", "aria-label": o.backLabel || "Back", onclick: o.back }, [icon("i-back")]));
     top.appendChild(el("img", { class: "logo", src: asset("media/logo.webp"), width: "173", height: "30", alt: "Kickademy" }));
     const canSwitch = !!S.code || onAdminPage();
+    if (S.kid) o = Object.assign({}, o, { role: "" });
     if (o.role) top.appendChild(canSwitch ? switcherPill(o.role) : el("span", { class: "rolepill", text: o.role }));
     h.appendChild(top);
     if (o.role && S.switcher && canSwitch) h.appendChild(switcherMenu());
+    if (S.kid && S.players[0]) top.appendChild(el("span", { class: "rolepill", text: firstName(S.players[0].name) }));
     const kicker = o.kicker !== undefined ? o.kicker : (o.brand ? "" : S.settings.academy);
     if (kicker && !o.player) h.appendChild(el("p", { class: "kicker", text: kicker }));
     if (o.player) {
@@ -2231,9 +2255,11 @@
     TR.buf.clear();
     if (!items.length) return;
     const parts = TR.who.split("|");
-    const body = JSON.stringify({ p_code: parts[0], p_player: parts[1] || null, p_items: items.slice(0, 60) });
+    const some = items.slice(0, 60);
+    const body = JSON.stringify(S.kid ? { p_token: parts[0], p_fn: "pr_activity_log", p_args: { p_items: some } }
+      : { p_code: parts[0], p_player: parts[1] || null, p_items: some });
     try {
-      fetch(SUPA.url + "/rest/v1/rpc/pr_activity_log", { method: "POST", keepalive: !!leaving, body: body,
+      fetch(SUPA.url + "/rest/v1/rpc/" + (S.kid ? "pr_kid" : "pr_activity_log"), { method: "POST", keepalive: !!leaving, body: body,
         headers: { "apikey": SUPA.key, "Authorization": "Bearer " + SUPA.key, "Content-Type": "application/json" } }).catch(function () { /* a report, not the app */ });
     } catch (e) { /* a report, not the app */ }
   }
@@ -2277,21 +2303,22 @@
       view.appendChild(c);
       return;
     }
+    if (S.kidApp && !S.code) { hideTabs(); return renderKidDoor(); }
     trackView();
     if (S.gate === "join") { hideTabs(); return renderJoin(R); }
     if (S.gate === "admin") return renderAdmin(R);
     if (!S.code || S.gate === "coach") { hideTabs(); return renderGate(); }
     // every child needs a first and a last name, so coaches never mix up two Ryans
-    if (S.role === "parent" && !inAdminView()) {
+    if (S.role === "parent" && !S.kid && !inAdminView()) {
       const noLast = S.players.find(function (p) { return !hasLastName(p.name); });
       if (noLast) { hideTabs(); return renderLastName(noLast, R); }
     }
-    const list = isCoach() ? COACH_TABS : waitingMode() ? WAIT_TABS : PARENT_TABS;
+    const list = S.kid ? KID_TABS : isCoach() ? COACH_TABS : waitingMode() ? WAIT_TABS : PARENT_TABS;
     if (!list.some(function (t) { return t[0] === S.tab; })) S.tab = list[0][0];
     trackView();
     if (!isCoach() && !S.players.length && !waitingMode()) { hideTabs(); return renderWaiting(); }
     paintTabs(list);
-    saveView();
+    if (!S.kid) saveView();
     if (isCoach()) { resumeUploads(); paintUploads(); }
     if (S.tab === "game") return renderGame(R);
     if (waitingMode()) return S.tab === "home" ? renderWaitHome(R) : renderLocked(S.tab);
@@ -3080,6 +3107,150 @@
     body.appendChild(waitBanner());
   }
 
+  /* ================= a child's own tablet ================= */
+
+  // The parent makes a code for one child and shows it as a QR; the tablet uses it once and keeps
+  // its own key. On the tablet the app is kickademy.ca/kid: games, missions and the board, nothing else.
+  const KID_TABS = [["game", "Play", "i-game"], ["board", "Board", "i-trophy"]];
+  function qrPicture(text) {
+    const box = el("div", { class: "qr", role: "img", "aria-label": "QR code for the tablet" });
+    const draw = function () {
+      const q = window.kickQR(text), m = 3;
+      const s = sv("svg", { viewBox: (-m) + " " + (-m) + " " + (q.n + 2 * m) + " " + (q.n + 2 * m), "shape-rendering": "crispEdges" });
+      s.appendChild(sv("rect", { x: -m, y: -m, width: q.n + 2 * m, height: q.n + 2 * m, fill: "#fff" }));
+      s.appendChild(sv("path", { d: q.d, fill: "#071327" }));
+      box.replaceChildren(s);
+    };
+    if (window.kickQR) draw();
+    else { const js = document.createElement("script"); js.src = asset("site/js/qr.js"); js.onload = draw; document.head.appendChild(js); }
+    return box;
+  }
+  function daysAgo(iso) {
+    const n = Math.round((new Date(ymd(new Date()) + "T12:00") - new Date(ymd(new Date(iso)) + "T12:00")) / 86400000);
+    return n <= 0 ? "today" : n === 1 ? "yesterday" : n + " days ago";
+  }
+  function kidCard(p, R) {
+    const name = firstName(p.name);
+    const card = el("section", { class: "card stack kid-card", id: "kidCard" });
+    card.appendChild(el("div", { class: "row" }, [icon("i-tablet", "head-ic"), el("div", { class: "grow" }, [
+      el("h3", { text: "Let " + name + " play on their own tablet" }),
+      el("p", { class: "small muted", text: "Scan once and it stays connected. It opens the games, the missions and the board. Your chat, payments and family details stay on your phone." })])]));
+    const spot = el("div", { class: "stack tight" }), list = el("div", { class: "stack tight", id: "kidDevices" }), msg = el("div");
+    const make = el("button", { class: "btn primary block", type: "button", id: "kidConnect", text: "Connect a tablet" });
+    let clock = 0;
+    async function show() {
+      make.disabled = true; msg.textContent = "";
+      try {
+        const c = await rpc("pr_kid_code", { p_code: S.code, p_player: p.id });
+        if (!alive(R)) return;
+        clearInterval(clock);
+        const left = el("p", { class: "small muted center", role: "timer" });
+        const tick = function () {
+          const s = Math.round(c.expires - Date.now() / 1000);
+          if (!left.isConnected && clock) { clearInterval(clock); return; }
+          if (s <= 0) { clearInterval(clock); spot.replaceChildren(msgBox("info", "That code has run out. Make a new one.")); make.hidden = false; return; }
+          left.textContent = "Works once, for " + (s > 90 ? Math.ceil(s / 60) + " more minutes" : s + " more seconds");
+        };
+        spot.replaceChildren(
+          el("ol", { class: "steps" }, [el("li", { text: "Open the camera on " + name + "'s tablet or phone and point it at this square." }), el("li", { text: "Tap the link that comes up. That's it!" })]),
+          qrPicture(siteBase() + "/kid#c=" + c.code),
+          el("p", { class: "center" }, ["No camera? Open ", el("b", { text: "kickademy.ca/kid" }), " there and type"]),
+          el("p", { class: "kid-code", id: "kidCode", text: prettyHandoff(c.code) }), left);
+        make.hidden = true; tick(); clock = setInterval(function () { tick(); }, 1000);
+        watch();
+      } catch (e) { if (alive(R)) msg.appendChild(msgBox("warn", friendly(e))); }
+      make.disabled = false;
+    }
+    // while the code is on screen: has the tablet arrived?
+    function watch() {
+      const before = known.length;
+      let n = 0;
+      const t = setInterval(async function () {
+        if (!alive(R) || !card.isConnected || make.hidden === false || ++n > 90) { clearInterval(t); return; }
+        if (document.hidden) return;
+        try {
+          const d = await rpc("pr_kid_devices", { p_code: S.code });
+          if (d.length > before || (d[0] && known[0] && d[0].id !== known[0].id)) {
+            clearInterval(t); clearInterval(clock); paint(d);
+            spot.replaceChildren(msgBox("ok", name + "'s tablet is connected. Have fun!")); make.hidden = false; make.textContent = "Connect another one";
+          }
+        } catch (e) { /* the next look will do */ }
+      }, 5000);
+    }
+    let known = [];
+    function paint(d) {
+      known = d; list.textContent = "";
+      d.filter(function (x) { return x.player === p.id; }).forEach(function (x) {
+        const off = el("button", { class: "btn small", type: "button", text: "Disconnect" });
+        let sure = false;
+        off.onclick = async function () {
+          if (!sure) { sure = true; off.textContent = "Tap again"; off.classList.add("danger"); setTimeout(function () { sure = false; off.textContent = "Disconnect"; off.classList.remove("danger"); }, 4000); return; }
+          off.disabled = true;
+          try { paint(await rpc("pr_kid_remove", { p_code: S.code, p_id: x.id })); toast("Disconnected."); } catch (e) { off.disabled = false; toast(friendly(e)); }
+        };
+        list.appendChild(el("div", { class: "row kid-device" }, [icon("i-tablet"), el("div", { class: "grow" }, [el("b", { text: x.device || "Tablet" }),
+          el("p", { class: "small muted", text: "Last played " + daysAgo(x.seen) })]), off]));
+      });
+    }
+    make.onclick = show;
+    [list, spot, msg, make].forEach(function (n) { card.appendChild(n); });
+    rpc("pr_kid_devices", { p_code: S.code }).then(function (d) { if (alive(R)) paint(d); }).catch(function () { /* the button still works */ });
+    return card;
+  }
+  // ---- on the tablet
+  function kidKey() { return lsGet("kid.token") || ""; }
+  function kidHead() {
+    const k = S.kidHand ? "?k=" + S.kidHand : "";
+    setHead('link[rel="manifest"]', "href", "/kid/app.webmanifest" + k);
+    setHead('meta[name="apple-mobile-web-app-title"]', "content", "Kickademy Kids");
+    if (document.title !== "Kickademy Kids") document.title = "Kickademy Kids";
+  }
+  function deviceName() {
+    const u = navigator.userAgent;
+    return /iPad/.test(u) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "iPad" : /iPhone|iPod/.test(u) ? "iPhone"
+      : /Android/.test(u) ? (/Mobile/.test(u) ? "Android phone" : "Android tablet") : "Computer";
+  }
+  async function kidEnter(token) {
+    S.kid = true; S.code = token;
+    try { await joinAcademy(token); if (!S.players.length) throw new Error("unknown_code"); }
+    catch (e) { S.kid = false; S.code = ""; S.players = []; throw e; }
+    lsSet("kid.token", token); S.tab = "game";
+    // an iPad's app on the home screen starts empty: Safari gives it its own key through the install file
+    if (iosBrowser()) rpc("handoff", { p_code: S.code }).then(function (r) { S.kidHand = r.code; kidHead(); document.querySelectorAll(".kid-hand").forEach(function (n) { n.textContent = prettyHandoff(r.code); }); }).catch(function () { /* the code can be asked for again */ });
+  }
+  async function kidUse(code) { await kidEnter((await rpc("pr_kid_use", { p_code: code, p_device: deviceName() })).token); }
+  function kidOut() { const was = [lsGet("pr.player"), lsGet("pr.handoff")]; lsSet("kid.token", ""); resetSession(); lsSet("pr.player", was[0] || ""); lsSet("pr.handoff", was[1] || ""); S.kid = false; S.kidHand = ""; applyKit("pitch"); applySport("football"); render(); window.scrollTo(0, 0); }
+  function renderKidDoor() {
+    const body = el("div", { class: "kid-door" }, [bolt(150, "kid-bolt"), el("h1", { text: "Hi! Ready to play?" }),
+      el("p", { class: "lede", text: "Ask mom or dad to open Kickademy on their phone, tap Game, then “Connect a tablet”. Type the code you see there." })]);
+    const inp = el("input", { id: "kidCodeIn", type: "text", class: "codeinput", autocapitalize: "characters", autocomplete: "off", spellcheck: "false", maxlength: "12", placeholder: "ABCD-EFGH", "aria-label": "Code from mom or dad's phone" });
+    const msg = el("div", { "aria-live": "polite" }), b = el("button", { class: "btn primary big block", type: "button", id: "kidGo", text: "Let's go!" });
+    if (S.kidError) { msg.appendChild(msgBox("warn", S.kidError)); S.kidError = ""; }
+    async function send() {
+      const v = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      msg.textContent = "";
+      if (v.length !== 8) { msg.appendChild(msgBox("info", "The code has 8 letters and numbers.")); inp.focus(); return; }
+      b.disabled = true; b.textContent = "Checking…";
+      try { await kidUse(v); render(); window.scrollTo(0, 0); }
+      catch (e) { b.disabled = false; b.textContent = "Let's go!"; msg.appendChild(msgBox("warn", friendly(e))); }
+    }
+    b.onclick = send;
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") send(); });
+    [inp, b, msg, el("p", { class: "small muted center" }, ["Not in an academy? ", el("a", { href: "/play", text: "Play the free games" }), "."])].forEach(function (n) { body.appendChild(n); });
+    view.appendChild(body);
+  }
+  // at the foot of the tablet's page: whose it is, and a way out
+  function kidFoot(p) {
+    const b = el("button", { class: "btn quiet small", type: "button", id: "kidOut", text: "Not " + firstName(p.name) + "?" });
+    let sure = false;
+    b.onclick = async function () {
+      if (!sure) { sure = true; b.textContent = "Tap again to disconnect this tablet"; setTimeout(function () { sure = false; b.textContent = "Not " + firstName(p.name) + "?"; }, 4000); return; }
+      try { await rpc("leave", { p_code: S.code }); } catch (e) { /* it is forgotten here either way */ }
+      kidOut();
+    };
+    return el("div", { class: "kid-foot" }, [el("span", { class: "small muted", text: "This tablet plays as " + firstName(p.name) + "." }), b]);
+  }
+
   /* ================= game ================= */
 
   // Short games kids play at home (one per sport). Each finished game sends the moves
@@ -3095,7 +3266,7 @@
     { id: "penalty-duel", title: "Penalty Duel", sub: "A 3D penalty shootout: shoot, then dive to save. Beat the computer, or another player from your academy live online, for 20 points on the board. Up to 3 wins a day.",
       src: "/game/penalty-duel/index.html?v=8", img: "/game/penalty-duel/cover.webp", pitch: "3D penalty shootout" },
     { id: "road-to-glory", title: "Road to Glory", sub: "Free kicks over the wall: 50 levels, Wall Rush and a weekly cup. Each new level you clear puts 20 points on the board.",
-      src: "/game/road-to-glory/index.html?v=10", img: "/game/road-to-glory/cover.webp", pitch: "3D free kicks" },
+      src: "/game/road-to-glory/index.html?v=11", img: "/game/road-to-glory/cover.webp", pitch: "3D free kicks" },
     { id: "keep-ball", title: "Keep Ball", sub: "What would you do? 54 football moments in 3D, in 12 sets. Pick your move and watch it happen on the pitch. Each right answer is 10 points, once a day.",
     src: "/game/keep-ball/index.html?v=26", img: "/game/keep-ball/cover.webp", pitch: "54 football moves" }];
   const SWIM_GAMES = [
@@ -3188,6 +3359,7 @@
       }
     }
 
+    if (p && !S.kid && !inAdminView()) body.appendChild(kidCard(p, R));
     games().forEach(function (g) {
       if (g.id === "penalty-duel" || g.id === "street-3v3" || g.id === "stadium-league") {
         const play = el("button", { class: "btn primary big block", type: "button", "data-game": g.id,
@@ -3231,6 +3403,7 @@
           coach ? el("p", { class: "small muted", text: "You can play it too. Coach games are practice and don't go on the board." }) : null, play])]));
     });
 
+    if (S.kid && p) { body.appendChild(installCard()); body.appendChild(kidFoot(p)); }
     // the board has its own tab for families (coaches don't get one)
     if (wait) body.appendChild(el("div", { class: "card stack" }, [el("div", { class: "row ghead" }, [icon("i-trophy"), el("h3", { class: "grow", text: isSwim() ? "Swim IQ board" : "Challenge board" })]),
       el("p", { class: "small muted", text: "The academy's board opens once you're approved, with your saved points on it." })]));
@@ -3279,6 +3452,7 @@
     }).catch(function () { if (alive(R)) box.replaceChildren(); });
   }
   function questGo(q) {
+    if (S.kid && (q.kind === "tonight" || q.kind === "video")) return toast(q.kind === "tonight" ? "Do this one with mom or dad, on their phone." : "Team videos are on mom or dad's phone. Watch one together!");
     if (q.kind === "tonight") return go("tonight");
     if (q.kind === "video") return go("videos");
     const b = q.game ? document.querySelector('[data-game="' + q.game + '"]') : null;
@@ -3783,7 +3957,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
       shade.remove(); document.body.classList.remove("gaming"); activeRush=null;
       if (refresh) render();
     }
-    function accountChanged(e){ if(e.key==="pr.code" && e.newValue!==account) shut(); }
+    function accountChanged(e){ if(!S.kid && e.key==="pr.code" && e.newValue!==account) shut(); }
     function escapeGame(e){ if(e.key==="Escape") shut(); }
     function send(payload) {
       if (!current()) return shut();
@@ -7366,6 +7540,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
   // how many threads have something new: the number on the Chat tab
   let chatTimer = null;
   async function chatCheck() {
+    if (S.kid) return;
     const code = S.code;
     clearTimeout(chatTimer);
     if (!code) return;
@@ -8194,6 +8369,20 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
         .catch(function () { /* the app works without it */ });
     }
     if (/^https?:$/.test(location.protocol) && /^\/admin\/?$/.test(location.pathname)) { S.gate = "admin"; S.ready = true; render(); return; }
+    // a child's own tablet: kickademy.ca/kid, with its own key kept apart from any parent's sign-in
+    if (/^https?:$/.test(location.protocol) && /^\/kid\/?$/.test(location.pathname)) {
+      S.kidApp = true; kidHead();
+      const c = ((location.hash.match(/[#&]c=([A-Za-z0-9-]{8,9})/) || location.search.match(/[?&]k=([A-Za-z0-9]{8})(?:&|$)/) || [])[1] || "").replace(/-/g, "");
+      const fresh = /[#&]c=/.test(location.hash);
+      try { history.replaceState(null, "", "/kid"); } catch (e) { /* not on a real site */ }
+      let had = kidKey();
+      if (c && (fresh || !had)) { try { await kidUse(c); had = ""; } catch (e) { if (!had) S.kidError = friendly(e); } }
+      if (had) {
+        try { await kidEnter(had); }
+        catch (e) { if ((e && e.message) === "offline") S.bootError = friendly(e); else { lsSet("kid.token", ""); S.kidError = "This tablet isn't connected any more. Ask mom or dad for a new code."; } }
+      }
+      S.ready = true; render(); return;
+    }
     let saved = savedCode();
     // Each academy installs as its own app (a football club and a pool on one phone), but on
     // Android they share this site's storage. The app was opened at /a/<academy>/: open the
