@@ -9,7 +9,8 @@ export const STAGES=[{sky:'day'},{sky:'sunset'},{sky:'night'}];
 export const groups=['U8','U10','U12','U14'];
 export function level(i,age='U12',ranked=false,miss=0){
  const n=i+1,r=finals.findIndex(x=>n<=x), boss=bosses[n], aid=ranked?0:Math.max(0,2-groups.indexOf(age))+Math.min(2,miss);
- const t=Math.max(0,Math.min(1,(i-3)/49+(boss?.12:0)-aid*.085));
+ // from three in the wall on, the wall is what gets harder: the keeper only grows a little more
+ const raw=(i-3)/49,t=Math.max(0,Math.min(1,(raw>.42?.42+(raw-.42)*.3:raw)+(boss?.12:0)-aid*.085));
  const angle=(i<3?[0,-5,7][i]:n===50?0:((i*7)%13-6)*(1.4+r*.84))*Math.PI/180;
  const dist=i<3?14+i:17.5+(r-1)*1.55+((i*3)%5)*.66;
  const ball=[Math.sin(angle)*dist,.11,Math.max(i<3?13:17.2,Math.cos(angle)*dist)];

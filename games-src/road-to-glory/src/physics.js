@@ -241,6 +241,10 @@ export function step(S, dt) {
   // wall
   if (W.wall) for (const m of W.wall) {
     if (Math.abs(b.p[0] - m.x) > 0.6 || Math.abs(b.p[2] - m.z) > 0.6) continue;
+    if (b.blast) {   // a wall breaker sends them flying and goes on
+      if (!(S.down || (S.down = [])).includes(m) && Math.hypot(b.p[0] - m.x, b.p[2] - m.z) < R + WALL_R && b.p[1] < WALL_HIGH + WALL_R) { S.down.push(m); if (S.down.length === 1) for (const i of [0, 1, 2]) b.v[i] *= 0.94; S.ev.push({ type: "blast", p: [...b.p], who: m }); }
+      continue;
+    }
     const h = hitSegment(b, [m.x, WALL_LOW, m.z], [m.x, WALL_HIGH, m.z], WALL_R, 0.3, false);
     if (h) { F.wall++; S.ev.push({ type: "wall", speed: h.speed, p: [...b.p], who: m }); }
   }
@@ -321,7 +325,7 @@ function classify(S, kind) {
 
 // where (and when) the ball will cross the goal line, as a keeper reads it: read 0..1 is how much of the bend he sees
 export function predictCross(b0, read, wall) {
-  const b = { p: [...b0.p], v: [...b0.v], w: [b0.w[0] * read, b0.w[1] * read, b0.w[2] * read], knuckle: null, t: b0.t };
+  const b = { p: [...b0.p], v: [...b0.v], w: [b0.w[0] * read, b0.w[1] * read, b0.w[2] * read], knuckle: null, blast: b0.blast, t: b0.t };
   const S = makeShot(b, { wall, keeper: null });
   for (let i = 0; i < 400; i++) {
     stepFlight(S, 1 / 120);
@@ -343,8 +347,8 @@ export function stepFlight(S, dt) {
 }
 
 // ball path for drawing: returns points until it crosses the line, stops or hits something
-export function path(p, v, w, wall, maxT = 2.2, dt = 1 / 60) {
-  const b = makeBall(p); b.v = [...v]; b.w = [...w];
+export function path(p, v, w, wall, maxT = 2.2, dt = 1 / 60, shot = null) {
+  const b = makeBall(p); if (shot) { b.knuckle = shot.knuckle; b.blast = shot.blast; } b.v = [...v]; b.w = [...w];
   const S = makeShot(b, { wall, keeper: null });
   const pts = [[...b.p]];
   const n = Math.ceil(maxT / dt);
@@ -361,8 +365,8 @@ export function path(p, v, w, wall, maxT = 2.2, dt = 1 / 60) {
 const dirOf = (yaw, pitch) => [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)];
 
 // where a ball kicked this way crosses the goal line (no wall, no keeper)
-function crossAt(p, speed, yaw, pitch, w) {
-  const b = makeBall(p);
+function crossAt(p, speed, yaw, pitch, w, kn) {
+  const b = makeBall(p); b.knuckle = kn || null;
   const d = dirOf(yaw, pitch);
   b.v = [d[0] * speed, d[1] * speed, d[2] * speed]; b.w = [...w];
   const S = makeShot(b, { wall: null, keeper: null });
@@ -376,17 +380,17 @@ function crossAt(p, speed, yaw, pitch, w) {
 }
 
 // Find the kick (direction) that takes a ball with this speed and spin to target (x, y) on the goal line.
-export function solve(p, target, speed, w) {
+export function solve(p, target, speed, w, kn) {
   const dx = target.x - p[0], dz = p[2];
   let yaw = Math.atan2(dx, dz);
   const dist = Math.hypot(dx, dz);
   let pitch = Math.atan2(target.y - p[1], dist) + 0.5 * Math.asin(Math.min(1, G * dist / (speed * speed)));
   const e = 0.003;
   for (let it = 0; it < 7; it++) {
-    const c = crossAt(p, speed, yaw, pitch, w);
+    const c = crossAt(p, speed, yaw, pitch, w, kn);
     const fx = c.x - target.x, fy = c.y - target.y;
     if (Math.abs(fx) < 0.01 && Math.abs(fy) < 0.01) break;
-    const cy = crossAt(p, speed, yaw + e, pitch, w), cp = crossAt(p, speed, yaw, pitch + e, w);
+    const cy = crossAt(p, speed, yaw + e, pitch, w, kn), cp = crossAt(p, speed, yaw, pitch + e, w, kn);
     const a = (cy.x - c.x) / e, bb = (cp.x - c.x) / e, cc = (cy.y - c.y) / e, d = (cp.y - c.y) / e;
     const det = a * d - bb * cc;
     if (Math.abs(det) < 1e-6) break;
