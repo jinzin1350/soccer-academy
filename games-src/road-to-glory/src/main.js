@@ -2,6 +2,7 @@ import * as THREE from "three";
 import * as P from "./physics.js";
 import { level, LEVEL_COUNT, regions,finals,bosses,groups,week,weekly, STAGES } from "./levels.js";
 import { buildWorld } from "../../shared/stadium.js";
+import { hero as pickedHero, heroPicker, pickHero } from "../../shared/hero.js";
 import { makePlayer, wallAt, keeperPose, celebrate, kickerIdle, kickerAt, planKick, fitPlan, waitSpot, blink, smile, KICK_AT } from "../../shared/people.js";
 import { makeBallMesh, makeTrail, makeGuide, makeBurst } from "../../shared/fx.js";
 import { sfx, unlock, setSound } from "./audio.js";
@@ -146,7 +147,7 @@ function dress(preview=null){
  const val=c=>catalog[c][kit[c]||0][2];
  const color=c=>val(c)?Number('0x'+val(c).slice(1)):undefined;
  const shirt=val('Kits'),style=['stripes','sash','chev','fade','bolt'][kit.Kits||0],trim=['#ffffff','#ffffff','#c4fa46','#ff3d6e','#10142e'][kit.Kits||0];
- kicker=makePlayer({shirt,trim,style,shorts:['#101d52','#ffffff','#19213b','#10142e','#10142e'][kit.Kits||0],socks:shirt,boots:val('Boots'),skin:val('Skin'),hair:val('Hair'),cut:'curly',gloves:val('Gloves')||undefined,band:kit.Bands?val('Bands'):undefined,number:save.number,name:save.tag});
+ kicker=makePlayer({shirt,trim,style,shorts:['#101d52','#ffffff','#19213b','#10142e','#10142e'][kit.Kits||0],socks:shirt,boots:val('Boots'),...pickedHero().look,hair:kit.Hair?val('Hair'):pickedHero().look.hairColor,cut:pickedHero().look.hair,gloves:val('Gloves')||undefined,band:kit.Bands?val('Bands'):undefined,number:save.number,name:save.tag});
  ballMesh.material.color.setHex(color('Balls'));trail.mesh.material.uniforms.color.value.setHex(color('Balls'));
  cups.forEach((m,i)=>m.visible=!!save.stars[finals[i]-1]);
 }
@@ -629,12 +630,14 @@ function journey(L,total){
  <div class="between foot">${btn('practice','Practice','text')}<span>3 kicks · 1 goal to pass</span>${btn('help','How to play','text')}</div>
  ${btn('rush','<b>⚡ Wall Rush</b><span>0 → 4 defenders &nbsp; ›</span>','rush')}`;
 }
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hero]');if(!b)return;pickHero(b.dataset.hero);unlock();sfx.click();render()});
 function shop(){
+ if(cat==='Skin')return `<div id="cats">${['Skin',...Object.keys(catalog).filter(k=>k!=='Skin')].map(k=>btn('cat'+k,k==='Skin'?'Player':k,k===cat?'active':'')).join('')}</div><div class="between product"><h3>${pickedHero().name}</h3><small>THE ${pickedHero().role.toUpperCase()}</small></div><p>Your player in every Kickademy 3D game.</p>${heroPicker()}`;
  const row=catalog[cat][pick],isOwned=owns(save,cat,pick);
  const wearing=i=>cat==='Skills'?!!save.kit['skill'+i]:(save.kit[cat]||0)===i;
  const locked=!isOwned&&(row[1]<0||row[1]>save.coins);
  const label=isOwned?(cat==='Skills'?(wearing(pick)?'Turn off':'Activate'):wearing(pick)?'Equipped':'Equip'):row[1]<0?'Coach reward':locked?'Earn '+(row[1]-save.coins)+' more coins':'Buy & equip '+amount(row[1]);
- return `<div id="cats">${Object.keys(catalog).map(k=>btn('cat'+k,k,k===cat?'active':'')).join('')}</div>
+ return `<div id="cats">${['Skin',...Object.keys(catalog).filter(k=>k!=='Skin')].map(k=>btn('cat'+k,k==='Skin'?'Player':k,k===cat?'active':'')).join('')}</div>
  <div class="between product"><h3>${row[0]}</h3><small>${isOwned?'OWNED':'PREVIEW'}</small></div>
  <p>${row[3]|| (cat==='Moves'?'Your celebration after a goal.':cat==='Boots'&&pick===1?'Also unlock with Shooting 4/5.':'Try it on before you buy.')}</p>
  ${btn('buy',label,'primary',locked||label==='Equipped'?'disabled':'')}

@@ -1,3 +1,4 @@
+import os
 """Models the player: every garment is a signed-distance shape, meshed, reduced, weighted to the skeleton and saved
 as one compact binary (public/player.bin + src/player-meta.json). Rest pose: arms 35 degrees out, facing +z."""
 import numpy as np, json, sys
@@ -23,19 +24,23 @@ def su(a,b,k): h=np.clip(.5+.5*(b-a)/k,0,1); return b+(a-b)*h-k*h*(1-h)
 def ssub(a,b,k): return -su(-a,b,k)     # a minus b
 def noise(p,f): x,y,z=(p*f)[...,0],(p*f)[...,1],(p*f)[...,2]; return np.sin(x+1.7*np.sin(y*.9+z))*np.sin(y*1.1+1.3*np.sin(z*1.2+x*.7))*np.cos(z+.6*np.sin(x))
 # ---------------------------------------------------------------- shapes
-def head(p):
+def head(p):      # the eyes are painted on: the lids and the ball are one smooth, gently rounded form
     x=np.abs(p[...,0]); q=np.stack([x,p[...,1],p[...,2]],-1)
-    d=ell(q,(0,1.452,-.008),(.113,.118,.124))
-    d=su(d,ell(q,(0,1.375,.018),(.086,.088,.094)),.06)           # face
-    d=su(d,ell(q,(0,1.318,.062),(.036,.027,.034)),.045)          # chin
-    d=su(d,ell(q,(.052,1.382,.076),(.034,.03,.028)),.035)        # cheeks
-    d=su(d,cone(q,(.012,1.458,.106),(.055,1.458,.090),.011,.009),.025)  # brow
-    d=ssub(d,ell(q,(.044,1.421,.129),(.031,.026,.024)),.018)      # eye sockets
-    n=su(cone(q,(0,1.432,.112),(0,1.392,.134),.009,.013),ell(q,(.013,1.388,.122),(.011,.009,.012)),.012)
-    d=su(d,n,.016)
-    lip=ell(q,(0,1.3475,.1035),(.027,.0085,.012)); d=su(d,lip,.008)
-    e=ell(q,(.113,1.41,-.008),(.014,.033,.022)); e=ssub(e,ell(q,(.128,1.412,.0),(.010,.021,.012)),.006); d=su(d,e,.012)
-    nk=cone(q,(0,1.17,-.02),(0,1.33,-.012),.057,.05); d=su(d,nk,.03)
+    d=ell(q,(0,1.462,-.012),(.113,.113,.121))                    # skull
+    d=su(d,ell(q,(0,1.392,.012),(.090,.088,.094)),.05)           # face
+    d=su(d,cone(q,(.068,1.366,.002),(.022,1.322,.066),.024,.019),.04)   # jaw
+    d=su(d,ell(q,(0,1.3155,.076),(.021,.0165,.019)),.026)        # chin
+    d=su(d,ell(q,(.050,1.380,.070),(.031,.028,.027)),.036)       # cheeks
+    d=su(d,cone(q,(.012,1.466,.099),(.062,1.464,.076),.009,.007),.030)  # brow ridge
+    d=ssub(d,ell(q,(.041,1.425,.128),(.036,.028,.0240)),.022)    # socket
+    d=su(d,ell(q,(.0420,1.4215,.0710),(.0325,.0290,.0315)),.012) # ball and lids
+    n=su(cone(q,(0,1.440,.099),(0,1.404,.113),.0075,.0095),ell(q,(0,1.3965,.1185),(.0118,.0098,.0118)),.012)
+    n=su(n,ell(q,(.0105,1.3935,.1100),(.0080,.0066,.0095)),.007); d=su(d,n,.013)
+    d=su(d,ell(q,(0,1.3500,.0950),(.026,.0110,.0110)),.014)   # lips: one soft form, the mouth is painted
+    a=.50; r=q-V(.1085,1.4060,-.012); r=np.stack([r[...,0]*np.cos(a)+r[...,2]*np.sin(a),r[...,1],-r[...,0]*np.sin(a)+r[...,2]*np.cos(a)],-1)   # an ear, turned out from the head
+    e=ell(r,(0,.004,0),(.0095,.0290,.0215)); e=su(e,ell(r,(0,-.021,.006),(.0085,.0105,.0100)),.008)
+    e=ssub(e,ell(r,(.0110,.005,.002),(.0085,.0195,.0125)),.004); e=su(e,ell(r,(.003,-.002,.0145),(.0050,.0075,.0045)),.004); d=su(d,e,.006)
+    nk=cone(q,(0,1.17,-.020),(0,1.335,-.016),.056,.046); d=su(d,nk,.030)
     return d
 def arm(p):
     d=cone(p,SH,EL,.042,.033); d=su(d,cone(p,SH+ADIR*.09+V(0,0,.012),SH+ADIR*.16+V(0,0,.012),.03,.026),.02)
@@ -119,43 +124,64 @@ def hairline(p,front=1.492,side=1.415,back=1.345):
     x,y,z=np.abs(p[...,0]),p[...,1],p[...,2]; lim=np.where(z>0,side+(front-side)*ss(.03,.095,z),back+(side-back)*ss(-.10,0,z)); return lim-y
 def dirs(n):
     i=np.arange(n)+.5; ph=np.arccos(1-2*i/n); th=np.pi*(1+5**.5)*i; return np.stack([np.cos(th)*np.sin(ph),np.cos(ph),np.sin(th)*np.sin(ph)],-1).astype(F)
-def hair_short(p):          # textured crop, swept forward and up
-    d=ssub(scalp(p,.013),-hairline(p,1.5,1.43,1.36),.012); 
-    for u in dirs(170):
-        c=V(*CR)+u*V(.12,.124,.128)
-        if u[1]<.12 or (u[2]>.55 and u[1]<.42): continue
-        tip=c+u*.016+V(.006*np.sin(c[2]*90),.008,.018); d=su(d,cone(p,c-u*.008,tip,.0125,.0035),.007)
+def tuft(p,c,u,flow,l,r0,r1=.003,lift=.0,k=.006):   # one lock: leaves the head, then follows the flow
+    m=c+u*(l*.34)+flow*(l*.45)+V(0,lift,0); t=c+u*(l*.30)+flow*l+V(0,lift*1.3,0); return su(cone(p,c-u*.006,m,r0,r0*.86),cone(p,m,t,r0*.86,r1),k)
+def hair_short(p):          # a textured crop: overlapping locks swept forward, lifted at the front
+    d=ssub(scalp(p,.011),-hairline(p,1.505,1.44,1.352),.008)
+    for i,u in enumerate(dirs(300)):
+        c=V(*CR)+u*V(.113,.117,.123); s1,s2=np.sin(i*1.9),np.sin(i*3.7)
+        if u[1]<.20 or (u[2]>.60 and u[1]<.45): continue
+        fr=ss(-.1,.75,u[2]); f=V(.34*s1+.22,.10+.95*fr,.80-.35*fr); f=f-u*(f@u)*(.80-.55*fr); f/=np.linalg.norm(f); top=ss(.15,.65,u[1])
+        d=su(d,tuft(p,c,u,f,(.030+.022*top)*(1+.18*s2),.0145,.0012,.004*fr),.0075)
     return d
-def hair_curly(p):
-    d=ssub(scalp(p,.02),-hairline(p,1.5,1.425,1.34),.015)
-    for i,u in enumerate(dirs(230)):
-        c=V(*CR)+u*V(.138,.147,.146)*(1+.05*np.sin(i*2.4)); 
-        if c[1]<1.40 and c[2]>-.05: continue
-        if c[1]<1.35 or (c[2]>.075 and c[1]<1.50): continue
-        d=su(d,np.linalg.norm(p-c,axis=-1)-(.0185+.004*np.sin(i*7.1)),.006)
+def hair_curly(p):          # a rounded head of curls
+    d=ssub(scalp(p,.022),-hairline(p,1.505,1.43,1.345),.015)
+    for i,u in enumerate(dirs(330)):
+        c=V(*CR)+u*V(.134,.142,.142)*(1+.045*np.sin(i*2.4))
+        if c[1]<1.41 and c[2]>-.05: continue
+        if c[1]<1.352 or (c[2]>.070 and c[1]<1.505): continue
+        d=su(d,np.linalg.norm(p-c,axis=-1)-(.0160+.0035*np.sin(i*7.1)),.0045)
     return d
-def hair_tail(p):           # pulled back, ponytail
-    d=ssub(scalp(p,.009),-hairline(p,1.505,1.44,1.352),.008); d=d-.0014*np.sin(np.arctan2(p[...,0],p[...,1]-1.44)*34)*ss(-.13,-.02,p[...,2]*-1+.0)
-    pts=[V(0,1.512,-.135),V(0,1.515,-.175),V(.004,1.46,-.212),V(.006,1.38,-.222),V(0,1.30,-.205),V(-.004,1.245,-.19)]; r=[.02,.031,.036,.033,.024,.006]
-    for i in range(5): d=su(d,cone(p,pts[i],pts[i+1],r[i],r[i+1]),.012)
-    return d-.0016*np.sin(p[...,0]*330)*ss(-.16,-.19,p[...,2])
-def hair_side(p):           # longer top swept to one side, short sides
-    d=ssub(scalp(p,.006),-hairline(p,1.5,1.42,1.35),.006)
-    for u in dirs(260):
-        if u[1]<.42 or (u[2]>.72 and u[1]<.5): continue
-        c=V(*CR)+u*V(.115,.12,.126); tip=c+V(.044,.016+.022*max(0,u[2]),.012)+u*.018; mid=(c+tip)/2+u*.014
-        d=su(d,su(cone(p,c,mid,.0135,.012),cone(p,mid,tip,.012,.004),.004),.006)
+def hair_tail(p):           # pulled back into a full ponytail, two loose locks in front
+    d=ssub(scalp(p,.011),-hairline(p,1.508,1.445,1.355),.008); w=np.arctan2(p[...,0],-(p[...,2]-.10)); d=d-.0021*np.sin(w*26+p[...,1]*30)*ss(1.40,1.46,p[...,1])
+    pts=[V(0,1.520,-.120),V(0,1.545,-.165),V(.006,1.515,-.222),V(.010,1.42,-.246),V(.004,1.32,-.232),V(-.008,1.225,-.196)]; r=[.022,.034,.047,.050,.036,.006]
+    for i in range(5): d=su(d,cone(p,pts[i],pts[i+1],r[i],r[i+1]),.014)
+    d=d-.0026*np.sin(np.arctan2(p[...,0]-.004,p[...,2]+.225)*9+p[...,1]*18)*ss(-.15,-.19,p[...,2])
+    for s in (1,-1): d=su(d,su(cone(p,V(.030*s,1.532,.092),V(.074*s,1.500,.092),.010,.010),cone(p,V(.074*s,1.500,.092),V(.101*s,1.425,.058),.010,.003),.004),.006)
     return d
-def hair_flat(p):           # tall curly top with a fade
-    d=ssub(scalp(p,.004),-hairline(p,1.5,1.425,1.36),.004)
+def hair_side(p):           # long on top and swept across, short at the sides
+    d=ssub(scalp(p,.007),-hairline(p,1.505,1.43,1.352),.006)
+    for i,u in enumerate(dirs(270)):
+        if u[1]<.36 or (u[2]>.72 and u[1]<.45): continue
+        c=V(*CR)+u*V(.114,.119,.125); f=V(.92,.30+.30*max(0,u[2]),.28*np.sin(i*1.3)+.18); f/=np.linalg.norm(f)
+        d=su(d,tuft(p,c,u,f,(.050+.014*np.sin(i*2.1)),.0150,.0012,.012*max(0,u[2]+.2)),.0055)
+    return d
+def hair_flat(p):           # a rounded high top of tight curls over a clean fade
+    d=ssub(scalp(p,.0045),-hairline(p,1.505,1.43,1.36),.004)
+    top=ell(p,(0,1.522,-.012),(.110,.088,.116)); top=np.maximum(top,1.500-p[...,1]+.06*p[...,2]); d=su(d,top,.010)
+    for i,u in enumerate(dirs(460)):
+        c=V(0,1.522,-.012)+u*V(.110,.088,.116)
+        if c[1]<1.503 or (c[2]>.080 and c[1]<1.512): continue
+        d=su(d,np.linalg.norm(p-c,axis=-1)-(.0112+.0028*np.sin(i*5.3)),.0035)
+    return d
+def hair_puffs(p):          # two big puffs, with a parting
+    d=ssub(scalp(p,.0070),-hairline(p,1.505,1.44,1.352),.006); d=d-.0014*np.sin(np.arctan2(np.abs(p[...,0])-.07,p[...,1]-1.53)*18)
+    d=ssub(d,np.maximum(np.abs(p[...,0])-.0022,1.45-p[...,1]),.003)
+    for s in (1,-1):
+        c0=V(.098*s,1.566,-.030); d=su(d,np.linalg.norm(p-c0,axis=-1)-.052,.010)
+        for i,u in enumerate(dirs(120)): d=su(d,np.linalg.norm(p-c0-u*(.057+.004*np.sin(i*2.2)),axis=-1)-(.0145+.003*np.sin(i*4.7)),.0045)
+        t=np.abs(np.linalg.norm((p-V(.066*s,1.532,-.022)),axis=-1)-.030)
+    return d
+def hair_mop(p):            # straight and heavy, with a feathered fringe that stops above the eyes
+    d=ssub(scalp(p,.013),-hairline(p,1.500,1.415,1.340),.010); crown=V(.020,1.578,-.040)
     for i,u in enumerate(dirs(260)):
-        if u[1]<.45: continue
-        c=V(*CR)+u*V(.108,.13,.118)+V(0,.022,0); c[1]=min(c[1]+.012,1.622)
-        if c[2]>.085 and c[1]<1.51: continue
-        d=su(d,np.linalg.norm(p-c,axis=-1)-(.0175+.004*np.sin(i*5.3)),.005)
+        c=V(*CR)+u*V(.116,.120,.126); s1,s2=np.sin(i*1.7),np.sin(i*2.9)
+        if c[1]<1.455 or (c[2]>.02 and c[1]<1.500): continue
+        g=c-crown; g=g-u*(g@u); g=g/max(1e-4,np.linalg.norm(g)); f=g*1.0+V(.22+.14*s1,-.10,0); f=f-u*(f@u)*.75; f/=np.linalg.norm(f)
+        l=.050+.010*s2; l=min(l,(c[1]-1.468)/max(.05,-f[1])*.98) if c[2]>.0 and f[1]<-.05 else l
+        d=su(d,tuft(p,c,u,f,max(.012,l),.0165,.0025,.002),.0085)
     return d
-def eyes(p): q=np.stack([np.abs(p[...,0]),p[...,1],p[...,2]],-1); return ell(q,(.043,1.4205,.0905),(.0285,.0262,.0205))
-def band(p): return np.maximum(np.abs(scalp(p,.0085)+0)-.0045,np.abs((p[...,1]-1.492)-.18*(p[...,2]))-.0105)
+def band(p): return np.maximum(np.abs(scalp(p,.0125)+0)-.0050,np.abs((p[...,1]-1.500)-.18*(p[...,2]))-.0110)
 # ---------------------------------------------------------------- weights
 def W(n): return np.zeros((n,len(NAMES)),F)
 def wleg(p,S,lo=False):
@@ -197,7 +223,7 @@ def clean(f,v,t):
     if (fn*n[t].mean(1)).sum()<0: t=t[:,::-1]
     return v,n.astype(F),t
 def mir(m): v,n,t=m; return v*M,n*M,t[:,::-1]
-Z=dict(skin=0,jersey=1,shorts=2,sock=3,boot=4,sole=5,lace=6,eye=7,hair=8,band=9)
+Z=dict(skin=0,jersey=1,shorts=2,sock=3,boot=4,sole=5,lace=6,eye=7,hair=8,band=9,card=13)
 q=float(sys.argv[1]) if len(sys.argv)>1 else 1
 def occl(p): 
     d=np.minimum(np.minimum(jersey(p),shorts(p)),head(p)); a=np.stack([np.abs(p[...,0]),p[...,1],p[...,2]],-1); return np.minimum(d,np.minimum(np.minimum(leg(a),sock(a)),np.minimum(boot(a),arm(a))))
@@ -208,16 +234,15 @@ def ao(v,n):
 def build(parts):
     P,N,T,Zn,Ws,off=[],[],[],[],[],0
     for (v,n,t),z,w in parts: P.append(v);N.append(n);T.append(t+off);Zn.append(np.full(len(v),Z[z]));Ws.append(w(v));off+=len(v)
-    P=np.concatenate(P);N=np.concatenate(N);T=np.concatenate(T);Zn=np.concatenate(Zn);w=np.concatenate(Ws); o=ao(P,N)
+    P=np.concatenate(P);N=np.concatenate(N);T=np.concatenate(T);Zn=np.concatenate(Zn);w=np.concatenate(Ws); o=ao(P,N); fc=(Zn==0)&(np.abs(P[:,0])<.12)&(P[:,1]>1.30); o=np.where(fc,o+(1-o)*.60*ss(1.30,1.35,P[:,1])*ss(.02,.06,P[:,2]),o); hd=(Zn==0)&(np.abs(P[:,0])<.075)&(P[:,1]>1.1)&(P[:,1]<1.31); k=ss(1.265,1.31,P[:,1]); o=np.where(hd,k*o+(1-k)*(.42+.40*ss(1.19,1.29,P[:,1])),o)
     idx=np.argsort(-w,1)[:,:4]; ww=np.take_along_axis(w,idx,1); ww/=ww.sum(1,keepdims=True); wi=np.round(ww*255).astype(int); wi[:,0]+=255-wi.sum(1)
     return P,N,T,Zn,o,idx,wi
 L='L'; R='R'
 def body(k,h):
-    j=mesh(jersey,(-.34,.75,-.17),(.34,1.27,.17),h,int(7600*k)); s=mesh(shorts,(-.27,.5,-.17),(.27,.95,.17),h,int(4200*k)); hd=mesh(head,(-.14,1.15,-.15),(.14,1.59,.17),h*.72,int(6600*k))
+    j=mesh(jersey,(-.34,.75,-.17),(.34,1.27,.17),h*(.68 if k>.5 else 1),int(9000*k)); s=mesh(shorts,(-.27,.5,-.17),(.27,.95,.17),h,int(4200*k))
     a=mesh(arm,(.13,.60,-.07),(.56,1.26,.08),h*.8,int(3400*k)); lg=mesh(lambda p:np.maximum(leg(p),np.maximum(p[...,1]-.66,.34-p[...,1])),(.0,.32,-.10),(.19,.68,.12),h,int(900*k))
     sk=mesh(lambda p:np.maximum(sock(p),.07-p[...,1]),(.0,.06,-.10),(.17,.40,.10),h*.8,int(1900*k)); bt=mesh(boot,(.02,.0,-.10),(.16,.15,.17),h*.6,int(2300*k)); sl=mesh(sole,(.02,-.01,-.10),(.16,.04,.17),h*.6,int(500*k)); lc=mesh(laces,(.05,.02,.0),(.13,.09,.08),h*.4,int(360*k))
-    ey=mesh(eyes,(-.08,1.38,.06),(.08,1.45,.12),h*.4,int(700*k))
-    P=[(j,'jersey',wtorso),(s,'shorts',wshorts),(hd,'skin',whead),(ey,'eye',one('head'))]
+    P=[(j,'jersey',wtorso),(s,'shorts',wshorts)]
     for S,m in ((L,lambda x:x),(R,mir)):
         P+=[(m(a),'skin',lambda p,S=S:warm(p,S)),(m(lg),'skin',lambda p,S=S:wleg(p,S)),(m(sk),'sock',lambda p,S=S:wboot(p,S) if 0 else wleg(p,S)),(m(bt),'boot',lambda p,S=S:wboot(p,S)),(m(sl),'sole',lambda p,S=S:wboot(p,S)),(m(lc),'lace',lambda p,S=S:wboot(p,S))]
     return build(P)
@@ -242,7 +267,20 @@ def crowd():
     return build(P)
 save('crowd',crowd())
 save('body',body(1.0*q,.0055)); save('mid',body(.2,.0065)); save('low',body(.075,.011))
-for nm,f,t in (('short',hair_short,4200),('curly',hair_curly,5200),('tail',hair_tail,4200),('side',hair_side,4600),('flat',hair_flat,4600)):
-    m=mesh(f,(-.19,1.17,-.28),(.19,1.70,.20),.0055,int(t*q)); save('hair_'+nm,build([(m,'hair',one('head'))]))
-save('band',build([(mesh(band,(-.15,1.42,-.17),(.15,1.56,.17),.004,1200),'band',one('head'))]))
+sys.path.insert(0,'/home/claude/face'); import hair
+def bald(g,front,side,back):      # a cap that thins to nothing at the hairline
+    def f(p): e=ss(-.002,.036,-hairline(p,front,side,back)); d=scalp(p,0)-(g*e-.007*(1-e)); return np.maximum(d,hairline(p,front-.006,side-.006,back-.006))
+    return f
+def core_curly(p): return su(bald(.018,1.505,1.435,1.350)(p),np.maximum(ell(p,(0,1.456,-.012),(.129,.139,.137)),np.where(p[...,2]>.02,1.512-p[...,1]-.10*np.clip(.09-p[...,2],0,.07)*8*.12,1.400-p[...,1])),.01)
+def core_flat(p): return su(bald(.005,1.503,1.43,1.36)(p),np.maximum(ell(p,(0,1.522,-.012),(.108,.087,.114)),1.504-p[...,1]+.06*p[...,2]),.008)
+def core_puffs(p): return np.minimum(ssub(bald(.007,1.503,1.44,1.352)(p),np.maximum(np.abs(p[...,0])-.0018,1.45-p[...,1]),.003),np.linalg.norm(np.stack([np.abs(p[...,0])-.098,p[...,1]-1.566,p[...,2]+.030],-1),axis=-1)-.056)
+for nm,f in (('short',bald(.006,1.505,1.44,1.352)),('side',bald(.006,1.505,1.44,1.352)),('mop',bald(.008,1.504,1.43,1.345)),('tail',bald(.0085,1.508,1.440,1.355)),('curly',core_curly),('flat',core_flat),('puffs',core_puffs)):
+    m=mesh(f,(-.20,1.17,-.32),(.20,1.72,.20),.0050,1700); a=build([(m,'hair',one('head'))]); v,n,t,c=hair.cards(nm); b=build([((v.astype(F),n.astype(F),t),'card',one('head'))])
+    L=len(a[0]); P=np.concatenate([a[0],b[0]]); N=np.concatenate([a[1],b[1]]); T_=np.concatenate([a[2],b[2]+L]); X=[np.concatenate([a[k],b[k]]) for k in (3,4,5,6)]
+    X[1][L:]=np.clip(.45+.55*c[:,1],0,1)
+    meta['meshes']['hair_'+nm]=dict(n=len(P),t=len(T_),pos=put(np.round(P*20000).clip(-32767,32767).astype(np.int16)),nrm=put(np.pad(np.round(N*127).astype(np.int8),((0,0),(0,1)))),za=put(np.stack([X[0],np.round(X[1]*255)],1).astype(np.uint8)),one=4,dbl=len(a[2])*3,idx=put(T_.astype(np.uint16)),can=put(np.round(np.concatenate([np.zeros((L,3)),c])*8000).astype(np.int16)))
+    print('hair_'+nm,len(P),'verts',len(T_),'tris',flush=True)
+save('band',build([(mesh(band,(-.15,1.42,-.17),(.15,1.56,.17),.003,1600),'band',one('head'))]))
 open('public/player.bin','wb').write(out); json.dump(meta,open('src/player-meta.json','w')); print(len(out)//1024,'KB')
+
+os.system(sys.executable+' /home/claude/face/heads.py public/player.bin src/player-meta.json')

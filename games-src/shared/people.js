@@ -10,7 +10,7 @@ const SKIN=['#f6cfae','#e8b48c','#c98d5e','#a36a40','#7a4a2c','#553220'],HAIRC=[
 export const css=c=>typeof c==='number'?'#'+c.toString(16).padStart(6,'0'):c;
 // kit: shirt, trim, shorts, socks, boots, skin, hair (colour), cut, gloves, band, number, name, style, girl, sleeves
 export function makePlayer(kit,seed=0){
- const cut=kit.cut||HAIR[seed%6],P=new Player({skin:css(kit.skin)||SKIN[(seed*5+1)%6],hair:cut,hairColor:css(kit.hair)||HAIRC[(seed*7+3)%6],girl:kit.girl??cut==='tail',a:css(kit.shirt),b:css(kit.trim??0xffffff),shorts:css(kit.shorts),socks:css(kit.socks??kit.shirt),boots:css(kit.boots)||['#ff5a1f','#19e0c5','#ffe600','#f4f7fb'][seed%4],
+ const cut=kit.cut||HAIR[seed%6],P=new Player({head:kit.head,iris:kit.iris,freckles:kit.freckles,skin:css(kit.skin)||SKIN[(seed*5+1)%6],hair:cut,hairColor:css(kit.hair)||HAIRC[(seed*7+3)%6],girl:kit.girl??cut==='tail',a:css(kit.shirt),b:css(kit.trim??0xffffff),shorts:css(kit.shorts),socks:css(kit.socks??kit.shirt),boots:css(kit.boots)||['#ff5a1f','#19e0c5','#ffe600','#f4f7fb'][seed%4],
   gloves:css(kit.gloves),sleeves:kit.sleeves,band:css(kit.band),number:kit.number??2+seed%9,name:kit.name,style:kit.style||'plain',ink:kit.ink,outline:kit.outline});
  const H={P,root:P.group,u:P.mat.userData.u,a:defaultPose(),b:defaultPose(),c:defaultPose(),mood:null,moodT:0,free(){P.group.removeFromParent();P.mat.userData.u.kit.value?.dispose();P.mat.dispose();P.skel.dispose()}};
  P.group.scale.setScalar(U); H.u.rimP.value=.7; return H }

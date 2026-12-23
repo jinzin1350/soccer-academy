@@ -1,4 +1,5 @@
 import {build} from './pitch.js';
+import {hero as pickedHero,heroPicker,pickHero} from '../../shared/hero.js';
 import {duel,bot,score} from './match.js';
 import {clamp} from './dive.js';
 import {unlock,sfx,setSound,soundtrack,musicLevel,setMusic,pageAudio} from './audio.js';
@@ -78,8 +79,10 @@ function menu(){
  <div class="actions">
  ${resume&&hosted?btn('resume','Resume online match '+icon('arrow'),'resume'):''}
  ${btn('solo',icon('ball')+'<span>Play vs CPU<small>5 kicks each</small></span>'+icon('arrow'),'main primary')}
- <div class="extras">${btn('training',icon('train')+' Training')}${btn('foot',foot===1?'Right foot':'Left foot')}</div></div>`);
+ <div class="extras">${btn('training',icon('train')+' Training')}${btn('hero','Player: '+pickedHero().name)}${btn('foot',foot===1?'Right foot':'Left foot')}</div></div>`);
 }
+const choose=()=>modal(`<h2>Your player</h2><p>The same player in every Kickademy 3D game.</p>${heroPicker()}${btn('close','Done','primary')}`);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hero]');if(!b)return;pickHero(b.dataset.hero);pitch.dress();menu();choose()});
 function help(){
  modal(`<div class="kicker">PENALTY DUEL</div><h2>How to play</h2><div class="rule">${icon('ball')}<p><b>Shoot</b>Choose a shot style. Swipe to start your run and keep steering until contact. Power trades accuracy for speed.</p></div>
  <div class="rule">${icon('glove')}<p><b>Save</b>Watch from behind the keeper. Swipe at the kick. Aim high or low and swipe farther for a longer dive.</p></div>
@@ -448,6 +451,7 @@ document.addEventListener('click',e=>{
  }
  sfx.click();
  if(id==='help')return help();
+ if(id==='hero'){choose();return}
  if(id==='foot'){foot*=-1;put('.foot',foot);menu();return}
  if(id==='training')return training();
  if(id==='solo'||id==='shots'||id==='saves')return local(id);
