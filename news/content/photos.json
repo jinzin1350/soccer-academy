@@ -4,197 +4,709 @@
   "page": "https://commons.wikimedia.org/wiki/File:LondonHouseAmsterdam1966_Bobby_Charlton.jpg",
   "author": "ANEFO",
   "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "more": [
+   {
+    "src": "/media/people/bobby-charlton-1.webp",
+    "w": 938,
+    "h": 620,
+    "text": "Bobby Charlton, on the left, travels with England in 1969.",
+    "page": "https://commons.wikimedia.org/wiki/File:CharltonHunter1969.jpg",
+    "author": "Bert Verhoeff for Anefo",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   },
+   {
+    "src": "/media/people/bobby-charlton-2.webp",
+    "w": 798,
+    "h": 620,
+    "text": "The England team at Wembley in April 1959.",
+    "page": "https://commons.wikimedia.org/wiki/File:England_national_football_team,_11_April_1959.jpg",
+    "author": "Eskil Malmberg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   }
+  ]
  },
  "diego-maradona": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Argentina_celebrando_copa_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Argentina_celebrando_copa_%28cropped%29.jpg",
   "author": "Unknown author",
   "license": "Public domain",
-  "license_url": ""
+  "license_url": "",
+  "more": [
+   {
+    "src": "/media/people/diego-maradona-2.webp",
+    "w": 921,
+    "h": 620,
+    "text": "Diego Maradona dribbles against Belgium at the 1986 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Argentina_v_belgica_1986.jpg",
+    "author": "Unknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   }
+  ]
  },
  "franco-baresi": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Franco_baresi_panini_card_1979.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Franco_baresi_panini_card_1979.jpg",
   "author": "Unknown author",
   "license": "Public domain",
-  "license_url": ""
+  "license_url": "",
+  "more": [
+   {
+    "src": "/media/people/franco-baresi-1.webp",
+    "w": 449,
+    "h": 620,
+    "text": "Franco Baresi tells his story in Davos in 2012.",
+    "page": "https://commons.wikimedia.org/wiki/File:Franco_Baresi_2012.jpg",
+    "author": "Kurt Schorrer",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   }
+  ]
  },
  "dennis-bergkamp": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Dennis_Bergkamp_2014_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Dennis_Bergkamp_2014_%28cropped%29.jpg",
   "author": "Kieran Clarke",
   "license": "CC BY 2.0",
-  "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "more": [
+   {
+    "src": "/media/people/dennis-bergkamp-1.webp",
+    "w": 749,
+    "h": 620,
+    "text": "Dennis Bergkamp warms up at Euro 96.",
+    "page": "https://commons.wikimedia.org/wiki/File:Bergkamp.jpg",
+    "author": "Nick",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "src": "/media/people/dennis-bergkamp-2.webp",
+    "w": 800,
+    "h": 546,
+    "text": "Dennis Bergkamp and the Netherlands at Euro 96.",
+    "page": "https://commons.wikimedia.org/wiki/File:NetherlandsEuro_%2796.jpg",
+    "author": "Nick",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
  },
  "franz-beckenbauer": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Franz_Beckenbauer_%281975%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Franz_Beckenbauer_%281975%29.jpg",
   "author": "Panini Group",
   "license": "Public domain",
-  "license_url": ""
+  "license_url": "",
+  "more": [
+   {
+    "src": "/media/people/franz-beckenbauer-2.webp",
+    "w": 978,
+    "h": 620,
+    "text": "Romania against West Germany in Bucharest in 1967, with Franz Beckenbauer.",
+    "page": "https://commons.wikimedia.org/wiki/File:Rom%C3%A2nia_-_Germania_1967_1.jpg",
+    "author": "I. Mihăică",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   },
+   {
+    "src": "/media/people/franz-beckenbauer-1.webp",
+    "w": 615,
+    "h": 620,
+    "text": "The footprints of Franz Beckenbauer.",
+    "page": "https://commons.wikimedia.org/wiki/File:Placa_Huellas_de_Franz_Beckenbauer_A74277120241123.jpg",
+    "author": "Rjcastillo",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "gerd-muller": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Gerd_M%C3%BCller_c1973_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Gerd_M%C3%BCller_c1973_%28cropped%29.jpg",
   "author": "Unknown author",
   "license": "Public domain",
-  "license_url": ""
+  "license_url": "",
+  "more": [
+   {
+    "src": "/media/people/gerd-muller-1.webp",
+    "w": 639,
+    "h": 620,
+    "text": "Bayern Munich, cup winners of Europe, sign footballs in Bonn in 1967.",
+    "page": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-F025342-0009,_Bonn,_Landesvertretung_Bayern,_Fu%C3%9Fballmanschaft.jpg",
+    "author": "Gräfingholt, Detlef",
+    "license": "CC BY-SA 3.0 de",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+   },
+   {
+    "src": "/media/people/gerd-muller-2.webp",
+    "w": 411,
+    "h": 620,
+    "text": "Gerd Müller with the World Cup in 1974, next to Wolfgang Overath.",
+    "page": "https://commons.wikimedia.org/wiki/File:Finale_wereldkampioenschap_voetbal_1974_in_Munchen,_West_Duitsland_tegen_Nederla,_Bestanddeelnr_927-3080.jpg",
+    "author": "Bert Verhoeff / Anefo",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   }
+  ]
  },
  "ali-daei": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Ali_Daei%2C_Saipa_vs._Al-Rayyan_pre-match_conference.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Ali_Daei%2C_Saipa_vs._Al-Rayyan_pre-match_conference.jpg",
   "author": "Mahdi Zare",
   "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "more": [
+   {
+    "src": "/media/people/ali-daei-2.webp",
+    "w": 595,
+    "h": 387,
+    "text": "The team of Iran before a World Cup qualifier against Laos in 2004.",
+    "page": "https://commons.wikimedia.org/wiki/File:2006_FIFA_World_Cup_Qualifier_Second_Round,_Iran_7%E2%80%930_Laos_(02).jpg",
+    "author": "Mahdi Zare",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   },
+   {
+    "src": "/media/people/ali-daei-1.webp",
+    "w": 351,
+    "h": 528,
+    "text": "Ali Daei as a coach in 2015.",
+    "page": "https://commons.wikimedia.org/wiki/File:Ali_Daei_-_Gostaresh_vs._Saba_Qom.jpg",
+    "author": "Masoud Fardi Anvar",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "ferenc-puskas": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Ferenc_Puskas_en_1965.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Ferenc_Puskas_en_1965.jpg",
   "author": "Panini",
   "license": "Public domain",
-  "license_url": ""
+  "license_url": "",
+  "more": [
+   {
+    "src": "/media/people/ferenc-puskas-2.webp",
+    "w": 958,
+    "h": 620,
+    "text": "Look at the big board: Hungary beat England 7-1 in Budapest in 1954.",
+    "page": "https://commons.wikimedia.org/wiki/File:1954_Hungary_7%E2%80%931_England,_(association_football_friendly)_Golden_Team.jpg",
+    "author": "FORTEPAN",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+   }
+  ]
  },
  "george-best": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/George_best_1976.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:George_best_1976.jpg",
   "author": "Bert Verhoeff for Anefo",
   "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "more": [
+   {
+    "src": "/media/people/george-best-1.webp",
+    "w": 796,
+    "h": 620,
+    "text": "George Best in a match for the Los Angeles Aztecs in 1976.",
+    "page": "https://commons.wikimedia.org/wiki/File:George_Best_vs_New_York_Cosmos,_1976.jpg",
+    "author": "Robert Lachman, Los Angeles Times",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "iker-casillas": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Iker-Casillas-SportsTrade-2021-cropped.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Iker-Casillas-SportsTrade-2021-cropped.jpg",
   "author": "Web Summit",
   "license": "CC BY 2.0",
-  "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "more": [
+   {
+    "src": "/media/people/iker-casillas-1.webp",
+    "w": 931,
+    "h": 620,
+    "text": "Iker Casillas in goal against England in 2009.",
+    "page": "https://commons.wikimedia.org/wiki/File:Casillas_Spain_vs_England.jpg",
+    "author": "Alfonso Jimenez from Manchester, United Kingdom",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   },
+   {
+    "src": "/media/people/iker-casillas-2.webp",
+    "w": 816,
+    "h": 620,
+    "text": "Iker Casillas and his friends bring the Euro 2008 cup home.",
+    "page": "https://commons.wikimedia.org/wiki/File:Spain_Euro_08_celebration_3.jpg",
+    "author": "cabezadeturco",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   }
+  ]
  },
  "alfredo-di-stefano": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Alfredo_Di_Stefano_River_Plate.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Alfredo_Di_Stefano_River_Plate.jpg",
   "author": "Unknown author",
   "license": "Public domain",
-  "license_url": ""
+  "license_url": "",
+  "more": [
+   {
+    "src": "/media/people/alfredo-di-stefano-1.webp",
+    "w": 881,
+    "h": 620,
+    "text": "River Plate, one of Di Stéfano's first clubs, in a match in 1948.",
+    "page": "https://commons.wikimedia.org/wiki/File:Gimnasia_lp_v_river_1948.jpg",
+    "author": "Unknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   }
+  ]
  },
  "cafu": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Cafu_-_26.02.2026_-_Cerim%C3%B4nia_de_apresenta%C3%A7%C3%A3o_das_ta%C3%A7as_da_Copa_do_Mundo_de_2026.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Cafu_-_26.02.2026_-_Cerim%C3%B4nia_de_apresenta%C3%A7%C3%A3o_das_ta%C3%A7as_da_Copa_do_Mundo_de_2026.jpg",
   "author": "Lula Oficial",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/cafu-1.webp",
+    "w": 342,
+    "h": 620,
+    "text": "Cafu training with Brazil in 2006.",
+    "page": "https://commons.wikimedia.org/wiki/File:Cafu.JPG",
+    "author": "Florian K",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+   }
+  ]
  },
  "karl-heinz-rummenigge": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/2015-02-06_Rummenigge_0370_%28cropped%29.JPG?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:2015-02-06_Rummenigge_0370_%28cropped%29.JPG",
   "author": "Michael Lucan",
   "license": "CC BY-SA 3.0 de",
-  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/",
+  "more": [
+   {
+    "src": "/media/people/karl-heinz-rummenigge-1.webp",
+    "w": 828,
+    "h": 620,
+    "text": "West Germany against Algeria at the 1982 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Germany_v_Algeria_1982_FIFA_WC_-_Diario_Regi%C3%B3n_05.jpg",
+    "author": "Diario Región (Oviedo) ‌ Agencia EFE",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   },
+   {
+    "src": "/media/people/karl-heinz-rummenigge-2.webp",
+    "w": 850,
+    "h": 620,
+    "text": "West Germany celebrate against Chile at the 1982 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Germany_v_Chile_1982_FIFA_WC_-_Diario_Regi%C3%B3n_02.jpg",
+    "author": "Diario Región (Oviedo) ‌ Agencia EFE",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "gianluigi-buffon": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Norway_Italy_-_June_2025_A_44_%28Gianluigi_Buffon%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_44_%28Gianluigi_Buffon%29.jpg",
   "author": "MichaelEmilio",
   "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "more": [
+   {
+    "src": "/media/people/gianluigi-buffon-1.webp",
+    "w": 422,
+    "h": 620,
+    "text": "Gianluigi Buffon in goal for Juventus in 2016.",
+    "page": "https://commons.wikimedia.org/wiki/File:Gianluigi_Buffon_(31815848711).jpg",
+    "author": "Doha Stadium Plus Qatar from Doha, Qatar",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "src": "/media/people/gianluigi-buffon-2.webp",
+    "w": 827,
+    "h": 620,
+    "text": "Gianluigi Buffon celebrates with Italy at the 2006 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:2006_FIFA_World_Cup_-_Italy_-_Buffon,_Materazzi_and_Perrotta.jpg",
+    "author": "Olaf Nordwich",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   }
+  ]
  },
  "andriy-shevchenko": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Andriy_Shevchenko_Volia_Space_03_%28cropped%29.png?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Andriy_Shevchenko_Volia_Space_03_%28cropped%29.png",
   "author": "Ministry of Youth and Sports of Ukraine",
   "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "more": [
+   {
+    "src": "/media/people/andriy-shevchenko-1.webp",
+    "w": 809,
+    "h": 620,
+    "text": "Andriy Shevchenko as a coach of Ukraine in 2016.",
+    "page": "https://commons.wikimedia.org/wiki/File:Andriy_Shevchenko_(35518348671).jpg",
+    "author": "Oleg Dubyna from Poltava, Ukraine",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   }
+  ]
  },
- "george-weah": null,
+ "george-weah": {
+  "thumb": "/media/people/george-weah.webp",
+  "page": "https://commons.wikimedia.org/wiki/File:Ambassador_Davis_and_Liberian_President_George_Weah_at_the_2022_FIFA_World_Cup_Match_US_v._Wales_(cropped).jpg",
+  "author": "Office of U.S. Ambassador to Qatar",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+ },
  "cristiano-ronaldo": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/cristiano-ronaldo-1.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Cristiano Ronaldo celebrates in Armenia in 2025.",
+    "page": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_0876.jpg",
+    "author": "YantsImages",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/cristiano-ronaldo-2.webp",
+    "w": 414,
+    "h": 620,
+    "text": "Cristiano Ronaldo at the 2026 World Cup, against Croatia.",
+    "page": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "garrincha": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Manoel_Francisco_dos_Santos-Garrincha.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Manoel_Francisco_dos_Santos-Garrincha.jpg",
   "author": "El Gráfico",
   "license": "Public domain",
-  "license_url": ""
+  "license_url": "",
+  "more": [
+   {
+    "src": "/media/people/garrincha-1.webp",
+    "w": 470,
+    "h": 620,
+    "text": "Garrincha in the yellow shirt of Brazil in 1962.",
+    "page": "https://commons.wikimedia.org/wiki/File:Manoel_Francisco_dos_Santos-Garrincha.jpg",
+    "author": "El Gráfico, n° 2233",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   },
+   {
+    "src": "/media/people/garrincha-2.webp",
+    "w": 886,
+    "h": 620,
+    "text": "Garrincha, Pelé and the team of Brazil in 1960.",
+    "page": "https://commons.wikimedia.org/wiki/File:Brasil_national_football_team_before_unofficial_match_against_Malm%C3%B6_FF_in_1960.jpg",
+    "author": "Swedish magazine Rekord, edition of 1960",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   }
+  ]
  },
  "frank-lampard": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Frank_Lampard_2019.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Frank_Lampard_2019.jpg",
   "author": "Mehdi Bolourian",
   "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "more": [
+   {
+    "src": "/media/people/frank-lampard-1.webp",
+    "w": 679,
+    "h": 620,
+    "text": "Frank Lampard warms up with Chelsea in 2013.",
+    "page": "https://commons.wikimedia.org/wiki/File:Frank_Lampard_against_AS_Roma_2013_(3).jpg",
+    "author": "thearcticblues from United States of America",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
  },
  "didier-drogba": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Didier_Drogba_%282019%29_%28cropped2%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Didier_Drogba_%282019%29_%28cropped2%29.jpg",
   "author": "Y.Leclercq",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/didier-drogba-1.webp",
+    "w": 436,
+    "h": 620,
+    "text": "Didier Drogba playing for Galatasaray in 2013.",
+    "page": "https://commons.wikimedia.org/wiki/File:Didier_Drogba_M%C4%B0Y.JPG",
+    "author": "Ultraslansi",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  "fabio-cannavaro": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Fabio_Cannavaro_2011.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Fabio_Cannavaro_2011.jpg",
   "author": "Doha Stadium Plus Qatar",
   "license": "CC BY 2.0",
-  "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "more": [
+   {
+    "src": "/media/people/fabio-cannavaro-2.webp",
+    "w": 316,
+    "h": 620,
+    "text": "Fabio Cannavaro in the 2006 World Cup final.",
+    "page": "https://commons.wikimedia.org/wiki/File:Fabio_Cannavaro_in_world_cup_2006.jpg",
+    "author": "David Ruddell Cropped and retouched by Princhex2012",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "src": "/media/people/fabio-cannavaro-1.webp",
+    "w": 460,
+    "h": 529,
+    "text": "Fabio Cannavaro arrives in Tehran in 2015.",
+    "page": "https://commons.wikimedia.org/wiki/File:Fabio_Cannavaro_in_Tehran%27s_IKA_Airport.jpg",
+    "author": "Mohammad Hassanzadeh",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "kaka": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Kak%C3%A1_visited_Stadium_St._Petersburg.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Kak%C3%A1_visited_Stadium_St._Petersburg.jpg",
   "author": "Evgeny Asmolov",
   "license": "CC BY-SA 3.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "more": [
+   {
+    "src": "/media/people/kaka-1.webp",
+    "w": 924,
+    "h": 620,
+    "text": "Kaká has just scored for Real Madrid in 2011.",
+    "page": "https://commons.wikimedia.org/wiki/File:Kak%C3%A1_vs_Real_Sociedad_2011-02-06.jpg",
+    "author": "Jan S0L0",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   },
+   {
+    "src": "/media/people/kaka-2.webp",
+    "w": 910,
+    "h": 620,
+    "text": "Kaká runs with the ball against Chile at the 2010 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Brazil_%26_Chile_match_at_World_Cup_2010-06-28_6.jpg",
+    "author": "Marcello Casal Jr/ABr",
+    "license": "CC BY 3.0 br",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/br/deed.en"
+   }
+  ]
  },
  "andrea-pirlo": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/20150616_-_Portugal_-_Italie_-_Gen%C3%A8ve_-_Andrea_Pirlo_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:20150616_-_Portugal_-_Italie_-_Gen%C3%A8ve_-_Andrea_Pirlo_%28cropped%29.jpg",
   "author": "Clément Bucco-Lechat",
   "license": "CC BY-SA 3.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "more": [
+   {
+    "src": "/media/people/andrea-pirlo-1.webp",
+    "w": 927,
+    "h": 620,
+    "text": "Andrea Pirlo gets ready for a free kick against Real Madrid in 2010.",
+    "page": "https://commons.wikimedia.org/wiki/File:Pirlo_free_kick_vs_Real_Madrid.jpg",
+    "author": "Jan S0L0",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   },
+   {
+    "src": "/media/people/andrea-pirlo-2.webp",
+    "w": 411,
+    "h": 620,
+    "text": "Andrea Pirlo on the ball against England at Euro 2012.",
+    "page": "https://commons.wikimedia.org/wiki/File:Andrea_Pirlo_Euro_2012_vs_England_01.jpg",
+    "author": "Илья Хохлов",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  "andres-iniesta": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/andres-iniesta-1.webp",
+    "w": 489,
+    "h": 620,
+    "text": "Andrés Iniesta carries the World Cup before the 2026 final.",
+    "page": "https://commons.wikimedia.org/wiki/File:Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_(cropped).jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/andres-iniesta-2.webp",
+    "w": 656,
+    "h": 435,
+    "text": "Spain lift the Euro 2012 trophy.",
+    "page": "https://commons.wikimedia.org/wiki/File:Spain_national_football_team_Euro_2012_trophy_01.jpg",
+    "author": "Илья Хохлов",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  "bobby-moore": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Bobby_moore_elgrafico_1970.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Bobby_moore_elgrafico_1970.jpg",
   "author": "Unknown author",
   "license": "Public domain",
-  "license_url": ""
+  "license_url": "",
+  "more": [
+   {
+    "src": "/media/people/bobby-moore-1.webp",
+    "w": 484,
+    "h": 620,
+    "text": "Bobby Moore and Josef Masopust fight for the ball in 1963.",
+    "page": "https://commons.wikimedia.org/wiki/File:Bobby_Moore_vs_Josef_Masopust_1963.jpg",
+    "author": "Bilsen, Joop van / Anefo",
+    "license": "CC BY-SA 3.0 nl",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en"
+   },
+   {
+    "src": "/media/people/bobby-moore-2.webp",
+    "w": 853,
+    "h": 620,
+    "text": "England, in red, walk out for the 1966 World Cup final.",
+    "page": "https://commons.wikimedia.org/wiki/File:England_germany_entering_pitch.jpg",
+    "author": "Unknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   }
+  ]
  },
  "kevin-de-bruyne": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Kevin_De_Bruyne_USMNT_v_Belgium_Mar_28_2026-64_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Kevin_De_Bruyne_USMNT_v_Belgium_Mar_28_2026-64_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/kevin-de-bruyne-2.webp",
+    "w": 903,
+    "h": 620,
+    "text": "Kevin De Bruyne celebrates against Brazil at the 2018 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Brazil_vs_Belgium_2018_World_Cup_24.jpg",
+    "author": "Министерство спорта Республики Татарстан",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "eusebio": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Eusebio_en_1973.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Eusebio_en_1973.jpg",
   "author": "Panini",
   "license": "Public domain",
-  "license_url": ""
+  "license_url": "",
+  "more": [
+   {
+    "src": "/media/people/eusebio-1.webp",
+    "w": 934,
+    "h": 620,
+    "text": "Eusébio, in the white shirt, trains with Benfica in Amsterdam in 1972.",
+    "page": "https://commons.wikimedia.org/wiki/File:Eusebio1972.jpg",
+    "author": "Rob Mieremet",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   },
+   {
+    "src": "/media/people/eusebio-2.webp",
+    "w": 439,
+    "h": 620,
+    "text": "Eusébio playing for Portugal against Ecuador in 1972.",
+    "page": "https://commons.wikimedia.org/wiki/File:Portugal_vs._Ecuador_1972.jpg",
+    "author": "Unknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   }
+  ]
  },
  "antoine-griezmann": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/FRA-ARG_%2810%29_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:FRA-ARG_%2810%29_%28cropped%29.jpg",
   "author": "Anton Zaitsev",
   "license": "CC BY-SA 3.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "more": [
+   {
+    "src": "/media/people/antoine-griezmann-1.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Antoine Griezmann playing for France in 2017.",
+    "page": "https://commons.wikimedia.org/wiki/File:Antoine_Griezmann_(51100409504).jpg",
+    "author": "Biser Todorov ( User:Biso ) from Sofia, Bulgaria",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   },
+   {
+    "src": "/media/people/antoine-griezmann-2.webp",
+    "w": 446,
+    "h": 620,
+    "text": "World champions! France with the cup in 2018.",
+    "page": "https://commons.wikimedia.org/wiki/File:France_champion_of_the_Football_World_Cup_Russia_2018_(Mabpp%C3%A9,_Griezmann,_Nabil_Fekir,_Olivier_Giroud)).jpg",
+    "author": "Russian Presidential Press and Information Office",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "johan-cruyff": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Johan_Cruijff_%281974%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Johan_Cruijff_%281974%29.jpg",
   "author": "Rob Mieremet / Anefo",
   "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "more": [
+   {
+    "src": "/media/people/johan-cruyff-1.webp",
+    "w": 401,
+    "h": 620,
+    "text": "A football card of Johan Cruyff from 1975, when he played for Barcelona.",
+    "page": "https://commons.wikimedia.org/wiki/File:Cruyff_barcelona_card.jpg",
+    "author": "Unknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   }
+  ]
  },
  "hristo-stoichkov": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Stoichkov_in_2016.jpg?width=500",
@@ -208,84 +720,338 @@
   "page": "https://commons.wikimedia.org/wiki/File:Harry_Kane_England_v_Ghana_23_June_2026-219_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/harry-kane-2.webp",
+    "w": 413,
+    "h": 620,
+    "text": "Harry Kane at the 2026 World Cup, against Ghana.",
+    "page": "https://commons.wikimedia.org/wiki/File:Harry_Kane_England_v_Ghana_23_June_2026-219_(cropped).jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/harry-kane-1.webp",
+    "w": 827,
+    "h": 620,
+    "text": "For two days in July 2026, a London station called Canary Wharf became \"Kaneary Wharf\".",
+    "page": "https://commons.wikimedia.org/wiki/File:Kaneary_Wharf_-_platform_01.jpg",
+    "author": "Thryduulf",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "bruno-fernandes": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Bruno_Fernandes_USMNT_v_Portugal_Mar_31_2026-27_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Bruno_Fernandes_USMNT_v_Portugal_Mar_31_2026-27_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/bruno-fernandes-1.webp",
+    "w": 646,
+    "h": 620,
+    "text": "Bruno Fernandes with Manchester United in the summer of 2026.",
+    "page": "https://commons.wikimedia.org/wiki/File:Bruno_Fernandes_v_PSG_preseason_2026.jpg",
+    "author": "Jahrenvisuals",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   },
+   {
+    "src": "/media/people/bruno-fernandes-2.webp",
+    "w": 413,
+    "h": 620,
+    "text": "Bruno Fernandes with Portugal in March 2026.",
+    "page": "https://commons.wikimedia.org/wiki/File:Bruno_Fernandes_USMNT_v_Portugal_Mar_31_2026-27_(cropped).jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "joshua-kimmich": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Joshua_Kimmich_Ecuador_v_Germany_25_June_2026-149.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Joshua_Kimmich_Ecuador_v_Germany_25_June_2026-149.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/joshua-kimmich-2.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Joshua Kimmich plays a pass at the 2026 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Joshua_Kimmich_6,_Enner_Valencia_13_Ecuador_v_Germany_at_2026_Fifa_World_Cup_by_YantsImages_01.jpg",
+    "author": "YantsImages",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/joshua-kimmich-1.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Joshua Kimmich fights for a high ball at the 2026 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Joshua_Kimmich_6,_Nilson_Angulo_20_Ecuador_v_Germany_at_2026_Fifa_World_Cup_by_YantsImages_01.jpg",
+    "author": "YantsImages",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "alisson-becker": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Alisson_Becker_Brazil_V_Morocco_13_June_2026-117_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Alisson_Becker_Brazil_V_Morocco_13_June_2026-117_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/alisson-becker-1.webp",
+    "w": 464,
+    "h": 620,
+    "text": "Alisson before a match against Austria in 2018.",
+    "page": "https://commons.wikimedia.org/wiki/File:Alisson_Brazil_Austria_June_2018.jpg",
+    "author": "Granada",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/alisson-becker-2.webp",
+    "w": 413,
+    "h": 620,
+    "text": "Alisson at the 2026 World Cup, before the match against Morocco.",
+    "page": "https://commons.wikimedia.org/wiki/File:Alisson_Becker_Brazil_V_Morocco_13_June_2026-117_(cropped).jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "dani-olmo": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Dani_Olmo_France_v_Spain_7.24.26-176_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Dani_Olmo_France_v_Spain_7.24.26-176_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/dani-olmo-1.webp",
+    "w": 413,
+    "h": 620,
+    "text": "Dani Olmo in the 2026 World Cup final.",
+    "page": "https://commons.wikimedia.org/wiki/File:Dani_Olmo_Argentina_v_Spain_19_July_2026-151.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/dani-olmo-2.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Dani Olmo and Spain with the World Cup in 2026.",
+    "page": "https://commons.wikimedia.org/wiki/File:Dani_Olmo_Argentina_v_Spain_19_July_2026-346.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "federico-valverde": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Federico_Valverde_2021_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Federico_Valverde_2021_%28cropped%29.jpg",
   "author": "Real Madrid",
   "license": "CC BY 3.0",
-  "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "more": [
+   {
+    "src": "/media/people/federico-valverde-1.webp",
+    "w": 816,
+    "h": 620,
+    "text": "Federico Valverde gives an interview.",
+    "page": "https://commons.wikimedia.org/wiki/File:Federico_Valverde_2021_(cropped).jpg",
+    "author": "Real Madrid",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+   },
+   {
+    "src": "/media/people/federico-valverde-2.webp",
+    "w": 331,
+    "h": 620,
+    "text": "Federico Valverde playing for Uruguay in 2022.",
+    "page": "https://commons.wikimedia.org/wiki/File:URUGUAY_5_%E2%80%93_PANAM%C3%81_0_-_220611-7104-jikatu_(Federico_Valverde).jpg",
+    "author": "jikatu",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   }
+  ]
  },
  "gianluigi-donnarumma": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Norway_Italy_-_June_2025_A_17_%28Gianluigi_Donnarumma%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Norway_Italy_-_June_2025_A_17_%28Gianluigi_Donnarumma%29.jpg",
   "author": "MichaelEmilio",
   "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "more": [
+   {
+    "src": "/media/people/gianluigi-donnarumma-1.webp",
+    "w": 497,
+    "h": 620,
+    "text": "A very young Gianluigi Donnarumma with AC Milan in 2016.",
+    "page": "https://commons.wikimedia.org/wiki/File:Gianluigi_Donnarumma_(31895135436).jpg",
+    "author": "Doha Stadium Plus Qatar from Doha, Qatar",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "src": "/media/people/gianluigi-donnarumma-2.webp",
+    "w": 930,
+    "h": 620,
+    "text": "The Italian team before a match against Bulgaria in 2021.",
+    "page": "https://commons.wikimedia.org/wiki/File:Italy_national_football_team_-_2021_(51099525577).jpg",
+    "author": "Biser Todorov ( User:Biso ) from Sofia, Bulgaria",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   }
+  ]
  },
  "alexander-isak": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Alexander_Isak_-_Sweden_-_Greece21_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Alexander_Isak_-_Sweden_-_Greece21_%28cropped%29.jpg",
   "author": "Mikael Hervestad",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/alexander-isak-1.webp",
+    "w": 530,
+    "h": 620,
+    "text": "Alexander Isak playing for Sweden against Spain in 2019.",
+    "page": "https://commons.wikimedia.org/wiki/File:UEFA_EURO_qualifiers_Sweden_vs_Spain_20191015_Alexander_Isak_3.jpg",
+    "author": "Rolandhino1",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/alexander-isak-2.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Alexander Isak against France at the 2026 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Aurelien_Tchouameni_-8,_Alexander_Isak_-9_France_v_Sweden_at_2026_Fifa_World_Cup_by_YantsImages_01.jpg",
+    "author": "YantsImages",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "achraf-hakimi": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Achraf_Hakimi_Morocco_v_Norway_7_June_2026-32.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Achraf_Hakimi_Morocco_v_Norway_7_June_2026-32.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/achraf-hakimi-1.webp",
+    "w": 622,
+    "h": 620,
+    "text": "Achraf Hakimi after a match against Egypt at the 2024 Olympics.",
+    "page": "https://commons.wikimedia.org/wiki/File:Achraf_Hakimi_2024.jpg",
+    "author": "MFonzatti",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "declan-rice": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Declan_Rice_England_v_Ghana_23_June_2026-150.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Declan_Rice_England_v_Ghana_23_June_2026-150.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/declan-rice-1.webp",
+    "w": 413,
+    "h": 620,
+    "text": "A young Declan Rice playing for West Ham in 2019.",
+    "page": "https://commons.wikimedia.org/wiki/File:Hertha_BSC_vs._West_Ham_United_20190731_(191).jpg",
+    "author": "-- Steindy ( talk ) 16:18, 29 August 2019 (UTC)",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/declan-rice-2.webp",
+    "w": 377,
+    "h": 620,
+    "text": "Declan Rice with England at the 2026 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Declan_Rice_England_v_Ghana_at_2026_Fifa_World_Cup_by_YantsImages_01_(cropped).jpg",
+    "author": "YantsImages",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "erling-haaland": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Erling_Braut_Haaland_Norway.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Erling_Braut_Haaland_Norway.jpg",
   "author": "Jahrenvisuals",
   "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "more": [
+   {
+    "src": "/media/people/erling-haaland-1.webp",
+    "w": 475,
+    "h": 620,
+    "text": "Erling Haaland playing for Manchester City.",
+    "page": "https://commons.wikimedia.org/wiki/File:Erling_Haaland_2023_(fullcropped-v2).jpg",
+    "author": "Jacek Stanislawek",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/erling-haaland-2.webp",
+    "w": 496,
+    "h": 620,
+    "text": "Erling Haaland playing for Norway in September 2026.",
+    "page": "https://commons.wikimedia.org/wiki/File:Erling_Braut_Haaland_Norway.jpg",
+    "author": "Jahrenvisuals",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "alexis-mac-allister": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Alexis_Mac_Allister_Argentina_v_Spain_19_July_2026-162_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Alexis_Mac_Allister_Argentina_v_Spain_19_July_2026-162_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/alexis-mac-allister-1.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Alexis Mac Allister in the 2026 World Cup final against Spain.",
+    "page": "https://commons.wikimedia.org/wiki/File:Alexis_Mac_Allister_Argentina_v_Spain_19_July_2026-132.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/alexis-mac-allister-2.webp",
+    "w": 800,
+    "h": 531,
+    "text": "Alexis Mac Allister dribbles against Mexico at the 2022 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Argentina_vs_mexico_macallister_dribbling.jpg",
+    "author": "Hossein Zohrevand",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "julian-alvarez": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Julian_Alvarez_Argentina_v_Spain_19_July_2026-052_%28cropped%29.jpg?width=500",
@@ -299,120 +1065,440 @@
   "page": "https://commons.wikimedia.org/wiki/File:Bukayo_Saka_England_v_Ghana_23_June_2026-057_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/bukayo-saka-2.webp",
+    "w": 800,
+    "h": 557,
+    "text": "Bukayo Saka against the United States at the 2022 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:2022_FIFA_World_Cup_England_0-0_USA_-_Saka_vs_Pulisic.jpg",
+    "author": "Hossein Zohrevand",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "khvicha-kvaratskhelia": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Kvaratskhelia_asse_psg_2425.png?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Kvaratskhelia_asse_psg_2425.png",
   "author": "Paté kroute",
   "license": "CC0",
-  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "more": [
+   {
+    "src": "/media/people/khvicha-kvaratskhelia-1.webp",
+    "w": 466,
+    "h": 620,
+    "text": "Khvicha Kvaratskhelia in 2022.",
+    "page": "https://commons.wikimedia.org/wiki/File:Khvicha_Kvaratskhelia_cropped.jpg",
+    "author": "გიორგი კეკელიძის პირადი არქივი",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "jude-bellingham": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Jude_Bellingham_England_v_Ghana_23_June_2026-061_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Jude_Bellingham_England_v_Ghana_23_June_2026-061_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/jude-bellingham-1.webp",
+    "w": 458,
+    "h": 620,
+    "text": "Jude Bellingham at his first club, Birmingham City, in 2019.",
+    "page": "https://commons.wikimedia.org/wiki/File:Jude_Bellingham_Birmingham_2019.jpg",
+    "author": "Struway2",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/jude-bellingham-2.webp",
+    "w": 413,
+    "h": 620,
+    "text": "Jude Bellingham at the 2026 World Cup, against Ghana.",
+    "page": "https://commons.wikimedia.org/wiki/File:Jude_Bellingham_England_v_Ghana_23_June_2026-061_(cropped).jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "florian-wirtz": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Florian_Wirtz_Ecuador_v_Germany_25_June_2026-181_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Florian_Wirtz_Ecuador_v_Germany_25_June_2026-181_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/florian-wirtz-2.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Florian Wirtz against Ecuador at the 2026 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Florian_Wirtz_17,_Moises_Caicedo_23_Ecuador_v_Germany_at_2026_Fifa_World_Cup_by_YantsImages_01.jpg",
+    "author": "YantsImages",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/florian-wirtz-1.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Florian Wirtz stretches for the ball at the 2026 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Joel_Ordonez_4,_Alan_Franco_21,_Florian_Wirtz_17_Ecuador_v_Germany_at_2026_Fifa_World_Cup_by_YantsImages_01.jpg",
+    "author": "YantsImages",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "jamal-musiala": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Jamal_Musiala_Ecuador_v_Germany_25_June_2026-174_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Jamal_Musiala_Ecuador_v_Germany_25_June_2026-174_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/jamal-musiala-1.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Jamal Musiala on the ball against Ecuador at the 2026 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Jamal_Musiala_10,_Pedro_Vite_15_Ecuador_v_Germany_at_2026_Fifa_World_Cup_by_YantsImages_02.jpg",
+    "author": "YantsImages",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
- "cole-palmer": null,
+ "cole-palmer": {
+  "thumb": "/media/people/cole-palmer.webp",
+  "page": "https://commons.wikimedia.org/wiki/File:Cole_Palmer_(Chelsea)_vs_Leicester_City,_9th_March_2025_(cropped).jpg",
+  "author": "Crusadaer",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0"
+ },
  "desire-doue": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Desire_Doue_France_v_Norway_26_June_26-032.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Desire_Doue_France_v_Norway_26_June_26-032.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/desire-doue-1.webp",
+    "w": 465,
+    "h": 620,
+    "text": "Désiré Doué playing for Rennes in 2023.",
+    "page": "https://commons.wikimedia.org/wiki/File:Lens_-_Stade_Rennais_(20-08-2023)_19.jpg",
+    "author": "Supporterhéninois",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   },
+   {
+    "src": "/media/people/desire-doue-2.webp",
+    "w": 413,
+    "h": 620,
+    "text": "Désiré Doué with France at the 2026 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Desire_Doue_France_v_Norway_26_June_26-032.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "pele": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Pele_con_brasil_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Pele_con_brasil_%28cropped%29.jpg",
   "author": "Unknown author",
   "license": "Public domain",
-  "license_url": ""
+  "license_url": "",
+  "more": [
+   {
+    "src": "/media/people/pele-1.webp",
+    "w": 877,
+    "h": 620,
+    "text": "Pelé speaks at a meeting in Davos in 2006.",
+    "page": "https://commons.wikimedia.org/wiki/File:Pele_-_World_Economic_Forum_Annual_Meeting_Davos_2006.jpg",
+    "author": "World Economic Forum . Photo by E.T. Studhalter",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   },
+   {
+    "src": "/media/people/pele-2.webp",
+    "w": 665,
+    "h": 620,
+    "text": "Pelé and the famous Brazil team of the 1970 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Brazil_1970.JPG",
+    "author": "Unknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   }
+  ]
  },
  "roberto-baggio": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/%D8%B1%D9%88%D8%A8%D8%B1%D8%AA%D9%88_%D8%A8%D8%A7%D8%AC%D9%88_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:%D8%B1%D9%88%D8%A8%D8%B1%D8%AA%D9%88_%D8%A8%D8%A7%D8%AC%D9%88_%28cropped%29.jpg",
   "author": "AbolfaZl0990",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/roberto-baggio-1.webp",
+    "w": 462,
+    "h": 620,
+    "text": "Roberto Baggio after a match in Tokyo in 2013.",
+    "page": "https://commons.wikimedia.org/wiki/File:Roberto_Baggio_cropped.jpg",
+    "author": "kanegen from Tokyo, Japan",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "src": "/media/people/roberto-baggio-2.webp",
+    "w": 470,
+    "h": 620,
+    "text": "Roberto Baggio in the blue of Italy in 1990.",
+    "page": "https://commons.wikimedia.org/wiki/File:Roberto_Baggio_-_Italia_%2790.jpg",
+    "author": "Unknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   }
+  ]
  },
  "marco-van-basten": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Marco_van_Basten_%282%29_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Marco_van_Basten_%282%29_%28cropped%29.jpg",
   "author": "Paul Blank",
   "license": "CC BY 2.5",
-  "license_url": "https://creativecommons.org/licenses/by/2.5/"
+  "license_url": "https://creativecommons.org/licenses/by/2.5/",
+  "more": [
+   {
+    "src": "/media/people/marco-van-basten-1.webp",
+    "w": 935,
+    "h": 620,
+    "text": "Marco van Basten, on the right, comes home with a European cup for Ajax in 1987.",
+    "page": "https://commons.wikimedia.org/wiki/File:Aankomst_Ajax_op_Schiphol_na_behalen_Europa_Cup_II_Marco_van_Basten_(r)_en_Wou,_Bestanddeelnr_933-9799.jpg",
+    "author": "Bart Molendijk / Anefo",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+   },
+   {
+    "src": "/media/people/marco-van-basten-2.webp",
+    "w": 465,
+    "h": 620,
+    "text": "Marco van Basten as the coach of the Netherlands at Euro 2008.",
+    "page": "https://commons.wikimedia.org/wiki/File:Marco_van_Basten_-_Holland_-_Frankrijk_-_Euro_2008.JPG",
+    "author": "Londenp",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  "ruud-gullit": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/25th_Laureus_World_Sports_Awards_-_Ruud_Gullit_-_240422_131911_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Ruud_Gullit_-_240422_131911_%28cropped%29.jpg",
   "author": "Barcex",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/ruud-gullit-2.webp",
+    "w": 678,
+    "h": 620,
+    "text": "The final of Euro 1988: the Netherlands, in orange, against the Soviet Union.",
+    "page": "https://commons.wikimedia.org/wiki/File:Netherlands_v_sovietunion_final_1988_02.jpg",
+    "author": "Unknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   }
+  ]
  },
  "lev-yashin": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/LevYashin.JPG?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:LevYashin.JPG",
   "author": "Ron Kroon for Anefo",
   "license": "CC BY-SA 3.0 nl",
-  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/nl/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/nl/",
+  "more": [
+   {
+    "src": "/media/people/lev-yashin-2.webp",
+    "w": 552,
+    "h": 620,
+    "text": "Lev Yashin flies to save a shot against Argentina in 1961.",
+    "page": "https://commons.wikimedia.org/wiki/File:Yashin_v_argentina.jpg",
+    "author": "Unknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   }
+  ]
  },
  "ronaldo-nazario": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/12.12.2025_%E2%80%93_Cerim%C3%B4nia_de_lan%C3%A7amento_do_SBT_News_-_54980664160_%28cropped2%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:12.12.2025_%E2%80%93_Cerim%C3%B4nia_de_lan%C3%A7amento_do_SBT_News_-_54980664160_%28cropped2%29.jpg",
   "author": "Lula Oficial",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/ronaldo-nazario-1.webp",
+    "w": 668,
+    "h": 620,
+    "text": "The footprints of Ronaldo.",
+    "page": "https://commons.wikimedia.org/wiki/File:Placa_Huellas_de_Ronaldo_Naz%C3%A1rio_A74277020241123.jpg",
+    "author": "Rjcastillo",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "zinedine-zidane": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Zinedine_Zidane_by_Tasnim_03.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Zinedine_Zidane_by_Tasnim_03.jpg",
   "author": "Hadi Abyar",
   "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "more": [
+   {
+    "src": "/media/people/zinedine-zidane-1.webp",
+    "w": 716,
+    "h": 528,
+    "text": "Zinedine Zidane as the coach of Real Madrid in 2017.",
+    "page": "https://commons.wikimedia.org/wiki/File:Zinedine_Zidane_by_Tasnim_02.jpg",
+    "author": "Hadi Abyar",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   },
+   {
+    "src": "/media/people/zinedine-zidane-2.webp",
+    "w": 930,
+    "h": 620,
+    "text": "The 2006 World Cup final, Italy against France.",
+    "page": "https://commons.wikimedia.org/wiki/File:Italy_vs_France_2006.jpg",
+    "author": "David Ruddell",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
  },
  "paolo-maldini": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Paolo_Maldini_AC_Milan_Technical_director_2018.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Paolo_Maldini_AC_Milan_Technical_director_2018.jpg",
   "author": "GOAL TV",
   "license": "CC BY 3.0",
-  "license_url": "https://creativecommons.org/licenses/by/3.0/"
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "more": [
+   {
+    "src": "/media/people/paolo-maldini-1.webp",
+    "w": 454,
+    "h": 566,
+    "text": "Paolo Maldini in 2009.",
+    "page": "https://commons.wikimedia.org/wiki/File:Paolo_Maldini_2009.jpg",
+    "author": "Christophe95",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "src": "/media/people/paolo-maldini-2.webp",
+    "w": 464,
+    "h": 620,
+    "text": "The shirt Paolo Maldini wore at the 1990 World Cup, in a museum in Florence.",
+    "page": "https://commons.wikimedia.org/wiki/File:Maglia_di_paolo_maldini_indossata_in_italia_90,_01.JPG",
+    "author": "Sailko",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+   }
+  ]
  },
  "wayne-rooney": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Wayne_Rooney_%2850121495731%29_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Wayne_Rooney_%2850121495731%29_%28cropped%29.jpg",
   "author": "All-Pro Reels",
   "license": "CC BY-SA 2.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "more": [
+   {
+    "src": "/media/people/wayne-rooney-1.webp",
+    "w": 543,
+    "h": 620,
+    "text": "Wayne Rooney before a free kick in 2011.",
+    "page": "https://commons.wikimedia.org/wiki/File:WayneRooney_MLSvsMANU_edit.jpg",
+    "author": "Ian C",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   },
+   {
+    "src": "/media/people/wayne-rooney-2.webp",
+    "w": 656,
+    "h": 435,
+    "text": "Wayne Rooney against Italy at Euro 2012.",
+    "page": "https://commons.wikimedia.org/wiki/File:De_Rossi_tackle_on_Rooney_England-Italy_Euro_2012.jpg",
+    "author": "Илья Хохлов",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  "michel-platini": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Michel_Platini_2010_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Michel_Platini_2010_%28cropped%29.jpg",
   "author": "Chancellery of the President of the Republic of Poland",
   "license": "GFDL 1.2",
-  "license_url": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html"
+  "license_url": "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+  "more": [
+   {
+    "src": "/media/people/michel-platini-1.webp",
+    "w": 931,
+    "h": 620,
+    "text": "Michel Platini on the ball against Canada at the 1986 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Platini_vs_canada.jpg",
+    "author": "Unknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   },
+   {
+    "src": "/media/people/michel-platini-2.webp",
+    "w": 349,
+    "h": 620,
+    "text": "Michel Platini, in front, plays a friendly match for fun.",
+    "page": "https://commons.wikimedia.org/wiki/File:Fr%C3%A9d%C3%A9ric_Jaillant_Jaillant_-_Michel_Platini_-_Vari%C3%A9t%C3%A9_Club_de_France.jpg",
+    "author": "Rome320",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "thierry-henry": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Thierry_Henry_%2851649035951%29_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Thierry_Henry_%2851649035951%29_%28cropped%29.jpg",
   "author": "Web Summit",
   "license": "CC BY 2.0",
-  "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "more": [
+   {
+    "src": "/media/people/thierry-henry-1.webp",
+    "w": 514,
+    "h": 620,
+    "text": "Thierry Henry as a coach of young players at Arsenal in 2015.",
+    "page": "https://commons.wikimedia.org/wiki/File:Thierry_Henry_Arsenal_U19s_Vs_Olympiacos_(21650432628).jpg",
+    "author": "joshjdss",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "src": "/media/people/thierry-henry-2.webp",
+    "w": 383,
+    "h": 620,
+    "text": "Thierry Henry in the 2006 World Cup final.",
+    "page": "https://commons.wikimedia.org/wiki/File:Italy_vs_France_-_FIFA_World_Cup_2006_final_-_Thierry_Henry.jpg",
+    "author": "Original: David Ruddell / Derivative work: Danyele",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
  },
  "rivaldo": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Rivaldo.jpg?width=500",
@@ -426,28 +1512,76 @@
   "page": "https://commons.wikimedia.org/wiki/File:LS3_1288_%2853332367864%29_%28cropped%29.jpg",
   "author": "Web Summit",
   "license": "CC BY 2.0",
-  "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "more": [
+   {
+    "src": "/media/people/roberto-carlos-1.webp",
+    "w": 563,
+    "h": 620,
+    "text": "Roberto Carlos at a sports award show in 2024.",
+    "page": "https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Roberto_Carlos_-_240422_192828.jpg",
+    "author": "Barcex",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "lothar-matthaus": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/2019_Lothar_Matth%C3%A4us.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:2019_Lothar_Matth%C3%A4us.jpg",
   "author": "Steffen Prößdorf",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/lothar-matthaus-1.webp",
+    "w": 436,
+    "h": 620,
+    "text": "Lothar Matthäus in Sofia in 2010.",
+    "page": "https://commons.wikimedia.org/wiki/File:Lothar_Matth%C3%A4us_in_Sofia.jpg",
+    "author": "Biso",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+   }
+  ]
  },
  "ronaldinho": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/2019_-_Press_conferences_-_Day_1_ENX_6950_%2849019873887%29_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:2019_-_Press_conferences_-_Day_1_ENX_6950_%2849019873887%29_%28cropped%29.jpg",
   "author": "Web Summit",
   "license": "CC BY 2.0",
-  "license_url": "https://creativecommons.org/licenses/by/2.0/"
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "more": [
+   {
+    "src": "/media/people/ronaldinho-2.webp",
+    "w": 716,
+    "h": 534,
+    "text": "Ronaldinho takes a corner at the 2006 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Ronaldinho_corner_brazil.jpg",
+    "author": "whistlebettyboop",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
  },
  "steven-gerrard": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Steven_Gerrard_2018.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Steven_Gerrard_2018.jpg",
   "author": "Edgar Breshchanov",
   "license": "CC BY-SA 3.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "more": [
+   {
+    "src": "/media/people/steven-gerrard-1.webp",
+    "w": 621,
+    "h": 620,
+    "text": "Steven Gerrard playing for Liverpool in 2014.",
+    "page": "https://commons.wikimedia.org/wiki/File:Steven_Gerrard,_2014.jpg",
+    "author": "Eddie Janssens from Brussels, Belgium",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   }
+  ]
  },
  "romario": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Senadores_da_57%C2%AA_Legislatura_%2852689451805%29_%28cropped_-_3x4%29.jpg?width=500",
@@ -461,126 +1595,482 @@
   "page": "https://commons.wikimedia.org/wiki/File:Zico6.jpg",
   "author": "Alexander Melnikov",
   "license": "CC BY-SA 3.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "more": [
+   {
+    "src": "/media/people/zico-2.webp",
+    "w": 896,
+    "h": 620,
+    "text": "Zico runs with the ball against the Soviet Union at the 1982 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Brazil_v_soviet_union_1982_01.jpg",
+    "author": "Unknown author",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   },
+   {
+    "src": "/media/people/zico-1.webp",
+    "w": 453,
+    "h": 620,
+    "text": "Zico as a coach in 2012.",
+    "page": "https://commons.wikimedia.org/wiki/File:Zico_2012_3.jpg",
+    "author": "Doha Stadium Plus Qatar",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+   }
+  ]
  },
  "zlatan-ibrahimovic": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Zlatan_Ibrahimovi%C4%87_nyc.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Zlatan_Ibrahimovi%C4%87_nyc.jpg",
   "author": "Colleen Sturtevant",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/zlatan-ibrahimovic-1.webp",
+    "w": 413,
+    "h": 620,
+    "text": "Zlatan Ibrahimović shoots for Barcelona in 2009.",
+    "page": "https://commons.wikimedia.org/wiki/File:Zlatan_Ibrahimovic_of_FC_Barcelona,_August_31,_2009.jpg",
+    "author": "https://www.flickr.com/people/gowestphoto/",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0"
+   },
+   {
+    "src": "/media/people/zlatan-ibrahimovic-2.webp",
+    "w": 656,
+    "h": 437,
+    "text": "Zlatan Ibrahimović celebrates a goal at Euro 2012.",
+    "page": "https://commons.wikimedia.org/wiki/File:Zlatan_Ibrahimovi%C4%87_goal_celebration_Euro_2012_vs_France.jpg",
+    "author": "Дмитрий Неймырок",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  "samuel-etoo": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Sammuel_Eto%27o_Fils_02.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Sammuel_Eto%27o_Fils_02.jpg",
   "author": "BACHELOR45",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/samuel-etoo-1.webp",
+    "w": 413,
+    "h": 620,
+    "text": "Samuel Eto'o in 2023.",
+    "page": "https://commons.wikimedia.org/wiki/File:Sammuel_Eto%27o_Fils_02.jpg",
+    "author": "BACHELOR45",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "xavi-hernandez": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Xavi%2C_Persepolis_vs._Al_Sadd%2C_20190520_02_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Xavi%2C_Persepolis_vs._Al_Sadd%2C_20190520_02_%28cropped%29.jpg",
   "author": "Meysam Mehabadi",
   "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "more": [
+   {
+    "src": "/media/people/xavi-hernandez-2.webp",
+    "w": 392,
+    "h": 620,
+    "text": "Xavi playing for Spain in 2009.",
+    "page": "https://commons.wikimedia.org/wiki/File:Xavi_Hern%C3%A1ndez_Spain_2009.jpg",
+    "author": "Steindy ( talk ) 13:11, 13 July 2010 (UTC)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "src": "/media/people/xavi-hernandez-1.webp",
+    "w": 1000,
+    "h": 608,
+    "text": "Xavi, in yellow, gets a hug after a match in Tehran in 2019.",
+    "page": "https://commons.wikimedia.org/wiki/File:Xavi,_Persepolis_vs._Al_Sadd,_20190520_07.jpg",
+    "author": "Amir Ostovari",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "lionel-messi": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/lionel-messi-1.webp",
+    "w": 465,
+    "h": 620,
+    "text": "Lionel Messi and Cristiano Ronaldo before Argentina against Portugal in 2011.",
+    "page": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_and_Lionel_Messi_-_Portugal_vs_Argentina,_9th_February_2011.jpg",
+    "author": "Fanny Schertzer",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+   },
+   {
+    "src": "/media/people/lionel-messi-2.webp",
+    "w": 827,
+    "h": 620,
+    "text": "Lionel Messi shoots in the 2014 World Cup final.",
+    "page": "https://commons.wikimedia.org/wiki/File:Germany_and_Argentina_face_off_in_the_final_of_the_World_Cup_2014_04_crop.jpg",
+    "author": "Agência Brasil",
+    "license": "CC BY 3.0 br",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/br/deed.en"
+   }
+  ]
  },
  "philipp-lahm": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Philipp_Lahm_auf_der_Berlinale_2024%2C_Ausschnitt.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Philipp_Lahm_auf_der_Berlinale_2024%2C_Ausschnitt.jpg",
   "author": "Elena Ternovaja",
   "license": "CC BY-SA 3.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "more": [
+   {
+    "src": "/media/people/philipp-lahm-1.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Philipp Lahm and the German team in 2012.",
+    "page": "https://commons.wikimedia.org/wiki/File:FIFA_WC-qualification_2014_-_Austria_vs._Germany_2012-09-11_(03).jpg",
+    "author": "Steindy ( talk ) 00:33, 12 September 2012 (UTC)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "src": "/media/people/philipp-lahm-2.webp",
+    "w": 997,
+    "h": 620,
+    "text": "World champions! Philipp Lahm and Germany with the cup in 2014.",
+    "page": "https://commons.wikimedia.org/wiki/File:Germany_players_celebrate_winning_the_2014_FIFA_World_Cup.jpg",
+    "author": "Agência Brasil",
+    "license": "CC BY 3.0 br",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/br/deed.en"
+   }
+  ]
  },
  "luka-modric": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/luka-modric-1.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Luka Modrić runs at Portugal in 2013.",
+    "page": "https://commons.wikimedia.org/wiki/File:Luka_Modric_-_Croatia_vs._Portugal,_10th_June_2013_(2).jpg",
+    "author": "Fanny Schertzer",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "src": "/media/people/luka-modric-2.webp",
+    "w": 999,
+    "h": 620,
+    "text": "Luka Modrić against Brazil at the 2014 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Brazil_and_Croatia_match_at_the_FIFA_World_Cup_2014-06-12_(10).jpg",
+    "author": "Agência Brasil",
+    "license": "CC BY 3.0 br",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/br/deed.en"
+   }
+  ]
  },
  "robert-lewandowski": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/robert-lewandowski-1.webp",
+    "w": 413,
+    "h": 620,
+    "text": "A young Robert Lewandowski talks to reporters in 2010.",
+    "page": "https://commons.wikimedia.org/wiki/File:Robert_Lewandowski_2010_(1).jpg",
+    "author": "Roger Gorączniak",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+   },
+   {
+    "src": "/media/people/robert-lewandowski-2.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Robert Lewandowski and Poland at the 2018 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Poland_vs_Colombia_2018_World_Cup_12.jpg",
+    "author": "Министерство спорта Республики Татарстан",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "neymar": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/neymar-1.webp",
+    "w": 429,
+    "h": 620,
+    "text": "Neymar in the shirt of Barcelona.",
+    "page": "https://commons.wikimedia.org/wiki/File:Neymar_Barcelona_presentation_1.jpg",
+    "author": "Danilo Borges/ copa2014.gov.br Licença Creative Commons Atribuição 3.0 Brasil",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+   },
+   {
+    "src": "/media/people/neymar-2.webp",
+    "w": 927,
+    "h": 620,
+    "text": "Neymar before a free kick at the 2014 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Brazil_and_Croatia_match_at_the_FIFA_World_Cup_2014-06-12_(02).jpg",
+    "author": "Marcello Casal Jr/Agência Brasil",
+    "license": "CC BY 3.0 br",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/br/deed.en"
+   }
+  ]
  },
  "son-heung-min": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Son_Heung-min_NYCFC_v_LAFC_17_October_2026-057.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Son_Heung-min_NYCFC_v_LAFC_17_October_2026-057.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/son-heung-min-1.webp",
+    "w": 470,
+    "h": 620,
+    "text": "Son Heung-min training with Hamburg in 2011.",
+    "page": "https://commons.wikimedia.org/wiki/File:Son_Heung-Min.jpg",
+    "author": "Crofab",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "src": "/media/people/son-heung-min-2.webp",
+    "w": 428,
+    "h": 541,
+    "text": "Son Heung-min with South Korea at the 2019 Asian Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Son_Heung-min_at_2019_AFC_Asian_Cup.jpg",
+    "author": "Mehdi Bolourian",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "thibaut-courtois": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Thibaut_Courtois_Belgium_v_USA_6_July_2026-076_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Thibaut_Courtois_Belgium_v_USA_6_July_2026-076_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/thibaut-courtois-1.webp",
+    "w": 930,
+    "h": 620,
+    "text": "What a save! Thibaut Courtois against Brazil at the 2018 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Belgium_goalkeeper_Thibaut_Courtois_making_a_save_during_the_match_against_Brazil,_6_July_2018.jpg",
+    "author": "Эдгар Брещанов",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "src": "/media/people/thibaut-courtois-2.webp",
+    "w": 976,
+    "h": 620,
+    "text": "Thibaut Courtois and Belgium at the 2018 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Belgium_national_team_line-up_before_the_match_against_Brazil,_6_July_2018.jpg",
+    "author": "Эдгар Брещанов",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  "mohamed-salah": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/mohamed-salah-1.webp",
+    "w": 411,
+    "h": 620,
+    "text": "Mohamed Salah playing for Fiorentina in 2015.",
+    "page": "https://commons.wikimedia.org/wiki/File:Mohamed_Salah_2015.jpg",
+    "author": "Илья Хохлов",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "src": "/media/people/mohamed-salah-2.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Mohamed Salah and Leandro Paredes at the 2026 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Leandro_Paredes_Mohamed_Salah_Argentina_v_Egypt_7_July_2026-158.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "virgil-van-dijk": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/20160604_AUT_NED_8876_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:20160604_AUT_NED_8876_%28cropped%29.jpg",
   "author": "Ailura",
   "license": "CC BY-SA 3.0 at",
-  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/at/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/at/",
+  "more": [
+   {
+    "src": "/media/people/virgil-van-dijk-1.webp",
+    "w": 384,
+    "h": 620,
+    "text": "Virgil van Dijk playing for Celtic in 2015.",
+    "page": "https://commons.wikimedia.org/wiki/File:Virgil_van_Dijk_2015.jpg",
+    "author": "Brian Hargadon",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+   }
+  ]
  },
  "martin-odegaard": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Martin_Odegaard_France_v_Norway_26_June_26-014.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Martin_Odegaard_France_v_Norway_26_June_26-014.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/martin-odegaard-1.webp",
+    "w": 412,
+    "h": 620,
+    "text": "Martin Ødegaard with Real Madrid's second team in 2015. He was only 16.",
+    "page": "https://commons.wikimedia.org/wiki/File:Martin_%C3%98degaard_2015-02-08_001.jpg",
+    "author": "Luis Fernandez",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0"
+   }
+  ]
  },
  "luis-figo": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Luis_Figo_2023.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Luis_Figo_2023.jpg",
   "author": "Žan Kolman",
   "license": "Public domain",
-  "license_url": ""
+  "license_url": "",
+  "more": [
+   {
+    "src": "/media/people/luis-figo-1.webp",
+    "w": 424,
+    "h": 620,
+    "text": "Luís Figo in 2017.",
+    "page": "https://commons.wikimedia.org/wiki/File:L._Figo_2017_(cropped).jpg",
+    "author": "Biser Todorov",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "ruben-dias": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Ruben_Dias_Croatia_v_Portugal_2_July_2026-228_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Ruben_Dias_Croatia_v_Portugal_2_July_2026-228_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/ruben-dias-1.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Rúben Dias goes up for a header in 2021.",
+    "page": "https://commons.wikimedia.org/wiki/File:2021-12-07_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_Manchester_City_FC_1DX_2828_by_Stepro.jpg",
+    "author": "Steffen Prößdorf",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/ruben-dias-2.webp",
+    "w": 800,
+    "h": 532,
+    "text": "Rúben Dias and Portugal against Uruguay at the 2022 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:2022_FIFA_World_Cup_Match_32,_Portugal_v_Uruguay_-_03.jpg",
+    "author": "Hossein Zohrevand",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "ousmane-dembele": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Ousmane_Dembele_France_v_Senegal_16_June_2026-341_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Ousmane_Dembele_France_v_Senegal_16_June_2026-341_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/ousmane-dembele-1.webp",
+    "w": 384,
+    "h": 620,
+    "text": "Ousmane Dembélé training with Borussia Dortmund in 2017.",
+    "page": "https://commons.wikimedia.org/wiki/File:Dembele170727-2_(cropped).jpg",
+    "author": "Reto Stauffer",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/ousmane-dembele-2.webp",
+    "w": 605,
+    "h": 620,
+    "text": "Ousmane Dembélé hugs the World Cup in 2018.",
+    "page": "https://commons.wikimedia.org/wiki/File:Ousmane_Demb%C3%A9l%C3%A9_World_Cup_Trophy.jpg",
+    "author": "Антон Зайцев",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   }
+  ]
  },
  "kylian-mbappe": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/kylian-mbappe-1.webp",
+    "w": 436,
+    "h": 620,
+    "text": "Kylian Mbappé with the World Cup in 2018.",
+    "page": "https://commons.wikimedia.org/wiki/File:Kylian_Mbapp%C3%A9_World_Cup_Trophy.jpg",
+    "author": "Антон Зайцев",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+   },
+   {
+    "src": "/media/people/kylian-mbappe-2.webp",
+    "w": 342,
+    "h": 520,
+    "text": "Kylian Mbappé celebrates against Australia at the 2022 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:2022_FIFA_World_Cup_France_4%E2%80%931_Australia_-_(7)_(cropped).jpg",
+    "author": "حسین ظهروند",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "lautaro-martinez": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Lautaro_Martinez_Argentina_v_Spain_19_July_2026-049_%28cropped%29.jpg?width=500",
@@ -594,98 +2084,386 @@
   "page": "https://commons.wikimedia.org/wiki/File:Rodri_Argentina_v_Spain_19_July_2026-187_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/rodri-1.webp",
+    "w": 355,
+    "h": 620,
+    "text": "Rodri with his award after the 2026 World Cup final.",
+    "page": "https://commons.wikimedia.org/wiki/File:Pau_Cubarsi_Rodri_Unai_Simon_Argentina_v_Spain_19_July_2026-299_(cropped).jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/rodri-2.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Rodri and Spain with the World Cup in 2026.",
+    "page": "https://commons.wikimedia.org/wiki/File:Rodri_Argentina_v_Spain_19_July_2026-326.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "raphinha": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Raphinha_Brazil_V_Morocco_13_June_2026-133_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Raphinha_Brazil_V_Morocco_13_June_2026-133_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/raphinha-1.webp",
+    "w": 448,
+    "h": 620,
+    "text": "Raphinha at the 2026 World Cup, against Morocco.",
+    "page": "https://commons.wikimedia.org/wiki/File:Raphinha_Brazil_V_Morocco_13_June_2026-133_(cropped).jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/raphinha-2.webp",
+    "w": 699,
+    "h": 478,
+    "text": "Raphinha gets past a Serbian defender at the 2022 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Brazil_vs_Serbia_WC2022_Raphinha_and_Pavlovic_(cropped).jpg",
+    "author": "Hossein Zohrevand",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "vinicius-junior": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/vinicius-junior-1.webp",
+    "w": 800,
+    "h": 532,
+    "text": "Vinícius Júnior at the 2022 World Cup, against Serbia.",
+    "page": "https://commons.wikimedia.org/wiki/File:Brazil_vs_Serbia_WC2022_Vinicius_Jr_and_serbian_players.jpg",
+    "author": "Hossein Zohrevand",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   },
+   {
+    "src": "/media/people/vinicius-junior-2.webp",
+    "w": 413,
+    "h": 620,
+    "text": "Vinícius Júnior at the 2026 World Cup, against Morocco.",
+    "page": "https://commons.wikimedia.org/wiki/File:Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_(cropped).jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "victor-osimhen": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Victor-osimhen-nigeria-2024-3-4.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Victor-osimhen-nigeria-2024-3-4.jpg",
   "author": "Fédération Guinéenne de Football",
   "license": "Public domain",
-  "license_url": ""
+  "license_url": "",
+  "more": [
+   {
+    "src": "/media/people/victor-osimhen-1.webp",
+    "w": 327,
+    "h": 620,
+    "text": "Victor Osimhen playing for Lille in 2019.",
+    "page": "https://commons.wikimedia.org/wiki/File:Victor_Osimhen_(LOSC).jpg",
+    "author": "Liondartois",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/victor-osimhen-2.webp",
+    "w": 464,
+    "h": 620,
+    "text": "Victor Osimhen in the green of Nigeria.",
+    "page": "https://commons.wikimedia.org/wiki/File:Victor-osimhen-nigeria-2024-3-4.jpg",
+    "author": "Fédération Guinéenne Football",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/"
+   }
+  ]
  },
  "rafael-leao": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Rafael_Leao_Croatia_v_Portugal_2_July_2026-187_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Rafael_Leao_Croatia_v_Portugal_2_July_2026-187_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/rafael-leao-2.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Rafael Leão runs with the ball at the 2026 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Josip_Stanisic_Rafael_Leao_Croatia_v_Portugal_2_July_2026-069.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/rafael-leao-1.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Rafael Leão and Luka Modrić at the 2026 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Luka_Modric_Rafael_Leao_Croatia_v_Portugal_2_July_2026-140.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "viktor-gyokeres": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Viktor_Gyokeres_France_v_Sweden_6.30.26-123_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Viktor_Gyokeres_France_v_Sweden_6.30.26-123_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/viktor-gyokeres-1.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Viktor Gyökeres and Adrien Rabiot at the 2026 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Adrien_Rabiot_-14,_Viktor_Gyokeres_-17_France_v_Sweden_at_2026_Fifa_World_Cup_by_YantsImages_02.jpg",
+    "author": "YantsImages",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "phil-foden": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/2023-10-04_Fu%C3%9Fball%2C_M%C3%A4nner%2C_UEFA_Champions_League%2C_RB_Leipzig_-_Manchester_City_FC_1DX_2613%2C_Phil_Foden.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:2023-10-04_Fu%C3%9Fball%2C_M%C3%A4nner%2C_UEFA_Champions_League%2C_RB_Leipzig_-_Manchester_City_FC_1DX_2613%2C_Phil_Foden.jpg",
   "author": "Steffen Prößdorf",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/phil-foden-1.webp",
+    "w": 477,
+    "h": 620,
+    "text": "Phil Foden before a Champions League match in 2023.",
+    "page": "https://commons.wikimedia.org/wiki/File:2023-10-04_Fu%C3%9Fball,_M%C3%A4nner,_UEFA_Champions_League,_RB_Leipzig_-_Manchester_City_FC_1DX_2613,_Phil_Foden.jpg",
+    "author": "Steffen Prößdorf",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/phil-foden-2.webp",
+    "w": 930,
+    "h": 620,
+    "text": "England against Iran at the 2022 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:2022_FIFA_World_Cup_England_6%E2%80%932_Iran_-_(21).jpg",
+    "author": "مهدی مریزاد",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "william-saliba": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/William_Saliba_France_v_Paraguay_4_July_2026-183.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:William_Saliba_France_v_Paraguay_4_July_2026-183.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/william-saliba-2.webp",
+    "w": 930,
+    "h": 620,
+    "text": "William Saliba at the 2026 World Cup, against Sweden.",
+    "page": "https://commons.wikimedia.org/wiki/File:William_Saliba_-17,_Elliot_Stroud_-24_France_v_Sweden_at_2026_Fifa_World_Cup_by_YantsImages_01.jpg",
+    "author": "YantsImages",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "michael-olise": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Olise_France_v_Senegal_16_June_2026-307_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Michael_Olise_France_v_Senegal_16_June_2026-307_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/michael-olise-1.webp",
+    "w": 376,
+    "h": 620,
+    "text": "Michael Olise after a match for Crystal Palace in 2022.",
+    "page": "https://commons.wikimedia.org/wiki/File:Olise_2022_crystal_palace.jpg",
+    "author": "Oscarfan123",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/michael-olise-2.webp",
+    "w": 413,
+    "h": 620,
+    "text": "Michael Olise with France at the 2026 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Michael_Olise_France_v_Senegal_16_June_2026-273.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "pedri": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Pedri_France_v_Spain_7.24.26-245.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Pedri_France_v_Spain_7.24.26-245.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/pedri-1.webp",
+    "w": 425,
+    "h": 620,
+    "text": "Pedri playing for Spain in 2025.",
+    "page": "https://commons.wikimedia.org/wiki/File:Pedri.jpg",
+    "author": "Biso",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   },
+   {
+    "src": "/media/people/pedri-2.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Pedri in the 2026 World Cup final.",
+    "page": "https://commons.wikimedia.org/wiki/File:Pedri_Argentina_v_Spain_19_July_2026-164.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "vitinha": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Vitinha_Croatia_v_Portugal_2_July_2026-183.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Vitinha_Croatia_v_Portugal_2_July_2026-183.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/vitinha-1.webp",
+    "w": 413,
+    "h": 620,
+    "text": "Vitinha playing for Portugal in March 2026.",
+    "page": "https://commons.wikimedia.org/wiki/File:Vitinha_USMNT_v_Portugal_Mar_31_2026-93.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/vitinha-2.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Vitinha against Croatia at the 2026 World Cup.",
+    "page": "https://commons.wikimedia.org/wiki/File:Igor_Matanovic_Vitinha_Croatia_v_Portugal_2_July_2026-179.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "nico-williams": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Nico_Williams_Argentina_v_Spain_19_July_2026-196_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Nico_Williams_Argentina_v_Spain_19_July_2026-196_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/nico-williams-1.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Nico Williams in the 2026 World Cup final.",
+    "page": "https://commons.wikimedia.org/wiki/File:Nico_Williams_Argentina_v_Spain_19_July_2026-196.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   },
+   {
+    "src": "/media/people/nico-williams-2.webp",
+    "w": 930,
+    "h": 620,
+    "text": "Best friends: Nico Williams and Lamine Yamal in the 2026 World Cup final.",
+    "page": "https://commons.wikimedia.org/wiki/File:Lamine_Yamal_Nico_Williams_Argentina_v_Spain_19_July_2026-252.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "lamine-yamal": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Lamine_Yamal_France_v_Spain_7.24.26-142.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Lamine_Yamal_France_v_Spain_7.24.26-142.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/lamine-yamal-1.webp",
+    "w": 406,
+    "h": 620,
+    "text": "Lamine Yamal playing for Spain in 2025.",
+    "page": "https://commons.wikimedia.org/wiki/File:Lamine_Yamal_in_2025.jpg",
+    "author": "Biso",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   },
+   {
+    "src": "/media/people/lamine-yamal-2.webp",
+    "w": 413,
+    "h": 620,
+    "text": "Lamine Yamal with his gold medal after the 2026 World Cup final.",
+    "page": "https://commons.wikimedia.org/wiki/File:Lamine_Yamal_Argentina_v_Spain_19_July_2026-319.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+   }
+  ]
  },
  "pau-cubarsi": {
   "thumb": "https://commons.wikimedia.org/wiki/Special:FilePath/Pau_Cubarsi_Argentina_v_Spain_19_July_2026-181_%28cropped%29.jpg?width=500",
   "page": "https://commons.wikimedia.org/wiki/File:Pau_Cubarsi_Argentina_v_Spain_19_July_2026-181_%28cropped%29.jpg",
   "author": "Bryan Berlin",
   "license": "CC BY-SA 4.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "more": [
+   {
+    "src": "/media/people/pau-cubarsi-1.webp",
+    "w": 366,
+    "h": 620,
+    "text": "Pau Cubarsí warms up with Spain in 2025.",
+    "page": "https://commons.wikimedia.org/wiki/File:Pau_Cubars%C3%AD.jpg",
+    "author": "Biso",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   },
+   {
+    "src": "/media/people/pau-cubarsi-2.webp",
+    "w": 827,
+    "h": 620,
+    "text": "The Spanish team before a match at the 2024 Olympics.",
+    "page": "https://commons.wikimedia.org/wiki/File:Spanish_pre-match_preparations_-_Japan_vs._Spain,_2024_Summer_Olympic_men%27s_association_football,_2024-08-02.jpg",
+    "author": "Kilyann Le Hen",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0"
+   }
+  ]
  },
  "ahmadreza-abedzadeh": {
   "thumb": "/media/people/ahmadreza-abedzadeh.webp",
@@ -701,7 +2479,9 @@
     "page": "https://commons.wikimedia.org/wiki/File:Ahmadreza_Abedzadeh_20170303_02.jpg",
     "author": "Hossein Mersadi",
     "license": "CC BY 4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0"
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "w": 900,
+    "h": 600
    }
   ]
  },
@@ -719,7 +2499,9 @@
     "page": "https://commons.wikimedia.org/wiki/File:Ali_Karimi_Bayern_Munich_vs_Persepolis_2006.jpg",
     "author": "MEVA_SLS",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0"
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "w": 900,
+    "h": 718
    }
   ]
  },
@@ -737,7 +2519,9 @@
     "page": "https://commons.wikimedia.org/wiki/File:Mehdi_Mahdavikia_1.jpg",
     "author": "ypa.ir",
     "license": "CC BY 4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0"
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "w": 357,
+    "h": 585
    }
   ]
  },

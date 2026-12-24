@@ -19,7 +19,7 @@ CONTENT = os.path.join(ROOT, "news", "content")
 ASSETS = os.path.join(ROOT, "app", "src", "main", "assets")
 SITE = "https://kickademy.ca"
 TODAY = os.environ.get("NEWS_BUILD_DATE") or datetime.date.today().isoformat()
-CSS_V, JS_V = "4", "2"
+CSS_V, JS_V = "5", "2"
 
 def load(p): return json.load(open(p, encoding="utf-8"))
 def e(s): return html.escape(str(s if s is not None else ""), quote=True)
@@ -191,7 +191,8 @@ def player_page(p):
     dl = "".join("<dt>%s</dt><dd>%s</dd>" % (k, e(v)) for k, v in [("Nickname", p.get("nickname")), ("Born", born), ("Birthplace", p.get("birthplace")),
                  ("Country", p["country"]), ("Position", p["position"]), ("Club now", p.get("current_club"))] if v)
     rel = [players[s] for s in p.get("related", []) if s in players]
-    more = "".join('<figure class="cupic"><img src="%s" alt="%s" loading="lazy"><figcaption>%s <small>%s</small></figcaption></figure>' % (e(m["src"]), e(m["text"]), e(m["text"]), photo_credit(m)) for m in (ph or {}).get("more", []))
+    more = "".join('<figure><img src="%s" alt="%s" loading="lazy" width="%d" height="%d"><figcaption>%s <small>%s</small></figcaption></figure>' % (e(m["src"]), e(m["text"]), m["w"], m["h"], e(m["text"]), photo_credit(m)) for m in (ph or {}).get("more", []))
+    if more: more = '<h2>Photos</h2><div class="pstrip" tabindex="0" role="group" aria-label="Photos of %s">%s</div>' % (e(p["name"]), more)
     crumbs = [("News", "/news"), ("Players", "/players"), (p["name"], path)]
     body = f"""<div class="w art">
 <div class="art-hero"><div>{crumbs_html(crumbs)}<p class="kick">{e(kick)}</p><h1>{e(p["name"])}</h1><p class="sub">{e(sub)}</p></div>{hero_pic}</div>
