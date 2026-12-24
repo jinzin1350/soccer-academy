@@ -2,9 +2,8 @@ import {build} from './pitch.js';
 import {hero as pickedHero,powers,heroPicker,pickHero} from '../../shared/hero.js';
 import {duel,bot,score,steadySeed} from './match.js';
 import {clamp} from './dive.js';
-import {unlock,sfx,setSound,soundtrack,musicLevel,setMusic,pageAudio} from './audio.js';
-import song from './golden-hour.mp3';
-soundtrack(song);
+import {unlock,sfx,setSound,musicLevel,setMusic,pageAudio} from './audio.js';
+import * as V from '../../shared/sound.js';
 const $=s=>document.querySelector(s),screen=$('#screen'),layer=$('#layer'),toast=$('#toast');
 const styles=['Place','Power','Chip'];
 const marks={
@@ -27,9 +26,8 @@ const pathKey='kd.penaltyDuel.v1';
 function get(key,def){try{return JSON.parse((key==='.session'?sessionStorage:localStorage).getItem(pathKey+key))??def}catch{return def}}
 function put(key,val){try{(key==='.session'?sessionStorage:localStorage).setItem(pathKey+key,JSON.stringify(val))}catch{}}
 let audio=get('.sound',true),foot=get('.foot',1)===-1?-1:1;
-let musicVolume=get('.music',55),voice=get('.voice',false);
+let musicVolume=get('.music',55);
 setSound(audio);setMusic(musicVolume);
-function say(text){if(!audio||!voice||document.hidden||!window.speechSynthesis)return;try{speechSynthesis.cancel();const v=new SpeechSynthesisUtterance(text);v.lang='en-CA';v.rate=1.0;v.volume=.52;speechSynthesis.speak(v)}catch{}}
 let noticeTimer;
 // Inside the Kickademy app: a shootout won against the CPU goes to the academy board.
 // The app sends a MessagePort; the game only reports wins and shows the app's reply.
@@ -55,10 +53,10 @@ try{pitch=build($('#field'),outcome,summary,tick)}catch(e){
 let mode='solo',phase='menu',history=[],seat=0,turn=0,matchWinner=-1,move=null,choice=null,style=0,view=0,round=0,role=true,practise=false;
 let snapshot=null,offline=false,lastKey='',failed=null;
 function soundPanel(){
- modal(`<div class="kicker">SOUNDTRACK</div><h2>Golden Hour</h2>
+ modal(`<h2>Sound</h2>
  <label class="mixrow" for="musicVolume">Music <output id="volLabel">${musicVolume}%</output></label>
  <input id="musicVolume" type="range" min="0" max="100" step="5" value="${musicVolume}">
- ${window.speechSynthesis?btn('voice','English commentary <b>'+(voice?'On':'Off')+'</b>','mixrow','aria-pressed="'+voice+'"'):''}
+ ${btn('voice','Commentary <b>'+(V.voiceOn()?'On':'Off')+'</b>','mixrow','aria-pressed="'+V.voiceOn()+'"')}
  ${btn('sound','All sound <b>'+(audio?'On':'Off')+'</b>','mixrow','aria-pressed="'+audio+'"')}
  ${btn('close','Done','primary')}`);
  $('#musicVolume').addEventListener('input',e=>{
@@ -190,7 +188,7 @@ function begin(){
  </div>`);
  live={moved:false,block:middle.slice(),delay:0,flight:null};
  place();musicLevel('match');
- if(turn<2)say(role?'Your kick!':'Get ready!');
+ if(turn<2||Math.random()<.4)V.call(role?'pready':'pkeep');
  if(!role&&mode!=='online')startRun(performance.now()+runMs+990,bot(true,history));
 }
 function randomSeed(){return 1+Math.floor(Math.random()*4294967294)}
@@ -337,7 +335,7 @@ function outcome(S,replay){
  const title=move.result==='Goal'?'Goal!':move.result==='Save'?'Saved!':move.result+'!';
  const detail=S.saved?({glove:'Glove save',arm:'Arm save',body:'Body block',head:'Head block',leg:'Leg save',boot:'Boot save'})[S.saved]:styles[S.kick[2]]+' · '+Math.round(S.shot.speed*3.6)+' km/h';
  if($('#result'))$('#result').innerHTML=`<div class="verdict ${good?'yes':''}">${title}<small>${detail}</small></div>`;
- if(!replay){$('#screen header').outerHTML=header();say(title)}
+ if(!replay){$('#screen header').outerHTML=header();const R=move.result;if(R==='Goal'){if(role)V.goalCall(true,pickedHero().name);else V.call('pbeaten')}else if(R==='Save')V.call(role?'pdenied':'psaved');else V.call(role?'pwide':'pmissed')}
 }
 let paid='';
 function summary(replay){
@@ -346,7 +344,7 @@ function summary(replay){
  phase='summary';musicLevel('result');
  const final=matchWinner!==-1,won=seat===matchWinner,success=role===(move.result==='Goal');
  let text=final?(won?'You win!':'Rival wins'):move.result==='Goal'?(role?'You scored!':'Rival scored'):move.result==='Save'?(role?'Saved!':'Great save!'):move.result+'!';
- if(final&&!replay){if(won)sfx.fanfare();say(text);if(won&&mode==='online'&&paid!==snapshot.room+snapshot.series){paid=snapshot.room+snapshot.series;reportWin(score(history).goals)}}
+ if(final&&!replay){if(won)sfx.fanfare();setTimeout(()=>V.call(won?'pwin':'plose'),500);if(won&&mode==='online'&&paid!==snapshot.room+snapshot.series){paid=snapshot.room+snapshot.series;reportWin(score(history).goals)}}
  const next=final?'Rematch':practise?'Try again':role?'Next · Save':'Next · Shoot';
  show('game',header()+`<div class="controls resultbar"><strong class="${(final?won:success)?'yes':''}">${text}</strong>
  ${final&&won&&['solo','online'].includes(mode)&&appPort?'<small id="boardNote" class="board-note" role="status"></small>':''}
@@ -407,7 +405,7 @@ document.addEventListener('click',e=>{
  const id=e.target.closest('button')?.dataset.id;if(!id)return;
  if(id==='sound'){
   audio=!audio;put('.sound',audio);setSound(audio);
-  if(!audio)window.speechSynthesis?.cancel();else unlock();
+  if(audio)unlock();
   const speaker=$('#screen [data-id=sound]');
   if(speaker)speaker.innerHTML=icon(audio?'audio':'mute');
   if($('#musicVolume'))soundPanel();
@@ -416,8 +414,7 @@ document.addEventListener('click',e=>{
  unlock();
  if(id==='music')return soundPanel();
  if(id==='voice'){
-  voice=!voice;put('.voice',voice);soundPanel();
-  if(voice)say('You’re ready!');else window.speechSynthesis?.cancel();
+  V.setVoice(!V.voiceOn());soundPanel();if(V.voiceOn())V.call('pready');
   return
  }
  sfx.click();
@@ -445,7 +442,7 @@ document.addEventListener('click',e=>{
  if(id.startsWith('view')){view=+id.slice(4);return animate(true)}
  if(id==='skip'){pitch.aim(turn%2,!role,foot);return summary(true)}
 });
-document.addEventListener('visibilitychange',()=>{pageAudio();if(document.hidden)window.speechSynthesis?.cancel();else if(mode==='online')submit('sync')});
+document.addEventListener('visibilitychange',()=>{pageAudio();if(!document.hidden&&mode==='online')submit('sync')});
 menu();
 
 

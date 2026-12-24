@@ -1,4 +1,6 @@
 // All sounds are made on the fly with Web Audio, so the game has no sound files to load.
+import * as V from '../../shared/sound.js';
+V.theme('glory'); V.tune(.4);
 let ctx = null, master = null, crowdGain = null, on = true;
 let noiseBuf = null;
 
@@ -23,11 +25,11 @@ function ensure() {
 export function unlock() {
   const c = ensure();
   if (c && c.state === "suspended") c.resume();
-  if (c && !crowdGain) startCrowd();
+  if (c && !crowdGain) { startCrowd(); V.attach(c, master); V.people('crowd', .16, { loop: true, out: master }); }
 }
 
 export function setSound(v) {
-  on = v;
+  on = v; V.soundOn(v); V.tuneOn(v);
   if (master) master.gain.setTargetAtTime(v ? 0.9 : 0, ctx.currentTime, 0.05);
 }
 export function soundOn() { return on; }
@@ -95,8 +97,9 @@ export const sfx = {
   bounce(power = 0.5) { tone(110, 0.08, { gain: 0.35 * power, to: 60 }); },
   glove() { noise(0.09, { type: "bandpass", f: 900, q: 1.2, gain: 0.6 }); tone(160, 0.1, { gain: 0.4, to: 80 }); },
   board() { noise(0.18, { type: "bandpass", f: 400, q: 2, gain: 0.5 }); tone(85, 0.25, { gain: 0.4 }); },
-  goal() { swell(0.75, 2.6); noise(2.8, { type: "bandpass", f: 900, q: 0.5, gain: 0.35, attack: 0.15, release: 3 }); },
+  goal() { V.people('roar', .9, { out: master }); swell(0.4, 2.6); noise(2.8, { type: "bandpass", f: 900, q: 0.5, gain: 0.35, attack: 0.15, release: 3 }); },
   ooh() {
+    V.people('ooh', .5, { out: master }); if (V.heard('ooh')) return;
     swell(0.3, 0.9);
     noise(1.3, { type: "bandpass", f: 420, q: 4, gain: 0.32, attack: 0.12, f2: 300, release: 1.4 });
     noise(1.3, { type: "bandpass", f: 850, q: 5, gain: 0.18, attack: 0.12, f2: 600, release: 1.4 });
@@ -106,3 +109,5 @@ export const sfx = {
   click() { tone(880, 0.06, { type: "triangle", gain: 0.12 }); },
   fanfare() { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.3, { type: "triangle", gain: 0.18, at: i * 0.11 })); },
 };
+
+document.addEventListener('visibilitychange', () => { if (ctx) (document.hidden ? ctx.suspend() : ctx.resume()).catch(() => {}); });

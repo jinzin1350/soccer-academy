@@ -6,6 +6,7 @@ import { hero as pickedHero, powers, heroPicker, pickHero } from "../../shared/h
 import { makePlayer, wallAt, keeperPose, celebrate, kickerIdle, kickerAt, planKick, fitPlan, waitSpot, blink, smile, KICK_AT } from "../../shared/people.js";
 import { makeBallMesh, makeTrail, makeGuide, makeBurst } from "../../shared/fx.js";
 import { sfx, unlock, setSound } from "./audio.js";
+import * as V from "../../shared/sound.js";
 
 import {makeShopArt,tier,NAMES} from './shop.js';
 import {rush,catalog,fresh,owns,intent,simulate,apply,gear,charges,fooled,TOP,BEND} from './rules.js';
@@ -17,10 +18,8 @@ function write(key,data){try{localStorage.setItem(KEY+key,JSON.stringify(data));
 let save=Object.assign(fresh(),linked?{}:read('.player')||{}),clips=read('.clips')||[],sound=read('.sound')!==false;
 let port=null,connected=!linked,busy=false,board=[],news=[],request=0,receive,issue='',pending=read('.pending');
 setSound(sound);
-function speak(t){
- if(!sound||!window.speechSynthesis)return;
- try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-CA';u.rate=1.03;window.speechSynthesis.speak(u)}catch{}
-}
+// a coach at your side: every line was recorded before
+const speak=t=>{const say=t.startsWith('Coach reward')?'You have a reward from your coach!':t.replace(/ [+]\d+$/,'').replace(/^GOAL!/,'Goal!'),fin=say.endsWith('! What a finish!');if(fin)V.goalCall(true,'');else if(V.has('g.'+say))V.say('g.'+say,2)};
 function skill(i){return !!save.kit['skill'+i]}
 function ask(cmd){
  return new Promise((resolve,reject)=>{
@@ -626,7 +625,7 @@ const stars=n=>[1,2,3].map(i=>'<span class="'+(i<=n?'lit':'dim')+'">★</span>')
 const amount=n=>coin+' '+n;
 const tabs=['Journey','Shop','Locker','Cup'];
 let page=location.hash==='#shop'?'Shop':'Journey',cat='Shots',pick=1,selected=save.unlocked-1,region=level(selected).r,playing=false;
-function home(where='Journey',reset=true){
+function home(where='Journey',reset=true){V.tune(.45);
  G.mode='menu';G.state='hub';G.paused=false;G.plan=null;touch=null;drawSwipe();guide.hide();trail.clear();target.visible=false;
  hideBig();hideHint();overlay.hidden=hudBar.hidden=true;hub.hidden=false;
  page=where;turn=0;playing=false;
@@ -711,11 +710,11 @@ function settings(){
  <label>Age group <select id="age">${groups.map(t=>'<option '+(save.age===t?'selected':'')+'>'+t+'</option>').join('')}</select></label>
  <label>Kicking foot <select id="foot"><option value="1">Right</option><option value="-1" ${save.foot===-1?'selected':''}>Left</option></select></label>
  <p>Younger groups get extra aiming help. Your first Cup round sets this week's division.</p>
- ${btn('sound','Sound & voice · '+(sound?'On':'Off'),'row','id="sound"')}${btn('save','Save player','primary')}${btn('close','Cancel','text')}`)
+ ${btn('sound','Sound · '+(sound?'On':'Off'),'row','id="sound"')}${btn('vox','Voices · '+(V.voiceOn()?'On':'Off'),'row')}${btn('save','Save player','primary')}${btn('close','Cancel','text')}`)
 }
 // a round left in the middle is kept on the phone, kick by kick
 function resume(mode,i){const q=read('.round');return q&&mode!=='practice'&&q.mode===mode&&q.week===week()&&(mode==='cup'||q.i===i)&&q.age===save.age&&Array.isArray(q.shots)&&q.shots.length>0&&q.shots.length<3?q.shots:null}
-function begin(mode){
+function begin(mode){V.tune(.15);
  if(busy||!connected)return;
  playing=true;G.mode=mode;G.levelIndex=selected;G.kick=G.goals=G.score=G.miss=0;G.shots=[];G.week=week();G.left=charges(save);
  const half=resume(mode,selected);if(half)for(const a of half){const res=simulate(level(mode==='cup'?weekly(G.week,G.kick):selected,save.age,mode==='cup',G.miss),a);G.shots.push(a);G.kick++;if(a[5])G.left--;if(res.goal){G.goals++;G.score+=res.points;G.miss=0}else G.miss++}
@@ -749,7 +748,7 @@ function finish(res){
  }else G.miss++;
  const line=goal?r.label+' +'+r.points:WORDS[res.kind]||'Try again';
  hud.big.hidden=false;hud.big.innerHTML='<h2>'+(goal?'GOAL!':line)+'</h2>'+(goal?line:'Next kick, new chance');
- speak(goal?r.label+'!':line);hudUpdate();
+ if(goal)V.goalCall(true,r.label==='Goal'?pickedHero().name:'','',[G.goals,0]);else speak(line);hudUpdate();
 }
 function afterResult(){
  if(G.didScore){
@@ -822,7 +821,8 @@ document.addEventListener('click',async e=>{
  if(!connected)return;
  if(tabs.includes(id)){ $('#pauseBtn').hidden=false;home(id);return }
  if(id==='settings'){settings();return}
- if(id==='sound'){sound=!sound;setSound(sound);write('.sound',sound);if(!sound)window.speechSynthesis?.cancel();b.innerText='Sound & voice · '+(sound?'On':'Off');return}
+ if(id==='vox'){V.setVoice(!V.voiceOn());b.innerText='Voices · '+(V.voiceOn()?'On':'Off');return}
+ if(id==='sound'){sound=!sound;setSound(sound);write('.sound',sound);b.innerText='Sound · '+(sound?'On':'Off');return}
  if(id==='save'){
   const tag=$('#tag').value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8),number=+$('#num').value;
   if(!tag||!Number.isInteger(number)||number<1||number>99){toast('Use A–Z and a number from 1 to 99');return}

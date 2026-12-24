@@ -1,44 +1,10 @@
-// Golden Hour is bundled for offline play. Decode once after a user gesture.
-let ctx, master, music, noiseBuf, encoded, source;
-let loading=false, on=true, volume=.55, level=.68;
-
-export function soundtrack(data){ encoded=data }
-function mix(){
-  if(!music)return;
-  const t=ctx.currentTime;
-  music.gain.cancelScheduledValues(t);
-  const fade=volume===0 ? .025 : level<.25 ? .07 : .24;
-  music.gain.setTargetAtTime(level*volume,t,fade);
-}
-export function musicLevel(scene){
-  level=({menu:.68,match:.39,shot:.155,result:.48})[scene];
-  mix();
-}
-export function setMusic(percent){
-  volume=Math.max(0,Math.min(1,percent/100));
-  mix();
-  startMusic();
-}
-async function startMusic(){
-  if(!ctx||!on||!volume||loading||source||!encoded||document.hidden)return;
-  loading=true;
-  try{
-    const raw=atob(encoded),bytes=new Uint8Array(raw.length);
-    for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
-    const buf=await ctx.decodeAudioData(bytes.buffer);
-    source=ctx.createBufferSource();
-    source.buffer=buf;
-    source.loop=true;
-    source.loopEnd=Math.min(buf.duration,57.6);
-    source.connect(music);
-    music.gain.cancelScheduledValues(ctx.currentTime);
-    music.gain.setValueAtTime(0,ctx.currentTime);
-    mix();
-    source.start();
-    encoded=null;
-  }catch(e){console.warn('Music unavailable',e)}
-  finally{loading=false}
-}
+// Music, the crowd and the voices come from the shared sound engine; kicks, posts and gloves are made here.
+import * as V from '../../shared/sound.js';
+V.theme('twelveyards');
+let ctx, master, noiseBuf, on=true, volume=.55, level=.5;
+const mix=()=>V.tune(level*volume/.55);
+export function musicLevel(scene){ level=({menu:.5,match:.3,shot:.13,result:.42})[scene]; mix() }
+export function setMusic(percent){ volume=Math.max(0,Math.min(1,percent/100)); mix(); V.tuneOn(volume>0) }
 function ensure() {
   if (!on || document.hidden) return null;
   if (ctx) return ctx;
@@ -46,7 +12,6 @@ function ensure() {
   if (!AC) return null;
   ctx = new AC();
   master = ctx.createGain(); master.gain.value = 0.86; master.connect(ctx.destination);
-  music=ctx.createGain(); music.gain.value=0; music.connect(master);
   noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
   const d = noiseBuf.getChannelData(0);
   // pink-ish noise
@@ -56,6 +21,7 @@ function ensure() {
     b0 = 0.99765 * b0 + w * 0.099; b1 = 0.963 * b1 + w * 0.2965; b2 = 0.57 * b2 + w * 1.0526;
     d[i] = (b0 + b1 + b2 + w * 0.1848) * 0.2;
   }
+  V.attach(ctx,master);V.people('crowd',.16,{loop:true,out:master});
   return ctx;
 }
 
@@ -63,16 +29,15 @@ export function unlock() {
   const c=ensure();
   if(!c)return;
   if(c.state!=='running')c.resume().catch(()=>{});
-  startMusic();
 }
 export function setSound(v){
-  on=v;
+  on=v;V.soundOn(v);V.tuneOn(v&&volume>0);
   if(master)master.gain.setTargetAtTime(on ? .86 : 0,ctx.currentTime,.02);
 }
 export function pageAudio(){
   if(!ctx)return;
-  if(document.hidden)ctx.suspend().catch(()=>{});
-  else if(on)unlock();
+  if(document.hidden){V.rest(true);ctx.suspend().catch(()=>{})}
+  else{V.rest(false);if(on)unlock()}
 }
 
 function noise(dur, { type = "bandpass", f = 1000, q = 1, gain = 0.5, attack = 0.005, release, at = 0, f2 } = {}) {
@@ -119,8 +84,8 @@ export const sfx = {
     tone(180,.155,{gain:.39,to:78});
     noise(.105,{f:1420,gain:.21,at:.022});
   },
-  goal(){noise(.48,{type:'lowpass',f:570,gain:.16,attack:.052})},
-  ooh(){noise(.28,{f:480,q:1,gain:.13,attack:.033,f2:295})},
+  goal(){V.people('roar',.8,{out:master});noise(.48,{type:'lowpass',f:570,gain:.16,attack:.052})},
+  ooh(){V.people('ooh',.5,{out:master});noise(.28,{f:480,q:1,gain:.13,attack:.033,f2:295})},
   tension(){musicLevel('shot')},
   click(){tone(320,.085,{gain:.064,to:190})},
   fanfare(){

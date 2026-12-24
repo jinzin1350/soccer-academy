@@ -393,6 +393,9 @@
   .choice .ic svg { width: 26px; height: 26px; }
   .choice b { display: block; font-size: 18px; }
   .choice span { display: block; color: var(--muted); font-size: 14.5px; margin-top: 2px; }
+  .choice .ic img { width: 48px; height: 48px; border-radius: 14px; object-fit: cover; display: block; }
+  .choice.academy { width: 100%; }
+  .have-link summary { cursor: pointer; padding: 12px 0; font-weight: 700; min-height: 44px; }
   .choice .chev { width: 20px; height: 20px; color: var(--muted); flex: none; margin-left: auto; }
 
   .empty { text-align: center; padding: 28px 20px; }
@@ -3230,17 +3233,17 @@
   // each sport has its own game: Keep Ball on the pitch, Swim IQ at the pool
   const FOOTBALL_GAMES = [
     { id: "stadium-league", title: "Stadium League", sub: "Eleven a side in a full stadium. Build your club, collect player cards (a new one with every level you reach), make them better, and climb three divisions. Win a match for 20 points on the board, up to 3 a day.",
-      src: "/game/stadium-league/index.html?v=13", img: "/game/stadium-league/cover.webp?v=2", pitch: "3D club football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
+      src: "/game/stadium-league/index.html?v=14", img: "/game/stadium-league/cover.webp?v=2", pitch: "3D club football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
     { id: "street-3v3", title: "Street 3v3", sub: "Real 3D street football: dribble, pass, curl it into the corner. Easy, medium or hard. Win a match for 20 points on the board, up to 3 a day.",
-      src: "/game/street-3v3/index.html?v=13", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
+      src: "/game/street-3v3/index.html?v=14", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
     { id: "pitch-crew", title: "Pitch Crew", sub: "Explore twelve Toronto neighbourhoods with the ball. Each one has its own pitch, three different missions and a captain to beat. Missions make your player stronger, captains join your team, and your five play for the City Cup in three stadiums. Each win puts 20 points on the board, up to 8 a day. Your coach’s grades add training XP.",
-      src: "/game/pitch-crew/index.html?v=25", img: "/game/pitch-crew/cover.webp", pitch: "3D street adventure" },
+      src: "/game/pitch-crew/index.html?v=26", img: "/game/pitch-crew/cover.webp", pitch: "3D street adventure" },
     { id: "penalty-duel", title: "Penalty Duel", sub: "A 3D penalty shootout: shoot, then dive to save. Beat the computer, or another player from your academy live online, for 20 points on the board. Up to 3 wins a day.",
-      src: "/game/penalty-duel/index.html?v=9", img: "/game/penalty-duel/cover.webp", pitch: "3D penalty shootout" },
+      src: "/game/penalty-duel/index.html?v=10", img: "/game/penalty-duel/cover.webp", pitch: "3D penalty shootout" },
     { id: "road-to-glory", title: "Road to Glory", sub: "Free kicks over the wall: 50 levels, Wall Rush and a weekly cup. Each new level you clear puts 20 points on the board.",
-      src: "/game/road-to-glory/index.html?v=12", img: "/game/road-to-glory/cover.webp", pitch: "3D free kicks" },
+      src: "/game/road-to-glory/index.html?v=13", img: "/game/road-to-glory/cover.webp", pitch: "3D free kicks" },
     { id: "keep-ball", title: "Keep Ball", sub: "What would you do? 54 football moments in 3D, in 12 sets. Pick your move and watch it happen on the pitch. Each right answer is 10 points, once a day.",
-    src: "/game/keep-ball/index.html?v=26", img: "/game/keep-ball/cover.webp", pitch: "54 football moves" }];
+    src: "/game/keep-ball/index.html?v=27", img: "/game/keep-ball/cover.webp", pitch: "54 football moves" }];
   const SWIM_GAMES = [
     { id: "aqua-rush", title: "Aqua Rush", sub: "Explore islands, race and train. Pool grades add XP automatically in your family account.",
       src: "/game/aqua-rush/index.html?v=3", img: "/game/aqua-rush/cover.svg", pitch: "Your swimming adventure" },
@@ -4309,7 +4312,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
 
     if (S.gate === "coach") return body.appendChild(coachCodeCard());
     if (S.gate === "new") return body.appendChild(newAcademyCard());
-    if (S.gate === "parent") return body.appendChild(pasteLinkCard());
+    if (S.gate === "parent") return body.appendChild(findAcademyCard());
     if (standalone()) body.appendChild(phoneCodeCard());
 
     body.appendChild(el("div", { class: "bolt-hello" }, [bolt(124, "", "Bolt, the Kickademy mascot, giving a thumbs up"),
@@ -4326,7 +4329,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
         icon("i-chev", "chev")
       ]));
     });
-    body.appendChild(el("p", { class: "small muted center", text: "Parents join with the link their coach sends them." }));
+    body.appendChild(el("p", { class: "small muted center", text: "Parents pick their academy, and the coach lets them in." }));
     if (/^https?:$/.test(location.protocol)) body.appendChild(el("p", { class: "small center" }, [el("a", { href: "/", class: "about-link", text: "What is Kickademy?" })]));
     body.appendChild(installCard());
   }
@@ -4861,32 +4864,57 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     });
   }
 
-  // a parent who opened the app rather than the link pastes the link here
-  function pasteLinkCard() {
-    const card = el("div", { class: "card stack" });
-    card.appendChild(el("h2", { text: "Join your academy" }));
-    card.appendChild(el("p", { class: "lede", text: "Your coach sends families a link to the academy. Tap it on this phone, or paste it here." }));
-    const f = el("div", { class: "field" });
-    f.appendChild(el("label", { for: "linkIn", text: "Academy link" }));
+  // a parent who opened the app picks the academy by name; the coach approves each child after that.
+  // A link from the coach still works, for an academy that is not on the list.
+  function findAcademyCard() {
+    const card = el("div", { class: "card stack", id: "findCard" });
+    card.appendChild(el("h2", { text: "Find your academy" }));
+    card.appendChild(el("p", { class: "lede", text: "Tap your academy. New families send a request, and the coach lets you in." }));
+    const box = el("div", { class: "stack tight", id: "academyList", "aria-live": "polite" }, [el("p", { class: "muted", text: "Loading the academies…" })]);
+    const find = el("input", { id: "academyFind", type: "search", autocomplete: "off", maxlength: "60", placeholder: "Search by name", "aria-label": "Search by name" });
+    const findBox = el("div", { class: "field", hidden: "" }, [find]);
+    card.appendChild(findBox);
+    card.appendChild(box);
+    function open(slug) { S.join = { slug: slug }; S.gate = "join"; render(); window.scrollTo(0, 0); }
+    let all = null;
+    function paint() {
+      const q = find.value.trim().toLowerCase();
+      const list = all.filter(function (a) { return a.name.toLowerCase().indexOf(q) >= 0; });
+      box.textContent = "";
+      list.slice(0, 40).forEach(function (a) {
+        const img = el("img", { src: appIconUrl(a.slug, a.brand), alt: "", width: "48", height: "48", decoding: "async" });
+        img.addEventListener("error", function () { img.src = asset("icon-192.png"); }, { once: true });
+        box.appendChild(el("button", { class: "choice academy", type: "button", "data-slug": a.slug, onclick: function () { open(a.slug); } }, [
+          el("div", { class: "ic" }, [img]),
+          el("div", { class: "grow" }, [el("b", { text: a.name }), el("span", { text: a.sport === "swimming" ? "Swimming" : "Football" })]),
+          icon("i-chev", "chev")
+        ]));
+      });
+      if (!list.length) box.appendChild(el("p", { class: "muted", text: all.length ? "No academy with that name. Check the spelling, or use your coach's link." : "No academies yet. Use the link from your coach." }));
+    }
+    function load() {
+      rpc("pr_academies", {}).then(function (d) { all = Array.isArray(d) ? d : []; findBox.hidden = all.length < 7; paint(); }).catch(function (e) {
+        box.textContent = "";
+        box.appendChild(msgBox("warn", friendly(e)));
+        box.appendChild(el("button", { class: "btn block", type: "button", text: "Try again", onclick: load }));
+      });
+    }
+    find.addEventListener("input", function () { if (all) paint(); });
+    load();
     const inp = el("input", { id: "linkIn", type: "text", inputmode: "url", autocomplete: "off",
       spellcheck: "false", autocapitalize: "none", placeholder: SITE.replace(/^https:\/\//, "") + "/join/…" });
-    f.appendChild(inp);
-    card.appendChild(f);
     const msg = el("div");
-    const go = el("button", { class: "btn primary big block", type: "button", text: "Continue" });
     function submit() {
       const slug = slugFrom(inp.value);
       msg.textContent = "";
       if (!slug) { msg.appendChild(msgBox("warn", "Paste the whole link your coach sent you.")); inp.focus(); return; }
-      S.join = { slug: slug }; S.gate = "join";
-      render(); window.scrollTo(0, 0);
+      open(slug);
     }
-    go.addEventListener("click", submit);
     inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") submit(); });
-    card.appendChild(go);
-    card.appendChild(msg);
+    card.appendChild(el("details", { class: "have-link" }, [el("summary", { text: "I have a link from my coach" }),
+      el("div", { class: "stack tight" }, [el("div", { class: "field" }, [el("label", { for: "linkIn", text: "Academy link" }), inp]),
+        el("button", { class: "btn block", type: "button", text: "Continue", onclick: submit }), msg])]));
     card.appendChild(el("button", { class: "btn quiet block", type: "button", text: "Back", onclick: backToGate }));
-    setTimeout(function () { inp.focus(); }, 60);
     return card;
   }
 
@@ -6979,6 +7007,21 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
       } catch (e) { ssel.disabled = false; smsg.appendChild(msgBox("warn", friendly(e))); }
     });
     card.appendChild(fs);
+
+    const fl = el("div", { class: "field" });
+    const lsel = el("select", { id: "listedSel", disabled: "" }, [el("option", { value: "1", text: "Yes, families can find us" }), el("option", { value: "0", text: "No, only with our link" })]);
+    const lmsg = el("div");
+    fl.appendChild(el("label", { for: "listedSel", text: "Show in the academy list" }));
+    fl.appendChild(el("span", { class: "hint", text: "New parents pick your academy by name in the app and send you a request. Nobody gets in until you approve." }));
+    fl.appendChild(lsel); fl.appendChild(lmsg);
+    rpc("pr_listed", { p_code: S.code }).then(function (d) { lsel.value = d.listed ? "1" : "0"; lsel.disabled = false; }).catch(function () { /* offline: it stays closed */ });
+    lsel.addEventListener("change", async function () {
+      lmsg.textContent = ""; lsel.disabled = true; const on = lsel.value === "1";
+      try { await rpc("pr_listed", { p_code: S.code, p_on: on }); lmsg.appendChild(savedMark("Saved")); }
+      catch (e) { lsel.value = on ? "0" : "1"; lmsg.appendChild(msgBox("warn", friendly(e))); }
+      lsel.disabled = false;
+    });
+    card.appendChild(fl);
 
     const f3 = el("div", { class: "field" });
     f3.appendChild(el("label", { text: "Club colours" }));

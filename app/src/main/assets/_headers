@@ -2,3 +2,5 @@
   X-Robots-Tag: noindex
 /play/img/*
   Cache-Control: public, max-age=604800
+/game/sound/*
+  Cache-Control: public, max-age=604800
