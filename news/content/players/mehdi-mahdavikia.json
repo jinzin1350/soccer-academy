@@ -1,0 +1,114 @@
+{
+  "slug": "mehdi-mahdavikia",
+  "name": "Mehdi Mahdavikia",
+  "wikipedia": "Mehdi_Mahdavikia",
+  "status": "legend",
+  "country": "Iran",
+  "position": "Midfielder",
+  "born": "1977-07-24",
+  "birthplace": "Ray, Iran",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Persepolis",
+      "years": "1995-1999"
+    },
+    {
+      "name": "VfL Bochum",
+      "years": "1998-1999"
+    },
+    {
+      "name": "Hamburger SV",
+      "years": "1999-2007"
+    },
+    {
+      "name": "Eintracht Frankfurt",
+      "years": "2007-2010"
+    },
+    {
+      "name": "Steel Azin",
+      "years": "2010-2011"
+    },
+    {
+      "name": "Damash Gilan",
+      "years": "2011-2012"
+    },
+    {
+      "name": "Persepolis",
+      "years": "2012-2013"
+    }
+  ],
+  "honours": [
+    "Asian Footballer of the Year (2003)",
+    "Asian Young Footballer of the Year (1997)",
+    "Scored the winning goal against the USA at the 1998 World Cup",
+    "Hamburg's player of the year, chosen by the fans (2003 and 2004)",
+    "110 games for Iran"
+  ],
+  "title": "Mehdi Mahdavikia: the Rocket on the right wing",
+  "description": "Meet Mehdi Mahdavikia, the winger from Iran nicknamed the Rocket. He scored a famous World Cup winner and played 12 seasons in Germany.",
+  "nickname": "The Rocket",
+  "story": [
+    "Some players are strong. Some are tall. Mehdi Mahdavikia was fast. When the ball was played into space on the right side, defenders turned, started to run, and saw only his back. In Iran, people called him the Rocket.",
+    "Mehdi was born in Ray, next to Tehran, in 1977. As a teenager he was already playing for Persepolis, in front of enormous crowds. When he was just twenty, he was named the best young footballer in Asia. And then came the biggest stage of all, the 1998 World Cup in France.",
+    "In the city of Lyon, Iran played against the United States. Before the game the two teams stood together for one photo, and the Iranian players gave their opponents white flowers. Then the match began. Iran scored first. Near the end, Mehdi got the ball with a wide open pitch in front of him. He ran and ran, nobody could catch him, and he shot it past the goalkeeper. Iran won two to one. It was the first time Iran had ever won a World Cup match.",
+    "After that, Mehdi moved to Germany. He stayed in the German league for twelve seasons, and eight of those years were with Hamburg. The fans there loved his crosses. He would race down the wing and put the ball exactly where the striker wanted it. In the 2002-2003 season nobody in the league set up more goals than he did. In 2003 he was named the best footballer in Asia.",
+    "For Iran he played one hundred and ten games, and he became the captain. When he stopped playing in 2013, he did not leave football. He started an academy for young players in Iran, and he went back to Hamburg to coach children and teenagers.",
+    "Think about that. A player who was famous for running faster than everybody now uses his time to help others catch up."
+  ],
+  "fun_facts": [
+    "Mehdi Mahdavikia scored the goal that won Iran's first ever World Cup match, against the USA in 1998.",
+    "Hamburg fans called him the Carpet, a joke about the beautiful carpets that come from Iran.",
+    "He was named Asia's best young player in 1997 and Asia's best player in 2003."
+  ],
+  "lesson": "Mehdi Mahdavikia shows that speed is a gift, but a good pass at the end of the run is what helps your team.",
+  "quiz": [
+    {
+      "q": "What was Mehdi Mahdavikia's nickname in Iran?",
+      "options": [
+        "The Rocket",
+        "The King",
+        "The Eagle"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which team did he score the winning goal against at the 1998 World Cup?",
+      "options": [
+        "Germany",
+        "The United States",
+        "Brazil"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which German club did he play for from 1999 to 2007?",
+      "options": [
+        "Bayern Munich",
+        "Schalke",
+        "Hamburg"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Iran",
+    "Persepolis",
+    "Hamburg",
+    "Winger",
+    "World Cup 1998",
+    "Asian Footballer of the Year",
+    "Legend"
+  ],
+  "related": [
+    "ali-daei",
+    "ali-karimi",
+    "ahmadreza-abedzadeh"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mehdi_Mahdavikia"
+    }
+  ]
+}

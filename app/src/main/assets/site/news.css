@@ -166,3 +166,18 @@ html.embed body{background:var(--night)}
 @media (max-width:640px){.tbl{display:block;max-width:100%;overflow-x:auto}.tbl th,.tbl td{padding-left:8px;padding-right:8px}}
 img.lost{visibility:hidden}
 .sheet>*,.sheet>*>*{min-width:0}
+
+/* pictures that break out of their frame: the parts of the news, and the top of each list */
+.hub>.w{position:relative}.hub-art{display:block;height:auto;width:min(300px,74%);margin:26px auto -14px}
+@media (min-width:900px){.hub{min-height:350px}.hub>.w{min-height:250px}.hub-art{position:absolute;right:20px;top:50%;translate:0 -50%;width:330px;margin:0}.hub-art[src*=players]{width:430px}.hub-art[src*=awards]{width:290px}.hub p.lede,.hub h1{max-width:560px}}
+.bans{display:grid;gap:52px 26px;padding-top:26px}@media (min-width:760px){.bans{grid-template-columns:1fr 1fr}}
+.ban{position:relative;display:block;height:270px;color:#fff;text-decoration:none}.ban .bg{position:absolute;inset:0;border-radius:30px;overflow:hidden;box-shadow:0 9px 0 rgba(0,0,0,.35)}
+.ban img{position:absolute;height:auto;transition:transform .25s cubic-bezier(.2,1.4,.4,1)}.ban:hover img{transform:scale(1.045)}
+.ban span{position:absolute;left:24px;bottom:22px;width:42%;display:grid;gap:7px;font-weight:800;font-size:17px;line-height:1.25}.ban b{font:400 38px/.98 var(--head);text-shadow:0 3px 0 rgba(0,0,0,.28)}
+.ban-players .bg{background:repeating-conic-gradient(from 140deg at 50% -20%,rgba(255,255,255,.18) 0 7deg,transparent 7deg 16deg),radial-gradient(120% 90% at 50% 0,#6fe3ff 0,#2b7cf0 32%,#12267c 72%,#0b1552)}.ban-players .bg::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,#0a1248 78%)}
+.ban-players em{position:absolute;inset:14px 0 auto;text-align:center;font:400 clamp(70px,9.4vw,118px)/1 var(--head);letter-spacing:-1px;overflow:hidden}@media (max-width:759px){.ban-players em{font-size:22.5vw}}
+.ban-players img{left:50%;translate:-50% 0;width:min(98%,410px);bottom:34px;-webkit-mask:linear-gradient(#000 74%,transparent 92%);mask:linear-gradient(#000 74%,transparent 92%)}.ban-players span{right:24px;width:auto;gap:2px;bottom:16px}
+.ban-planet .bg{background:radial-gradient(90% 120% at 78% 45%,#6a3df0 0,#2b1a86 45%,#120b45)}.ban-planet img{right:-10px;top:-32px;width:min(74%,350px)}.ban-planet span{width:35%}
+.ban-ballon .bg{background:radial-gradient(80% 130% at 76% 40%,#ffe9a8 0,#e0246f 42%,#5b1170)}.ban-ballon img{right:14px;top:-26px;width:min(56%,290px)}
+.ban-boot .bg{background:repeating-linear-gradient(-58deg,rgba(255,255,255,.12) 0 14px,transparent 14px 40px),radial-gradient(80% 130% at 76% 50%,#baffdf 0,#12a37a 46%,#06493f)}.ban-boot img{right:14px;top:-18px;width:min(50%,250px);rotate:-9deg}.ban-ballon span,.ban-boot span{width:40%}
+@media (prefers-reduced-motion:reduce){.ban img{transition:none}}

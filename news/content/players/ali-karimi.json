@@ -1,0 +1,131 @@
+{
+  "slug": "ali-karimi",
+  "name": "Ali Karimi",
+  "wikipedia": "Ali_Karimi",
+  "status": "legend",
+  "country": "Iran",
+  "position": "Midfielder",
+  "born": "1978-11-08",
+  "birthplace": "Karaj, Iran",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Fath Tehran",
+      "years": "1996-1998"
+    },
+    {
+      "name": "Persepolis",
+      "years": "1998-2001"
+    },
+    {
+      "name": "Al Ahli (Dubai)",
+      "years": "2001-2005"
+    },
+    {
+      "name": "Bayern Munich",
+      "years": "2005-2007"
+    },
+    {
+      "name": "Qatar SC",
+      "years": "2007-2008"
+    },
+    {
+      "name": "Persepolis",
+      "years": "2008-2009"
+    },
+    {
+      "name": "Steel Azin",
+      "years": "2009-2011"
+    },
+    {
+      "name": "Schalke 04",
+      "years": "2011"
+    },
+    {
+      "name": "Persepolis",
+      "years": "2011-2013"
+    },
+    {
+      "name": "Tractor",
+      "years": "2013-2014"
+    }
+  ],
+  "honours": [
+    "Asian Footballer of the Year (2004)",
+    "Joint top scorer of the 2004 Asian Cup",
+    "Bundesliga and German Cup winner with Bayern Munich (2006)",
+    "Asian Games gold medal with Iran (1998)",
+    "127 games and 38 goals for Iran"
+  ],
+  "title": "Ali Karimi: the Magician who danced past defenders",
+  "description": "Meet Ali Karimi, the dribbler from Karaj called the Magician. He was Asia's best player in 2004 and won the German league with Bayern Munich.",
+  "nickname": "The Magician",
+  "story": [
+    "In the city of Karaj, near Tehran, a boy named Ali Karimi always wanted the ball at his feet. When a defender came close, most children passed. Ali waited. He leaned one way, went the other way, and suddenly the defender was looking at empty grass.",
+    "Ali grew up to play for Persepolis, one of the biggest clubs in Iran. The crowds were huge and loud, and they came to see his tricks. They gave him a nickname, the Magician. Other fans had an even bigger name for him. They called him the Maradona of Asia, after the great dribbler from Argentina.",
+    "In the summer of 2004, Ali went to the Asian Cup with Iran. In the quarter-final they met South Korea, and it became one of the wildest matches of the whole tournament. South Korea scored three times. But Ali scored three goals all by himself, and Iran won four to three. He finished the tournament as joint top scorer, and later that year he was named the best footballer in Asia.",
+    "Then the phone rang from Germany. It was Bayern Munich, the champions. In 2005 Ali became a Bayern player, training every day with some of the best footballers in the world. In his first season the team won the German league and the German Cup. The boy from Karaj had two winner's medals in one year.",
+    "Ali also played for Iran at the 2006 World Cup. Altogether he played one hundred and twenty-seven games for his country and scored thirty-eight goals. When he went home to Persepolis, fans filled the stadium to welcome their Magician back.",
+    "His last match came in 2014, after eighteen years as a professional. People still share videos of his dribbles today. They don't only remember his goals. They remember the feeling, just before he moved, that something wonderful was about to happen."
+  ],
+  "fun_facts": [
+    "Ali Karimi scored a hat-trick in Iran's 4-3 win over South Korea at the 2004 Asian Cup.",
+    "His older brother Farshid was a footballer too, but he was a goalkeeper.",
+    "Fans called him both the Magician and the Maradona of Asia."
+  ],
+  "lesson": "Ali Karimi shows that it is good to try your tricks in training again and again, until you are brave enough to use them in a real match.",
+  "quiz": [
+    {
+      "q": "What nickname did fans give Ali Karimi?",
+      "options": [
+        "The Wall",
+        "The Rocket",
+        "The Magician"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How many goals did he score against South Korea at the 2004 Asian Cup?",
+      "options": [
+        "Three",
+        "One",
+        "Five"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which German club did he join in 2005?",
+      "options": [
+        "Hamburg",
+        "Bayern Munich",
+        "Borussia Dortmund"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Iran",
+    "Persepolis",
+    "Bayern Munich",
+    "Midfielder",
+    "Dribbler",
+    "Asian Footballer of the Year",
+    "Legend"
+  ],
+  "related": [
+    "ali-daei",
+    "mehdi-mahdavikia",
+    "diego-maradona",
+    "ronaldinho"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ali_Karimi"
+    },
+    {
+      "name": "Asian Football Confederation",
+      "url": "https://www.the-afc.com/en/more/news/afc_60th_anniversary_ali_karimi_a_true_asian_icon.html"
+    }
+  ]
+}

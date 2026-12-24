@@ -66,7 +66,7 @@ function frame(path, title, desc, body, section, image, ld, type) {
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b102e">
 <link rel="icon" type="image/png" href="/favicon-64.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="/game/street-3v3/lilita.woff2" crossorigin>
-<link rel="stylesheet" href="/site/news.css?v=1">
+<link rel="stylesheet" href="/site/news.css?v=2">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
@@ -75,7 +75,7 @@ function frame(path, title, desc, body, section, image, ld, type) {
 <main id="main">
 ${body}
 </main>
-<footer><div class="w"><a href="/news">Football news for kids</a><a href="/players">100 football players</a><a href="/world-cup">World Cup history</a><a href="/awards/ballon-dor">Ballon d'Or</a><a href="/awards/golden-boot">Golden Boot</a><a href="/play">Free soccer games</a><a href="/play/safety">For parents</a><a href="/">Kickademy for clubs</a>
+<footer><div class="w"><a href="/news">Football news for kids</a><a href="/players">100+ football players</a><a href="/world-cup">World Cup history</a><a href="/awards/ballon-dor">Ballon d'Or</a><a href="/awards/golden-boot">Golden Boot</a><a href="/play">Free soccer games</a><a href="/play/safety">For parents</a><a href="/">Kickademy for clubs</a>
 <p>Football stories for young fans, to read or to listen to. Each news story is written in our own words for children, with a link to where the facts came from. Made by Kickademy (InfraAI) in Holland Landing, Ontario, Canada.</p></div></footer>
 <script src="/site/js/news.js?v=1" defer></script>
 </body></html>`;
@@ -96,13 +96,14 @@ function hub(list, cards) {
 <div class="tx"><small>${esc(s.league || "Football")} · ${esc(day(s.published_on))}${s.audio_seconds ? " · Listen" : ""}</small><b>${esc(s.title)}</b><p>${esc(s.summary)}</p></div></a>`;
   }).join("");
   const body = `<section class="hub"><div class="w"><span class="kick">Football news for kids</span><h1>Today in football</h1>
-<p class="lede">Fresh stories every morning from England, Spain, Italy, Germany and France, written for young fans and read aloud. Plus the great players, the World Cup and the big awards.</p></div></section>
-<div class="w section"><div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
-<a class="tile t1" href="/players"><b>100 players</b><span>Legends and the stars of today.</span></a>
-<a class="tile t2" href="/world-cup"><b>World Cup</b><span>Every tournament from 1930 to 2026.</span></a>
-<a class="tile t3" href="/awards/ballon-dor"><b>Ballon d'Or</b><span>The golden ball and all its winners.</span></a>
-<a class="tile t4" href="/awards/golden-boot"><b>Golden Boot</b><span>The top scorers, year by year.</span></a></div></div>
-<div class="w section"><h2>Latest stories</h2><div class="newslist">${items || '<p class="empty">The first stories arrive tomorrow morning. Meanwhile, meet the 100 players above.</p>'}</div></div>`;
+<p class="lede">Fresh stories every morning from England, Spain, Italy, Germany and France, written for young fans and read aloud. Plus the great players, the World Cup and the big awards.</p><img class="hub-art" src="/media/newsart/today.webp" alt="" width="760" height="760"></div></section>
+<div class="w section"><div class="bans">
+<a class="ban ban-players" href="/players"><i class="bg"></i><em aria-hidden="true">LEGENDS</em><img src="/media/newsart/players.webp" alt="" width="1080" height="673"><span><b>100+ players</b>The legends and the stars of today</span></a>
+<a class="ban ban-planet" href="/world-cup"><i class="bg"></i><img src="/media/newsart/planet.webp" alt="" width="820" height="742"><span><b>World Cup</b>Every champion from 1930 to 2026</span></a>
+<a class="ban ban-ballon" href="/awards/ballon-dor"><i class="bg"></i><img src="/media/newsart/ballon.webp" alt="" width="560" height="565"><span><b>Ballon d'Or</b>The golden ball and everyone who won it</span></a>
+<a class="ban ban-boot" href="/awards/golden-boot"><i class="bg"></i><img src="/media/newsart/boot.webp" alt="" width="480" height="546"><span><b>Golden Boot</b>The top scorers, year by year</span></a>
+</div></div>
+<div class="w section"><h2>Latest stories</h2><div class="newslist">${items || '<p class="empty">The first stories arrive tomorrow morning. Meanwhile, meet the players above.</p>'}</div></div>`;
   const ld = { "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", url: SITE + "/news", name: "Football news for kids", publisher: ORG,
     mainEntity: { "@type": "ItemList", itemListElement: list.slice(0, 20).map((s, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + "/news/" + s.slug, name: s.title })) } }] };
   return frame("/news", "Football news for kids: today's stories, read aloud", "Daily football news for kids aged 8 to 14, from the Premier League, La Liga, Serie A, Bundesliga and Ligue 1, written simply and read aloud.",

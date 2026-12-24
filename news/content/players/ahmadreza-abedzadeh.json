@@ -1,0 +1,115 @@
+{
+  "slug": "ahmadreza-abedzadeh",
+  "name": "Ahmadreza Abedzadeh",
+  "wikipedia": "Ahmad_Reza_Abedzadeh",
+  "status": "legend",
+  "country": "Iran",
+  "position": "Goalkeeper",
+  "born": "1966-05-25",
+  "birthplace": "Abadan, Iran",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Tam Isfahan",
+      "years": "1989-1990"
+    },
+    {
+      "name": "Esteghlal",
+      "years": "1990-1993"
+    },
+    {
+      "name": "Sepahan",
+      "years": "1993-1994"
+    },
+    {
+      "name": "Persepolis",
+      "years": "1994-2001"
+    },
+    {
+      "name": "Saipa",
+      "years": "2001-2002"
+    }
+  ],
+  "honours": [
+    "Asian Games gold medal with Iran (1990)",
+    "Asian Club Championship winner with Esteghlal (1991)",
+    "Iranian league champion with Esteghlal and Persepolis",
+    "Captain of Iran at the 1998 World Cup",
+    "79 games for Iran"
+  ],
+  "title": "Ahmadreza Abedzadeh: the keeper who smiled under pressure",
+  "description": "Meet Ahmadreza Abedzadeh, the Eagle of Asia. The Iran captain and goalkeeper whose smile and saves helped his team reach the 1998 World Cup.",
+  "nickname": "The Eagle of Asia",
+  "story": [
+    "Imagine you are a goalkeeper. More than eighty thousand people are shouting against you. Your team is losing two to nothing, and only one team can go to the World Cup. What do you do? Ahmadreza Abedzadeh smiled.",
+    "Ahmadreza was born in Abadan, a hot city in the south of Iran where nearly everybody loves football. He was tall, brave and quick off his line. At the Asian Games in 1990, Iran and North Korea played a final without a single goal. It went to penalties. Ahmadreza saved two of them, and Iran won the gold medal. People began to call him the Eagle of Asia.",
+    "He did something very few players have done. He won trophies with both of Tehran's giant clubs, Esteghlal in blue and Persepolis in red. Usually fans of one team never cheer for a player of the other. For Ahmadreza, many of them made an exception.",
+    "Then came the twenty-ninth of November 1997, in Melbourne, Australia. Iran had not been to a World Cup for almost twenty years. Australia attacked again and again and took a two goal lead. Ahmadreza, the captain, made save after save. And when the cameras found his face, he was smiling, as if to tell his team, stay calm, we are still in this.",
+    "They listened. In the seventy-first minute, Karim Bagheri scored. Four minutes later, Khodadad Azizi scored too. The match ended two to two, and because of the away goals rule, Iran were going to the World Cup. At home, people danced in the streets all night.",
+    "In France the next summer, Ahmadreza was the captain when Iran beat the United States two to one, their first ever win at a World Cup. An illness ended his career a few years later, but his family was not finished with goalkeeping. His son Amir became a goalkeeper for Iran too."
+  ],
+  "fun_facts": [
+    "Ahmadreza Abedzadeh saved two penalties in the final of the 1990 Asian Games.",
+    "He won trophies with both Esteghlal and Persepolis, the two great rivals of Tehran.",
+    "His son Amir also became a goalkeeper and played for Iran."
+  ],
+  "lesson": "Ahmadreza Abedzadeh shows that when things go wrong, a calm face can give your whole team courage.",
+  "quiz": [
+    {
+      "q": "What did Abedzadeh do when Iran were losing in Melbourne?",
+      "options": [
+        "He left the pitch",
+        "He smiled",
+        "He played as a striker"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How many penalties did he save in the 1990 Asian Games final?",
+      "options": [
+        "Two",
+        "Four",
+        "None"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What does his son Amir do?",
+      "options": [
+        "He is a referee",
+        "He is a striker",
+        "He is a goalkeeper"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Iran",
+    "Goalkeeper",
+    "Persepolis",
+    "Esteghlal",
+    "World Cup 1998",
+    "Captain",
+    "Legend"
+  ],
+  "related": [
+    "ali-daei",
+    "mehdi-mahdavikia",
+    "lev-yashin",
+    "gianluigi-buffon"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ahmad_Reza_Abedzadeh"
+    },
+    {
+      "name": "FIFA",
+      "url": "https://www.fifa.com/news/celebration-and-heartbreak-1029557"
+    },
+    {
+      "name": "Tehran Times",
+      "url": "https://www.tehrantimes.com/news/461313/"
+    }
+  ]
+}

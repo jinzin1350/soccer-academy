@@ -19,7 +19,7 @@ CONTENT = os.path.join(ROOT, "news", "content")
 ASSETS = os.path.join(ROOT, "app", "src", "main", "assets")
 SITE = "https://kickademy.ca"
 TODAY = os.environ.get("NEWS_BUILD_DATE") or datetime.date.today().isoformat()
-CSS_V, JS_V = "1", "1"
+CSS_V, JS_V = "2", "1"
 
 def load(p): return json.load(open(p, encoding="utf-8"))
 def e(s): return html.escape(str(s if s is not None else ""), quote=True)
@@ -82,7 +82,7 @@ def page(path, title, desc, body, section, og_image, ld, og_type="article", prel
 <main id="main">
 {body}
 </main>
-<footer><div class="w"><a href="/news">Football news for kids</a><a href="/players">100 football players</a><a href="/world-cup">World Cup history</a><a href="/awards/ballon-dor">Ballon d'Or</a><a href="/awards/golden-boot">Golden Boot</a><a href="/play">Free soccer games</a><a href="/play/safety">For parents</a><a href="/">Kickademy for clubs</a>
+<footer><div class="w"><a href="/news">Football news for kids</a><a href="/players">100+ football players</a><a href="/world-cup">World Cup history</a><a href="/awards/ballon-dor">Ballon d'Or</a><a href="/awards/golden-boot">Golden Boot</a><a href="/play">Free soccer games</a><a href="/play/safety">For parents</a><a href="/">Kickademy for clubs</a>
 <p>Football stories for young fans, to read or to listen to. Made by Kickademy (InfraAI) in Holland Landing, Ontario, Canada. Player photos come from Wikimedia Commons under the licence shown with each photo.</p></div></footer>
 <script src="/site/js/news.js?v={JS_V}" defer></script>
 </body></html>
@@ -201,11 +201,11 @@ def player_page(p):
 def players_index():
     order = sorted(players.values(), key=lambda p: (p["status"] != "current", p["name"]))
     chips = "".join('<button type="button" data-f="%s" aria-pressed="%s">%s</button>' % (f, "true" if f == "all" else "false", t)
-                    for f, t in [("all", "All 100"), ("current", "Stars today"), ("legend", "Legends"), ("Forward", "Forwards"), ("Midfielder", "Midfielders"), ("Defender", "Defenders"), ("Goalkeeper", "Goalkeepers")])
-    title = "100 football players every young fan should know"
-    desc = "Meet 100 of the world's best football players, from Pelé and Maradona to Messi, Mbappé and Lamine Yamal. Short life stories for kids, to read or listen to."
-    body = f"""<section class="hub"><div class="w">{crumbs_html([("News", "/news"), ("Players", "/players")])}<span class="kick">Legends and stars</span><h1>100 players to know</h1>
-<p class="lede">The life stories of 50 legends and 50 stars of today: where they grew up, the clubs they played for and what made them great. Every story can be read or heard.</p></div></section>
+                    for f, t in [("all", "All"), ("current", "Stars today"), ("legend", "Legends"), ("Forward", "Forwards"), ("Midfielder", "Midfielders"), ("Defender", "Defenders"), ("Goalkeeper", "Goalkeepers")])
+    title = "%d football players every young fan should know" % len(players)
+    desc = "Meet more than 100 of the world's best football players, from Pelé and Maradona to Messi, Mbappé and Lamine Yamal. Short life stories for kids, to read or listen to."
+    body = f"""<section class="hub"><div class="w">{crumbs_html([("News", "/news"), ("Players", "/players")])}<span class="kick">Legends and stars</span><h1>{len(players)} players to know</h1>
+<p class="lede">The life stories of the legends and the stars of today: where they grew up, the clubs they played for and what made them great. Every story can be read or heard.</p><img class="hub-art" src="/media/newsart/players.webp" alt="" width="1080" height="673"></div></section>
 <div class="w section"><div class="chips" data-filter>{chips}</div><div class="grid">{"".join(player_card(p) for p in order)}</div></div>"""
     ld = {"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "url": SITE + "/players", "name": title, "description": desc, "publisher": ORG, "dateModified": TODAY,
           "mainEntity": {"@type": "ItemList", "numberOfItems": len(order), "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": SITE + "/players/" + p["slug"], "name": p["name"]} for i, p in enumerate(order)]}},
@@ -258,7 +258,7 @@ def cup_index():
                  w["titles"], ", ".join('<a href="/world-cup/%d">%d</a>' % (y, y) for y in w["years"])) for w in c["winners_count"])
     cards = "".join(cup_card(cups[str(y)]) for y in reversed(YEARS))
     crumbs = [("News", "/news"), ("World Cup", "/world-cup")]
-    body = f"""<section class="hub"><div class="w">{crumbs_html(crumbs)}<span class="kick">From 1930 to 2026</span><h1>The story of the World Cup</h1><p class="lede">{e(c["description"])}</p></div></section>
+    body = f"""<section class="hub"><div class="w">{crumbs_html(crumbs)}<span class="kick">From 1930 to 2026</span><h1>The story of the World Cup</h1><p class="lede">{e(c["description"])}</p><img class="hub-art" src="/media/newsart/planet.webp" alt="" width="820" height="742"></div></section>
 <div class="w art"><article class="sheet"><div class="cols"><div>
 {listen(key, "Listen to the story of the World Cup")}
 {story_html(c["story"])}
@@ -322,7 +322,7 @@ def awards_index():
     tiles = ('<div class="tiles">' + '<a class="tile t1" href="/awards/ballon-dor"><b>Ballon d\'Or</b><span>Every winner since 1956, and how the golden ball is chosen.</span></a>'
              '<a class="tile t2" href="/awards/golden-boot"><b>Golden Boot</b><span>Europe\'s top scorers since 1968 and every World Cup top scorer.</span></a>'
              '<a class="tile t3" href="/world-cup"><b>World Cup</b><span>Every tournament from 1930 to 2026.</span></a></div>')
-    body = f"""<section class="hub"><div class="w">{crumbs_html(crumbs)}<span class="kick">Golden balls and golden boots</span><h1>Football's big awards</h1><p class="lede">{e(a["description"])}</p></div></section>
+    body = f"""<section class="hub"><div class="w">{crumbs_html(crumbs)}<span class="kick">Golden balls and golden boots</span><h1>Football's big awards</h1><p class="lede">{e(a["description"])}</p><img class="hub-art" src="/media/newsart/awards.webp" alt="" width="620" height="658"></div></section>
 <div class="w section">{tiles}</div>
 <div class="w art"><article class="sheet">{listen(key)}{story_html(a["story"])}{fun_html(a["fun_facts"])}{quiz_html(key, a["quiz"])}{sources_html(a.get("sources"))}</article></div>"""
     art = {"@type": "Article", "headline": a["title"], "description": a["description"], "url": SITE + "/awards", "inLanguage": "en", "datePublished": "2026-12-24",
