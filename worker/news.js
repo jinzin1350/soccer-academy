@@ -66,7 +66,7 @@ function frame(path, title, desc, body, section, image, ld, type) {
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b102e">
 <link rel="icon" type="image/png" href="/favicon-64.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="/game/street-3v3/lilita.woff2" crossorigin>
-<link rel="stylesheet" href="/site/news.css?v=3">
+<link rel="stylesheet" href="/site/news.css?v=4">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </head>
 <body>

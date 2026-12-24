@@ -19,11 +19,12 @@ CONTENT = os.path.join(ROOT, "news", "content")
 ASSETS = os.path.join(ROOT, "app", "src", "main", "assets")
 SITE = "https://kickademy.ca"
 TODAY = os.environ.get("NEWS_BUILD_DATE") or datetime.date.today().isoformat()
-CSS_V, JS_V = "3", "2"
+CSS_V, JS_V = "4", "2"
 
 def load(p): return json.load(open(p, encoding="utf-8"))
 def e(s): return html.escape(str(s if s is not None else ""), quote=True)
 PHOTOS = load(os.path.join(CONTENT, "photos.json"))
+BYNAME = {v["name"]: v for v in PHOTOS.values() if v and v.get("name")}   # award winners without a page of their own
 DUR = load(os.path.join(ROOT, "news", "audio-manifest.json")) if os.path.exists(os.path.join(ROOT, "news", "audio-manifest.json")) else {}
 if os.environ.get("NEWS_ALL_AUDIO"):   # previews: a player on every page, for audio still being made
     class _All(dict):
@@ -124,8 +125,14 @@ def shirt(country):
     i = "s" + re.sub(r"\W", "", country or "x")
     return ('<svg class="shirt" viewBox="0 0 120 120" aria-hidden="true"><clipPath id="%s"><path d="%s"/></clipPath><path d="%s" fill="%s"/><g clip-path="url(#%s)" fill="%s">%s<path d="M5 50l17 8 3-5-18-8zM115 50l-17 8-3-5 18-8z"/></g><path d="M36 14c4 9 13 13 24 13s20-4 24-13" fill="none" stroke="%s" stroke-width="6"/><path d="%s" fill="none" stroke="#0b102e" stroke-opacity=".28" stroke-width="2.5"/></svg>'
             % (i, body, body, a, i, b, pat, b, body))
+full = lambda u: SITE + u if u.startswith("/") else u
+SHOWN = {}   # whose photo is on this page, for the credits under it
+def credits_html():
+    out = "".join("<li><b>%s</b> %s</li>" % (e(n), photo_credit(p)[7:]) for n, p in sorted(SHOWN.items())); SHOWN.clear()
+    return '<details class="credits"><summary>Who took these photos?</summary><ul>%s</ul></details>' % out if out else ""
 def winner_card(name, slug, country, when, line, note=""):
-    known = slug and slug in players; ph = PHOTOS.get(slug) if known else None
+    known = slug and slug in players; ph = PHOTOS.get(slug) if known else BYNAME.get(name)
+    if ph: SHOWN[name] = ph
     pic = ('<img src="%s" alt="%s" loading="lazy" width="500" height="550">' % (e(ph["thumb"]), e(name))) if ph else shirt(country)
     tag, end = ('a href="/players/%s"' % slug, "a") if known else ("div", "div")
     return '<%s class="wcard%s"><span class="pic">%s</span><span class="yr">%s</span><span class="tx"><b>%s</b><small>%s</small><small>%s</small>%s</span></%s>' % (tag, "" if ph else " kit", pic, e(when), e(name), e(country), e(line), note, end)
@@ -178,12 +185,13 @@ def player_page(p):
     sub = p["title"].split(":", 1)[1].strip() if ":" in p["title"] else p["description"]
     hero_pic = ('<figure class="photo"><img src="%s" alt="%s" width="500" height="625" fetchpriority="high"><figcaption>%s</figcaption></figure>'
                 % (e(ph["thumb"]), e(p["name"]), photo_credit(ph))) if ph else '<div class="art-badge"><span class="big">%s</span></div>' % e(initials(p["name"]))
-    clubs = "".join("<li>%s <span>%s</span></li>" % (e(c["name"]), e(c["years"].replace("-", "–"))) for c in p.get("clubs", []))
+    clubs = "".join("<li>%s%s</li>" % (e(c["name"]), " <span>%s</span>" % e(c["years"].replace("-", "–")) if c["years"] else "") for c in p.get("clubs", []))
     honours = "".join("<li>%s</li>" % e(h) for h in p.get("honours", []))
     born = nice_date(p.get("born")) + ((" (age %d)" % a) if a is not None and p["status"] == "current" else "")
     dl = "".join("<dt>%s</dt><dd>%s</dd>" % (k, e(v)) for k, v in [("Nickname", p.get("nickname")), ("Born", born), ("Birthplace", p.get("birthplace")),
                  ("Country", p["country"]), ("Position", p["position"]), ("Club now", p.get("current_club"))] if v)
     rel = [players[s] for s in p.get("related", []) if s in players]
+    more = "".join('<figure class="cupic"><img src="%s" alt="%s" loading="lazy"><figcaption>%s <small>%s</small></figcaption></figure>' % (e(m["src"]), e(m["text"]), e(m["text"]), photo_credit(m)) for m in (ph or {}).get("more", []))
     crumbs = [("News", "/news"), ("Players", "/players"), (p["name"], path)]
     body = f"""<div class="w art">
 <div class="art-hero"><div>{crumbs_html(crumbs)}<p class="kick">{e(kick)}</p><h1>{e(p["name"])}</h1><p class="sub">{e(sub)}</p></div>{hero_pic}</div>
@@ -191,7 +199,7 @@ def player_page(p):
 {listen(key, "Listen to " + p["name"] + "'s story")}
 {story_html(p["story"])}
 <p class="lesson"><span>What we can learn</span>{e(p.get("lesson", ""))}</p>
-{fun_html(p["fun_facts"])}
+{more}{fun_html(p["fun_facts"])}
 {quiz_html(key, p["quiz"])}
 {('<h2>More players to meet</h2><div class="grid">' + "".join(player_card(r) for r in rel) + "</div>") if rel else ""}
 {tags_html(p.get("tags"))}
@@ -203,20 +211,20 @@ def player_page(p):
 </aside></div></article></div>"""
     person = {"@type": "Person", "@id": SITE + path + "#person", "name": p["name"], "birthDate": p.get("born"), "nationality": {"@type": "Country", "name": p["country"]},
               "jobTitle": "Professional footballer" if p["status"] == "current" else "Former professional footballer", "description": p["description"],
-              "sameAs": ["https://en.wikipedia.org/wiki/" + urllib.parse.quote(p["wikipedia"])]}
+              **({"sameAs": ["https://en.wikipedia.org/wiki/" + urllib.parse.quote(p["wikipedia"])]} if p.get("wikipedia") else {})}
     if p.get("birthplace"): person["birthPlace"] = {"@type": "Place", "name": p["birthplace"]}
     if p.get("nickname"): person["alternateName"] = p["nickname"]
     if p.get("current_club"): person["memberOf"] = {"@type": "SportsTeam", "name": p["current_club"], "sport": "Association football"}
-    if ph: person["image"] = ph["thumb"]
+    if ph: person["image"] = full(ph["thumb"])
     art = {"@type": "Article", "@id": SITE + path + "#article", "headline": p["title"], "description": p["description"], "url": SITE + path,
            "inLanguage": "en", "datePublished": "2026-12-24", "dateModified": TODAY, "author": ORG, "publisher": ORG, "about": {"@id": person["@id"]},
            "keywords": ", ".join(p.get("tags", [])), "audience": {"@type": "Audience", "audienceType": "Children aged 8 to 14 and their families"},
            "isAccessibleForFree": True, "articleSection": "Football players"}
-    if ph: art["image"] = ph["thumb"]
+    if ph: art["image"] = full(ph["thumb"])
     au = audio_ld(key, p["name"] + "'s story")
     if au: art["audio"] = au
     ld = {"@context": "https://schema.org", "@graph": [art, person, crumbs_ld(crumbs)]}
-    og = ph["thumb"] if ph else SITE + "/media/news/players-og.jpg"
+    og = full(ph["thumb"]) if ph else SITE + "/media/news/players-og.jpg"
     pre = ('<link rel="preload" as="image" href="%s">\n' % e(ph["thumb"])) if ph else ""
     write("players/%s.html" % slug, page(path, p["title"], p["description"], body, "/players", og, ld, preload=pre))
 
@@ -334,6 +342,7 @@ def award_page(a):
 {listen(key)}
 {story_html(a["story"])}
 {tables}
+{credits_html()}
 {fun_html(a["fun_facts"])}
 {quiz_html(key, a["quiz"])}
 {other}
@@ -368,7 +377,7 @@ def app_index():
     for p in sorted(players.values(), key=lambda p: (p["status"] != "current", p["name"])):
         ph = PHOTOS.get(p["slug"])
         items.append({"kind": "player", "status": p["status"], "slug": p["slug"], "title": p["name"], "sub": "%s · %s" % (p["country"], p.get("current_club") or "Legend"),
-                      "path": "/players/" + p["slug"], "img": ph["thumb"] if ph else None, "audio": DUR.get("players/" + p["slug"])})
+                      "path": "/players/" + p["slug"], "img": full(ph["thumb"]) if ph else None, "audio": DUR.get("players/" + p["slug"])})
     for y in reversed(YEARS):
         c = cups[str(y)]
         items.append({"kind": "world-cup", "slug": str(y), "title": "%d · %s" % (y, c["host"]), "sub": "Winner: " + c["winner"], "path": "/world-cup/%d" % y, "img": None, "audio": DUR.get("world-cup/%d" % y)})
@@ -385,7 +394,7 @@ def sitemap():
             '<url><loc>%s/players</loc><lastmod>%s</lastmod><priority>0.8</priority></url>' % (SITE, TODAY)]
     for p in sorted(players):
         ph = PHOTOS.get(p)
-        img = '<image:image><image:loc>%s</image:loc></image:image>' % e(ph["thumb"]) if ph else ""
+        img = '<image:image><image:loc>%s</image:loc></image:image>' % e(full(ph["thumb"])) if ph else ""
         urls.append('<url><loc>%s/players/%s</loc><lastmod>%s</lastmod><priority>0.7</priority>%s</url>' % (SITE, p, TODAY, img))
     urls.append('<url><loc>%s/world-cup</loc><lastmod>%s</lastmod><priority>0.8</priority></url>' % (SITE, TODAY))
     urls += ['<url><loc>%s/world-cup/%d</loc><lastmod>%s</lastmod><priority>0.6</priority></url>' % (SITE, y, TODAY) for y in YEARS]
