@@ -12,5 +12,12 @@ with sync_playwright() as p:
         g.evaluate(MID); press('#pass',2); a=loft(); check(a<.5,f'{w}: a tap passes along the ground, top {a:.2f}')
         g.evaluate(MID); press('#pass',20); a=loft(); check(a>.8,f'{w}: holding lifts it, top {a:.2f}')
         g.evaluate(SET,[1,11]); g.evaluate('up=>{if(up){__g.inp.jx=0;__g.inp.jy=-.9}}',h>w); g.evaluate("()=>{for(let i=0;i<18;i++)__g.tick(1/30)}"); check(g.inner_text('#pass')=='CROSS',f'{w}: out wide the button says Cross'); press('#pass',2); g.evaluate("()=>{__g.inp.jx=__g.inp.jy=0;let k=0;while(!(__g.sim.hint()&&__g.sim.ball.y>1)&&k++<90)__g.tick(1/60)}"); check(g.inner_text('#shoot')=='HEADER',f'{w}: the big button says Header'); press('#shoot',2); r=g.evaluate("()=>{let k=0;while(k++<200){__g.tick(1/60);const s=__g.sim.ball.shot;if(s)return s.style}}"); check(r=='header',f'{w}: it is headed at goal'); g.screenshot(path=f'/tmp/real{w}.jpg',type='jpeg')
+        GO=open('/home/claude/league/tools/sets.py').read().split('GO="""')[1].split('"""')[0]
+        for a,k,big in (([-9,3,-9,1,6],'throw','THROW'),([7,15,3,8,7],'corner','CROSS'),([5,-15,1,-8,6],'goalkick','KICK'),([9,3,9,1,2],'throw',None)):
+            r=g.evaluate(GO,a); check(r and r[0]==k and r[1]==(0 if big else 1),f'{w}: {k} for the right team {r}')
+            if big:
+                check(g.inner_text('#shoot')==big,f'{w}: the big button says {big}'); g.evaluate("()=>{for(let i=0;i<10;i++)__g.tick(1/30)}"); press('#pass' if k!='corner' else '#shoot',2); check(g.evaluate("()=>{let k=0;while(__g.sim.set&&k++<60)__g.tick(1/60);return !__g.sim.set&&!__g.sim.ball.owner}"),f'{w}: {k} is taken')
+            else: check(g.evaluate("()=>{let k=0;while(__g.sim.set&&k++<200)__g.tick(1/60);return !__g.sim.set}"),f'{w}: they take theirs by themselves')
+        r=g.evaluate(GO,[-9,3,-9,1,6]); check(g.evaluate("()=>{let k=0;while(__g.sim.set&&k++<500)__g.tick(1/60);return !__g.sim.set}"),f'{w}: a child who does nothing is not stuck')
         g.evaluate("()=>{__g.toMenu();__g.play();__g.setAuto(true)}"); q=g.evaluate("()=>{let k=0,rep=0;while(__g.mode!=='end'&&k++<30000){if(__g.mode==='replay')rep++;__g.tick(1/30)}return [__g.mode,__g.sim.score,rep,k]}"); check(q[0]=='end',f'{w}: a whole match with replays {q}'); check(not er,f'{w}: no errors {er}'); g.close()
 print(sum(R),'/',len(R))
