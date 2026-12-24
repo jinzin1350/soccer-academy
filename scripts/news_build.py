@@ -178,6 +178,11 @@ def write(rel, text):
     open(path, "w", encoding="utf-8").write(text); written.append(rel)
 
 # ---------------------------------------------------------------- players
+CUPPICS = load(os.path.join(CONTENT, "cup-photos.json"))
+def strip_html(pics, label, head="Photos"):   # real photos, side by side, each with its credit
+    if not pics: return ""
+    figs = "".join('<figure><img src="%s" alt="%s" loading="lazy" width="%d" height="%d"><figcaption>%s <small>%s</small></figcaption></figure>' % (e(m["src"]), e(m["text"]), m["w"], m["h"], e(m["text"]), photo_credit(m)) for m in pics)
+    return '<h2>%s</h2><div class="pstrip" tabindex="0" role="group" aria-label="%s">%s</div>' % (e(head), e(label), figs)
 def player_page(p):
     slug = p["slug"]; key = "players/" + slug; ph = PHOTOS.get(slug); path = "/players/" + slug
     a = age(p.get("born"))
@@ -191,8 +196,7 @@ def player_page(p):
     dl = "".join("<dt>%s</dt><dd>%s</dd>" % (k, e(v)) for k, v in [("Nickname", p.get("nickname")), ("Born", born), ("Birthplace", p.get("birthplace")),
                  ("Country", p["country"]), ("Position", p["position"]), ("Club now", p.get("current_club"))] if v)
     rel = [players[s] for s in p.get("related", []) if s in players]
-    more = "".join('<figure><img src="%s" alt="%s" loading="lazy" width="%d" height="%d"><figcaption>%s <small>%s</small></figcaption></figure>' % (e(m["src"]), e(m["text"]), m["w"], m["h"], e(m["text"]), photo_credit(m)) for m in (ph or {}).get("more", []))
-    if more: more = '<h2>Photos</h2><div class="pstrip" tabindex="0" role="group" aria-label="Photos of %s">%s</div>' % (e(p["name"]), more)
+    more = strip_html((ph or {}).get("more", []), "Photos of " + p["name"])
     crumbs = [("News", "/news"), ("Players", "/players"), (p["name"], path)]
     body = f"""<div class="w art">
 <div class="art-hero"><div>{crumbs_html(crumbs)}<p class="kick">{e(kick)}</p><h1>{e(p["name"])}</h1><p class="sub">{e(sub)}</p></div>{hero_pic}</div>
@@ -275,7 +279,7 @@ def cup_page(c):
 <article class="sheet"><div class="cols"><div>
 {listen(key, "Listen to the story of " + str(y))}
 {story_html(c["story"], inside)}
-<h2>{y} in pictures</h2><div class="cupics">{"".join(fig(pics[k]) for k in (2, 3, 4, 7, 8, 9))}</div><p class="aside picnote">Pictures by Kickademy, in the colours the teams wore. The players in them are made up.</p>
+{strip_html(CUPPICS.get(str(y)), "Real photos of the %s World Cup" % y, "Real photos")}<h2>{y} in drawings</h2><div class="cupics">{"".join(fig(pics[k]) for k in (2, 3, 4, 7, 8, 9))}</div><p class="aside picnote">Pictures by Kickademy, in the colours the teams wore. The players in them are made up.</p>
 {fun_html(c["fun_facts"])}
 {quiz_html(key, c["quiz"])}
 {('<h2>Stars of this World Cup</h2><div class="grid">' + "".join(player_card(r) for r in rel) + "</div>") if rel else ""}
