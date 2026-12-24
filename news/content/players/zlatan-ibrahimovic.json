@@ -1,0 +1,125 @@
+{
+  "slug": "zlatan-ibrahimovic",
+  "name": "Zlatan Ibrahimović",
+  "wikipedia": "Zlatan_Ibrahimović",
+  "status": "legend",
+  "country": "Sweden",
+  "position": "Forward",
+  "born": "1981-10-03",
+  "birthplace": "Malmö, Sweden",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Malmö FF",
+      "years": "1999-2001"
+    },
+    {
+      "name": "Ajax",
+      "years": "2001-2004"
+    },
+    {
+      "name": "Juventus",
+      "years": "2004-2006"
+    },
+    {
+      "name": "Inter Milan",
+      "years": "2006-2009"
+    },
+    {
+      "name": "Barcelona",
+      "years": "2009-2011"
+    },
+    {
+      "name": "AC Milan",
+      "years": "2010-2012"
+    },
+    {
+      "name": "Paris Saint-Germain",
+      "years": "2012-2016"
+    },
+    {
+      "name": "Manchester United",
+      "years": "2016-2018"
+    },
+    {
+      "name": "LA Galaxy",
+      "years": "2018-2019"
+    },
+    {
+      "name": "AC Milan",
+      "years": "2020-2023"
+    }
+  ],
+  "honours": [
+    "League titles in the Netherlands, Italy, Spain and France",
+    "Puskás Award (2013)",
+    "Sweden's all-time top scorer (62 goals)",
+    "Europa League winner with Manchester United (2017)",
+    "122 caps for Sweden"
+  ],
+  "title": "Zlatan Ibrahimović: Sweden's acrobatic goal machine",
+  "description": "Meet Zlatan Ibrahimović, the Swedish striker famous for acrobatic goals and titles in four countries. A fun read-aloud football story for kids aged 8 to 14.",
+  "nickname": "Ibra",
+  "story": [
+    "In Rosengård, a busy neighbourhood of Malmö in Sweden, lived a tall, gangly boy named Zlatan. His parents had come to Sweden from the Balkans, and his home was full of different languages and stories. Outside, on small concrete pitches, Zlatan practised tricks for hours. He watched videos of Brazilian stars and copied their flicks and spins until he could do them himself.",
+    "Some coaches found him a bit wild, because he always wanted to try something fancy. But Zlatan believed in himself. He joined his local club, Malmö FF, and soon scouts from all over Europe were watching. In 2001 he moved to Ajax in Amsterdam. There he scored a goal people still talk about. He dribbled past one defender, then another, then another, twisting and turning, until he had beaten five players and slid the ball into the net.",
+    "After Ajax, Zlatan played for some of the biggest clubs in the world: Juventus, Inter Milan, Barcelona, AC Milan, Paris Saint-Germain and Manchester United. Wherever he went, he scored goals and his teams won trophies. He won league titles in the Netherlands, Italy, Spain and France.",
+    "Zlatan was very tall, yet he moved like a martial artist. He could kick the ball at head height and score with flying volleys. In 2012, playing for Sweden against England, he scored all four of his team's goals. The last one was incredible. The ball was cleared high into the air, far from goal. Zlatan leapt, turned upside down and hit a bicycle kick from about thirty-five yards. It sailed into the empty net, and it won the Puskás Award for the best goal of the year.",
+    "He kept playing until he was forty-one, finishing at AC Milan in 2023. He scored sixty-two goals for Sweden, more than anyone else in the country's history.",
+    "Zlatan's story shows that being different can be a strength. He practised his own style, believed in it and turned it into something truly unique."
+  ],
+  "fun_facts": [
+    "Zlatan scored all four of Sweden's goals in a 4-2 win over England in 2012.",
+    "His bicycle kick against England won the Puskás Award for the best goal of 2013.",
+    "He kept playing at the top level until he was 41 years old."
+  ],
+  "lesson": "Zlatan teaches young players to believe in their own style and practise it until it shines.",
+  "quiz": [
+    {
+      "q": "In which Swedish city did Zlatan grow up?",
+      "options": [
+        "Stockholm",
+        "Malmö",
+        "Gothenburg"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which Dutch club did Zlatan join in 2001?",
+      "options": [
+        "PSV",
+        "Feyenoord",
+        "Ajax"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How many goals did Zlatan score for Sweden against England in 2012?",
+      "options": [
+        "Four",
+        "Two",
+        "One"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "Sweden",
+    "AC Milan",
+    "Paris Saint-Germain",
+    "Forward",
+    "Puskás Award",
+    "Legend"
+  ],
+  "related": [
+    "marco-van-basten",
+    "ronaldo-nazario",
+    "cristiano-ronaldo"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Zlatan_Ibrahimovi%C4%87"
+    }
+  ]
+}

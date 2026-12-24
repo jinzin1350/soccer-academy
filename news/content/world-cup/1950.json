@@ -1,0 +1,77 @@
+{
+  "year": 1950,
+  "slug": "1950",
+  "host": "Brazil",
+  "teams": 13,
+  "winner": "Uruguay",
+  "runner_up": "Brazil",
+  "final_score": "2-1",
+  "final_venue": "Maracanã Stadium, Rio de Janeiro",
+  "final_date": "1950-07-16",
+  "third": "Sweden",
+  "note": "The 1950 World Cup had no final and no third-place match. The last four teams (Uruguay, Brazil, Sweden and Spain) played each other in a final group. The last game, Uruguay against Brazil, decided the title, and its score is shown as the final score. Sweden finished third in that group.",
+  "top_scorer": "Ademir (Brazil), 8 goals (some records count 9)",
+  "best_player": null,
+  "title": "World Cup 1950: Uruguay's shock win at the Maracanã",
+  "description": "The 1950 World Cup in Brazil had no real final. Find out how a final group worked and how Uruguay beat Brazil in front of a giant crowd at the Maracanã.",
+  "story": [
+    "After twelve long years, the World Cup came back in 1950, and Brazil was the proud host. The Brazilians built a gigantic new stadium in Rio de Janeiro called the Maracanã. It was one of the biggest stadiums ever built, and the whole country was sure its team would win.",
+    "This tournament had a funny shape. There was no single final! Instead, the last four teams, Brazil, Uruguay, Sweden and Spain, played each other in a final group. Whoever had the most points at the end would be champion. Brazil were brilliant. Their striker Ademir scored goal after goal, and they beat Sweden 7-1 and Spain 6-1.",
+    "By luck of the schedule, the very last game was Brazil against Uruguay, and it decided everything. Brazil only needed a draw. Uruguay had to win. Nearly two hundred thousand fans squeezed into the Maracanã, and newspapers were already calling Brazil the champions.",
+    "When Brazil scored first, just after half-time, the stadium roared. But Uruguay stayed calm. Their captain, Obdulio Varela, told his teammates not to be scared of the noise. Juan Alberto Schiaffino scored to make it 1-1. Then, with about eleven minutes left, Alcides Ghiggia raced down the right wing and slipped the ball in at the near post. Uruguay won 2-1.",
+    "The huge crowd went completely silent. Uruguay were world champions for the second time, and Brazil were heartbroken. People in Brazil still call that day the Maracanazo. Brazil did not give up, though. They worked even harder, and soon they would become the greatest team in the world. The lesson from 1950 is that no game is won until the final whistle blows."
+  ],
+  "fun_facts": [
+    "England played at their first World Cup in 1950 and were beaten 1-0 by the United States, one of the biggest surprises in football history.",
+    "After 1950 Brazil stopped wearing white shirts and held a contest to design a new kit, which gave them the famous yellow shirt they still wear today.",
+    "Sweden finished third in the final group, ahead of Spain."
+  ],
+  "quiz": [
+    {
+      "q": "How was the 1950 World Cup decided?",
+      "options": [
+        "A penalty shootout",
+        "A final group of four teams",
+        "A two-legged final"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Who scored Uruguay's winning goal against Brazil?",
+      "options": [
+        "Alcides Ghiggia",
+        "Ademir",
+        "Obdulio Varela"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What was the name of Brazil's giant new stadium?",
+      "options": [
+        "Estadio Centenario",
+        "Wembley",
+        "Maracanã"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "World Cup 1950",
+    "Uruguay",
+    "Brazil",
+    "Maracanã",
+    "Maracanazo",
+    "World Cup history"
+  ],
+  "related_players": [],
+  "sources": [
+    {
+      "name": "Wikipedia: 1950 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/1950_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

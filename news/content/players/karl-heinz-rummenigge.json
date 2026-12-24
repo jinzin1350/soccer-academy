@@ -1,0 +1,99 @@
+{
+  "slug": "karl-heinz-rummenigge",
+  "name": "Karl-Heinz Rummenigge",
+  "wikipedia": "Karl-Heinz_Rummenigge",
+  "status": "legend",
+  "country": "Germany",
+  "position": "Forward",
+  "born": "1955-09-25",
+  "birthplace": "Lippstadt, West Germany",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Bayern Munich",
+      "years": "1974-1984"
+    },
+    {
+      "name": "Inter Milan",
+      "years": "1984-1987"
+    },
+    {
+      "name": "Servette",
+      "years": "1987-1989"
+    }
+  ],
+  "honours": [
+    "Ballon d'Or (1980, 1981)",
+    "Two European Cups with Bayern Munich (1975, 1976)",
+    "European Championship winner (1980)",
+    "Two Bundesliga titles",
+    "Bundesliga top scorer three times",
+    "95 caps and 45 goals for West Germany"
+  ],
+  "title": "Karl-Heinz Rummenigge: Bayern's two-time Ballon d'Or winner",
+  "description": "Meet Karl-Heinz Rummenigge, the Bayern Munich striker who won the Ballon d'Or two years in a row. A read-aloud football history story for kids aged 8 to 14.",
+  "nickname": "Kalle",
+  "story": [
+    "Karl-Heinz Rummenigge grew up in Lippstadt, a quiet town in western Germany. Friends called him Kalle. He was a shy teenager, but on the football pitch he was fast, powerful and full of goals. When he was eighteen, the mighty Bayern Munich signed him from his small local club.",
+    "At first, Kalle felt nervous. Bayern's dressing room was full of world champions, like Franz Beckenbauer, Gerd Müller and the goalkeeper Sepp Maier. Kalle was young and quiet, and he was not sure he belonged. But he watched the great players carefully, trained hard and kept learning. In his first two seasons, Bayern won the European Cup, the competition we now call the Champions League, both times.",
+    "Step by step, Kalle grew into the team's leader. He had a burst of speed that left defenders behind, and he could shoot hard with either foot. He was the top scorer in the Bundesliga three times. In 1980 he helped West Germany win the European Championship, and that year he won the Ballon d'Or. The next year, he won it again. Very few players have ever won it two years in a row.",
+    "Kalle was also West Germany's captain at two World Cups. Both times, in 1982 and 1986, his team reached the final, and both times they came second. In the 1986 final against Argentina, he scored to start an exciting comeback, but Argentina won in the end. Kalle was disappointed, but he shook hands with his opponents and stayed proud of his team.",
+    "Later he played in Italy for Inter Milan and finished his career in Switzerland with Servette. Then he came back to Bayern, not as a player but as a leader in the club's office. For almost twenty years, he helped run Bayern and guide it to many more trophies.",
+    "Kalle's story shows that feeling shy or nervous at the start is normal. If you keep learning from the people around you, you can grow into a leader yourself."
+  ],
+  "fun_facts": [
+    "Rummenigge won the Ballon d'Or in both 1980 and 1981.",
+    "He captained West Germany in two World Cup finals, in 1982 and 1986.",
+    "His younger brother Michael Rummenigge also played for Bayern Munich."
+  ],
+  "lesson": "Rummenigge shows that a shy beginner can become a great leader by learning from others and working hard.",
+  "quiz": [
+    {
+      "q": "What did friends call Karl-Heinz Rummenigge?",
+      "options": [
+        "Kalle",
+        "Kaiser",
+        "Bomber"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many times in a row did Rummenigge win the Ballon d'Or?",
+      "options": [
+        "Once",
+        "Three times",
+        "Two times"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which Italian club did Rummenigge join in 1984?",
+      "options": [
+        "Juventus",
+        "Inter Milan",
+        "AC Milan"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Germany",
+    "Bayern Munich",
+    "Inter Milan",
+    "Forward",
+    "Ballon d'Or winner",
+    "Legend"
+  ],
+  "related": [
+    "franz-beckenbauer",
+    "gerd-muller",
+    "lothar-matthaus",
+    "philipp-lahm"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Karl-Heinz_Rummenigge"
+    }
+  ]
+}

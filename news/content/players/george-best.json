@@ -1,0 +1,121 @@
+{
+  "slug": "george-best",
+  "name": "George Best",
+  "wikipedia": "George_Best",
+  "status": "legend",
+  "country": "Northern Ireland",
+  "position": "Forward",
+  "born": "1946-05-22",
+  "birthplace": "Belfast, Northern Ireland",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Manchester United",
+      "years": "1963-1974"
+    },
+    {
+      "name": "Stockport County",
+      "years": "1975"
+    },
+    {
+      "name": "Cork Celtic",
+      "years": "1975-1976"
+    },
+    {
+      "name": "Los Angeles Aztecs",
+      "years": "1976-1978"
+    },
+    {
+      "name": "Fulham",
+      "years": "1976-1977"
+    },
+    {
+      "name": "Fort Lauderdale Strikers",
+      "years": "1978-1979"
+    },
+    {
+      "name": "Hibernian",
+      "years": "1979-1980"
+    },
+    {
+      "name": "San Jose Earthquakes",
+      "years": "1980-1981"
+    },
+    {
+      "name": "AFC Bournemouth",
+      "years": "1982-1983"
+    }
+  ],
+  "honours": [
+    "European Cup winner with Manchester United (1968)",
+    "Ballon d'Or (1968)",
+    "2 English league titles (1965, 1967)",
+    "Scored a record 6 goals in one FA Cup match (1970)"
+  ],
+  "title": "George Best: the Belfast boy who dazzled the world",
+  "description": "George Best, the skinny boy from Belfast, became Manchester United's dazzling winger, won the 1968 European Cup and the Ballon d'Or. Read his story.",
+  "nickname": "El Beatle",
+  "story": [
+    "In Belfast, Northern Ireland, a thin little boy dribbled a ball along the streets near his home. Up and down, around lamp posts, past his friends. He was so slight that some people thought he would never be strong enough for professional football. But a scout from Manchester United saw him play and sent a famous message to his manager, Matt Busby. It said: I think I've found you a genius.",
+    "The boy was George Best. When he was fifteen, he travelled across the sea to Manchester. He felt so homesick that he went back to Belfast after only a short time. But he missed the ball as much as he missed his family, and soon he returned to Manchester to try again. That second try changed his life.",
+    "George made his first-team debut at seventeen. He played on the wing, and he could go past defenders on either side. He would drop his shoulder, flick the ball, spin and dart away. Sometimes he seemed to be playing a game that only he could see. With Bobby Charlton and Denis Law, he formed one of the most exciting attacks in English football, and United won the league in 1965 and 1967.",
+    "In 1966 United played Benfica in Lisbon, and George scored two goals in a five to one win. Newspapers loved his long, mop-top hair and nicknamed him El Beatle, after the famous band. Two years later, in 1968, United played Benfica again, this time in the European Cup final at Wembley. In extra time, George dribbled past the goalkeeper and rolled the ball into the net. United won four to one and became the first English club to win the European Cup. That year, George won the Ballon d'Or.",
+    "George later played for many clubs, including teams in the United States, and he passed away in 2005. Today the airport in his home city is called George Best Belfast City Airport.",
+    "His story reminds us that size is not everything. Creativity, courage and the confidence to try something new can make you special. And sometimes, the bravest thing you can do is try again after a hard start."
+  ],
+  "fun_facts": [
+    "In 1970 George scored six goals in one FA Cup match against Northampton Town, a record for the competition.",
+    "He never played at a World Cup, because Northern Ireland did not qualify while he was at his best.",
+    "Belfast's city airport was renamed George Best Belfast City Airport in 2006."
+  ],
+  "lesson": "If something feels too hard at first, it is fine to step back, but be brave enough to try again.",
+  "quiz": [
+    {
+      "q": "What did the scout say about George in his message to Matt Busby?",
+      "options": [
+        "He is too small",
+        "I think I've found you a genius",
+        "He should play in goal"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Why did newspapers call George El Beatle?",
+      "options": [
+        "Because of his mop-top hair",
+        "Because he sang songs",
+        "Because he was from Liverpool"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which team did Manchester United beat in the 1968 European Cup final?",
+      "options": [
+        "Real Madrid",
+        "AC Milan",
+        "Benfica"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Northern Ireland",
+    "Manchester United",
+    "Forward",
+    "Winger",
+    "Ballon d'Or winner",
+    "European Cup",
+    "Legend"
+  ],
+  "related": [
+    "bobby-charlton",
+    "eusebio",
+    "cristiano-ronaldo"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/George_Best"
+    }
+  ]
+}

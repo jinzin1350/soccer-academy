@@ -1,0 +1,81 @@
+{
+  "year": 1986,
+  "slug": "1986",
+  "host": "Mexico",
+  "teams": 24,
+  "winner": "Argentina",
+  "runner_up": "West Germany",
+  "final_score": "3-2",
+  "final_venue": "Estadio Azteca, Mexico City",
+  "final_date": "1986-06-29",
+  "third": "France",
+  "top_scorer": "Gary Lineker (England), 6 goals",
+  "best_player": "Diego Maradona (Argentina)",
+  "title": "World Cup 1986: Diego Maradona's magical tournament",
+  "description": "The 1986 World Cup in Mexico: Diego Maradona's Goal of the Century, the Mexican wave, and Argentina beating West Germany 3-2 in a thrilling final.",
+  "story": [
+    "The 1986 World Cup was supposed to be played in Colombia, but plans changed, and Mexico stepped in. That made Mexico the first country to host the World Cup twice. Fans in the stands loved to stand up and sit down one section after another, sending a giant ripple around the stadium. Soon people all over the world were doing the Mexican wave.",
+    "But this World Cup belonged to one man. Diego Maradona was short and strong, with a low centre of gravity and a left foot that could do anything. He was Argentina's captain, and he carried his team on his shoulders.",
+    "In the quarter-final against England, Maradona produced a goal that is still shown again and again. He picked up the ball in his own half, spun away from two players and set off running. He slipped past one defender, then another, then another, rounded the goalkeeper and tapped the ball into the net. People called it the Goal of the Century. In the semi-final he scored two more against Belgium.",
+    "The final at the Estadio Azteca was Argentina against West Germany. Argentina went 2-0 up, and it looked easy. But the Germans never give up. Karl-Heinz Rummenigge and Rudi Völler scored, and suddenly it was 2-2. Then, with six minutes left, Maradona found a little space and slid a perfect pass to Jorge Burruchaga. He raced clear and scored. Argentina won 3-2.",
+    "Maradona lifted the trophy and won the Golden Ball. England's Gary Lineker scored six goals and won the top scorer award, and France finished third. The lesson from 1986 is that great players also make great passes. Maradona's run was magical, but his pass in the final won the World Cup."
+  ],
+  "fun_facts": [
+    "Diego Maradona scored five goals and set up five more at the 1986 World Cup.",
+    "The Estadio Azteca hosted the World Cup final in both 1970 and 1986.",
+    "The Mexican wave became famous around the world after fans did it during the 1986 World Cup."
+  ],
+  "quiz": [
+    {
+      "q": "Which country was first chosen to host the 1986 World Cup?",
+      "options": [
+        "Colombia",
+        "Brazil",
+        "Spain"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What do people call Maradona's famous solo goal against England?",
+      "options": [
+        "The Miracle of Bern",
+        "The Goal of the Century",
+        "The Golden Goal"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Who scored Argentina's winning goal in the final?",
+      "options": [
+        "Diego Maradona",
+        "Gary Lineker",
+        "Jorge Burruchaga"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "World Cup 1986",
+    "Argentina",
+    "Diego Maradona",
+    "West Germany",
+    "Mexico",
+    "Golden Ball"
+  ],
+  "related_players": [
+    "diego-maradona",
+    "karl-heinz-rummenigge",
+    "lothar-matthaus",
+    "michel-platini"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 1986 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/1986_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

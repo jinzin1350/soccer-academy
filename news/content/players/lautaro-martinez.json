@@ -1,0 +1,94 @@
+{
+  "slug": "lautaro-martinez",
+  "name": "Lautaro Martínez",
+  "wikipedia": "Lautaro_Martínez",
+  "status": "current",
+  "country": "Argentina",
+  "position": "Forward",
+  "born": "1997-08-22",
+  "birthplace": "Bahía Blanca, Argentina",
+  "current_club": "Inter Milan",
+  "clubs": [
+    {
+      "name": "Racing Club",
+      "years": "2015-2018"
+    },
+    {
+      "name": "Inter Milan",
+      "years": "2018-present"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2022)",
+    "Copa América winner (2021, 2024)",
+    "Serie A champion (2021, 2024, 2026)",
+    "Serie A top scorer (2023-24, 2025-26)",
+    "World Cup runner-up (2026)",
+    "Inter Milan captain"
+  ],
+  "title": "Lautaro Martínez: the Bull who leads Inter Milan",
+  "description": "Meet Lautaro Martínez, the Argentina striker known as El Toro. A story for kids about a World Cup winner, Inter Milan captain and Serie A top scorer.",
+  "nickname": "El Toro (The Bull)",
+  "story": [
+    "In the windy port city of Bahía Blanca, in the south of Argentina, a boy named Lautaro loved two things. He loved football, and he loved to win. When he chased the ball, he ran with his head down and his shoulders strong, like a young bull charging across a field. Years later, that is exactly what people would call him: El Toro, the Bull.",
+    "As a teenager, Lautaro joined Racing Club, a famous team near Buenos Aires. He began scoring goals that made the whole stadium jump. Scouts from Europe were watching closely. In 2018, when he was just twenty, he packed his bags and moved to Inter Milan in Italy. It was a new country, a new language, and a giant stadium called San Siro. It was a lot to take in.",
+    "But Lautaro did not give up when things felt hard. He practised his first touch, his heading and his shooting with both feet. Season by season, he grew stronger and smarter. He helped Inter win the Italian league, called Serie A, and in time the club made him captain. That means he wears the armband and leads his teammates out onto the pitch.",
+    "With Argentina, Lautaro has lived some of football's happiest days. He won the Copa América in 2021 and again in 2024. He was also part of the team that lifted the World Cup in Qatar in 2022, playing alongside Lionel Messi.",
+    "The 2025-26 season was one of his very best. Inter won Serie A and the Italian Cup, and Lautaro finished as the top scorer in the whole league. Then came the 2026 World Cup in North America. Lautaro scored against Jordan, scored again in extra time against Switzerland, and in the semi-final he struck the goal that beat England and sent Argentina to the final. In that final, Spain won 1-0 after extra time. Lautaro watched from the bench, and it hurt. But he held his head high, because reaching a World Cup final is still a mighty achievement.",
+    "Today Lautaro is still the captain of Inter Milan. Other big clubs wanted him in the summer of 2026, but he chose to stay with the team that believed in him. The boy from Bahía Blanca is still charging forward, just like a bull, and still hungry for the next goal."
+  ],
+  "fun_facts": [
+    "His nickname, El Toro, means The Bull in Spanish.",
+    "He finished as Serie A's top scorer twice, in 2023-24 and again in 2025-26.",
+    "He scored the winning goal against England in the 2026 World Cup semi-final."
+  ],
+  "lesson": "Keep charging forward with heart, because hard work and loyalty can turn a young dreamer into a team's captain.",
+  "quiz": [
+    {
+      "q": "What does Lautaro's nickname, El Toro, mean?",
+      "options": [
+        "The Lion",
+        "The Bull",
+        "The Eagle"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which Italian club does Lautaro captain?",
+      "options": [
+        "Inter Milan",
+        "Juventus",
+        "Napoli"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which team did Argentina beat in the 2026 World Cup semi-final?",
+      "options": [
+        "France",
+        "Brazil",
+        "England"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Argentina",
+    "Inter Milan",
+    "Forward",
+    "World Cup winner",
+    "Copa América",
+    "Serie A"
+  ],
+  "related": [
+    "lionel-messi",
+    "julian-alvarez",
+    "alexis-mac-allister"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lautaro_Martínez"
+    }
+  ]
+}

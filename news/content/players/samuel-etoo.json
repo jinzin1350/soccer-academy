@@ -1,0 +1,133 @@
+{
+  "slug": "samuel-etoo",
+  "name": "Samuel Eto'o",
+  "wikipedia": "Samuel_Eto'o",
+  "status": "legend",
+  "country": "Cameroon",
+  "position": "Forward",
+  "born": "1981-03-10",
+  "birthplace": "Douala, Cameroon",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Real Madrid",
+      "years": "1997-2000"
+    },
+    {
+      "name": "Mallorca",
+      "years": "2000-2004"
+    },
+    {
+      "name": "Barcelona",
+      "years": "2004-2009"
+    },
+    {
+      "name": "Inter Milan",
+      "years": "2009-2011"
+    },
+    {
+      "name": "Anzhi Makhachkala",
+      "years": "2011-2013"
+    },
+    {
+      "name": "Chelsea",
+      "years": "2013-2014"
+    },
+    {
+      "name": "Everton",
+      "years": "2014-2015"
+    },
+    {
+      "name": "Sampdoria",
+      "years": "2015"
+    },
+    {
+      "name": "Antalyaspor",
+      "years": "2015-2018"
+    },
+    {
+      "name": "Konyaspor",
+      "years": "2018"
+    },
+    {
+      "name": "Qatar SC",
+      "years": "2018-2019"
+    }
+  ],
+  "honours": [
+    "Three Champions League titles (2006, 2009, 2010)",
+    "Two trebles in a row with Barcelona and Inter",
+    "African Player of the Year four times",
+    "Africa Cup of Nations winner (2000, 2002)",
+    "Olympic gold medal (2000)",
+    "Cameroon's all-time top scorer (56 goals)"
+  ],
+  "title": "Samuel Eto'o: Cameroon's goal king and double treble winner",
+  "description": "Meet Samuel Eto'o, the Cameroon striker who won three Champions Leagues and two trebles in a row. A fast-paced read-aloud football story for kids 8 to 14.",
+  "nickname": null,
+  "story": [
+    "In Douala, a busy port city in Cameroon, a boy named Samuel Eto'o played football from morning until night. He was quick, clever and hungry for goals. When he was sixteen, he got the chance of a lifetime. Real Madrid, one of the biggest clubs in the world, invited him to Spain.",
+    "But the dream did not go as planned. Real Madrid already had many star strikers, and Samuel was sent to play for other clubs on loan. Some players might have felt sad and given up. Samuel did the opposite. He joined Mallorca, a smaller club on a sunny island, and gave everything. He scored goal after goal, and in 2003 he scored twice in the final as Mallorca won the Spanish Cup for the first time in their history.",
+    "Meanwhile, he was winning trophies with Cameroon too. He won the Africa Cup of Nations in 2000 and 2002, and at nineteen he won an Olympic gold medal in Sydney.",
+    "In 2004, Barcelona signed him. Samuel was lightning fast and never stopped running. He scored in two Champions League finals for Barcelona, in 2006 and 2009. The second time, Barcelona won the league, the cup and the Champions League, a treble.",
+    "Then something amazing happened. Samuel moved to Inter Milan in Italy, and the very next season Inter also won the league, the cup and the Champions League. In that team he often played out wide and ran back to help defend, because the coach asked him to and he wanted the team to win. He became the first player to win two trebles in a row with two different clubs.",
+    "Samuel was named African Player of the Year four times, and he scored fifty-six goals for Cameroon, more than anyone else. He played in Russia, England, Turkey and Qatar before he retired in 2019.",
+    "His story teaches us that when a door closes, you can open another one with hard work. Samuel turned a disappointment into the start of a legendary career."
+  ],
+  "fun_facts": [
+    "Eto'o was the first player to win two trebles in a row with two different clubs, Barcelona in 2009 and Inter in 2010.",
+    "He won an Olympic gold medal with Cameroon at the 2000 Sydney Games when he was 19.",
+    "He was named African Player of the Year four times, a record he shares."
+  ],
+  "lesson": "Eto'o teaches us to turn disappointment into motivation and to work for the team, not just for ourselves.",
+  "quiz": [
+    {
+      "q": "Which big club first invited Eto'o to Spain when he was sixteen?",
+      "options": [
+        "Barcelona",
+        "Real Madrid",
+        "Valencia"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which club did Eto'o win the Spanish Cup with in 2003?",
+      "options": [
+        "Mallorca",
+        "Barcelona",
+        "Sevilla"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which Italian club did Eto'o win a treble with in 2010?",
+      "options": [
+        "Juventus",
+        "AC Milan",
+        "Inter Milan"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Cameroon",
+    "Barcelona",
+    "Inter Milan",
+    "Forward",
+    "Champions League winner",
+    "Africa Cup of Nations",
+    "Legend"
+  ],
+  "related": [
+    "didier-drogba",
+    "ronaldinho",
+    "george-weah",
+    "lionel-messi"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Samuel_Eto%27o"
+    }
+  ]
+}

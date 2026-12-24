@@ -1,0 +1,108 @@
+{
+  "slug": "victor-osimhen",
+  "name": "Victor Osimhen",
+  "wikipedia": "Victor_Osimhen",
+  "status": "current",
+  "country": "Nigeria",
+  "position": "Forward",
+  "born": "1998-12-29",
+  "birthplace": "Lagos, Nigeria",
+  "current_club": "Galatasaray",
+  "clubs": [
+    {
+      "name": "VfL Wolfsburg",
+      "years": "2017-2019"
+    },
+    {
+      "name": "Charleroi",
+      "years": "2018-2019"
+    },
+    {
+      "name": "Lille",
+      "years": "2019-2020"
+    },
+    {
+      "name": "Napoli",
+      "years": "2020-2025"
+    },
+    {
+      "name": "Galatasaray",
+      "years": "2024-present"
+    }
+  ],
+  "honours": [
+    "Under-17 World Cup winner and top scorer (2015)",
+    "Serie A champion (2023)",
+    "Serie A top scorer (2022-23)",
+    "African Footballer of the Year (2023)",
+    "Turkish league champion (2025, 2026)",
+    "Africa Cup of Nations bronze (2025)"
+  ],
+  "title": "Victor Osimhen: from the streets of Lagos to football star",
+  "description": "Read the inspiring story of Victor Osimhen, the Nigeria striker who went from selling water in Lagos traffic to Serie A champion and Galatasaray hero.",
+  "nickname": null,
+  "story": [
+    "In a crowded neighbourhood of Lagos, Nigeria, a small boy kicked a ball made of old plastic bags tied with string. He had no football boots, so he played barefoot on the dusty streets. His name was Victor Osimhen. He was the youngest of seven children, and his family did not have much money.",
+    "To help at home, young Victor sold bottles of water to drivers stuck in the busy Lagos traffic. It was hot, tiring work. But in every spare moment, he ran back to the streets to play. He joined a local football academy, and before long, national team scouts noticed a tall, quick boy who never stopped chasing the ball.",
+    "In 2015, at just sixteen, Victor played for Nigeria at the Under-17 World Cup in Chile. He scored ten goals, more than any other player, and Nigeria won the trophy. Suddenly, clubs in Europe knew his name.",
+    "His first years in Europe were not easy. At Wolfsburg in Germany, he hardly played at all. Many young players might have given up. Victor did not. He moved to Charleroi in Belgium, then to Lille in France, scoring goal after goal. In 2020 he joined Napoli in Italy. In 2023 he scored twenty-six league goals and helped Napoli win Serie A for the first time in thirty-three years. That same year, he was named African Footballer of the Year.",
+    "Next, Victor moved to Galatasaray in Istanbul, Turkey, where the fans sing so loudly that the stadium seems to shake. He helped them win the Turkish league in 2025 and again in 2026. In the Champions League he scored a hat-trick against Ajax, and he became the fastest Galatasaray player ever to reach fifty goals.",
+    "With Nigeria, Victor scored four goals at the 2025 Africa Cup of Nations, where his team won the bronze medal. He also battled hard to reach the 2026 World Cup, but Nigeria lost a tense penalty shootout in the last qualifying match and missed out. It was a sad day, yet Victor kept going.",
+    "Today Victor Osimhen still leads the attack for Galatasaray, chasing every ball as if he were back on the streets of Lagos. His story shows that where you start does not decide where you finish."
+  ],
+  "fun_facts": [
+    "His ten goals at the 2015 Under-17 World Cup made him the top scorer of the tournament.",
+    "He was the first player from outside Turkey to score a Champions League hat-trick for Galatasaray.",
+    "He finished eighth in the voting for the 2023 Ballon d'Or."
+  ],
+  "lesson": "Where you start does not decide where you finish, so keep working even when life is hard.",
+  "quiz": [
+    {
+      "q": "How did young Victor help his family in Lagos?",
+      "options": [
+        "Selling bottles of water",
+        "Delivering newspapers",
+        "Painting houses"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which Italian club did Victor help win Serie A in 2023?",
+      "options": [
+        "AC Milan",
+        "Roma",
+        "Napoli"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "In which city does Galatasaray play?",
+      "options": [
+        "Madrid",
+        "Istanbul",
+        "Lisbon"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Nigeria",
+    "Galatasaray",
+    "Napoli",
+    "Forward",
+    "African Footballer of the Year",
+    "Serie A champion"
+  ],
+  "related": [
+    "didier-drogba",
+    "samuel-etoo",
+    "george-weah",
+    "rafael-leao"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Victor_Osimhen"
+    }
+  ]
+}

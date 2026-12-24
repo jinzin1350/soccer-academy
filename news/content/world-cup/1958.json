@@ -1,0 +1,79 @@
+{
+  "year": 1958,
+  "slug": "1958",
+  "host": "Sweden",
+  "teams": 16,
+  "winner": "Brazil",
+  "runner_up": "Sweden",
+  "final_score": "5-2",
+  "final_venue": "Råsunda Stadium, Solna",
+  "final_date": "1958-06-29",
+  "third": "France",
+  "top_scorer": "Just Fontaine (France), 13 goals",
+  "best_player": null,
+  "title": "World Cup 1958: a 17-year-old Pelé and Brazil's first title",
+  "description": "The 1958 World Cup in Sweden: a teenage Pelé, the magic of Garrincha, Just Fontaine's 13-goal record, and Brazil winning the trophy at last.",
+  "story": [
+    "Eight years after their heartbreak at the Maracanã, Brazil travelled to Sweden in 1958 with a new team and a new hope. In the squad was a skinny seventeen-year-old named Pelé. He had a sore knee when he arrived, and he did not even play in Brazil's first two games.",
+    "When Pelé finally stepped onto the pitch, the world started to pay attention. He scored the only goal against Wales in the quarter-final. Then, in the semi-final against France, he scored a hat-trick. Next to him was Garrincha, a winger with bent legs and magic feet, who could fool defenders again and again with the same trick.",
+    "France had their own hero. Their striker Just Fontaine scored thirteen goals at this World Cup. That is still the record for one tournament, more than sixty years later. France finished third.",
+    "In the final, Brazil faced the hosts, Sweden. Both teams usually wore yellow, so Brazil quickly found blue shirts to play in. Sweden scored first, but Vavá scored twice to put Brazil in front. Then Pelé produced a moment of genius. He flicked the ball over a defender's head, spun around and volleyed it into the net. Brazil won 5-2, and Pelé scored twice in the final.",
+    "When the whistle blew, young Pelé cried tears of joy as his teammates hugged him. Brazil had won their first World Cup, and they had done it in Europe, far from home. The lesson from 1958 is that age does not matter when you are ready. Pelé was only a teenager, but he had practised so much that he was ready for the biggest stage of all."
+  ],
+  "fun_facts": [
+    "Pelé was 17 years and 249 days old in the 1958 final, and he is still the youngest player ever to score in a World Cup final.",
+    "1958 is the only World Cup where England, Scotland, Wales and Northern Ireland all qualified.",
+    "Brazil became the first team to win a World Cup on a different continent from their own."
+  ],
+  "quiz": [
+    {
+      "q": "How old was Pelé at the 1958 World Cup?",
+      "options": [
+        "Fifteen",
+        "Seventeen",
+        "Twenty-one"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How many goals did Just Fontaine score at the 1958 World Cup?",
+      "options": [
+        "Nine",
+        "Eleven",
+        "Thirteen"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What colour shirts did Brazil wear in the 1958 final?",
+      "options": [
+        "Blue",
+        "White",
+        "Green"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "World Cup 1958",
+    "Brazil",
+    "Pele",
+    "Sweden",
+    "Just Fontaine",
+    "Garrincha"
+  ],
+  "related_players": [
+    "pele",
+    "garrincha"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 1958 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/1958_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

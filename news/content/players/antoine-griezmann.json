@@ -1,0 +1,108 @@
+{
+  "slug": "antoine-griezmann",
+  "name": "Antoine Griezmann",
+  "wikipedia": "Antoine_Griezmann",
+  "status": "current",
+  "country": "France",
+  "position": "Forward",
+  "born": "1991-03-21",
+  "birthplace": "Mâcon, France",
+  "current_club": "Orlando City",
+  "clubs": [
+    {
+      "name": "Real Sociedad",
+      "years": "2009-2014"
+    },
+    {
+      "name": "Atlético Madrid",
+      "years": "2014-2019"
+    },
+    {
+      "name": "Barcelona",
+      "years": "2019-2021"
+    },
+    {
+      "name": "Atlético Madrid",
+      "years": "2021-2026"
+    },
+    {
+      "name": "Orlando City",
+      "years": "2026-present"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2018)",
+    "Euro 2016 top scorer",
+    "UEFA Europa League winner (2018)",
+    "UEFA Nations League winner (2021)",
+    "Copa del Rey winner (2021)",
+    "Atlético Madrid's all-time top scorer"
+  ],
+  "title": "Antoine Griezmann: the small boy who won the World Cup",
+  "description": "Read the story of Antoine Griezmann, the France forward told he was too small, who won the 2018 World Cup, starred for Atlético and now plays in MLS.",
+  "nickname": "Grizou",
+  "story": [
+    "In the town of Mâcon, in the east of France, a small blond boy practised his kicks against any wall he could find. His name was Antoine Griezmann. He had big dreams, but there was one problem. Football academies in France kept telling him the same thing: you are too small.",
+    "Antoine felt sad, but he did not quit. When he was thirteen, a scout from Real Sociedad, a club in Spain, watched him play and saw something special. Antoine moved across the border to San Sebastián, far from his family, to chase his dream. He learned Spanish, trained hard, and grew into a clever, quick forward with a lovely left foot.",
+    "He made his first-team debut for Real Sociedad in 2009. Five years later he joined Atlético Madrid, and the goals began to flow. In 2018 he helped Atlético win the Europa League, scoring twice in the final.",
+    "That same summer, Antoine went to the World Cup in Russia with France. He scored a penalty in the final against Croatia, and France won 4-2. The boy who was once called too small was now a world champion.",
+    "Antoine spent two seasons at Barcelona, where he won the Spanish Cup, and then he returned to Atlético Madrid. In January 2024, he became the greatest goalscorer in Atlético's long history. Later that year he said goodbye to the French national team after more than a hundred games.",
+    "In his last season at Atlético, in 2025-26, he kept on setting records. He scored in a big derby win over Real Madrid and helped the team reach the Spanish Cup final. He played his final game for the club in May 2026, and the fans thanked him for everything.",
+    "Today Antoine Griezmann plays for Orlando City in Major League Soccer, after joining them in July 2026. That means young fans in North America, including in Toronto, Montreal and Vancouver, can watch a World Cup winner up close. Not bad for a boy who was told he was too small."
+  ],
+  "fun_facts": [
+    "He scored a penalty in the 2018 World Cup final, when France beat Croatia 4-2.",
+    "He was the top scorer at Euro 2016, with six goals.",
+    "He is the all-time leading goalscorer in the history of Atlético Madrid."
+  ],
+  "lesson": "If someone says you are too small, let your skill and hard work prove them wrong.",
+  "quiz": [
+    {
+      "q": "Which Spanish club gave Antoine his chance when he was a teenager?",
+      "options": [
+        "Sevilla",
+        "Real Sociedad",
+        "Valencia"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "In which year did Antoine win the World Cup with France?",
+      "options": [
+        "2014",
+        "2022",
+        "2018"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which Major League Soccer club did he join in 2026?",
+      "options": [
+        "Orlando City",
+        "Inter Miami",
+        "LA Galaxy"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "France",
+    "Atlético Madrid",
+    "Orlando City",
+    "MLS",
+    "Forward",
+    "World Cup winner"
+  ],
+  "related": [
+    "kylian-mbappe",
+    "thierry-henry",
+    "zinedine-zidane",
+    "julian-alvarez"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Antoine_Griezmann"
+    }
+  ]
+}

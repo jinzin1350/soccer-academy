@@ -1,0 +1,99 @@
+{
+  "slug": "michel-platini",
+  "name": "Michel Platini",
+  "wikipedia": "Michel_Platini",
+  "status": "legend",
+  "country": "France",
+  "position": "Midfielder",
+  "born": "1955-06-21",
+  "birthplace": "Jœuf, France",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Nancy",
+      "years": "1972-1979"
+    },
+    {
+      "name": "Saint-Étienne",
+      "years": "1979-1982"
+    },
+    {
+      "name": "Juventus",
+      "years": "1982-1987"
+    }
+  ],
+  "honours": [
+    "European Championship winner and top scorer (1984)",
+    "3 Ballon d'Or awards in a row (1983, 1984, 1985)",
+    "2 Serie A titles with Juventus (1984, 1986)",
+    "3-time Serie A top scorer",
+    "French league champion with Saint-Étienne (1981)"
+  ],
+  "title": "Michel Platini: the free-kick king of France",
+  "description": "Michel Platini was told he was not strong enough, then won three Ballon d'Or awards in a row and scored nine goals as France won Euro 1984. Read his story.",
+  "nickname": "Le Roi (The King)",
+  "story": [
+    "In a small town in the east of France called Jœuf, a boy named Michel Platini loved football more than anything. His father had played the game and later worked at the club Nancy, and he taught Michel to think about every pass. Michel spent hours practising free kicks, bending the ball around imaginary walls and into the corner of the goal.",
+    "When Michel was a teenager, he went for a trial at the club Metz. The doctors gave him a breathing test with a special machine, and Michel felt dizzy and fainted. The club decided he was not strong enough to be a professional footballer. Imagine how disappointed he must have felt. But Michel did not quit. He joined Nancy instead, and he quickly showed everyone that the doctors at Metz had been wrong.",
+    "Michel was a playmaker who also scored lots of goals. He could pass the ball through the tiniest gap, and his free kicks seemed to curl around the wall as if they had a mind of their own. After Nancy, he won the French league with Saint-Étienne in 1981, and then he moved to Juventus in Italy, where he won the Italian league twice and was the top scorer three times.",
+    "Then came the summer of 1984. France hosted the European Championship, and Michel was the captain. In just five matches he scored nine goals, including two hat-tricks. In the final in Paris, against Spain, he scored with a free kick, and France won two goals to nil. It was the first major trophy ever for the French national team, and nobody has scored more goals at a single European Championship since.",
+    "Michel won the Ballon d'Or in 1983, 1984 and 1985. He was the first player ever to win it three years in a row. He retired when he was only thirty-two, and later he coached the French national team.",
+    "Michel Platini's story shows that one person's opinion does not decide your future. When someone says you are not strong enough, you can answer with practice, patience and skill."
+  ],
+  "fun_facts": [
+    "Michel Platini's nine goals at Euro 1984 are still the most anyone has scored at a single European Championship.",
+    "His 41 goals for France were a national record until Thierry Henry passed him in 2007.",
+    "He was the first player to win the Ballon d'Or three years in a row."
+  ],
+  "lesson": "Do not let one rejection stop you: keep practising your special skill, like free kicks, until it becomes your superpower.",
+  "quiz": [
+    {
+      "q": "Which club decided Michel was not strong enough after a breathing test?",
+      "options": [
+        "Nancy",
+        "Metz",
+        "Juventus"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How many goals did Michel score at Euro 1984?",
+      "options": [
+        "Three",
+        "Six",
+        "Nine"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How did Michel score in the Euro 1984 final?",
+      "options": [
+        "With a free kick",
+        "With a header",
+        "With a penalty"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "France",
+    "Juventus",
+    "Saint-Étienne",
+    "Nancy",
+    "Midfielder",
+    "Ballon d'Or winner",
+    "European champion",
+    "Legend"
+  ],
+  "related": [
+    "zinedine-zidane",
+    "thierry-henry",
+    "johan-cruyff"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Michel_Platini"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "slug": "joshua-kimmich",
+  "name": "Joshua Kimmich",
+  "wikipedia": "Joshua_Kimmich",
+  "status": "current",
+  "country": "Germany",
+  "position": "Midfielder",
+  "born": "1995-02-08",
+  "birthplace": "Rottweil, Germany",
+  "current_club": "Bayern Munich",
+  "clubs": [
+    {
+      "name": "RB Leipzig",
+      "years": "2013-2015"
+    },
+    {
+      "name": "Bayern Munich",
+      "years": "2015-present"
+    }
+  ],
+  "honours": [
+    "Champions League winner (2020)",
+    "10 Bundesliga titles with Bayern Munich",
+    "DFB-Pokal winner, including 2025-26",
+    "Germany captain since 2024",
+    "FIFA Club World Cup winner (2020)"
+  ],
+  "title": "Joshua Kimmich: Germany's captain and Bayern's leader",
+  "description": "Joshua Kimmich grew up in a small German village and became Bayern Munich's leader, a Champions League winner and Germany's captain. Read his story.",
+  "nickname": null,
+  "story": [
+    "In the small village of Bosingen, in southern Germany, a determined boy named Joshua played for his local club. He was not the biggest player, but he was always the one shouting encouragement, chasing every ball and wanting to win every game, even in training.",
+    "At twelve he joined the academy of VfB Stuttgart, a big club nearby. When he was eighteen, Stuttgart let him go to RB Leipzig, a young club playing in Germany's third division. Joshua did not mind starting lower down. He helped Leipzig move up a league and learned to play in many positions.",
+    "In 2015 something surprising happened. Bayern Munich, the biggest club in Germany, signed him. Their coach believed in the twenty-year-old so much that he even played him as a centre-back, even though Joshua was not tall. Joshua learned fast, and soon he was a star at right-back and then in central midfield.",
+    "In August 2020, Bayern played Paris Saint-Germain in the Champions League final in Lisbon. Joshua curled a perfect cross into the box, and Kingsley Coman headed it in. It was the only goal of the game, and Bayern were champions of Europe. That year they won six trophies.",
+    "Joshua kept winning. By 2026 he had won the Bundesliga ten times. In September 2024 he became the captain of Germany. In the 2025-26 season, Bayern won both the Bundesliga and the German Cup. At the 2026 World Cup, Germany were knocked out early by Paraguay in a penalty shootout. Joshua scored his penalty, but it was not enough, and the whole team was very disappointed.",
+    "Today Joshua still plays for Bayern Munich and still leads Germany as captain. He is thirty-one. He is known for his clever passing, his fighting spirit and his habit of never giving up, whether his team is winning or losing."
+  ],
+  "fun_facts": [
+    "Kimmich set up the only goal of the 2020 Champions League final for Bayern Munich.",
+    "He has won the Bundesliga ten times with Bayern Munich.",
+    "He became captain of Germany's national team in September 2024."
+  ],
+  "lesson": "Joshua shows that starting lower down is fine, and that a fighting spirit and the will to learn can make you a leader.",
+  "quiz": [
+    {
+      "q": "Which club did Joshua Kimmich play for before Bayern Munich?",
+      "options": [
+        "Borussia Dortmund",
+        "VfB Stuttgart",
+        "RB Leipzig"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Who headed in Joshua's cross in the 2020 Champions League final?",
+      "options": [
+        "Kingsley Coman",
+        "Thomas Muller",
+        "Robert Lewandowski"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many Bundesliga titles had Joshua won by 2026?",
+      "options": [
+        "Five",
+        "Ten",
+        "Three"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Germany",
+    "Bayern Munich",
+    "RB Leipzig",
+    "Midfielder",
+    "Champions League winner",
+    "Captain"
+  ],
+  "related": [
+    "philipp-lahm",
+    "jamal-musiala",
+    "harry-kane",
+    "franz-beckenbauer"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Joshua_Kimmich"
+    }
+  ]
+}

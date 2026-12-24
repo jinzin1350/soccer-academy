@@ -1,0 +1,110 @@
+{
+  "slug": "rodri",
+  "name": "Rodri",
+  "wikipedia": "Rodri_(footballer,_born_1996)",
+  "status": "current",
+  "country": "Spain",
+  "position": "Midfielder",
+  "born": "1996-06-22",
+  "birthplace": "Madrid, Spain",
+  "current_club": "Barcelona",
+  "clubs": [
+    {
+      "name": "Villarreal",
+      "years": "2015-2018"
+    },
+    {
+      "name": "Atletico Madrid",
+      "years": "2018-2019"
+    },
+    {
+      "name": "Manchester City",
+      "years": "2019-2026"
+    },
+    {
+      "name": "Barcelona",
+      "years": "2026-present"
+    }
+  ],
+  "honours": [
+    "Ballon d'Or winner (2024)",
+    "World Cup winner and Golden Ball (2026)",
+    "European Championship winner and Player of the Tournament (2024)",
+    "Champions League winner, scoring the winning goal in the final (2023)",
+    "4 Premier League titles with Manchester City"
+  ],
+  "title": "Rodri: Spain's calm captain and World Cup Golden Ball winner",
+  "description": "Rodri was let go by a youth academy, studied at university while playing, won the Ballon d'Or in 2024 and then captained Spain to the 2026 World Cup title.",
+  "nickname": null,
+  "story": [
+    "In Madrid, Spain's capital city, a boy named Rodrigo grew up dreaming of playing for Atletico Madrid. He joined their academy when he was young, but as a teenager he was thin and not very strong, and the club decided to let him go. It was a hard moment. Rodri could have quit. Instead, he packed his bags and joined Villarreal, a smaller club by the Mediterranean Sea.",
+    "Rodri was a different kind of footballer. He was not the fastest or the flashiest. He was calm, clever and always in the right place. He also loved to learn. While he played for Villarreal, he studied business at university and lived in a student building, just like any other student.",
+    "His talent grew and grew. He returned to Atletico Madrid as a star, and in 2019 he joined Manchester City. In the middle of the pitch he was like a conductor in an orchestra, telling everyone where to go and passing the ball so smoothly that his team hardly ever lost when he played. In 2023, in the Champions League final in Istanbul, Rodri scored the only goal, and City became champions of Europe.",
+    "In 2024 he won the European Championship with Spain and was named the best player of the tournament. A few months later, he was given the Ballon d'Or as the best player in the world. Soon after, a serious knee injury kept him out for most of a season. Rodri worked patiently every day to come back.",
+    "And what a comeback it was. In the summer of 2026, Rodri was Spain's captain at the World Cup. He controlled the midfield in the semifinal and the final, and Spain beat Argentina to become world champions. He won the Golden Ball as the best player of the whole tournament.",
+    "In August 2026 Rodri joined Barcelona, signing a contract until 2030. In December, he even helped Barcelona beat his old team, Manchester City. He finished fourth in the 2026 Ballon d'Or voting. Today, at thirty, he plays for Barcelona, still calm, still clever, and still the player every coach dreams of having."
+  ],
+  "fun_facts": [
+    "Rodri studied business at university while he was a professional footballer at Villarreal.",
+    "He scored the only goal of the 2023 Champions League final for Manchester City.",
+    "He won both the Ballon d'Or in 2024 and the World Cup Golden Ball in 2026."
+  ],
+  "lesson": "Rodri shows that being let go is not the end, and that patience, learning and a calm mind can take you to the very top.",
+  "quiz": [
+    {
+      "q": "Which smaller club did Rodri join after Atletico Madrid's academy let him go?",
+      "options": [
+        "Villarreal",
+        "Valencia",
+        "Sevilla"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What did Rodri study at university?",
+      "options": [
+        "Medicine",
+        "Business",
+        "Music"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which award did Rodri win at the 2026 World Cup?",
+      "options": [
+        "Golden Boot",
+        "Golden Glove",
+        "Golden Ball"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Spain",
+    "Barcelona",
+    "Manchester City",
+    "Midfielder",
+    "World Cup winner",
+    "Ballon d'Or winner"
+  ],
+  "related": [
+    "xavi-hernandez",
+    "pedri",
+    "lamine-yamal",
+    "kevin-de-bruyne"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rodri_(footballer,_born_1996)"
+    },
+    {
+      "name": "ESPN",
+      "url": "https://www.espn.com/soccer/story/_/id/49598191/rodri-seals-transfer-barcelona-seven-year-stint-man-city"
+    },
+    {
+      "name": "TSN",
+      "url": "https://www.tsn.ca/soccer/article/rodri-helps-barcelona-beat-manchester-city-in-his-first-game-against-his-former-club/"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "slug": "index",
+  "title": "Football's big awards: Ballon d'Or, Golden Boot and more",
+  "description": "A kid-friendly guide to football's biggest individual awards, from the Ballon d'Or and women's Ballon d'Or to the Golden Boot and World Cup Golden Ball.",
+  "name": "Football's big individual awards",
+  "story": [
+    "Football is a team game. Eleven players run, pass and defend together, and when they win, they lift the trophy together. But every now and then, one player has a season so special that the whole world wants to say thank you. That is what football's big individual awards are for.",
+    "The most famous of all is the Ballon d'Or, which means golden ball in French. A French magazine started it in 1956, and the first winner was England's Stanley Matthews. Today journalists from around the world vote for the best player of the season. Lionel Messi has won it eight times, more than anyone, and in 2026 England's Harry Kane took it home. Women have their own Ballon d'Or too, and in 2026 Spain's Alexia Putellas won it for the third time.",
+    "On the same special night, other prizes are handed out. There is an award for the best young player, which Lamine Yamal won for the third year in a row in 2026. There is one for the best goalkeeper, and one for the best striker, first named after the great German goal scorer Gerd Müller.",
+    "Then there are the prizes for scoring goals. The European Golden Shoe goes to the top league scorer in all of Europe, using a clever points system so that goals in tougher leagues count for more. At every World Cup, the top scorer wins the Golden Boot. In 2026 that was Kylian Mbappé with ten goals.",
+    "The World Cup has a few more shiny prizes. The Golden Ball goes to the best player of the tournament, the Golden Glove to the best goalkeeper, and there is an award for the best young player. In 2026 they went to Rodri, Unai Simón and Pau Cubarsí, all from the champions, Spain.",
+    "Awards are exciting, but every winner will tell you the same thing: they got there with the help of teammates, coaches and family, and by practising again and again."
+  ],
+  "fun_facts": [
+    "The very first Ballon d'Or winner, Stanley Matthews, was 41 years old, and nobody older has won it since.",
+    "Lev Yashin of the Soviet Union is the only goalkeeper ever to win the Ballon d'Or, back in 1963.",
+    "Spain's players won the Golden Ball, the Golden Glove and the best young player award at the 2026 World Cup."
+  ],
+  "quiz": [
+    {
+      "q": "What does Ballon d'Or mean in English?",
+      "options": [
+        "Golden boot",
+        "Golden ball",
+        "Golden cup"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Who won the 2026 World Cup Golden Boot with ten goals?",
+      "options": [
+        "Kylian Mbappé",
+        "Harry Kane",
+        "Erling Haaland"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Who won the women's Ballon d'Or in 2026?",
+      "options": [
+        "Aitana Bonmatí",
+        "Ada Hegerberg",
+        "Alexia Putellas"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Football awards",
+    "Ballon d'Or",
+    "Golden Boot",
+    "European Golden Shoe",
+    "World Cup",
+    "Women's football"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: Ballon d'Or",
+      "url": "https://en.wikipedia.org/wiki/Ballon_d%27Or"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup awards",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_awards"
+    },
+    {
+      "name": "UEFA: Harry Kane wins 2026 men's Ballon d'Or",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02aa-21ec463bf005-96f0689e3106-1000--harry-kane-wins-2026-men-s-ballon-d-or/"
+    }
+  ]
+}

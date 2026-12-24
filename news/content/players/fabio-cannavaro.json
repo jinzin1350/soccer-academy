@@ -1,0 +1,117 @@
+{
+  "slug": "fabio-cannavaro",
+  "name": "Fabio Cannavaro",
+  "wikipedia": "Fabio_Cannavaro",
+  "status": "legend",
+  "country": "Italy",
+  "position": "Defender",
+  "born": "1973-09-13",
+  "birthplace": "Naples, Italy",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Napoli",
+      "years": "1991-1995"
+    },
+    {
+      "name": "Parma",
+      "years": "1995-2002"
+    },
+    {
+      "name": "Inter Milan",
+      "years": "2002-2004"
+    },
+    {
+      "name": "Juventus",
+      "years": "2004-2006"
+    },
+    {
+      "name": "Real Madrid",
+      "years": "2006-2009"
+    },
+    {
+      "name": "Juventus",
+      "years": "2009-2010"
+    },
+    {
+      "name": "Al-Ahli Dubai",
+      "years": "2010-2011"
+    }
+  ],
+  "honours": [
+    "World Cup winner as captain (2006)",
+    "Ballon d'Or (2006)",
+    "FIFA World Player of the Year (2006)",
+    "UEFA Cup winner with Parma (1999)",
+    "Two La Liga titles with Real Madrid",
+    "136 caps for Italy"
+  ],
+  "title": "Fabio Cannavaro: the ball boy who lifted the World Cup",
+  "description": "Meet Fabio Cannavaro, the Italian defender who captained Italy to the 2006 World Cup and won the Ballon d'Or. An inspiring read-aloud story for young fans.",
+  "nickname": "The Berlin Wall",
+  "story": [
+    "In Naples, in the south of Italy, football is everywhere. A boy named Fabio Cannavaro grew up there, and his favourite job in the world was being a ball boy for Napoli. From the edge of the pitch he watched the great Diego Maradona do magic with the ball. Fabio dreamed that one day he would play on that same grass.",
+    "He joined Napoli's youth team, and his dream came true. But Fabio had a problem. Most central defenders are very tall, and he was not. Some people said he was too short to stop big strikers. Fabio did not listen. He worked on his timing, his jumping and his speed. He learned to read the game so well that he could see where the ball was going before anyone else. When he jumped for a header, he seemed to spring into the air like a grasshopper.",
+    "At Parma he became a star, and in 1999 the team won the UEFA Cup. He later played for Inter Milan, Juventus and Real Madrid, and wherever he went, attackers found him incredibly hard to beat.",
+    "His greatest summer came in 2006, at the World Cup in Germany. Fabio was Italy's captain. Match after match, he blocked shots, won tackles and organized the defence. In the whole tournament, Italy let in only two goals, and one of those was an own goal. In the final in Berlin, Italy beat France on penalties, and Fabio lifted the golden trophy high above his head. Italians nicknamed him the Berlin Wall.",
+    "A few months later, Fabio won the Ballon d'Or. Defenders almost never win it, because attackers usually get the attention. Fabio proved that stopping goals can be just as amazing as scoring them. He played one hundred and thirty-six times for Italy.",
+    "After retiring, Fabio became a coach. In 2026 he led Uzbekistan at the very first World Cup in that country's history. From ball boy to world champion, Fabio's story shows that being smart and determined can beat any doubt about your size."
+  ],
+  "fun_facts": [
+    "As a boy, Cannavaro was a ball boy at Napoli and watched Diego Maradona play up close.",
+    "He is the most recent defender to win the Ballon d'Or, in 2006.",
+    "In 2026 he coached Uzbekistan at the country's first ever World Cup."
+  ],
+  "lesson": "Cannavaro shows that timing, focus and reading the game can make up for not being the tallest player.",
+  "quiz": [
+    {
+      "q": "What was Cannavaro's job at Napoli when he was a boy?",
+      "options": [
+        "Ball boy",
+        "Kit washer",
+        "Ticket seller"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "In which city did Italy win the 2006 World Cup final?",
+      "options": [
+        "Rome",
+        "Paris",
+        "Berlin"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which country did Cannavaro coach at the 2026 World Cup?",
+      "options": [
+        "Italy",
+        "Uzbekistan",
+        "Qatar"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Italy",
+    "Juventus",
+    "Real Madrid",
+    "Parma",
+    "Defender",
+    "World Cup winner",
+    "Ballon d'Or winner",
+    "Legend"
+  ],
+  "related": [
+    "gianluigi-buffon",
+    "andrea-pirlo",
+    "paolo-maldini",
+    "diego-maradona"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fabio_Cannavaro"
+    }
+  ]
+}

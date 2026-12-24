@@ -1,0 +1,109 @@
+{
+  "slug": "zinedine-zidane",
+  "name": "Zinedine Zidane",
+  "wikipedia": "Zinedine_Zidane",
+  "status": "legend",
+  "country": "France",
+  "position": "Midfielder",
+  "born": "1972-06-23",
+  "birthplace": "Marseille, France",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Cannes",
+      "years": "1989-1992"
+    },
+    {
+      "name": "Bordeaux",
+      "years": "1992-1996"
+    },
+    {
+      "name": "Juventus",
+      "years": "1996-2001"
+    },
+    {
+      "name": "Real Madrid",
+      "years": "2001-2006"
+    }
+  ],
+  "honours": [
+    "World Cup winner (1998)",
+    "European Championship winner (2000)",
+    "Ballon d'Or (1998)",
+    "Champions League winner as a player (2002)",
+    "3 Champions Leagues in a row as Real Madrid coach (2016, 2017, 2018)",
+    "3 FIFA World Player of the Year awards (1998, 2000, 2003)"
+  ],
+  "title": "Zinedine Zidane: from the streets of Marseille to world champion",
+  "description": "Zinedine Zidane, known as Zizou, grew up in Marseille, scored twice in the 1998 World Cup final and is now France's coach. Read his story of calm and class.",
+  "nickname": "Zizou",
+  "story": [
+    "In the city of Marseille, in the south of France, there is a neighbourhood called La Castellane. Many years ago, a quiet boy played football there every day on a hard, open square between the apartment buildings. There was no grass, but there were lots of children and lots of games. The boy's name was Zinedine Zidane, and everyone called him Zizou.",
+    "Zizou's parents had moved to France from Algeria. They worked hard and taught their children to be humble and respectful. On the square, Zizou learned to keep the ball close, to turn away from tackles and to look up before passing. When he was a teenager, the club Cannes spotted him and invited him to join their academy.",
+    "He moved on to Bordeaux and then to Juventus in Italy, where he won two Italian league titles. Then came the summer of 1998. France was hosting the World Cup, and the final was against Brazil, the champions, in Paris. Zizou was not famous for heading the ball, but that night he rose up and scored two headers from corner kicks. France won three goals to nil and became world champions for the first time. That year he also won the Ballon d'Or.",
+    "Two years later, France won the European Championship too. In 2001 Zizou joined Real Madrid, and in the 2002 Champions League final in Glasgow he produced a moment people still replay. A high, looping ball dropped from the sky, and he struck it on the volley with his weaker left foot, straight into the top corner. It won Real Madrid the trophy.",
+    "When his playing days ended, Zizou became a coach. He led Real Madrid to three Champions League titles in a row, in 2016, 2017 and 2018. No coach had ever done that before. And in 2026, after the World Cup, he was named the new head coach of France.",
+    "Zinedine Zidane always seemed calm, even in the biggest moments. His story teaches us that grace and hard work can take you from a concrete square all the way to the top of the world."
+  ],
+  "fun_facts": [
+    "Zinedine Zidane admired the Uruguayan playmaker Enzo Francescoli so much that he named his first son Enzo.",
+    "He was named FIFA World Player of the Year three times, in 1998, 2000 and 2003.",
+    "He was voted the best player of the 2006 World Cup, the last tournament of his playing career."
+  ],
+  "lesson": "Stay calm under pressure and practise with both feet, because your biggest moment might come on your weaker side.",
+  "quiz": [
+    {
+      "q": "What is Zinedine Zidane's nickname?",
+      "options": [
+        "Zizou",
+        "Zico",
+        "Zola"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How did Zizou score his two goals in the 1998 World Cup final?",
+      "options": [
+        "Free kicks",
+        "Penalties",
+        "Headers"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How many Champions League titles in a row did he win as Real Madrid's coach?",
+      "options": [
+        "One",
+        "Three",
+        "Five"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "France",
+    "Real Madrid",
+    "Juventus",
+    "Midfielder",
+    "World Cup winner",
+    "Ballon d'Or winner",
+    "Coach",
+    "Legend"
+  ],
+  "related": [
+    "thierry-henry",
+    "michel-platini",
+    "ronaldo-nazario",
+    "kylian-mbappe"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Zinedine_Zidane"
+    },
+    {
+      "name": "Al Jazeera",
+      "url": "https://www.aljazeera.com/sports/2026/7/28/zidane-named-new-france-head-coach-after-fifa-world-cup-2026"
+    }
+  ]
+}

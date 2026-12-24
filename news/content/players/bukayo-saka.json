@@ -1,0 +1,94 @@
+{
+  "slug": "bukayo-saka",
+  "name": "Bukayo Saka",
+  "wikipedia": "Bukayo_Saka",
+  "status": "current",
+  "country": "England",
+  "position": "Forward",
+  "born": "2001-09-05",
+  "birthplace": "Ealing, London, England",
+  "current_club": "Arsenal",
+  "clubs": [
+    {
+      "name": "Arsenal",
+      "years": "2018-present"
+    }
+  ],
+  "honours": [
+    "Premier League winner (2025-26)",
+    "FA Cup winner (2020)",
+    "World Cup third place with England, scoring a hat-trick in the third-place match (2026)",
+    "Socrates Award for helping others (2026)",
+    "2 England Men's Player of the Year awards"
+  ],
+  "title": "Bukayo Saka: Arsenal's smiling star from Ealing",
+  "description": "Bukayo Saka joined Arsenal at seven, worked hard at school too, and became a Premier League champion and World Cup hat-trick hero. Read his story.",
+  "nickname": "Starboy",
+  "story": [
+    "In Ealing, in west London, a cheerful boy named Bukayo grew up in a family that came to England from Nigeria. His parents taught him two important things: always work hard, and always be kind. They also made sure he did his schoolwork, and Bukayo listened. He did very well in his exams, even while training to become a footballer.",
+    "When he was just seven, Bukayo joined Arsenal's academy, called Hale End. He was left-footed and started out as a left-back, but his favourite trick became cutting inside from the right wing and curling the ball towards goal. At seventeen he played for Arsenal's first team for the first time.",
+    "Bukayo became a fan favourite very quickly. He won the FA Cup in 2020, and he played for England at two European Championships. In the final of Euro 2020, he missed a penalty in the shootout. He was heartbroken, but thousands of people sent him kind messages, and he came back stronger than ever.",
+    "The 2025-26 season was the one Arsenal fans had waited for. Bukayo scored big goals, including the winner in the Champions League semifinal. On the nineteenth of May 2026, Arsenal were crowned champions of England for the first time in twenty-two years. Bukayo had won the Premier League with the only club he had ever played for. Arsenal also reached the Champions League final, losing on penalties to Paris Saint-Germain.",
+    "That summer, at the World Cup, Bukayo set up goals for his teammates. Then, in the match for third place against France, he scored a hat-trick in an amazing six to four win. England finished third, their best World Cup since 1966.",
+    "In October 2026 Bukayo won the Socrates Award, a prize for footballers who help others, for the charity work he does away from the pitch. Today he still plays for Arsenal, where he has signed a new long contract. He is twenty-five, and he still plays with a big smile on his face."
+  ],
+  "fun_facts": [
+    "Saka joined Arsenal's Hale End academy when he was only seven years old.",
+    "He scored a hat-trick against France in the third-place match at the 2026 World Cup.",
+    "In 2026 he won the Socrates Award, given to footballers who help others."
+  ],
+  "lesson": "Bukayo shows that working hard at school and at football, and being kind to others, makes you a winner in every way.",
+  "quiz": [
+    {
+      "q": "What is the name of Arsenal's academy that Saka joined?",
+      "options": [
+        "La Masia",
+        "Cobham",
+        "Hale End"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How many years did Arsenal wait for the Premier League title they won in 2026?",
+      "options": [
+        "Twenty-two",
+        "Ten",
+        "Fifty"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which award for helping others did Saka win in 2026?",
+      "options": [
+        "Kopa Trophy",
+        "Socrates Award",
+        "Yashin Trophy"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "England",
+    "Arsenal",
+    "Forward",
+    "Premier League winner",
+    "World Cup 2026",
+    "Socrates Award"
+  ],
+  "related": [
+    "declan-rice",
+    "martin-odegaard",
+    "thierry-henry",
+    "william-saliba"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bukayo_Saka"
+    },
+    {
+      "name": "Sports Illustrated",
+      "url": "https://www.si.com/soccer/ballon-dor-2026-winners-full-list"
+    }
+  ]
+}

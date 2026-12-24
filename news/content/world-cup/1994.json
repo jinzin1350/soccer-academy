@@ -1,0 +1,83 @@
+{
+  "year": 1994,
+  "slug": "1994",
+  "host": "United States",
+  "teams": 24,
+  "winner": "Brazil",
+  "runner_up": "Italy",
+  "final_score": "0-0 (Brazil won 3-2 on penalties)",
+  "final_venue": "Rose Bowl, Pasadena, California",
+  "final_date": "1994-07-17",
+  "third": "Sweden",
+  "top_scorer": "Hristo Stoichkov (Bulgaria) and Oleg Salenko (Russia), 6 goals each",
+  "best_player": "Romário (Brazil)",
+  "title": "World Cup 1994: Brazil win the first final on penalties",
+  "description": "The 1994 World Cup in the USA: packed stadiums, Romário's goals, Roberto Baggio's heroics, and the first World Cup final decided by a penalty shootout.",
+  "story": [
+    "In 1994 the World Cup came to the United States for the first time. Some people wondered whether Americans would care about soccer. They need not have worried. Fans packed huge stadiums from coast to coast, and the crowds were the biggest the World Cup had ever seen.",
+    "Brazil had not won the trophy for twenty-four years, and they had a clever little striker named Romário. He could score from tiny spaces, often with a quick poke of his toe. Alongside him was Bebeto. When Bebeto scored against the Netherlands, he celebrated by rocking his arms as if holding a baby, because his son had just been born. Two teammates joined in, and the celebration became famous.",
+    "Italy had their own hero, Roberto Baggio, with his ponytail and soft touch. Italy nearly went out early, but Baggio scored five goals in the knockout rounds to drag them into the final. Bulgaria, led by Hristo Stoichkov, were the surprise team and reached the semi-finals.",
+    "The final in Pasadena, California, was played in blazing heat. Brazil and Italy were so careful that nobody scored, even after extra time. For the first time ever, the World Cup final would be decided by a penalty shootout. The tension was enormous. Finally, Baggio stepped up for Italy's fifth kick. He had to score. The ball flew over the bar, and Brazil won 3-2 on penalties.",
+    "Brazil became the first country to win four World Cups, and Romário won the Golden Ball. Baggio walked away with his head down, but people still remember how he had carried his team. The lesson from 1994 is that even heroes miss sometimes. What matters is having the courage to step up."
+  ],
+  "fun_facts": [
+    "Russia's Oleg Salenko scored five goals in one game against Cameroon in 1994, a World Cup record that still stands.",
+    "Roger Milla scored against Russia in 1994 at the age of 42, making him the oldest goalscorer in World Cup history.",
+    "A 17-year-old Ronaldo was in Brazil's 1994 squad, but he did not play a single minute."
+  ],
+  "quiz": [
+    {
+      "q": "Which country hosted the 1994 World Cup?",
+      "options": [
+        "Mexico",
+        "Canada",
+        "United States"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How was the 1994 final decided?",
+      "options": [
+        "A golden goal",
+        "A penalty shootout",
+        "A replay"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Why did Bebeto rock his arms like he was holding a baby?",
+      "options": [
+        "His son had just been born",
+        "It was a team dance",
+        "He was tired"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "World Cup 1994",
+    "Brazil",
+    "Italy",
+    "United States",
+    "Romario",
+    "Roberto Baggio",
+    "Penalty shootout"
+  ],
+  "related_players": [
+    "romario",
+    "roberto-baggio",
+    "hristo-stoichkov",
+    "franco-baresi",
+    "paolo-maldini"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 1994 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/1994_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

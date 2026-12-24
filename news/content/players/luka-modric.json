@@ -1,0 +1,104 @@
+{
+  "slug": "luka-modric",
+  "name": "Luka Modrić",
+  "wikipedia": "Luka_Modrić",
+  "status": "current",
+  "country": "Croatia",
+  "position": "Midfielder",
+  "born": "1985-09-09",
+  "birthplace": "Zadar, Croatia",
+  "current_club": "AC Milan",
+  "clubs": [
+    {
+      "name": "Dinamo Zagreb",
+      "years": "2003-2008"
+    },
+    {
+      "name": "Tottenham Hotspur",
+      "years": "2008-2012"
+    },
+    {
+      "name": "Real Madrid",
+      "years": "2012-2025"
+    },
+    {
+      "name": "AC Milan",
+      "years": "2025-present"
+    }
+  ],
+  "honours": [
+    "Ballon d'Or (2018)",
+    "World Cup Golden Ball (2018)",
+    "Champions League winner six times",
+    "La Liga champion four times",
+    "World Cup runner-up (2018) and third place (2022)",
+    "Croatia's most-capped player"
+  ],
+  "title": "Luka Modrić: the hotel kid who won the Ballon d'Or",
+  "description": "Read the story of Luka Modrić, the Croatia legend who grew up in a hotel, won six Champions League titles and the Ballon d'Or, and still plays at 41.",
+  "nickname": null,
+  "story": [
+    "High on the rocky hills near Zadar, on Croatia's sunny coast, a little boy helped look after goats. His name was Luka Modrić. He was only five, but he was already quick on his feet, hopping from stone to stone.",
+    "When Luka was six, war came to his part of Croatia, and his family had to leave their home. They moved into a hotel in the city of Zadar, and they lived there for years. It was not an easy time. But every day, Luka found a ball and played in the hotel car park. Kicking that ball made him happy and helped him dream.",
+    "Luka was small and thin, and some coaches said he would never be strong enough. Luka did not listen. He joined Dinamo Zagreb, Croatia's biggest club, and became a magician in midfield. His passes curled around defenders as if they had eyes. In 2008 he moved to Tottenham in England, and in 2012 he joined Real Madrid.",
+    "At Real Madrid, Luka became a legend. He won the Champions League six times. In 2018 he led little Croatia all the way to the World Cup final. Croatia lost to France, but Luka won the Golden Ball as the best player of the tournament. A few months later he won the Ballon d'Or, the biggest individual prize in football. Four years later, Croatia finished third at the World Cup in Qatar.",
+    "In 2025, at almost forty, Luka joined AC Milan in Italy. He became the oldest player ever to make his debut in Serie A, and he passed the ball more accurately than almost anyone in Europe.",
+    "At the 2026 World Cup, his fifth, Luka played his two hundredth game for Croatia. He also set up a goal against Ghana, becoming the oldest player ever to make an assist at a World Cup. Croatia were knocked out by Portugal in a thrilling game in Toronto.",
+    "Today, at forty-one, Luka is still playing for AC Milan and still playing for Croatia. The boy from the hotel car park has shown the world that a big heart matters more than a big body."
+  ],
+  "fun_facts": [
+    "As a little boy, he helped look after goats on the hills near his home.",
+    "He has played more than two hundred games for Croatia, more than anyone else in his country's history.",
+    "At the 2026 World Cup he became the oldest player ever to make an assist at a World Cup."
+  ],
+  "lesson": "Being small is never a reason to stop dreaming, because skill, vision and heart can carry you to the top.",
+  "quiz": [
+    {
+      "q": "Where did Luka's family live for years after leaving their home?",
+      "options": [
+        "On a boat",
+        "In a hotel",
+        "In a castle"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "In which year did Luka win the Ballon d'Or?",
+      "options": [
+        "2016",
+        "2020",
+        "2018"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which Italian club does Luka play for today?",
+      "options": [
+        "AC Milan",
+        "Inter Milan",
+        "Roma"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "Croatia",
+    "AC Milan",
+    "Real Madrid",
+    "Midfielder",
+    "Ballon d'Or winner",
+    "Champions League winner"
+  ],
+  "related": [
+    "federico-valverde",
+    "cristiano-ronaldo",
+    "zinedine-zidane",
+    "xavi-hernandez"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Luka_Modrić"
+    }
+  ]
+}

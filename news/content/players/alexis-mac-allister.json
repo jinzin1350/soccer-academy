@@ -1,0 +1,100 @@
+{
+  "slug": "alexis-mac-allister",
+  "name": "Alexis Mac Allister",
+  "wikipedia": "Alexis_Mac_Allister",
+  "status": "current",
+  "country": "Argentina",
+  "position": "Midfielder",
+  "born": "1998-12-24",
+  "birthplace": "Santa Rosa, Argentina",
+  "current_club": "Liverpool",
+  "clubs": [
+    {
+      "name": "Argentinos Juniors",
+      "years": "2016-2019"
+    },
+    {
+      "name": "Brighton & Hove Albion",
+      "years": "2019-2023"
+    },
+    {
+      "name": "Liverpool",
+      "years": "2023-present"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2022)",
+    "Copa América winner (2024)",
+    "Premier League champion (2025)",
+    "League Cup winner (2024)",
+    "Argentine league champion with Boca Juniors (2020)",
+    "World Cup runner-up (2026)"
+  ],
+  "title": "Alexis Mac Allister: Argentina's Christmas Eve champion",
+  "description": "Read the story of Alexis Mac Allister, the Argentina midfielder born on Christmas Eve who won the 2022 World Cup and the Premier League with Liverpool.",
+  "nickname": null,
+  "story": [
+    "On Christmas Eve in 1998, in the city of Santa Rosa, in the middle of Argentina, a baby boy named Alexis was born into a football family. His father, Carlos Mac Allister, had played for Argentina. His older brothers, Francis and Kevin, would become footballers too. In the Mac Allister house, there was always a ball rolling somewhere.",
+    "Alexis grew up watching and learning from his dad and his brothers. He was not the biggest or the fastest, but he was smart. He always seemed to know where to pass the ball before it even reached him.",
+    "He began his career at Argentinos Juniors, the same club where the great Diego Maradona started. In 2019 Brighton, in England, signed him, and he also spent time on loan at Boca Juniors, where he won the Argentine league. At Brighton he grew into a top Premier League midfielder.",
+    "Then came the 2022 World Cup in Qatar. As the tournament went on, Alexis won a place in the team. He scored against Poland, and in the final against France he played a lovely pass to Ángel Di María for a goal. Argentina won the World Cup after a penalty shootout, and Alexis was a world champion at twenty-three.",
+    "In 2023 he joined Liverpool, wearing the famous number ten shirt. He won the League Cup in 2024 and the Premier League in 2025. In November 2025 he scored the only goal as Liverpool beat Real Madrid in the Champions League.",
+    "At the 2026 World Cup, Alexis scored again, this time in the quarter-final against Switzerland. Argentina reached the final once more, but Spain won 1-0 after extra time. A silver medal is not what anyone dreams of, but Alexis was proud of his team.",
+    "Today Alexis Mac Allister still plays for Liverpool. And every year, when families gather for Christmas Eve, he celebrates his birthday too. Today, on 24 December 2026, he turns twenty-eight."
+  ],
+  "fun_facts": [
+    "He was born on Christmas Eve, 24 December 1998.",
+    "His father, Carlos Mac Allister, also played for Argentina.",
+    "He started his career at Argentinos Juniors, the same club where Diego Maradona began."
+  ],
+  "lesson": "Thinking quickly and seeing the pass early can be just as powerful as speed or size.",
+  "quiz": [
+    {
+      "q": "On which special day was Alexis born?",
+      "options": [
+        "New Year's Day",
+        "Christmas Eve",
+        "Halloween"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which English club did Alexis play for before Liverpool?",
+      "options": [
+        "Brighton",
+        "Chelsea",
+        "Everton"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Against which team did he score in the 2026 World Cup quarter-final?",
+      "options": [
+        "England",
+        "Spain",
+        "Switzerland"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Argentina",
+    "Liverpool",
+    "Brighton",
+    "Midfielder",
+    "World Cup winner",
+    "Premier League champion"
+  ],
+  "related": [
+    "lionel-messi",
+    "diego-maradona",
+    "virgil-van-dijk",
+    "lautaro-martinez"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alexis_Mac_Allister"
+    }
+  ]
+}

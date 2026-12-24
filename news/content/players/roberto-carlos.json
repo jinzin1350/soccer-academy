@@ -1,0 +1,118 @@
+{
+  "slug": "roberto-carlos",
+  "name": "Roberto Carlos",
+  "wikipedia": "Roberto_Carlos",
+  "status": "legend",
+  "country": "Brazil",
+  "position": "Defender",
+  "born": "1973-04-10",
+  "birthplace": "Garça, São Paulo, Brazil",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "União São João",
+      "years": "1991-1993"
+    },
+    {
+      "name": "Palmeiras",
+      "years": "1993-1995"
+    },
+    {
+      "name": "Inter Milan",
+      "years": "1995-1996"
+    },
+    {
+      "name": "Real Madrid",
+      "years": "1996-2007"
+    },
+    {
+      "name": "Fenerbahçe",
+      "years": "2007-2009"
+    },
+    {
+      "name": "Corinthians",
+      "years": "2010-2011"
+    },
+    {
+      "name": "Anzhi Makhachkala",
+      "years": "2011-2012"
+    },
+    {
+      "name": "Delhi Dynamos",
+      "years": "2015-2016"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2002)",
+    "Three Champions League titles with Real Madrid",
+    "Four La Liga titles",
+    "Copa América winner (1997, 1999)",
+    "125 caps for Brazil"
+  ],
+  "title": "Roberto Carlos: the full-back with the most famous free kick",
+  "description": "Meet Roberto Carlos, the Brazilian left-back with a rocket shot who won the 2002 World Cup and three Champions Leagues. A fun read-aloud story for kids.",
+  "nickname": "El Hombre Bala (The Bullet Man)",
+  "story": [
+    "Roberto Carlos grew up in the small town of Garça, in the state of São Paulo, Brazil. He was never the tallest boy on the pitch. In fact, even as a grown-up he was one of the shortest players in his teams. But he had two things nobody else seemed to have: legs as strong as tree trunks and a left foot that could hit the ball like a cannon.",
+    "He started out with a small club, União São João, and then moved to Palmeiras, one of Brazil's biggest teams. He played at left-back, which means his main job was defending on the left side. But Roberto Carlos did not like staying back. He loved to sprint up the wing, sometimes all the way to the other end, to join the attack. Then he would sprint all the way back again.",
+    "In 1996 he joined Real Madrid in Spain, and he stayed for eleven seasons. With Real Madrid he won four Spanish league titles and three Champions League trophies. Fans adored him for his energy and his huge smile.",
+    "But the moment everyone remembers happened in 1997, in a match between Brazil and France. Brazil won a free kick a very long way from goal, more than thirty-five metres out. Roberto Carlos placed the ball, took a long run-up and struck it with the outside of his left foot. At first the ball flew far to the right, so wide that a ball boy near the corner flag ducked. Then, as if by magic, it curved back in the air and smashed into the net off the post. The French goalkeeper did not even move. People still argue about how the ball could bend so much.",
+    "In 2002, Roberto Carlos won the World Cup with Brazil. He later played in Turkey, back in Brazil, in Russia and even in India.",
+    "His story shows that you can turn your strengths into something special. He was small, but he used his speed, his power and his love of attacking to become one of the greatest full-backs of all time."
+  ],
+  "fun_facts": [
+    "Roberto Carlos's famous free kick against France in 1997 curved so much that the goalkeeper did not move.",
+    "He played eleven seasons for Real Madrid and won the Champions League three times.",
+    "Near the end of his career, he played for Delhi Dynamos in India."
+  ],
+  "lesson": "Roberto Carlos teaches us to find our own special strength and practise it until it becomes a superpower.",
+  "quiz": [
+    {
+      "q": "Which position did Roberto Carlos play?",
+      "options": [
+        "Goalkeeper",
+        "Left-back",
+        "Striker"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which country was Brazil playing when he scored his famous 1997 free kick?",
+      "options": [
+        "Argentina",
+        "Germany",
+        "France"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How many seasons did Roberto Carlos play for Real Madrid?",
+      "options": [
+        "Eleven",
+        "Three",
+        "Twenty"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "Brazil",
+    "Real Madrid",
+    "Defender",
+    "World Cup winner",
+    "Champions League winner",
+    "Legend"
+  ],
+  "related": [
+    "cafu",
+    "ronaldo-nazario",
+    "zinedine-zidane",
+    "luis-figo"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Roberto_Carlos"
+    }
+  ]
+}

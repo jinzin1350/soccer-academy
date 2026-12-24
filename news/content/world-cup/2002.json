@@ -1,0 +1,82 @@
+{
+  "year": 2002,
+  "slug": "2002",
+  "host": "South Korea and Japan",
+  "teams": 32,
+  "winner": "Brazil",
+  "runner_up": "Germany",
+  "final_score": "2-0",
+  "final_venue": "International Stadium Yokohama, Yokohama",
+  "final_date": "2002-06-30",
+  "third": "Turkey",
+  "top_scorer": "Ronaldo (Brazil), 8 goals",
+  "best_player": "Oliver Kahn (Germany)",
+  "title": "World Cup 2002: Ronaldo's comeback and Brazil's fifth title",
+  "description": "The 2002 World Cup in South Korea and Japan: the first in Asia, Senegal's shock win, South Korea's run to the semis, and Ronaldo's two goals in the final.",
+  "story": [
+    "In 2002 the World Cup did two brand-new things at once. It went to Asia for the first time, and it was shared by two countries, South Korea and Japan. Fans in red shirts filled the streets of Seoul, and Japanese supporters cheered just as loudly.",
+    "The surprises started on day one. Senegal, playing at their first World Cup, beat the champions France 1-0. Later, South Korea, roared on by their fans, became the first team from Asia to reach the semi-finals. Turkey went all the way to third place, and in the match for third place Hakan Şükür scored after just eleven seconds, the fastest goal in World Cup history.",
+    "Brazil had a story of their own. Their star striker Ronaldo had spent almost two years recovering from bad knee injuries. Many people wondered if he would ever be the same. Ronaldo answered with goals, goals and more goals. He played with a funny haircut, shaved all over except for a little patch at the front, and children everywhere wanted it. Next to him were Rivaldo and a young Ronaldinho, who scored a cheeky long free kick against England.",
+    "In the final in Yokohama, Brazil met Germany. Germany's goalkeeper Oliver Kahn had been the best player of the tournament. But in the second half, he could not hold a shot from Rivaldo, and Ronaldo pounced to score. Later Ronaldo struck again from the edge of the box. Brazil won 2-0.",
+    "Captain Cafu stood high on a podium to lift the trophy, Brazil's fifth. Ronaldo won the Golden Boot with eight goals, and Kahn won the Golden Ball. The lesson from 2002 is that comebacks are possible. Ronaldo had been through a long, hard time, but he never stopped working, and he became the hero of the world."
+  ],
+  "fun_facts": [
+    "Brazil won all seven of their matches at the 2002 World Cup.",
+    "Oliver Kahn is the only goalkeeper ever to win the Golden Ball as the best player of a World Cup.",
+    "Cafu played in three World Cup finals in a row, in 1994, 1998 and 2002, the only player ever to do so."
+  ],
+  "quiz": [
+    {
+      "q": "Which two countries hosted the 2002 World Cup?",
+      "options": [
+        "China and Japan",
+        "South Korea and Japan",
+        "South Korea and China"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Who scored both of Brazil's goals in the final?",
+      "options": [
+        "Rivaldo",
+        "Ronaldinho",
+        "Ronaldo"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How fast was Hakan Şükür's goal in the match for third place?",
+      "options": [
+        "Eleven seconds",
+        "One minute",
+        "Five minutes"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "World Cup 2002",
+    "Brazil",
+    "Germany",
+    "Ronaldo",
+    "South Korea",
+    "Japan"
+  ],
+  "related_players": [
+    "ronaldo-nazario",
+    "rivaldo",
+    "ronaldinho",
+    "cafu",
+    "roberto-carlos"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 2002 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/2002_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

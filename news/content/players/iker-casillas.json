@@ -1,0 +1,95 @@
+{
+  "slug": "iker-casillas",
+  "name": "Iker Casillas",
+  "wikipedia": "Iker_Casillas",
+  "status": "legend",
+  "country": "Spain",
+  "position": "Goalkeeper",
+  "born": "1981-05-20",
+  "birthplace": "Móstoles, Spain",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Real Madrid",
+      "years": "1999-2015"
+    },
+    {
+      "name": "Porto",
+      "years": "2015-2020"
+    }
+  ],
+  "honours": [
+    "World Cup winner as captain (2010)",
+    "European Championship winner (2008, 2012)",
+    "Three Champions League titles with Real Madrid",
+    "Five La Liga titles",
+    "167 caps for Spain"
+  ],
+  "title": "Iker Casillas: Spain's World Cup-winning captain in goal",
+  "description": "Meet Iker Casillas, the Real Madrid goalkeeper who captained Spain to the 2010 World Cup and two European titles. A warm read-aloud football story for kids.",
+  "nickname": "San Iker (Saint Iker)",
+  "story": [
+    "In Móstoles, a town just outside Madrid, a little boy named Iker Casillas dreamed of wearing the white shirt of Real Madrid. When he was nine, his dream started to come true. Real Madrid invited him to join their youth academy, and he began the long climb toward the first team.",
+    "Iker was still at school when the big surprise came. One day, when he was sixteen, he was called out of class with exciting news. The Real Madrid first team needed an extra goalkeeper for a Champions League trip to Norway, and they wanted him to come along. He did not play that night, but he knew he was getting close.",
+    "Two years later, he was the number one. In May 2000, just four days after his nineteenth birthday, Iker played in the Champions League final in Paris, and Real Madrid won. In 2002, he started the final on the bench. When the first goalkeeper was injured, Iker ran on and made a string of brilliant saves to protect the lead. Real Madrid won again, and fans began to call him San Iker, Saint Iker, because his saves seemed almost like miracles.",
+    "Iker was not the tallest goalkeeper, but he had lightning reflexes. He could spring from one post to the other in a flash. He also became a calm and respected leader, and he was made captain of Spain.",
+    "Under his captaincy, Spain enjoyed the greatest years in its football history. They won the European Championship in 2008. Then, in 2010 in South Africa, they reached the World Cup final against the Netherlands. In the second half, Arjen Robben raced through alone toward goal. Iker stretched out his foot and pushed the ball away. Spain won in extra time, and Iker lifted the World Cup. Two years later, Spain won the European Championship again.",
+    "After sixteen seasons with Real Madrid's first team, Iker finished his career with Porto in Portugal. He played one hundred and sixty-seven times for Spain. His story shows that a child's dream, chased with patience and hard work, can grow into something wonderful."
+  ],
+  "fun_facts": [
+    "Casillas played in a Champions League final just four days after his 19th birthday.",
+    "As a 16-year-old schoolboy, he was called out of class to travel with Real Madrid's first team.",
+    "Spain conceded only two goals in seven matches on their way to winning the 2010 World Cup."
+  ],
+  "lesson": "Casillas shows that patience and readiness pay off, because your big chance can come when you least expect it.",
+  "quiz": [
+    {
+      "q": "How old was Casillas when he joined Real Madrid's youth academy?",
+      "options": [
+        "Fourteen",
+        "Nine",
+        "Six"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What did fans call Casillas because of his amazing saves?",
+      "options": [
+        "San Iker",
+        "The Wall",
+        "The Cat"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which team did Spain beat in the 2010 World Cup final?",
+      "options": [
+        "Germany",
+        "Brazil",
+        "The Netherlands"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Spain",
+    "Real Madrid",
+    "Porto",
+    "Goalkeeper",
+    "World Cup winner",
+    "Captain",
+    "Legend"
+  ],
+  "related": [
+    "xavi-hernandez",
+    "andres-iniesta",
+    "gianluigi-buffon",
+    "roberto-carlos"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Iker_Casillas"
+    }
+  ]
+}

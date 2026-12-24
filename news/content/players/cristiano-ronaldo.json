@@ -1,0 +1,114 @@
+{
+  "slug": "cristiano-ronaldo",
+  "name": "Cristiano Ronaldo",
+  "wikipedia": "Cristiano_Ronaldo",
+  "status": "current",
+  "country": "Portugal",
+  "position": "Forward",
+  "born": "1985-02-05",
+  "birthplace": "Funchal, Madeira, Portugal",
+  "current_club": "Al Nassr",
+  "clubs": [
+    {
+      "name": "Sporting CP",
+      "years": "2002-2003"
+    },
+    {
+      "name": "Manchester United",
+      "years": "2003-2009"
+    },
+    {
+      "name": "Real Madrid",
+      "years": "2009-2018"
+    },
+    {
+      "name": "Juventus",
+      "years": "2018-2021"
+    },
+    {
+      "name": "Manchester United",
+      "years": "2021-2022"
+    },
+    {
+      "name": "Al Nassr",
+      "years": "2023-present"
+    }
+  ],
+  "honours": [
+    "5 Ballon d'Or awards",
+    "5 Champions League titles",
+    "European Championship winner with Portugal (2016)",
+    "2 Nations League titles (2019, 2025)",
+    "Saudi Pro League champion with Al Nassr (2025-26)",
+    "Most international goals in men's football history"
+  ],
+  "title": "Cristiano Ronaldo: the island boy who never stopped scoring",
+  "description": "Discover how Cristiano Ronaldo went from a small island in Portugal to five Ballon d'Or awards, six World Cups with a goal, and nearly 1,000 career goals.",
+  "nickname": "CR7",
+  "story": [
+    "On the island of Madeira, in the middle of the Atlantic Ocean, a skinny boy kicked a ball against the walls of his street until the sun went down. His name was Cristiano. His family did not have much money, but he had a big dream and an even bigger heart for hard work.",
+    "When he was just twelve, Cristiano left his island and moved to the city of Lisbon to join Sporting CP's academy. He was far from his mum and he often felt homesick, but he never gave up. At eighteen he played so brilliantly in a friendly match against Manchester United that their players begged the manager to sign him. Soon he was wearing the famous number seven shirt in England.",
+    "At Manchester United he won the Premier League and the Champions League. Then he moved to Real Madrid, where something amazing happened. He scored more than four hundred and fifty goals, more than anyone in the club's long history. He won the Champions League four more times there. By then he had collected five Ballon d'Or awards as the best player in the world.",
+    "With Portugal, his proudest night came in 2016. Portugal reached the final of the European Championship. Cristiano had to leave the pitch early, but he stood by the touchline, shouting and cheering his teammates on, and Portugal won. He became the top scorer in the history of men's international football.",
+    "In 2023 he joined Al Nassr in Saudi Arabia. For a while the league title slipped away, but in 2026 Cristiano scored twice on the final day to win the Saudi Pro League for the first time. That summer he played at the World Cup again and became the first player ever to score at six different World Cups.",
+    "Today, at forty-one, Cristiano still plays for Al Nassr. By the middle of December 2026 he had scored 991 goals in his career, and he has one big target left: one thousand. He still trains like a young player, eats healthy food and sleeps well, because he believes that is the secret to staying strong."
+  ],
+  "fun_facts": [
+    "Ronaldo is the first player to score at six different World Cups, a record he set in 2026.",
+    "He scored more than 450 goals for Real Madrid, more than any other player in the club's history.",
+    "He has scored in 25 league seasons in a row, more than any other professional player."
+  ],
+  "lesson": "Cristiano shows that talent grows when you work hard every day and take good care of your body.",
+  "quiz": [
+    {
+      "q": "On which island was Cristiano Ronaldo born?",
+      "options": [
+        "Madeira",
+        "Sicily",
+        "Tenerife"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What did Portugal win in 2016?",
+      "options": [
+        "The World Cup",
+        "The Copa America",
+        "The European Championship"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How many different World Cups has Ronaldo scored at?",
+      "options": [
+        "Four",
+        "Six",
+        "Five"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Portugal",
+    "Manchester United",
+    "Real Madrid",
+    "Al Nassr",
+    "Forward",
+    "Ballon d'Or winner"
+  ],
+  "related": [
+    "lionel-messi",
+    "luis-figo",
+    "eusebio"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+    },
+    {
+      "name": "beIN Sports",
+      "url": "https://www.beinsports.com/en-us/soccer/articles/cristiano-ronaldo-scores-brace-in-al-nassr-s-final-league-game-of-2026-moves-within-nine-goals-of-1-000-2026-12-16"
+    }
+  ]
+}

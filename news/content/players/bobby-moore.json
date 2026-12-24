@@ -1,0 +1,112 @@
+{
+  "slug": "bobby-moore",
+  "name": "Bobby Moore",
+  "wikipedia": "Bobby_Moore",
+  "status": "legend",
+  "country": "England",
+  "position": "Defender",
+  "born": "1941-04-12",
+  "birthplace": "Barking, Essex, England",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "West Ham United",
+      "years": "1958-1974"
+    },
+    {
+      "name": "Fulham",
+      "years": "1974-1977"
+    },
+    {
+      "name": "San Antonio Thunder",
+      "years": "1976"
+    },
+    {
+      "name": "Seattle Sounders",
+      "years": "1978"
+    },
+    {
+      "name": "Herning Fremad",
+      "years": "1978"
+    },
+    {
+      "name": "Eastern",
+      "years": "1981"
+    },
+    {
+      "name": "Carolina Lightnin'",
+      "years": "1983"
+    }
+  ],
+  "honours": [
+    "World Cup winner as captain (1966)",
+    "FA Cup winner with West Ham (1964)",
+    "European Cup Winners' Cup winner (1965)",
+    "108 caps for England, 90 as captain"
+  ],
+  "title": "Bobby Moore: the calm captain who won England the World Cup",
+  "description": "Meet Bobby Moore, the West Ham defender who captained England to their only World Cup win in 1966. A warm read-aloud football history story for kids.",
+  "nickname": null,
+  "story": [
+    "Bobby Moore grew up in Barking, on the eastern edge of London. As a boy, he was not the fastest runner, and he was not the strongest player either. Coaches did not see him as a future star. But Bobby had something special. He watched, he listened, and he thought about football all the time.",
+    "He joined West Ham United and worked hard to improve. He could not outrun attackers, so he learned to read the game instead. He studied where the ball would go and stepped in at exactly the right moment to win it. His tackles were so clean and well-timed that it looked easy. Then, instead of kicking the ball away, he would calmly pass it to a teammate.",
+    "Bobby made his West Ham debut at seventeen. By twenty-two he was captain of England, the youngest the country had ever had at the time. In 1964 he lifted the FA Cup at Wembley with West Ham, and in 1965 he lifted a European trophy, the Cup Winners' Cup, at Wembley again.",
+    "Then came 1966. England hosted the World Cup, and Bobby was the captain. In the final at Wembley, England beat West Germany four to two after extra time. Bobby walked up the steps to receive the golden trophy from the Queen. His hands were muddy from the match, so he carefully wiped them on the velvet cloth before shaking her white-gloved hand. It was a small, polite moment that people still remember.",
+    "At the 1970 World Cup in Mexico, England played Brazil. Bobby made a perfect sliding tackle on the speedy Jairzinho. After the game, he and Pelé swapped shirts and smiled at each other, two great players showing great respect. Pelé later said Bobby was the best defender he ever played against.",
+    "Bobby Moore passed away in 1993, but he is not forgotten. A statue of him stands outside Wembley Stadium, and West Ham no longer gives anyone his number six shirt. His story shows that calm thinking and good manners can make you a true leader."
+  ],
+  "fun_facts": [
+    "Before shaking the Queen's hand at the 1966 World Cup final, Bobby Moore wiped his muddy hands on a velvet cloth.",
+    "He lifted three trophies at Wembley in three years: the FA Cup, the Cup Winners' Cup and the World Cup.",
+    "A bronze statue of Bobby Moore stands outside Wembley Stadium."
+  ],
+  "lesson": "Bobby Moore shows that reading the game and staying calm can be more powerful than speed or strength.",
+  "quiz": [
+    {
+      "q": "Which club did Bobby Moore captain to the FA Cup in 1964?",
+      "options": [
+        "Fulham",
+        "Arsenal",
+        "West Ham United"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Who did England beat in the 1966 World Cup final?",
+      "options": [
+        "West Germany",
+        "Brazil",
+        "Argentina"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which famous Brazilian swapped shirts with Bobby Moore in 1970?",
+      "options": [
+        "Garrincha",
+        "Pelé",
+        "Zico"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "England",
+    "West Ham United",
+    "Defender",
+    "World Cup winner",
+    "Captain",
+    "Legend"
+  ],
+  "related": [
+    "bobby-charlton",
+    "pele",
+    "franz-beckenbauer"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bobby_Moore"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "slug": "franco-baresi",
+  "name": "Franco Baresi",
+  "wikipedia": "Franco_Baresi",
+  "status": "legend",
+  "country": "Italy",
+  "position": "Defender",
+  "born": "1960-05-08",
+  "birthplace": "Travagliato, Italy",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "AC Milan",
+      "years": "1977-1997"
+    }
+  ],
+  "honours": [
+    "World Cup winner (1982, squad member)",
+    "World Cup runner-up (1994)",
+    "3 European Cups with AC Milan (1989, 1990, 1994)",
+    "6 Serie A titles",
+    "AC Milan Player of the Century (1999)"
+  ],
+  "title": "Franco Baresi: the little one who became Milan's giant",
+  "description": "Franco Baresi was turned away by Inter for being too small, then spent 20 years at AC Milan and became one of the best defenders ever. Read his story.",
+  "nickname": "Piscinin (Little One)",
+  "story": [
+    "Two brothers from a village called Travagliato, near Brescia in northern Italy, went to try out for the big Milan club Inter. The older brother, Giuseppe, was chosen. The younger one, Franco, was told no. The coaches thought he was too small and too thin. Franco must have felt very sad that day. But a few kilometres away, Inter's city rivals, AC Milan, were happy to take him.",
+    "At Milan, Franco was so little that his teammates called him Piscinin, which means little one in the local Milanese dialect. But Franco was clever, quick and fearless. He made his first-team debut at seventeen, and only a few years later, at just twenty-two, he became the team's captain.",
+    "Those early years were not easy. Milan went through hard times and twice dropped down to the second division. Many players left. Franco stayed. He believed in his club, and his club believed in him.",
+    "Then everything changed. Milan built a brilliant team, and Franco led a defence that worked like a perfect machine. He stood in the middle, reading the game, stepping forward at exactly the right moment and pulling his teammates up the field together. Attackers often found themselves caught offside. Milan won the Italian league six times with Franco and the European Cup three times, in 1989, 1990 and 1994.",
+    "His bravest moment came at the 1994 World Cup in the United States. Franco hurt his knee in Italy's second match and needed an operation. Most people thought his tournament was over. But he worked day and night to recover, and just over three weeks later, he walked out for the final against Brazil. He played wonderfully for 120 minutes, and Brazil could not score. Sadly, Italy lost on penalties, and Franco missed his kick. Even so, everyone admired his courage.",
+    "Franco played his whole career, twenty seasons, for AC Milan. When he retired in 1997, the club retired his number 6 shirt, and fans later voted him Milan's Player of the Century. His story shows that being told you are too small is not the end. It can be the beginning."
+  ],
+  "fun_facts": [
+    "Franco Baresi's older brother Giuseppe played for Inter, the team that turned Franco away.",
+    "AC Milan retired his number 6 shirt so that no other player would wear it.",
+    "He was part of Italy's squad that won the 1982 World Cup, although he did not play a match there."
+  ],
+  "lesson": "If a team says no, keep working: being told you are too small can be the start of your story, not the end.",
+  "quiz": [
+    {
+      "q": "Which club turned Franco away because he was too small?",
+      "options": [
+        "Juventus",
+        "Inter",
+        "Roma"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What does his nickname Piscinin mean?",
+      "options": [
+        "Little one",
+        "Rocket",
+        "Captain"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many seasons did Franco play for AC Milan?",
+      "options": [
+        "Five",
+        "Ten",
+        "Twenty"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Italy",
+    "AC Milan",
+    "Defender",
+    "European Cup",
+    "One-club man",
+    "Captain",
+    "Legend"
+  ],
+  "related": [
+    "paolo-maldini",
+    "marco-van-basten",
+    "fabio-cannavaro",
+    "roberto-baggio"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Franco_Baresi"
+    }
+  ]
+}

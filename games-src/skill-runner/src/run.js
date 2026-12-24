@@ -1,0 +1,24 @@
+// The street of Skill Runner without a picture: what stands where, what a swipe does, what counts as a trick.
+// Three lanes: -1, 0, 1. kinds: low (jump), slide (a sliding defender: jump), legs (a defender with open legs: nutmeg), man (a defender: go round), tall (go round)
+export const LANE=2.35,JUMP=.78,NUT=.62,R=.115; const {min,max,abs,sin,PI}=Math; export const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+export const speedAt=d=>min(17.5,8.2+d*.0078); export const OPEN=['low','slide','legs'];
+export class Track{ constructor(seed){this.r=rng(seed);this.rows=[];this.z=34;this.n=0;this.last=0;this.safe=0}
+ // rows ahead of you, always with a way through that a child can reach in time
+ fill(to){ while(this.z<to){ const d=this.z,v=speedAt(d),r=this.r,hard=min(1,d/1100),lv=this.n++; const q=[null,null,null]; let way=this.safe+(r()<.62?(r()<.5?-1:1):0);way=max(-1,min(1,way));const act=lv>2&&r()<.34+.22*hard; // the way through: free, or with a move
+   const pick=k=>k<.30?'low':k<.55?'slide':'legs';q[way+1]=act?pick(r()):null; for(let i=0;i<3;i++){if(i===way+1)continue;const k=r(),full=.52+.36*hard;if(lv<2&&k>.45)continue;if(k<full){const h=r();q[i]=h<.30?'man':h<.52?'tall':h<.70?'low':h<.85?'legs':'slide'}} if(!q.some(Boolean))q[(way+2)%3]='man';
+   const coins=[];if(r()<.72){const n=4+(r()*3|0),a=q[way+1];for(let i=0;i<n;i++)coins.push({l:way,z:d-(n-1-i)*1.5-(a?-2.2:3),y:a==='low'||a==='slide'?max(0,1-abs(i-n+2.4)*.5)*1.0:0,got:false})}
+   this.rows.push({z:d,q:q.map((k,i)=>k&&{k,l:i-1,z:d,done:false,id:lv*3+i}),coins,passed:false});this.safe=way; this.z+=v*(1.32-.34*hard)+4+r()*5 } }
+}
+// one run. Swipes: left, right, up, down
+export class Run{ constructor(seed,o={}){this.track=new Track(seed);this.track.fill(170);this.z=0;this.lane=0;this.x=0;this.fx=0;this.y=0;this.t=0;this.jump=-1;this.nut=-1;this.move=-1;this.dir=0;this.lives=2;this.combo=0;this.best=0;this.tricks=0;this.coins=0;this.bonus=0;this.safe=0;this.clean=0;this.over=false;this.v=0;this.events=[];this.window=1+.12*(o.dribble||0);this.kind=''}
+ say(type,o={}){this.events.push({type,...o})} get score(){return Math.floor(this.z)+this.bonus} get mult(){return min(5,1+(this.combo/3|0))}
+ ahead(l,far){let b=null;for(const w of this.track.rows)for(const o of w.q)if(o&&o.l===l&&!o.done&&o.z>this.z-.2&&o.z-this.z<far&&(!b||o.z<b.z))b=o;return b}
+ swipe(k){ if(this.over)return false; const tm=this.v||8; if(k==='left'||k==='right'){const d=k==='left'?1:-1,n=max(-1,min(1,this.lane+d));if(n===this.lane)return false;const o=this.ahead(this.lane,tm*.55*this.window);this.dir=d;this.lane=n;this.move=0;this.kind=o&&o.k==='man'?'step':'';if(o&&o.k==='man'){o.beat=true;this.trick(tm*.3>o.z-this.z?'ROULETTE':'STEP-OVER',tm*.3>o.z-this.z?'spin':'step')}this.say('lane',{d});return true}
+  if(k==='up'){if(this.jump>=0&&this.jump<JUMP*.8)return false;this.jump=0;this.nut=-1;this.say('jump');return true} if(k==='down'){if(this.jump>=0&&this.jump<JUMP*.7)return false;this.nut=0;this.say('push');return true} return false }
+ trick(name,kind){this.tricks++;this.combo++;this.best=max(this.best,this.combo);const p=10*this.mult;this.bonus+=p;this.kind=kind;this.say('trick',{name,p,mult:this.mult,kind})}
+ step(dt){ if(this.over)return; this.t+=dt;const want=speedAt(this.z)*(this.safe>1.2?.55:1);this.v+=(want-this.v)*(1-Math.exp(-dt*2.4));this.z+=this.v*dt;this.clean+=this.v*dt;if(this.safe>0)this.safe-=dt; const tx=this.lane*LANE;this.x+=(tx-this.x)*(1-Math.exp(-dt*13)); if(this.move>=0&&(this.move+=dt)>.45)this.move=-1; if(this.jump>=0){this.jump+=dt;this.y=1.18*sin(PI*min(1,this.jump/JUMP));if(this.jump>=JUMP){this.jump=-1;this.y=0;this.say('land')}} if(this.nut>=0&&(this.nut+=dt)>NUT)this.nut=-1;
+  if(this.lives<2&&this.clean>400){this.lives=2;this.clean=0;this.say('life')} this.track.fill(this.z+170);while(this.track.rows[0].z<this.z-14)this.track.rows.shift();
+  for(const w of this.track.rows){ if(w.z>this.z+60)break; for(const c of w.coins)if(!c.got&&abs(c.z-this.z)<.7&&abs(c.l*LANE-this.x)<.9&&abs(c.y-this.y)<.85){c.got=true;this.coins++;this.bonus+=2;this.say('coin',{x:c.l*LANE,y:c.y+.5,z:c.z})}
+   for(const o of w.q)if(o&&!o.done){ const dz=o.z-this.z,deep=o.k==='tall'?1.0:.55; if(dz<deep&&dz>-deep&&abs(o.l*LANE-this.x)<(o.k==='tall'?1.25:.95)){ const ok=(o.k==='low'||o.k==='slide')&&this.y>.42||o.k==='legs'&&this.nut>=0; if(ok){if(!o.ok){o.ok=true;this.trick(o.k==='legs'?'NUTMEG':o.k==='slide'?'HOP':'JUMP',o.k==='legs'?'nut':'hop')}} else if(!o.ok&&!(this.safe>0)&&!o.beat){o.done=true;this.hit(o);if(this.over)return} } if(dz<-deep)o.done=true } if(!w.passed&&w.z<this.z){w.passed=true} } }
+ hit(o){this.lives--;this.combo=0;this.clean=0;this.say('hit',{k:o.k,l:o.l,z:o.z});if(this.lives<=0){this.over=true;this.say('end')}else{this.safe=1.9;this.v*=.35}}
+}

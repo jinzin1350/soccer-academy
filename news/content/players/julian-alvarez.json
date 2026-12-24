@@ -1,0 +1,100 @@
+{
+  "slug": "julian-alvarez",
+  "name": "Julián Álvarez",
+  "wikipedia": "Julián_Alvarez",
+  "status": "current",
+  "country": "Argentina",
+  "position": "Forward",
+  "born": "2000-01-31",
+  "birthplace": "Calchín, Argentina",
+  "current_club": "Atlético Madrid",
+  "clubs": [
+    {
+      "name": "River Plate",
+      "years": "2018-2022"
+    },
+    {
+      "name": "Manchester City",
+      "years": "2022-2024"
+    },
+    {
+      "name": "Atlético Madrid",
+      "years": "2024-present"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2022)",
+    "Copa América winner (2021, 2024)",
+    "Champions League winner (2023)",
+    "Premier League champion (2023, 2024)",
+    "Club World Cup winner and top scorer (2023)",
+    "South American Footballer of the Year (2021)"
+  ],
+  "title": "Julián Álvarez: the Spider from a tiny Argentine village",
+  "description": "Meet Julián Álvarez, the Argentina striker known as The Spider, who won the World Cup and the Champions League and now scores for Atlético Madrid.",
+  "nickname": "La Araña (The Spider)",
+  "story": [
+    "Calchín is a tiny village in the middle of Argentina, surrounded by flat green farmland. Only a few thousand people live there. But one of them grew up to become a world champion. His name is Julián Álvarez.",
+    "As a boy, Julián played football from morning until night. He was so good that, as a young boy, he travelled to Spain and played for a Real Madrid youth team in a tournament. He scored goals, but he was too young to sign for a club abroad, so he went home. He did not sulk. He kept practising, and at sixteen he joined River Plate, one of Argentina's greatest clubs.",
+    "At River Plate, Julián became a star. In 2021 he was named South American Footballer of the Year. Fans loved his celebration: he pretended to shoot webs from his wrists, like a superhero. That is how he got his nickname, La Araña, the Spider.",
+    "In 2022 he moved to Manchester City in England. That same year, at the World Cup in Qatar, he scored four goals for Argentina, including two in the semi-final against Croatia. Argentina won the World Cup, and Julián, at just twenty-two, was a world champion. In his first season at City, they won the treble: the Premier League, the FA Cup and the Champions League. Later he was the top scorer at the Club World Cup.",
+    "In 2024 Julián joined Atlético Madrid in Spain. In the 2025-26 season he scored twenty goals, including ten in the Champions League, a new record for Atlético in a single season.",
+    "At the 2026 World Cup, Julián led Argentina's attack again. In the quarter-final against Switzerland, he curled in a wonderful late goal and was named player of the match. Argentina reached the final, but Spain won 1-0 after extra time.",
+    "Today Julián Álvarez still plays for Atlético Madrid. The Spider from tiny Calchín is still weaving webs around defenders, proving that big dreams can grow in small places."
+  ],
+  "fun_facts": [
+    "His nickname, La Araña, the Spider, comes from a celebration where he pretends to shoot webs like a superhero.",
+    "He comes from Calchín, a village where only a few thousand people live.",
+    "In 2025-26 he scored ten Champions League goals, a club record for Atlético Madrid in one season."
+  ],
+  "lesson": "Big dreams can grow in small places, so practise hard wherever you live.",
+  "quiz": [
+    {
+      "q": "What does Julián's nickname, La Araña, mean?",
+      "options": [
+        "The Tiger",
+        "The Spider",
+        "The Shark"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which Argentine club did Julián join at sixteen?",
+      "options": [
+        "Boca Juniors",
+        "Racing Club",
+        "River Plate"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Against which team did he score in the 2026 World Cup quarter-final?",
+      "options": [
+        "Switzerland",
+        "England",
+        "Egypt"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "Argentina",
+    "Atlético Madrid",
+    "Manchester City",
+    "Forward",
+    "World Cup winner",
+    "Champions League winner"
+  ],
+  "related": [
+    "lionel-messi",
+    "lautaro-martinez",
+    "antoine-griezmann",
+    "erling-haaland"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Julián_Alvarez"
+    }
+  ]
+}

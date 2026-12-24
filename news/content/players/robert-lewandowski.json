@@ -1,0 +1,119 @@
+{
+  "slug": "robert-lewandowski",
+  "name": "Robert Lewandowski",
+  "wikipedia": "Robert_Lewandowski",
+  "status": "current",
+  "country": "Poland",
+  "position": "Forward",
+  "born": "1988-08-21",
+  "birthplace": "Warsaw, Poland",
+  "current_club": "Chicago Fire",
+  "clubs": [
+    {
+      "name": "Znicz Pruszkow",
+      "years": "2006-2008"
+    },
+    {
+      "name": "Lech Poznan",
+      "years": "2008-2010"
+    },
+    {
+      "name": "Borussia Dortmund",
+      "years": "2010-2014"
+    },
+    {
+      "name": "Bayern Munich",
+      "years": "2014-2022"
+    },
+    {
+      "name": "Barcelona",
+      "years": "2022-2026"
+    },
+    {
+      "name": "Chicago Fire",
+      "years": "2026-present"
+    }
+  ],
+  "honours": [
+    "Champions League winner (2020)",
+    "2 FIFA The Best Men's Player awards (2020, 2021)",
+    "Bundesliga record: 41 goals in one season (2020-21)",
+    "3 La Liga titles with Barcelona",
+    "Poland's all-time top scorer",
+    "2 European Golden Shoes (2020-21, 2021-22)"
+  ],
+  "title": "Robert Lewandowski: the striker who scored five in nine minutes",
+  "description": "Robert Lewandowski was turned away as a young player, then scored goals all over Europe, won the Champions League and now plays in MLS for the Chicago Fire.",
+  "nickname": "Lewy",
+  "story": [
+    "Robert grew up near Warsaw, in Poland, in a family that loved sport. His mum played volleyball, and his dad was a judo champion who also played football. His dad taught him that a strong body and a strong mind go together, and Robert never forgot it.",
+    "As a teenager Robert was thin, and when he tried to make it at a big club in Warsaw, he was turned away. It was a painful moment. So he started at a small club called Znicz Pruszkow, in Poland's third division. He scored so many goals that he became the league's top scorer, and then he did it again in the second division.",
+    "Next came Lech Poznan, and then, in 2010, Borussia Dortmund in Germany. Robert worked hard on everything: his heading, his finishing, his strength and even what he ate. He helped Dortmund win the Bundesliga twice. In 2014 he moved to Bayern Munich, and he became one of the most deadly strikers on the planet.",
+    "One night in 2015, Bayern were losing at half-time against Wolfsburg. Robert came on as a substitute and scored five goals in just nine minutes. It was a world record that amazed everyone. In 2020 he won the Champions League with Bayern, and in the 2020-21 season he scored forty-one Bundesliga goals, beating a record that had stood for almost fifty years.",
+    "In 2022 he moved to Barcelona, where he won the Spanish league three times. In May 2026 he said goodbye to Barcelona, saying his mission was complete. He also became Poland's all-time top scorer, by far.",
+    "But Robert was not finished. In the summer of 2026, at almost thirty-eight, he joined the Chicago Fire in Major League Soccer. His very first MLS match was against Lionel Messi's Inter Miami. In his first home game in Chicago, he scored twice and the fans went wild. Today Robert plays for the Chicago Fire, proving that a striker who looks after himself can keep scoring for a very long time."
+  ],
+  "fun_facts": [
+    "Lewandowski once scored five goals in nine minutes after coming on as a substitute for Bayern Munich.",
+    "His first match in Major League Soccer was against Lionel Messi's Inter Miami in 2026.",
+    "His mum played volleyball and his dad was a judo champion."
+  ],
+  "lesson": "Robert shows that being turned away can make you stronger, and that taking care of your body helps you play for many years.",
+  "quiz": [
+    {
+      "q": "How many goals did Lewandowski score in nine minutes against Wolfsburg?",
+      "options": [
+        "Three",
+        "Four",
+        "Five"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which MLS club did Lewandowski join in 2026?",
+      "options": [
+        "Chicago Fire",
+        "Inter Miami",
+        "Toronto FC"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which sport did Lewandowski's mum play?",
+      "options": [
+        "Tennis",
+        "Volleyball",
+        "Basketball"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Poland",
+    "Bayern Munich",
+    "Barcelona",
+    "Chicago Fire",
+    "Forward",
+    "Champions League winner"
+  ],
+  "related": [
+    "gerd-muller",
+    "harry-kane",
+    "erling-haaland",
+    "lionel-messi"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Robert_Lewandowski"
+    },
+    {
+      "name": "Al Jazeera",
+      "url": "https://www.aljazeera.com/sports/2026/5/16/robert-lewandowski-to-leave-barcelona-with-his-mission-complete"
+    },
+    {
+      "name": "Chicago Fire FC",
+      "url": "https://www.chicagofirefc.com/news/match-recap-robert-lewandowski-tallies-twice-in-victorious-home-debut-against-charlotte-fc"
+    }
+  ]
+}

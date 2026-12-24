@@ -1,0 +1,94 @@
+{
+  "slug": "federico-valverde",
+  "name": "Federico Valverde",
+  "wikipedia": "Federico_Valverde",
+  "status": "current",
+  "country": "Uruguay",
+  "position": "Midfielder",
+  "born": "1998-07-22",
+  "birthplace": "Montevideo, Uruguay",
+  "current_club": "Real Madrid",
+  "clubs": [
+    {
+      "name": "Peñarol",
+      "years": "2015-2016"
+    },
+    {
+      "name": "Real Madrid",
+      "years": "2016-present"
+    }
+  ],
+  "honours": [
+    "Champions League winner (2022, 2024)",
+    "La Liga champion (2020, 2022, 2024)",
+    "Copa del Rey winner (2023)",
+    "Club World Cup winner (2018, 2022)",
+    "Real Madrid captain (from 2026)"
+  ],
+  "title": "Federico Valverde: the tireless captain of Real Madrid",
+  "description": "Meet Federico Valverde, the Uruguay midfielder who never stops running. Read how he won two Champions League titles and became captain of Real Madrid.",
+  "nickname": "El Halcón (The Falcon), once Pajarito (Little Bird)",
+  "story": [
+    "In the Unión neighbourhood of Montevideo, the capital of Uruguay, a thin little boy ran around the football pitch as if he had wings. Because he was so small and quick, people gave him a nickname: Pajarito, the little bird. His real name was Federico Valverde.",
+    "Federico grew up dreaming of playing for Peñarol, one of Uruguay's oldest and proudest clubs. He made it into their first team as a teenager, and in his very first season Peñarol won the league. Big clubs across the ocean were impressed. When he was eighteen, Federico moved to Spain to join Real Madrid.",
+    "At first he played for Madrid's young team, and then he spent a season on loan at Deportivo La Coruña to learn about top-level football. When he came back, he worked and worked. Federico became famous for his huge engine. He could defend near his own goal and, seconds later, be shooting from far out at the other end. He could even play at right-back when the team needed him.",
+    "With Real Madrid he has won the Champions League twice, in 2022 and 2024, along with several Spanish league titles. As he grew from a skinny boy into a powerful man, he decided that his old nickname no longer fit. Now he likes to be called El Halcón, the Falcon.",
+    "In March 2026, the Falcon soared. In a Champions League match against Manchester City, he scored a hat-trick, three goals in one game, as Madrid won 3-0. It was the first Champions League hat-trick of his career.",
+    "At the 2026 World Cup, Federico wore the sky-blue shirt of Uruguay. He was named the best player in the game against Saudi Arabia. Uruguay drew that match and drew against Cape Verde, but then lost 1-0 to Spain and went home after the group stage. Federico was disappointed, but he knew that every great player learns from hard days.",
+    "Today Federico Valverde is the captain of Real Madrid, chosen to lead the team at the start of the 2026-27 season. The little bird from Montevideo has become a falcon, flying high above the pitch."
+  ],
+  "fun_facts": [
+    "He used to be called Pajarito, little bird, but now prefers El Halcón, the Falcon.",
+    "His first Champions League hat-trick came against Manchester City in March 2026.",
+    "He can play in midfield and also at right-back when his team needs him."
+  ],
+  "lesson": "Never stop running for your team, because hard work in every position earns trust and respect.",
+  "quiz": [
+    {
+      "q": "Which club did Federico play for in Uruguay before moving to Spain?",
+      "options": [
+        "Nacional",
+        "Peñarol",
+        "Boca Juniors"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Against which team did he score a Champions League hat-trick in March 2026?",
+      "options": [
+        "Manchester City",
+        "Bayern Munich",
+        "Arsenal"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What does his newer nickname, El Halcón, mean?",
+      "options": [
+        "The Lion",
+        "The Shark",
+        "The Falcon"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Uruguay",
+    "Real Madrid",
+    "Midfielder",
+    "Champions League winner",
+    "La Liga champion",
+    "Captain"
+  ],
+  "related": [
+    "luka-modric",
+    "thibaut-courtois",
+    "jude-bellingham"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Federico_Valverde"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "slug": "frank-lampard",
+  "name": "Frank Lampard",
+  "wikipedia": "Frank_Lampard",
+  "status": "legend",
+  "country": "England",
+  "position": "Midfielder",
+  "born": "1978-06-20",
+  "birthplace": "Romford, London, England",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "West Ham United",
+      "years": "1995-2001"
+    },
+    {
+      "name": "Chelsea",
+      "years": "2001-2014"
+    },
+    {
+      "name": "Manchester City",
+      "years": "2014-2015"
+    },
+    {
+      "name": "New York City FC",
+      "years": "2015-2016"
+    }
+  ],
+  "honours": [
+    "Champions League winner (2012)",
+    "Europa League winner (2013)",
+    "Three Premier League titles",
+    "Four FA Cups",
+    "Chelsea's all-time top scorer with 211 goals",
+    "106 caps for England"
+  ],
+  "title": "Frank Lampard: the midfielder who became Chelsea's top scorer",
+  "description": "Meet Frank Lampard, the hard-working midfielder who scored 211 goals for Chelsea and won the Champions League. A read-aloud football story for kids 8 to 14.",
+  "nickname": "Super Frank",
+  "story": [
+    "Frank Lampard grew up in a football family in Romford, in east London. His dad, also called Frank, had been a West Ham defender and had even played for England. Young Frank wanted to follow in his footsteps, and he joined West Ham as a teenager.",
+    "It was not always easy. Some people said he only got his chance because of his famous family. Frank did not like hearing that, so he decided to prove them wrong in the only way he knew. He trained harder than everyone else. After practice, when his teammates went home, he stayed behind to run extra laps and practise shooting again and again.",
+    "In 2001 he moved across London to Chelsea. There, all that extra work paid off. Frank had a special talent for arriving in the penalty area at exactly the right moment. While defenders watched the strikers, he would sneak in late and score. He also hit thunderous shots from outside the box. Season after season, he scored more goals than most strikers.",
+    "Frank was also incredibly reliable. Between 2001 and 2005 he played one hundred and sixty-four Premier League matches in a row, a record for an outfield player. With Chelsea he won three Premier League titles and four FA Cups. In 2012, with the regular captain missing, Frank wore the armband in the Champions League final in Munich. Chelsea beat Bayern Munich on penalties, and Frank lifted the famous trophy. The next year, Chelsea won the Europa League too.",
+    "By the time he left Chelsea in 2014, he had scored two hundred and eleven goals for the club, more than any other player in its history. Not bad for a midfielder! He finished his playing career with Manchester City and New York City FC, and he played one hundred and six times for England.",
+    "Later Frank became a coach, and in 2026 he led Coventry City back up to the Premier League. His story shows that talent is a good start, but hard work and extra practice can take you all the way to the top."
+  ],
+  "fun_facts": [
+    "Lampard scored 211 goals for Chelsea, the most in the club's history, even though he played in midfield.",
+    "He once played 164 Premier League games in a row, a record for an outfield player.",
+    "His father, Frank Lampard Senior, also played for West Ham and England."
+  ],
+  "lesson": "Lampard shows that staying after practice to work on your skills can turn a good player into a great one.",
+  "quiz": [
+    {
+      "q": "Which club did Lampard's father play for?",
+      "options": [
+        "West Ham United",
+        "Chelsea",
+        "Arsenal"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many goals did Lampard score for Chelsea?",
+      "options": [
+        "99",
+        "150",
+        "211"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "In which city did Chelsea win the 2012 Champions League final?",
+      "options": [
+        "London",
+        "Munich",
+        "Madrid"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "England",
+    "Chelsea",
+    "West Ham United",
+    "Midfielder",
+    "Champions League winner",
+    "Legend"
+  ],
+  "related": [
+    "steven-gerrard",
+    "didier-drogba",
+    "wayne-rooney"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Frank_Lampard"
+    }
+  ]
+}

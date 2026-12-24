@@ -1,0 +1,108 @@
+{
+  "slug": "lothar-matthaus",
+  "name": "Lothar Matthäus",
+  "wikipedia": "Lothar_Matthäus",
+  "status": "legend",
+  "country": "Germany",
+  "position": "Midfielder",
+  "born": "1961-03-21",
+  "birthplace": "Erlangen, Germany",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Borussia Mönchengladbach",
+      "years": "1979-1984"
+    },
+    {
+      "name": "Bayern Munich",
+      "years": "1984-1988"
+    },
+    {
+      "name": "Inter Milan",
+      "years": "1988-1992"
+    },
+    {
+      "name": "Bayern Munich",
+      "years": "1992-2000"
+    },
+    {
+      "name": "MetroStars",
+      "years": "2000"
+    }
+  ],
+  "honours": [
+    "World Cup winner as captain (1990)",
+    "European Championship winner (1980)",
+    "Ballon d'Or (1990)",
+    "First FIFA World Player of the Year (1991)",
+    "2 UEFA Cups (1991 with Inter, 1996 with Bayern)",
+    "150 caps, Germany's record"
+  ],
+  "title": "Lothar Matthäus: the captain who played five World Cups",
+  "description": "Lothar Matthäus captained West Germany to the 1990 World Cup, won the Ballon d'Or and played at five World Cups. Read the story of this tireless midfielder.",
+  "nickname": null,
+  "story": [
+    "In the small German town of Herzogenaurach, there is a famous sports company called Puma, and Lothar Matthäus's mother worked there. Lothar grew up surrounded by football boots and footballs, and he played for his local club, 1. FC Herzogenaurach. He was full of energy. He never stopped running, never stopped tackling and never stopped wanting the ball.",
+    "At eighteen, Lothar joined Borussia Mönchengladbach. A year later, in 1980, he was already part of the West Germany team that won the European Championship. He was a midfielder who could do everything. He could win the ball, run with it from one end of the field to the other, pass, and score with powerful long shots.",
+    "Lothar moved to Bayern Munich and won the German league, and then he went to Inter Milan in Italy. There he won the Italian league in 1989 and the UEFA Cup in 1991. But his biggest dream was the World Cup. He had already reached the final twice, in 1982 and 1986, and lost both times.",
+    "At the 1990 World Cup in Italy, Lothar was West Germany's captain. He drove his team forward in every match and scored four goals in the tournament. In the final in Rome, against Argentina, his teammate Andreas Brehme scored a penalty near the end, and West Germany won one goal to nil. Lothar lifted the World Cup trophy as captain. That year he won the Ballon d'Or, and in 1991 he became the first ever FIFA World Player of the Year.",
+    "Lothar kept going and going. Later in his career he moved back into defence and played as a sweeper. He played at five World Cups, from 1982 to 1998, and he played 150 times for his country, more than any other German player. For many years he also held the record for the most World Cup matches, 25, until Lionel Messi passed him.",
+    "He finished his playing days in the United States with the MetroStars when he was thirty-nine. Lothar's story teaches us that energy, determination and never giving up can carry you to the very top, even after disappointment."
+  ],
+  "fun_facts": [
+    "Lothar Matthäus was the first person ever to be named FIFA World Player of the Year, in 1991.",
+    "He played 150 times for Germany, still the country's record.",
+    "In 2018, many years after retiring, he played a short farewell match for his boyhood club, 1. FC Herzogenaurach."
+  ],
+  "lesson": "Do not let losing a final stop you: learn from it, keep working, and your chance may come again.",
+  "quiz": [
+    {
+      "q": "Which famous sports company did Lothar's mother work for?",
+      "options": [
+        "Puma",
+        "Nike",
+        "Umbro"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Who scored the winning penalty in the 1990 World Cup final?",
+      "options": [
+        "Lothar Matthäus",
+        "Rudi Völler",
+        "Andreas Brehme"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How many World Cups did Lothar play in?",
+      "options": [
+        "Three",
+        "Five",
+        "Seven"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Germany",
+    "Bayern Munich",
+    "Inter Milan",
+    "Midfielder",
+    "World Cup winner",
+    "Ballon d'Or winner",
+    "Legend"
+  ],
+  "related": [
+    "franz-beckenbauer",
+    "gerd-muller",
+    "karl-heinz-rummenigge",
+    "philipp-lahm"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lothar_Matth%C3%A4us"
+    }
+  ]
+}

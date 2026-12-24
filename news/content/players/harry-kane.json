@@ -1,0 +1,103 @@
+{
+  "slug": "harry-kane",
+  "name": "Harry Kane",
+  "wikipedia": "Harry_Kane",
+  "status": "current",
+  "country": "England",
+  "position": "Forward",
+  "born": "1993-07-28",
+  "birthplace": "Walthamstow, London, England",
+  "current_club": "Bayern Munich",
+  "clubs": [
+    {
+      "name": "Tottenham Hotspur",
+      "years": "2009-2023"
+    },
+    {
+      "name": "Bayern Munich",
+      "years": "2023-present"
+    }
+  ],
+  "honours": [
+    "Ballon d'Or winner (2026)",
+    "2 Bundesliga titles (2024-25, 2025-26)",
+    "DFB-Pokal winner (2025-26)",
+    "European Golden Shoe (2023-24, 2025-26)",
+    "World Cup Golden Boot (2018)",
+    "England's all-time top scorer"
+  ],
+  "title": "Harry Kane: the 2026 Ballon d'Or winner from London",
+  "description": "Harry Kane was let go by a club academy as a boy, kept believing, and became England's record scorer and the 2026 Ballon d'Or winner with Bayern Munich.",
+  "nickname": "Hurricane",
+  "story": [
+    "In Walthamstow, in east London, a boy named Harry spent his days kicking a ball against the garden fence. He dreamed of scoring goals for England. When he was eight, he joined a big club's academy, but after just one year they let him go. They did not think he was quick or strong enough. Harry was sad, but he did not stop dreaming.",
+    "He joined Tottenham Hotspur's academy, and he worked harder than anyone. Even then, Tottenham sent him away on loan four times, to other clubs around England, to see if he was good enough. Each time, Harry came back stronger and wiser.",
+    "Finally, at twenty-one, he got his chance in Tottenham's first team, and he started scoring and never stopped. He won the Premier League Golden Boot three times and became Tottenham's all-time top scorer. At the 2018 World Cup he won the Golden Boot with six goals. He also became England's all-time top scorer. But there was one thing missing. Harry had never won a trophy with a club.",
+    "So in 2023 he moved to Bayern Munich in Germany. In 2025 he finally lifted his first big trophy, the Bundesliga title. The 2025-26 season was even better. Harry scored sixty-one goals for Bayern, won the league again and also won the German Cup. He won the European Golden Shoe as the top scorer in Europe's leagues.",
+    "At the 2026 World Cup he scored six more goals, and England finished third, their best result since 1966. Then, on the twenty-sixth of October 2026, at the London Palladium in his home city, Harry was named the winner of the Ballon d'Or. The boy who was once told he was not good enough was now the best player in the world.",
+    "Today Harry still plays for Bayern Munich and captains England. He is thirty-three, and he still practises his finishing after training, just like the boy at the garden fence."
+  ],
+  "fun_facts": [
+    "Kane was let go by a club academy when he was only eight years old.",
+    "He received the 2026 Ballon d'Or at the London Palladium, in his home city.",
+    "He scored 61 goals for Bayern Munich in the 2025-26 season."
+  ],
+  "lesson": "Harry Kane shows that being told no is not the end, because hard work and patience can turn a no into a yes.",
+  "quiz": [
+    {
+      "q": "How old was Harry Kane when a club academy let him go?",
+      "options": [
+        "Eight",
+        "Twelve",
+        "Sixteen"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which club did Harry Kane join in 2023?",
+      "options": [
+        "Real Madrid",
+        "Manchester United",
+        "Bayern Munich"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Where did Harry Kane receive the 2026 Ballon d'Or?",
+      "options": [
+        "Paris",
+        "London",
+        "Munich"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "England",
+    "Bayern Munich",
+    "Tottenham Hotspur",
+    "Forward",
+    "Ballon d'Or winner",
+    "Golden Boot"
+  ],
+  "related": [
+    "jude-bellingham",
+    "wayne-rooney",
+    "gerd-muller",
+    "robert-lewandowski"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Harry_Kane"
+    },
+    {
+      "name": "Bundesliga",
+      "url": "https://bundesliga.com/en/bundesliga/news/harry-kane-2025-26-numbers-england-bauern-munich-goals-records-messi-38301"
+    },
+    {
+      "name": "Sports Illustrated",
+      "url": "https://www.si.com/soccer/ballon-dor-2026-winners-full-list"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "year": 1974,
+  "slug": "1974",
+  "host": "West Germany",
+  "teams": 16,
+  "winner": "West Germany",
+  "runner_up": "Netherlands",
+  "final_score": "2-1",
+  "final_venue": "Olympiastadion, Munich",
+  "final_date": "1974-07-07",
+  "third": "Poland",
+  "top_scorer": "Grzegorz Lato (Poland), 7 goals",
+  "best_player": null,
+  "title": "World Cup 1974: Total Football and a brand-new trophy",
+  "description": "The 1974 World Cup in West Germany: Johan Cruyff and the Dutch Total Football, a brand-new golden trophy, and Beckenbauer's team winning in Munich.",
+  "story": [
+    "In 1974 the World Cup had a shiny new prize. Brazil had kept the old Jules Rimet trophy, so a new golden trophy was made, showing two figures holding up the world. Every team in West Germany wanted to be the first to lift it.",
+    "The team everyone loved to watch was the Netherlands. They played a style called Total Football. Any player could pop up anywhere. Defenders attacked, attackers defended, and they all moved together like a flock of birds. Their leader was Johan Cruyff. In a game against Sweden he invented a move that is still copied in parks everywhere: he pretended to pass, then dragged the ball behind his standing leg and spun away. Today we call it the Cruyff turn.",
+    "The hosts, West Germany, were strong and steady. Their captain, Franz Beckenbauer, was an elegant defender who loved to stride forward with the ball. Up front they had Gerd Müller, a short striker with lightning reactions inside the box.",
+    "The final in Munich began in a way nobody expected. The Dutch passed the ball around from the kick-off, Cruyff dashed into the box and was brought down. Penalty! Johan Neeskens scored, and the Germans had not even touched the ball yet. But West Germany kept calm. Paul Breitner scored a penalty of his own, and just before half-time Müller turned and scored. West Germany won 2-1.",
+    "Beckenbauer became the first captain to lift the new trophy. The Dutch lost, but their style changed football forever. Poland, with top scorer Grzegorz Lato, finished third. The lesson from 1974 is that an early setback does not decide a game. Staying calm gives you time to fight back."
+  ],
+  "fun_facts": [
+    "The FIFA World Cup Trophy that teams still play for today was handed out for the very first time in 1974.",
+    "Zaire, now called DR Congo, became the first team from sub-Saharan Africa to play at a World Cup in 1974.",
+    "Haiti's Emmanuel Sanon scored against Italy in 1974, ending goalkeeper Dino Zoff's run of more than 1,100 minutes without letting in a goal for his country."
+  ],
+  "quiz": [
+    {
+      "q": "What was the Dutch style of play called?",
+      "options": [
+        "Total Football",
+        "Tiki-taka",
+        "Catenaccio"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What was unusual about the start of the 1974 final?",
+      "options": [
+        "It started an hour late",
+        "There was a penalty before West Germany touched the ball",
+        "It was played in snow"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Who was the captain of West Germany in 1974?",
+      "options": [
+        "Gerd Müller",
+        "Johan Cruyff",
+        "Franz Beckenbauer"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "World Cup 1974",
+    "West Germany",
+    "Netherlands",
+    "Total Football",
+    "Johan Cruyff",
+    "Franz Beckenbauer"
+  ],
+  "related_players": [
+    "johan-cruyff",
+    "franz-beckenbauer",
+    "gerd-muller"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 1974 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/1974_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

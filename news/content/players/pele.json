@@ -1,0 +1,93 @@
+{
+  "slug": "pele",
+  "name": "Pelé",
+  "wikipedia": "Pelé",
+  "status": "legend",
+  "country": "Brazil",
+  "position": "Forward",
+  "born": "1940-10-23",
+  "birthplace": "Três Corações, Brazil",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Santos",
+      "years": "1956-1974"
+    },
+    {
+      "name": "New York Cosmos",
+      "years": "1975-1977"
+    }
+  ],
+  "honours": [
+    "3-time World Cup winner (1958, 1962, 1970)",
+    "2 Copa Libertadores titles (1962, 1963)",
+    "2 Intercontinental Cups (1962, 1963)",
+    "FIFA Player of the Century (2000, shared)",
+    "Youngest player to score in a World Cup final (aged 17)"
+  ],
+  "title": "Pelé: the boy with the sock ball who became the King",
+  "description": "Meet Pelé, the Brazilian legend who learned with a sock ball, scored in a World Cup final at 17 and became the only player to win three World Cups.",
+  "nickname": "O Rei (The King)",
+  "story": [
+    "Picture a dusty street in a small Brazilian town, many years ago. A skinny boy is kicking a ball, but it is not a real ball at all. It is an old sock stuffed with newspaper and tied up with string. His family cannot afford a proper one. The boy's name is Edson, but one day the whole world will know him as Pelé.",
+    "Edson was born in 1940 in a town called Três Corações. His father, Dondinho, was a footballer too, and he taught his son the secrets of the game. Strike the ball cleanly with both feet. Jump high and head it with your forehead. Keep your eyes up. Edson practised for hours and hours. When he was fifteen, a coach took him to the big club Santos, near the sea, and his adventure began.",
+    "Then came 1958 and the World Cup in Sweden. Pelé was only seventeen, the youngest player on Brazil's team, and some people said he was far too young. In the final against Sweden, he answered them. He flicked the ball over a defender's head and volleyed it into the net, and later he scored again with a header. Brazil won five goals to two. Pelé cried happy tears on his teammates' shoulders. No younger player has ever scored in a World Cup final.",
+    "That was only the beginning. Pelé won the World Cup again in 1962 and once more in 1970. He is the only player in history with three World Cup winner's medals. With Santos he lifted the Copa Libertadores, South America's biggest club prize, in 1962 and 1963. And on a famous night in November 1969, at the giant Maracanã stadium in Rio de Janeiro, he scored his thousandth goal from the penalty spot while the crowd roared his name.",
+    "Later he moved to the United States to play for the New York Cosmos, and he helped many children in North America fall in love with football. In the year 2000, FIFA named him one of its two Players of the Century, sharing the honour with Diego Maradona.",
+    "Pelé passed away in 2022, at the age of 82, but his smile and his joy live on. He showed the world that you do not need fancy boots or a shiny ball to become great. A sock full of newspaper, lots of practice and a big, happy heart were enough to make a king."
+  ],
+  "fun_facts": [
+    "Pelé's real name is Edson Arantes do Nascimento, and his parents named him after the American inventor Thomas Edison.",
+    "When he could not get a ball as a boy, he sometimes practised his skills with a grapefruit.",
+    "Guinness World Records credits him with 1,279 goals in 1,363 games, counting friendly matches too."
+  ],
+  "lesson": "You do not need fancy equipment to become great: practise every day with whatever you have, and always play with joy.",
+  "quiz": [
+    {
+      "q": "What did young Pelé use as a ball when his family could not buy one?",
+      "options": [
+        "A basketball",
+        "A sock stuffed with newspaper",
+        "A tin can"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How old was Pelé when he scored in the 1958 World Cup final?",
+      "options": [
+        "17",
+        "21",
+        "25"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many World Cups did Pelé win?",
+      "options": [
+        "One",
+        "Two",
+        "Three"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Brazil",
+    "Santos",
+    "New York Cosmos",
+    "Forward",
+    "World Cup winner",
+    "Legend"
+  ],
+  "related": [
+    "diego-maradona",
+    "garrincha",
+    "zico"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pel%C3%A9"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "slug": "ronaldo-nazario",
+  "name": "Ronaldo Nazário",
+  "wikipedia": "Ronaldo_(Brazilian_footballer)",
+  "status": "legend",
+  "country": "Brazil",
+  "position": "Forward",
+  "born": "1976-09-18",
+  "birthplace": "Itaguaí, Rio de Janeiro, Brazil",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Cruzeiro",
+      "years": "1993-1994"
+    },
+    {
+      "name": "PSV",
+      "years": "1994-1996"
+    },
+    {
+      "name": "Barcelona",
+      "years": "1996-1997"
+    },
+    {
+      "name": "Inter Milan",
+      "years": "1997-2002"
+    },
+    {
+      "name": "Real Madrid",
+      "years": "2002-2007"
+    },
+    {
+      "name": "AC Milan",
+      "years": "2007-2008"
+    },
+    {
+      "name": "Corinthians",
+      "years": "2009-2011"
+    }
+  ],
+  "honours": [
+    "2-time World Cup winner (1994, 2002)",
+    "2 Ballon d'Or awards (1997, 2002)",
+    "3 FIFA World Player of the Year awards (1996, 1997, 2002)",
+    "Golden Boot at the 2002 World Cup (8 goals)",
+    "15 World Cup goals"
+  ],
+  "title": "Ronaldo Nazário: the Phenomenon who came back stronger",
+  "description": "Ronaldo Nazário, the Phenomenon, won the Ballon d'Or at 21, recovered from long injuries and scored twice in the 2002 World Cup final. Read his comeback story.",
+  "nickname": "O Fenômeno (The Phenomenon)",
+  "story": [
+    "In a neighbourhood of Rio de Janeiro called Bento Ribeiro, a boy with a big smile and very fast feet played football from morning until night. He played on the street, and he played futsal, a fast game on a small hard court. Futsal taught him to dribble in tiny spaces and to shoot quickly. That boy was Ronaldo Luís Nazário de Lima, and one day the world would call him the Phenomenon.",
+    "Ronaldo was only sixteen when he started scoring goals for the big club Cruzeiro. At seventeen, he was picked for Brazil's team at the 1994 World Cup. He did not play a single minute, but he watched and learned as Brazil became champions.",
+    "Then he flew to Europe. At PSV in the Netherlands, at Barcelona in Spain and at Inter Milan in Italy, he did things no one had seen before. He ran at defenders at full speed, did quick step-overs, and swerved around goalkeepers. In 1997, when he was just twenty-one, he won the Ballon d'Or. He was the youngest player ever to win it.",
+    "But then came the hardest part of his story. Ronaldo hurt his knee badly, and then hurt it again. For almost two years, he could barely play. Many people wondered if the Phenomenon would ever be the same. Ronaldo worked quietly, day after day, with doctors and trainers, slowly making his leg strong again.",
+    "In 2002, the World Cup was held in South Korea and Japan. Ronaldo came back and scored in game after game. In the final against Germany, he scored both goals in a two to nil win. Brazil were world champions, and Ronaldo won the Golden Boot with eight goals. That same year he won the Ballon d'Or for the second time, and soon he joined Real Madrid.",
+    "Ronaldo finished his career with fifteen goals at World Cups. His story is not only about speed and skill. It is about not giving up when things go wrong, and coming back stronger than before."
+  ],
+  "fun_facts": [
+    "At the 2002 World Cup, Ronaldo had an unusual haircut with one small patch of hair at the front, and he later said he did it so people would talk about his hair instead of his knee.",
+    "He was named FIFA World Player of the Year three times: in 1996, 1997 and 2002.",
+    "Fans in Italy called him Il Fenomeno, and the number 9 he wore made the nickname R9 famous too."
+  ],
+  "lesson": "Setbacks are part of the journey: work patiently when things go wrong and you can come back stronger than before.",
+  "quiz": [
+    {
+      "q": "Which fast indoor game helped young Ronaldo learn to dribble in small spaces?",
+      "options": [
+        "Futsal",
+        "Basketball",
+        "Tennis"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How old was Ronaldo when he first won the Ballon d'Or?",
+      "options": [
+        "18",
+        "21",
+        "30"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How many goals did Ronaldo score in the 2002 World Cup final?",
+      "options": [
+        "None",
+        "One",
+        "Two"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Brazil",
+    "Real Madrid",
+    "Inter Milan",
+    "Barcelona",
+    "Forward",
+    "World Cup winner",
+    "Ballon d'Or winner",
+    "Legend"
+  ],
+  "related": [
+    "ronaldinho",
+    "romario",
+    "rivaldo",
+    "zinedine-zidane"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ronaldo_(Brazilian_footballer)"
+    }
+  ]
+}

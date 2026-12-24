@@ -1,0 +1,95 @@
+{
+  "slug": "marco-van-basten",
+  "name": "Marco van Basten",
+  "wikipedia": "Marco_van_Basten",
+  "status": "legend",
+  "country": "Netherlands",
+  "position": "Forward",
+  "born": "1964-10-31",
+  "birthplace": "Utrecht, Netherlands",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Ajax",
+      "years": "1981-1987"
+    },
+    {
+      "name": "AC Milan",
+      "years": "1987-1995"
+    }
+  ],
+  "honours": [
+    "3 Ballon d'Or awards (1988, 1989, 1992)",
+    "European Championship winner and top scorer (1988)",
+    "2 European Cups with AC Milan (1989, 1990)",
+    "FIFA World Player of the Year (1992)",
+    "European Golden Shoe (1986, 37 goals)"
+  ],
+  "title": "Marco van Basten: the striker with the impossible volley",
+  "description": "Marco van Basten replaced Johan Cruyff on his debut, scored a famous volley in the Euro 1988 final and won three Ballon d'Or awards. Read his story.",
+  "nickname": "The Swan of Utrecht",
+  "story": [
+    "On a spring day in 1982, a seventeen-year-old boy waited nervously on the bench for Ajax. The coach called his name. He was going on, and the player he was replacing was the great Johan Cruyff himself. The boy ran onto the field and, in that very first game, he scored. His name was Marco van Basten.",
+    "Marco had grown up in Utrecht, in the Netherlands, where he spent hours practising shots and volleys. He was tall and graceful, and he moved so smoothly that Italian fans later called him the Swan of Utrecht. He could score with either foot, with his head, from close range or from far away.",
+    "At Ajax he scored goal after goal. In the 1985-86 season, he scored 37 league goals and won the European Golden Shoe as the top league scorer in Europe. Then he moved to AC Milan in Italy, where he played alongside his Dutch teammates Ruud Gullit and Frank Rijkaard. Together they built one of the greatest teams of all time, and Milan won the European Cup in 1989 and 1990. Marco scored twice in the 1989 final.",
+    "His most famous moment came at the 1988 European Championship. In the final against the Soviet Union, a long, high cross came towards him at the far post. The angle was so narrow that almost anyone else would have tried to head it back across goal. Marco watched the ball drop and smashed a volley over the goalkeeper and into the far corner. The Netherlands won two goals to nil and became European champions for the first time.",
+    "Marco won the Ballon d'Or three times, in 1988, 1989 and 1992. In 1992 he became the first player to score four goals in one Champions League match, and one of them was a spectacular bicycle kick. Sadly, a painful ankle injury meant he had to stop playing when he was still young. His last match was in 1993, when he was only twenty-eight.",
+    "Marco van Basten's story shows us that practice and bravery can make the impossible look easy. When the moment comes, trust your skills and go for it."
+  ],
+  "fun_facts": [
+    "Marco van Basten scored on his Ajax debut after coming on as a substitute for Johan Cruyff.",
+    "In 1992 he became the first player to score four goals in one Champions League match.",
+    "He scored five goals at Euro 1988, including a hat-trick against England."
+  ],
+  "lesson": "Practise volleys and shots from tricky angles, because when the big moment comes you will trust your technique.",
+  "quiz": [
+    {
+      "q": "Which legend did Marco replace when he made his Ajax debut?",
+      "options": [
+        "Johan Cruyff",
+        "Ruud Gullit",
+        "Franz Beckenbauer"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Against which team did Marco score his famous volley in the Euro 1988 final?",
+      "options": [
+        "West Germany",
+        "Italy",
+        "The Soviet Union"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How many times did Marco win the Ballon d'Or?",
+      "options": [
+        "Once",
+        "Three times",
+        "Five times"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Netherlands",
+    "AC Milan",
+    "Ajax",
+    "Forward",
+    "Ballon d'Or winner",
+    "European champion",
+    "Legend"
+  ],
+  "related": [
+    "johan-cruyff",
+    "ruud-gullit",
+    "paolo-maldini",
+    "franco-baresi"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Marco_van_Basten"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "slug": "pau-cubarsi",
+  "name": "Pau Cubarsí",
+  "wikipedia": "Pau_Cubarsí",
+  "status": "current",
+  "country": "Spain",
+  "position": "Defender",
+  "born": "2007-01-22",
+  "birthplace": "Bescanó, Spain",
+  "current_club": "Barcelona",
+  "clubs": [
+    {
+      "name": "Barcelona",
+      "years": "2023-present"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2026)",
+    "Best Young Player at the 2026 World Cup",
+    "Olympic gold medal (2024)",
+    "La Liga champion (2025, 2026)",
+    "La Liga Team of the Season (2024-25, 2025-26)"
+  ],
+  "title": "Pau Cubarsí: the teenage defender who won the World Cup",
+  "description": "Meet Pau Cubarsí, the Barcelona centre-back from a tiny Catalan village who played every minute as Spain won the 2026 World Cup, aged just nineteen.",
+  "nickname": null,
+  "story": [
+    "In Estanyol, a tiny village among the green hills near Girona in Catalonia, there are more trees than houses. That is where Pau Cubarsí grew up. As a little boy, he played for the youth teams of Girona, and his coaches quickly noticed how calm he was. While other children rushed around, Pau seemed to see the whole game.",
+    "When he was eleven, Barcelona invited him to join La Masia, their famous academy. Pau lived at the academy during his teenage years, going to school there and training every day with some of the best young players in Spain.",
+    "In January 2024, when he was only sixteen, Pau made his debut for Barcelona's first team. He played as a centre-back, one of the hardest positions for a young player, because one mistake can cost a goal. But Pau did not panic. He passed the ball forward with confidence and read the game like a much older player.",
+    "That summer, at just seventeen, he won the Olympic gold medal with Spain in Paris. Then he helped Barcelona win the Spanish league in 2025 and again in 2026.",
+    "At the 2026 World Cup, Pau was only nineteen, but he played every single minute of every game for Spain. He hardly ever lost the ball, completing ninety-seven out of every hundred passes. Spain's defence was like a wall. They let in only one goal in the whole tournament, a record for a world champion. In the final against Argentina, in the very last minute of extra time, Pau made a vital clearance to keep Spain's 1-0 lead. Spain were champions of the world, and Pau was named the Best Young Player of the tournament.",
+    "Today Pau Cubarsí wears the number five shirt for Barcelona. The calm boy from a tiny village has become a world champion, and he is still a teenager."
+  ],
+  "fun_facts": [
+    "Spain let in only one goal at the whole 2026 World Cup, a record for a world champion.",
+    "He won an Olympic gold medal with Spain in 2024 when he was just seventeen.",
+    "He grew up in Estanyol, a tiny village near Girona in Catalonia."
+  ],
+  "lesson": "Staying calm under pressure is a superpower, especially when everyone else is rushing.",
+  "quiz": [
+    {
+      "q": "What is the name of Barcelona's famous academy where Pau grew up?",
+      "options": [
+        "La Fábrica",
+        "La Masia",
+        "El Nido"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which award did Pau win at the 2026 World Cup?",
+      "options": [
+        "Golden Boot",
+        "Golden Glove",
+        "Best Young Player"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How many minutes of Spain's 2026 World Cup games did Pau miss?",
+      "options": [
+        "None",
+        "Ninety",
+        "Thirty"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "Spain",
+    "Barcelona",
+    "Defender",
+    "World Cup winner",
+    "La Masia",
+    "Olympic gold"
+  ],
+  "related": [
+    "lamine-yamal",
+    "pedri",
+    "dani-olmo",
+    "rodri"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pau_Cubarsí"
+    }
+  ]
+}

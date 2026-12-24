@@ -1,0 +1,107 @@
+{
+  "slug": "andrea-pirlo",
+  "name": "Andrea Pirlo",
+  "wikipedia": "Andrea_Pirlo",
+  "status": "legend",
+  "country": "Italy",
+  "position": "Midfielder",
+  "born": "1979-05-19",
+  "birthplace": "Flero, Italy",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Brescia",
+      "years": "1995-1998"
+    },
+    {
+      "name": "Inter Milan",
+      "years": "1998-2001"
+    },
+    {
+      "name": "AC Milan",
+      "years": "2001-2011"
+    },
+    {
+      "name": "Juventus",
+      "years": "2011-2015"
+    },
+    {
+      "name": "New York City FC",
+      "years": "2015-2017"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2006)",
+    "Two Champions League titles (2003, 2007)",
+    "Six Serie A titles",
+    "Euro 2012 runner-up",
+    "116 caps for Italy"
+  ],
+  "title": "Andrea Pirlo: the calm Italian maestro of midfield",
+  "description": "Meet Andrea Pirlo, the calm Italian playmaker who won the 2006 World Cup and two Champions Leagues with his perfect passing. A read-aloud story for kids.",
+  "nickname": "The Architect (also Maestro)",
+  "story": [
+    "In a small town near Brescia, in northern Italy, a quiet boy named Andrea Pirlo watched football very carefully. While other kids chased the ball in a big crowd, Andrea stood back and looked around. Where was the space? Who was free? He was not the fastest boy, but he was always thinking.",
+    "His thinking took him far. At just sixteen, he played his first top-division match for his local club, Brescia. He began as an attacking midfielder, but his coaches noticed something special. When Andrea had the ball deep in midfield, he could see the whole pitch like a map. So they moved him back, and from there he sent long, perfect passes to his teammates. Italians call this role the regista, which means the director.",
+    "At AC Milan, Pirlo became the heartbeat of the team. Every attack seemed to start with him. He won the Champions League twice with Milan, in 2003 and in 2007. Teammates called him the Architect, because he built the play the way an architect designs a building.",
+    "In the summer of 2006, Italy travelled to Germany for the World Cup. Pirlo controlled game after game with his calm passes and dangerous free kicks. In the final against France, he stepped up and scored Italy's first penalty in the shootout. Italy won, and Pirlo became a world champion.",
+    "Some people thought he was finished when he left Milan in 2011. Instead, he joined Juventus and won four league titles in a row there. At Euro 2012, in a penalty shootout against England, he walked up and gently chipped the ball down the middle while the goalkeeper dived away. The whole stadium gasped at his cool nerve.",
+    "Pirlo finished his playing days in the United States with New York City FC and later became a coach. He never shouted or rushed. He simply looked, thought and then made the right choice. His story shows that a football brain can be the most powerful tool a player has."
+  ],
+  "fun_facts": [
+    "Pirlo played his first Serie A match for Brescia when he was only 16 years old.",
+    "At Euro 2012 he scored a famous chipped penalty, called a Panenka, against England.",
+    "Juventus fans gave him many nicknames, including Maestro and Mozart."
+  ],
+  "lesson": "Pirlo teaches young players to keep their head up, look around and think before they pass.",
+  "quiz": [
+    {
+      "q": "What does the Italian word regista mean?",
+      "options": [
+        "The runner",
+        "The director",
+        "The defender"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which club did Pirlo join in 2011 and win four league titles with?",
+      "options": [
+        "Juventus",
+        "Inter Milan",
+        "Brescia"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which team did Italy beat in the 2006 World Cup final?",
+      "options": [
+        "Germany",
+        "Brazil",
+        "France"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Italy",
+    "AC Milan",
+    "Juventus",
+    "Midfielder",
+    "World Cup winner",
+    "Champions League winner",
+    "Legend"
+  ],
+  "related": [
+    "gianluigi-buffon",
+    "fabio-cannavaro",
+    "paolo-maldini",
+    "kaka"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Andrea_Pirlo"
+    }
+  ]
+}

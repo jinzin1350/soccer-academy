@@ -1,0 +1,102 @@
+{
+  "slug": "son-heung-min",
+  "name": "Son Heung-min",
+  "wikipedia": "Son_Heung-min",
+  "status": "current",
+  "country": "South Korea",
+  "position": "Forward",
+  "born": "1992-07-08",
+  "birthplace": "Chuncheon, South Korea",
+  "current_club": "Los Angeles FC",
+  "clubs": [
+    {
+      "name": "Hamburger SV",
+      "years": "2010-2013"
+    },
+    {
+      "name": "Bayer Leverkusen",
+      "years": "2013-2015"
+    },
+    {
+      "name": "Tottenham Hotspur",
+      "years": "2015-2025"
+    },
+    {
+      "name": "Los Angeles FC",
+      "years": "2025-present"
+    }
+  ],
+  "honours": [
+    "UEFA Europa League winner (2025)",
+    "Premier League Golden Boot (2021-22, shared)",
+    "FIFA Puskás Award (2020)",
+    "Asian Games gold medal (2018)",
+    "South Korea captain"
+  ],
+  "title": "Son Heung-min: South Korea's smiling superstar",
+  "description": "Read the story of Son Heung-min, the South Korea captain who shot with both feet, won the Golden Boot and Europa League with Spurs, and now stars in MLS.",
+  "nickname": "Sonny",
+  "story": [
+    "In the city of Chuncheon, surrounded by lakes and mountains in South Korea, a boy named Son Heung-min practised football every single day. His coach was his father, a former professional player. Instead of letting his son play lots of matches, his father made him practise the basics again and again: controlling the ball, juggling, passing, and above all, shooting with both feet.",
+    "Sometimes it felt slow and boring. But young Heung-min kept going. By the time he was a teenager, he could strike the ball just as sweetly with his left foot as with his right. At sixteen, he left home and travelled all the way to Germany to join the youth teams of Hamburg.",
+    "He made his debut for Hamburg as a teenager, and later moved to Bayer Leverkusen. In 2015 he joined Tottenham Hotspur in London. Over ten years there, he became one of the most loved players in the Premier League, famous for his speed, his goals and his huge smile.",
+    "In 2019 he scored an incredible goal against Burnley. He picked up the ball near his own penalty area, ran past one defender after another, and slotted it into the net. That goal won FIFA's Puskás Award for the best goal of the year. In 2022 he shared the Premier League Golden Boot with Mohamed Salah, both with twenty-three goals. Then, in 2025, as captain, he lifted the Europa League trophy, his first major trophy with Spurs.",
+    "A few months later he began a new chapter in North America with Los Angeles FC. He settled in quickly. One of his free kicks against FC Dallas was voted MLS Goal of the Year for 2025.",
+    "At the 2026 World Cup, Son captained South Korea once more. They won their first game against the Czech Republic 2-1, but after losses to Mexico and South Africa they went home early. Son thanked the fans and promised to keep giving his best.",
+    "Today Son Heung-min plays for Los Angeles FC in Major League Soccer. And whenever he scores, he still makes his famous camera celebration, with that same big smile."
+  ],
+  "fun_facts": [
+    "His solo goal against Burnley, starting near his own penalty area, won FIFA's Puskás Award for the best goal of 2020.",
+    "He shared the Premier League Golden Boot in 2021-22 with Mohamed Salah, as both scored twenty-three goals.",
+    "A free kick he scored for LAFC against FC Dallas was voted MLS Goal of the Year for 2025."
+  ],
+  "lesson": "Practise the basics with both feet, because simple skills done perfectly can make you a star.",
+  "quiz": [
+    {
+      "q": "Which trophy did Son lift as Tottenham captain in 2025?",
+      "options": [
+        "FA Cup",
+        "Europa League",
+        "Premier League"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Who did Son share the 2021-22 Golden Boot with?",
+      "options": [
+        "Mohamed Salah",
+        "Harry Kane",
+        "Erling Haaland"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which MLS team does Son play for today?",
+      "options": [
+        "Toronto FC",
+        "Inter Miami",
+        "Los Angeles FC"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "South Korea",
+    "Los Angeles FC",
+    "Tottenham Hotspur",
+    "MLS",
+    "Forward",
+    "Puskás Award"
+  ],
+  "related": [
+    "harry-kane",
+    "mohamed-salah",
+    "lionel-messi"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Son_Heung-min"
+    }
+  ]
+}

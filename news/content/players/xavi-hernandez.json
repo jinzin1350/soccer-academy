@@ -1,0 +1,100 @@
+{
+  "slug": "xavi-hernandez",
+  "name": "Xavi Hernández",
+  "wikipedia": "Xavi_(footballer,_born_1980)",
+  "status": "legend",
+  "country": "Spain",
+  "position": "Midfielder",
+  "born": "1980-01-25",
+  "birthplace": "Terrassa, Spain",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Barcelona",
+      "years": "1998-2015"
+    },
+    {
+      "name": "Al Sadd",
+      "years": "2015-2019"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2010)",
+    "2 European Championships (2008, 2012)",
+    "Best player of Euro 2008",
+    "4 Champions League titles (2006, 2009, 2011, 2015)",
+    "8 Spanish league titles",
+    "767 official games for Barcelona"
+  ],
+  "title": "Xavi Hernández: the passing master of Barcelona and Spain",
+  "description": "Xavi Hernández was not big or fast, but his passing brain helped Barcelona and Spain win almost everything. Now he coaches the Netherlands. Read his story.",
+  "nickname": null,
+  "story": [
+    "In the town of Terrassa, near Barcelona, a boy named Xavi Hernández grew up in a house full of football. His father had been a professional player, and little Xavi always had a ball at his feet. He was small and he was not especially fast. But he had a gift that is hard to see at first. He always knew where everyone on the field was standing.",
+    "When Xavi was eleven, he joined La Masia, Barcelona's famous youth academy. There the coaches taught a simple idea: pass, move, and pass again. Keep the ball and the other team cannot score. Xavi loved it. On the field, his head was always turning, left and right, checking the space around him before the ball even arrived. Then, with one touch, he would find a teammate in a gap nobody else had noticed.",
+    "Xavi made his first-team debut for Barcelona in 1998. Over the years he became the heart of the team, the player who controlled the rhythm of every match. Playing beside his friend Andrés Iniesta and a young Lionel Messi, he helped Barcelona win the Champions League four times and the Spanish league eight times. The team passed the ball so beautifully that people around the world stopped to watch.",
+    "Spain had waited a very long time to win a big tournament. Then, with Xavi pulling the strings in midfield, they won the European Championship in 2008, and Xavi was named the best player of the tournament. Two years later, Spain won the World Cup for the first time, and in 2012 they won the European Championship again. Three major trophies in a row.",
+    "Xavi played 767 official games for Barcelona, finished third in the Ballon d'Or three years running and later played in Qatar for Al Sadd. Then he became a coach. He led Barcelona to the Spanish league title in 2023, and in August 2026 he was named head coach of the Netherlands national team.",
+    "Xavi Hernández showed the world that football is not only about speed or strength. If you keep your head up, think quickly and pass well, you can control the whole game."
+  ],
+  "fun_facts": [
+    "Xavi played 767 official matches for Barcelona, once a club record until Lionel Messi passed him.",
+    "He finished third in the Ballon d'Or voting three years in a row, from 2009 to 2011.",
+    "In 2026 he became the first coach from outside the Netherlands to lead the Dutch national team since 1978."
+  ],
+  "lesson": "Keep your head up and look around before the ball reaches you, so you always know where your next pass is going.",
+  "quiz": [
+    {
+      "q": "How old was Xavi when he joined La Masia?",
+      "options": [
+        "Eleven",
+        "Sixteen",
+        "Twenty"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which tournament did Spain win in 2010 with Xavi?",
+      "options": [
+        "The European Championship",
+        "The Olympics",
+        "The World Cup"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which national team did Xavi start coaching in 2026?",
+      "options": [
+        "Spain",
+        "The Netherlands",
+        "Qatar"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Spain",
+    "Barcelona",
+    "Midfielder",
+    "World Cup winner",
+    "European champion",
+    "Coach",
+    "Legend"
+  ],
+  "related": [
+    "andres-iniesta",
+    "lionel-messi",
+    "johan-cruyff",
+    "pedri"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Xavi_(footballer,_born_1980)"
+    },
+    {
+      "name": "ESPN",
+      "url": "https://www.espn.com/soccer/story/_/id/49592307/netherlands-hire-xavi-coach-2030-world-cup"
+    }
+  ]
+}

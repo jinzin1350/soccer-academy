@@ -1,0 +1,93 @@
+{
+  "slug": "steven-gerrard",
+  "name": "Steven Gerrard",
+  "wikipedia": "Steven_Gerrard",
+  "status": "legend",
+  "country": "England",
+  "position": "Midfielder",
+  "born": "1980-05-30",
+  "birthplace": "Whiston, Merseyside, England",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Liverpool",
+      "years": "1998-2015"
+    },
+    {
+      "name": "LA Galaxy",
+      "years": "2015-2016"
+    }
+  ],
+  "honours": [
+    "Champions League winner as captain (2005)",
+    "Two FA Cups (2001, 2006)",
+    "UEFA Cup winner (2001)",
+    "Three League Cups",
+    "114 caps for England, many as captain"
+  ],
+  "title": "Steven Gerrard: Liverpool's captain and the miracle of Istanbul",
+  "description": "Meet Steven Gerrard, the Liverpool captain who led the famous comeback in the 2005 Champions League final. A thrilling read-aloud football story for kids.",
+  "nickname": "Stevie G",
+  "story": [
+    "Not far from Liverpool, in the town of Whiston, a boy named Steven Gerrard kicked a ball against walls for hours. He supported Liverpool, and when he was still in primary school, the club invited him to train at its academy. Steven was small and skinny at first, but he had a powerful shot and a never-give-up heart.",
+    "He made his first-team debut at eighteen. Soon he was everywhere on the pitch, tackling hard, passing long and shooting from far away. At twenty-three, he was made captain of the club he had loved since he was little.",
+    "His most famous night came in May 2005 in Istanbul. Liverpool played AC Milan in the Champions League final. By half-time, Milan were winning three to nothing. Many fans thought the game was over. In the dressing room, the players looked at each other and decided they would not give up. Nine minutes into the second half, Gerrard rose high and headed the ball into the net. He waved his arms at the crowd, asking them to sing louder. Within six minutes, Liverpool had scored two more. It was three to three! The match went to penalties, and Liverpool won. People still call it the Miracle of Istanbul.",
+    "One year later, in the FA Cup final against West Ham, Liverpool were losing in the very last minutes. The ball bounced to Gerrard far from goal. He struck it with all his strength, and it flew into the bottom corner. Liverpool went on to win on penalties, and fans named it the Gerrard Final.",
+    "Gerrard captained England too and played for his country one hundred and fourteen times. After seventeen seasons with Liverpool's first team, he spent a year in the United States with LA Galaxy. Later, as a coach, he led Rangers in Scotland to a league title without losing a single league game.",
+    "Gerrard's story is about belief. When everything looks lost, a true leader lifts his head, encourages his teammates and keeps fighting until the final whistle."
+  ],
+  "fun_facts": [
+    "Gerrard scored in the finals of the FA Cup, the League Cup, the UEFA Cup and the Champions League.",
+    "In the 2005 Champions League final, Liverpool came back from 3-0 down at half-time to win.",
+    "As manager of Rangers, he won the 2020-21 Scottish league without losing a league match."
+  ],
+  "lesson": "Gerrard teaches us never to give up, because a game is not over until the final whistle.",
+  "quiz": [
+    {
+      "q": "What is the 2005 Champions League final often called?",
+      "options": [
+        "The Night of Paris",
+        "The Miracle of Istanbul",
+        "The Great Escape"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How old was Gerrard when he became Liverpool captain?",
+      "options": [
+        "Twenty-three",
+        "Eighteen",
+        "Thirty"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which American club did Gerrard play for after leaving Liverpool?",
+      "options": [
+        "Orlando City",
+        "New York City FC",
+        "LA Galaxy"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "England",
+    "Liverpool",
+    "Midfielder",
+    "Champions League winner",
+    "Captain",
+    "Legend"
+  ],
+  "related": [
+    "frank-lampard",
+    "wayne-rooney",
+    "xavi-hernandez"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Steven_Gerrard"
+    }
+  ]
+}

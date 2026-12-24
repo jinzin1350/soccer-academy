@@ -1,0 +1,1 @@
+cd "$(dirname "$0")" && npx esbuild src/index.js --bundle --minify --target=es2020 --format=iife --loader:.json=json --outfile=public/game.js 2>&1 | grep -iE "error|warn" -A6; N=$(basename "$PWD"); D=${1:-/home/claude/soccer-academy/app/src/main/assets/game/$N}; mkdir -p "$D" && cp -r public/* "$D"/

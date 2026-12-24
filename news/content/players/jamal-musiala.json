@@ -1,0 +1,94 @@
+{
+  "slug": "jamal-musiala",
+  "name": "Jamal Musiala",
+  "wikipedia": "Jamal_Musiala",
+  "status": "current",
+  "country": "Germany",
+  "position": "Midfielder",
+  "born": "2003-02-26",
+  "birthplace": "Stuttgart, Germany",
+  "current_club": "Bayern Munich",
+  "clubs": [
+    {
+      "name": "Bayern Munich",
+      "years": "2020-present"
+    }
+  ],
+  "honours": [
+    "6 Bundesliga titles with Bayern Munich",
+    "DFB-Pokal winner (2025-26)",
+    "Joint top scorer at Euro 2024",
+    "Scored the last-minute goal that won Bayern the 2022-23 Bundesliga",
+    "Youngest Bayern player to score in the Bundesliga"
+  ],
+  "title": "Jamal Musiala: the dribbling wizard of Bayern Munich",
+  "description": "Jamal Musiala grew up in Germany and England, learned his skills at Chelsea's academy and became Bayern Munich's dribbling wizard. Read his story of courage.",
+  "nickname": "Bambi",
+  "story": [
+    "Jamal was born in Stuttgart, in Germany, and he started playing football in the small town of Fulda. When he was seven, his family moved to England. It was a big change, but on the football pitch he did not need words. His feet did the talking.",
+    "He joined the academy of Southampton and then Chelsea, where he spent eight happy years. Jamal was slim and light, and he glided past defenders with tiny, quick touches, changing direction in the blink of an eye. Because of his long legs and graceful running, some people later gave him the nickname Bambi.",
+    "When he was sixteen, Jamal and his mum moved back to Germany, and he joined Bayern Munich. Just one year later, he made his first-team debut and became the youngest Bayern player ever to score in the Bundesliga. He had played for England's youth teams, but in 2021 he made a big choice and decided to play for Germany.",
+    "Jamal quickly became one of the stars of Bayern. On the last day of the 2022-23 season, with the title on the line, he scored a late goal to win the Bundesliga for his team. At Euro 2024, played in Germany, he finished as one of the joint top scorers of the whole tournament.",
+    "Jamal has also needed great courage. In the summer of 2025 he suffered a very bad injury and was out for more than six months. He worked hard every day and came back in January 2026, and Bayern went on to win both the Bundesliga and the German Cup. At the 2026 World Cup he scored his first World Cup goal, though Germany went out early on penalties.",
+    "In late 2026 another muscle injury kept him off the pitch again, and he is working hard to return in the new year. Today Jamal still plays for Bayern Munich. He is twenty-three, and when he is fit, there are few players in the world who can dribble like him."
+  ],
+  "fun_facts": [
+    "Musiala grew up partly in England and played for Southampton and Chelsea's academies.",
+    "He was one of the joint top scorers at Euro 2024, which was held in Germany.",
+    "His nickname is Bambi because of his long legs and light, graceful running."
+  ],
+  "lesson": "Jamal shows that coming back from setbacks takes courage, and that hard work every day helps you get back to doing what you love.",
+  "quiz": [
+    {
+      "q": "How old was Jamal Musiala when his family moved to England?",
+      "options": [
+        "Three",
+        "Seven",
+        "Twelve"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which English club's academy did Jamal spend eight years with?",
+      "options": [
+        "Arsenal",
+        "Manchester City",
+        "Chelsea"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What is Jamal Musiala's nickname?",
+      "options": [
+        "Bambi",
+        "The Rocket",
+        "Little Lion"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "Germany",
+    "Bayern Munich",
+    "Midfielder",
+    "Bundesliga winner",
+    "Euro 2024",
+    "Dribbler"
+  ],
+  "related": [
+    "florian-wirtz",
+    "joshua-kimmich",
+    "harry-kane",
+    "michael-olise"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jamal_Musiala"
+    },
+    {
+      "name": "LiveScore",
+      "url": "https://www.livescore.com/en/news/football/bundesliga/bayern-munich-issue-statement-on-musiala-out-indefinitely-goal/"
+    }
+  ]
+}

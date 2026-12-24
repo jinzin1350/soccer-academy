@@ -20,7 +20,7 @@
     "not_found_handling": "single-page-application",
     // the front page, each academy's own app (/a/<academy>/ and its /join/ link) and the
     // training videos go through the router; everything else is served directly
-    "run_worker_first": ["/", "/a/*", "/join/*", "/api/*", "/v/*", "/blog", "/blog/*", "/app", "/index.html", "/kid/app.webmanifest"]
+    "run_worker_first": ["/", "/a/*", "/join/*", "/api/*", "/v/*", "/blog", "/blog/*", "/app", "/index.html", "/kid/app.webmanifest", "/news", "/news/*", "/audio/daily/*", "/news-sitemap.xml"]
   },
   // training videos: a private bucket only this worker can reach
   // push notifications: each minute the worker sends the reminders that are due

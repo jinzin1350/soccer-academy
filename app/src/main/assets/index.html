@@ -927,6 +927,13 @@
   .earn { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .earn li { display: flex; gap: 12px; align-items: baseline; }
   .earn b { min-width: 40px; font: italic 800 20px/1 var(--display); color: var(--accent); }
+  .news-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; }
+  .news-row b { display: block; font-size: 16px; line-height: 1.25; }
+  .news-row .grow { display: grid; gap: 2px; min-width: 0; }
+  .news-row > svg { width: 18px; height: 18px; flex: none; opacity: .5; }
+  .news-pic { flex: none; width: 56px; height: 56px; border-radius: 12px; overflow: hidden; background: #0b102e; color: #ffc23a; display: grid; place-items: center; font-weight: 900; font-size: 14px; }
+  .news-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+  .news-h { margin: 8px 2px 0; }
   .game-over { position: fixed; inset: 0; z-index: 80; background: var(--paper); display: flex; flex-direction: column; }
   .game-frame { flex: 1; width: 100%; border: 0; background: #fff; }
   .game-close { align-self: flex-end; margin: calc(env(safe-area-inset-top) + 8px) 10px 8px; display: inline-flex; gap: 6px; align-items: center;
@@ -1214,6 +1221,7 @@
   <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12.5v6.4c0 .9.7 1.6 1.6 1.6h10.8c.9 0 1.6-.7 1.6-1.6v-6.4"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.2 9.2v5.6l4.6-2.8z" fill="currentColor"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4.5 14.5v3.9c0 .9.7 1.6 1.6 1.6h11.8c.9 0 1.6-.7 1.6-1.6v-3.9"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5h12v13a2 2 0 0 0 2 2h-12a2 2 0 0 1-2-2z"/><path d="M16.5 9h3v9.5a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-turn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="12.5" width="17" height="8" rx="2"/><path d="M4.5 9.5a7.5 7.5 0 0 1 13-3.6M17.8 2.6v3.6h-3.6"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2c.1.8.7 1.3 1.5 1.3h6.2c.8 0 1.4-.5 1.5-1.3L17.5 7"/></symbol>
@@ -2287,7 +2295,7 @@
       const noLast = S.players.find(function (p) { return !hasLastName(p.name); });
       if (noLast) { hideTabs(); return renderLastName(noLast, R); }
     }
-    const list = S.kid ? KID_TABS : isCoach() ? COACH_TABS : waitingMode() ? WAIT_TABS : PARENT_TABS;
+    const list = withNews(S.kid ? KID_TABS : isCoach() ? COACH_TABS : waitingMode() ? WAIT_TABS : PARENT_TABS);
     if (!list.some(function (t) { return t[0] === S.tab; })) S.tab = list[0][0];
     trackView();
     if (!isCoach() && !S.players.length && !waitingMode()) { hideTabs(); return renderWaiting(); }
@@ -2295,6 +2303,7 @@
     if (!S.kid) saveView();
     if (isCoach()) { resumeUploads(); paintUploads(); }
     if (S.tab === "game") return renderGame(R);
+    if (S.tab === "news") return renderNews(R);
     if (waitingMode()) return S.tab === "home" ? renderWaitHome(R) : renderLocked(S.tab);
     if (S.tab === "videos") return renderVideos(R);
     if (S.tab === "chat") return renderChat(R);
@@ -2329,7 +2338,7 @@
     let v;
     try { v = JSON.parse(ssGet("pr.view") || "null"); } catch (e) { v = null; }
     if (!v || v.c !== String(S.code).slice(0, 12)) return;
-    const list = isCoach() ? COACH_TABS : PARENT_TABS;
+    const list = isCoach() ? COACH_TABS : withNews(PARENT_TABS);
     if (list.some(function (t) { return t[0] === v.tab; })) S.tab = v.tab;
     if (typeof v.sub === "string") S.sub = v.sub;
     if (typeof v.open === "string" && (!v.open || S.players.some(function (x) { return x.id === v.open; }))) S.open = v.open;
@@ -3236,6 +3245,12 @@
       src: "/game/stadium-league/index.html?v=14", img: "/game/stadium-league/cover.webp?v=2", pitch: "3D club football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
     { id: "street-3v3", title: "Street 3v3", sub: "Real 3D street football: dribble, pass, curl it into the corner. Easy, medium or hard. Win a match for 20 points on the board, up to 3 a day.",
       src: "/game/street-3v3/index.html?v=14", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
+    { id: "draw-the-play", title: "Draw the Play", sub: "The attack stops. Draw what happens next: a pass, a cross or a shot. 20 levels, from the school team to the national team. Each new level you win puts 20 points on the board, up to 5 a day.",
+      src: "/game/draw-the-play/index.html?v=1", img: "/game/draw-the-play/cover.webp", pitch: "Draw the attack in 3D", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "dream-draft", title: "Dream Draft", sub: "Three cards for every place. Pick a team of eight and watch it play a season. Everybody in the academy gets the same cards today, so compare! Today's draft is 20 points on the board, once a day.",
+      src: "/game/dream-draft/index.html?v=1", img: "/game/dream-draft/cover.webp", pitch: "Pick your dream team", tryIt: "Try today's draft. Coach games are practice and don't go on the board." },
+    { id: "skill-runner", title: "Skill Runner", sub: "Run through Toronto with the ball at your feet. Swipe to jump, nutmeg and step over. Run 500 metres for 20 points on the board, up to 3 a day.",
+      src: "/game/skill-runner/index.html?v=1", img: "/game/skill-runner/cover.webp", pitch: "3D street run", tryIt: "Try a run. Coach games are practice and don't go on the board." },
     { id: "pitch-crew", title: "Pitch Crew", sub: "Explore twelve Toronto neighbourhoods with the ball. Each one has its own pitch, three different missions and a captain to beat. Missions make your player stronger, captains join your team, and your five play for the City Cup in three stadiums. Each win puts 20 points on the board, up to 8 a day. Your coach’s grades add training XP.",
       src: "/game/pitch-crew/index.html?v=26", img: "/game/pitch-crew/cover.webp", pitch: "3D street adventure" },
     { id: "penalty-duel", title: "Penalty Duel", sub: "A 3D penalty shootout: shoot, then dive to save. Beat the computer, or another player from your academy live online, for 20 points on the board. Up to 3 wins a day.",
@@ -3331,7 +3346,7 @@
     }
 
     games().forEach(function (g) {
-      if (g.id === "penalty-duel" || g.id === "street-3v3" || g.id === "stadium-league") {
+      if (["penalty-duel", "street-3v3", "stadium-league", "draw-the-play", "dream-draft", "skill-runner"].indexOf(g.id) >= 0) {
         const play = el("button", { class: "btn primary big block", type: "button", "data-game": g.id,
           onclick: function () { openDuel(g, p, wait); } }, [icon("i-game"), el("span", { text: (coach || wait ? "Try " : "Play ") + g.title })]);
         const desc = coach ? g.tryIt || "Try the shootout. Coach games are practice and don't go on the board."
@@ -3405,11 +3420,11 @@
   // treasure chest (a bonus on the board). This card is for the kids, so it looks like a game.
   const QUEST_ART = {
     "keep-ball": "game/keep-ball/cover.webp", "pitch-crew": "game/pitch-crew/cover.webp", "penalty-duel": "game/penalty-duel/cover.webp",
-    "road-to-glory": "game/road-to-glory/cover.webp", "street-3v3": "game/street-3v3/cover.webp", "stadium-league": "game/stadium-league/cover.webp", "swim-iq": "game/swim-iq/question1.webp", "aqua-rush": "game/aqua-rush/cover.svg"
+    "road-to-glory": "game/road-to-glory/cover.webp", "street-3v3": "game/street-3v3/cover.webp", "stadium-league": "game/stadium-league/cover.webp", "draw-the-play": "game/draw-the-play/cover.webp", "dream-draft": "game/dream-draft/cover.webp", "skill-runner": "game/skill-runner/cover.webp", "swim-iq": "game/swim-iq/question1.webp", "aqua-rush": "game/aqua-rush/cover.svg"
   };
   const QUEST_FOCUS = { "pitch-crew": "50% 45%", "penalty-duel": "60% 35%", "road-to-glory": "35% 70%", "keep-ball": "50% 55%", "street-3v3": "36% 50%" };
   const QUEST_COLOR = { points: "gold", tonight: "night", video: "pink", "keep-ball": "green", "pitch-crew": "blue",
-    "penalty-duel": "orange", "street-3v3": "blue", "stadium-league": "green", "road-to-glory": "red", "swim-iq": "blue" };
+    "penalty-duel": "orange", "street-3v3": "blue", "stadium-league": "green", "draw-the-play": "blue", "dream-draft": "green", "skill-runner": "orange", "road-to-glory": "red", "swim-iq": "blue" };
   function questArt(q) {
     if (q.kind === "points") return "media/quests/trophy.svg";
     if (q.kind === "tonight") return "media/quests/moon.svg";
@@ -4034,6 +4049,87 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     close.focus();
   }
 
+  /* ================= News: football stories for kids, to read and to hear =================
+     Football academies only, for families and the child's tablet (not the coach's bar, which is full).
+     The daily stories come from the database (pr_news_list); the players, the World Cup and the awards
+     from the site's list (kickademy.ca/news-data/index.json). A story opens over the app, as the site's
+     own page without its menus (?embed=1), so the audio and the quiz work the same in both places. */
+  function withNews(list) {
+    if (isSwim() || isCoach() || list.some(function (t) { return t[0] === "news"; })) return list;
+    const i = list.findIndex(function (t) { return t[0] === "game"; });
+    const out = list.slice(); out.splice(i < 0 ? out.length : i + 1, 0, ["news", "News", "i-news"]);
+    return out;
+  }
+  const NEWS = { sec: "today", data: null, list: null, at: 0 };
+  const NEWS_SECS = [["today", "Today"], ["players", "Players"], ["world-cup", "World Cup"], ["awards", "Awards"]];
+  function newsMins(sec) { return sec ? Math.max(1, Math.round(sec / 60)) + " min" : ""; }
+  function renderNews(R) {
+    view.appendChild(header({ title: "News", sub: "Football stories to read or listen to", role: S.kid ? "" : isCoach() ? "Coach" : "Parent" }));
+    const body = el("div", { class: "pad stack" });
+    view.appendChild(body);
+    const row = el("div", { class: "chips", role: "tablist", "aria-label": "News sections" });
+    NEWS_SECS.forEach(function (t) {
+      row.appendChild(el("button", { type: "button", class: "chip", role: "tab", text: t[1], "aria-selected": NEWS.sec === t[0] ? "true" : "false", "aria-pressed": NEWS.sec === t[0] ? "true" : "false",
+        onclick: function () { NEWS.sec = t[0]; render(); } }));
+    });
+    body.appendChild(row);
+    const box = el("div", { class: "stack" }, [el("div", { class: "card" }, [el("p", { class: "loading", text: "Loading stories…" })])]);
+    body.appendChild(box);
+    const done = function (kids) { if (alive(R)) box.replaceChildren.apply(box, kids); };
+    const fail = function () { done([msgBox("warn", "Couldn't load the stories. Check the connection and try again.")]); };
+    if (NEWS.sec === "today") {
+      (NEWS.list && Date.now() - NEWS.at < 600000 ? Promise.resolve(NEWS.list) : rpc("pr_news_list", { p_limit: 30 }).then(function (l) { NEWS.at = Date.now(); return l; })).then(function (list) {
+        NEWS.list = list || [];
+        if (!NEWS.list.length) return done([el("div", { class: "card" }, [el("h3", { text: "Fresh stories every morning" }),
+          el("p", { class: "small muted", text: "The first daily stories arrive soon. Meanwhile, meet the players or hear how the World Cup began." })])]);
+        loadNewsIndex().catch(function () { return []; }).then(function (idx) { done(NEWS.list.map(function (s) { return newsRow(s.title, (s.league || "Football") + (s.audio_seconds ? " · " + newsMins(s.audio_seconds) + " to listen" : ""), newsPic(s.players, idx), "/news/" + s.slug); })); });
+      }, function (err) {
+        if (err && err.message === "offline") return fail();
+        NEWS.list = []; done([el("div", { class: "card" }, [el("h3", { text: "Fresh stories every morning" }),
+          el("p", { class: "small muted", text: "The first daily stories arrive soon. Meanwhile, meet the players or hear how the World Cup began." })])]);
+      });
+    } else {
+      loadNewsIndex().then(function (idx) {
+        const items = idx.filter(function (i) { return i.kind === (NEWS.sec === "players" ? "player" : NEWS.sec); });
+        const kids = [];
+        if (NEWS.sec === "players") {
+          [["current", "Stars today"], ["legend", "Legends"]].forEach(function (g) {
+            kids.push(el("h3", { class: "news-h", text: g[1] }));
+            items.filter(function (i) { return i.status === g[0]; }).forEach(function (i) { kids.push(newsRow(i.title, i.sub + (i.audio ? " · " + newsMins(i.audio) : ""), i.img, i.path)); });
+          });
+        } else items.forEach(function (i) { kids.push(newsRow(i.title, i.sub + (i.audio ? " · " + newsMins(i.audio) : ""), i.img, i.path, i.kind === "world-cup" && /^\d{4}$/.test(i.slug) ? i.slug : "")); });
+        done(kids);
+      }, fail);
+    }
+  }
+  function loadNewsIndex() {
+    if (NEWS.data) return Promise.resolve(NEWS.data);
+    return fetch(siteBase() + "/news-data/index.json").then(function (r) { if (!r.ok) throw new Error("news"); return r.json(); })
+      .then(function (d) { NEWS.data = d.items || []; return NEWS.data; });
+  }
+  function newsPic(slugs, idx) {
+    const hit = (slugs || []).map(function (x) { return idx.find(function (i) { return i.kind === "player" && i.slug === x; }); }).find(function (i) { return i && i.img; });
+    return hit ? hit.img : null;
+  }
+  function newsRow(title, sub, img, path, badge) {
+    const pic = img ? el("img", { src: img, alt: "", loading: "lazy", width: "64", height: "64" }) : el("span", { text: badge || "", "aria-hidden": "true" });
+    if (img) pic.onerror = function () { pic.replaceWith(el("span", { "aria-hidden": "true", text: title.split(" ").map(function (w) { return w[0]; }).join("").slice(0, 2).toUpperCase() })); };
+    return el("button", { type: "button", class: "card news-row", onclick: function () { openStory(title, path); } }, [
+      el("span", { class: "news-pic" }, [pic]), el("span", { class: "grow" }, [el("b", { text: title }), el("span", { class: "small muted", text: sub })]), icon("i-chev")]);
+  }
+  function openStory(title, path) {
+    const frame = el("iframe", { src: siteBase() + path + "?embed=1" + (S.kid ? "&kid=1" : ""), title: title, allow: "autoplay", class: "game-frame" });
+    const close = el("button", { type: "button", class: "game-close", "aria-label": "Close the story" }, [icon("i-x"), el("span", { text: "Close" })]);
+    const shade = el("div", { class: "game-over", role: "dialog", "aria-modal": "true", "aria-label": title }, [close, frame]);
+    function shut() { document.removeEventListener("keydown", key); trGame(""); shade.remove(); document.body.classList.remove("gaming"); }
+    function key(e) { if (e.key === "Escape") shut(); }
+    close.onclick = shut;
+    document.addEventListener("keydown", key);
+    trGame("News: " + title);
+    document.body.appendChild(shade); document.body.classList.add("gaming");
+    close.focus();
+  }
+
   // the coach's teaching notes for a video, with a count of what's left
   const NOTES_MAX = 5000;
   function notesField(id, value) {
@@ -4401,11 +4497,13 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     if (m) return (m[1] === "level" ? "Level " : "Mission ") + m[2];
     if (r.game === "penalty-duel") return "Shootout vs CPU";
     if (r.game === "street-3v3" || r.game === "stadium-league") return "Match won";
+    if (r.game === "dream-draft") return "The day’s draft";
+    if (r.game === "skill-runner") return "Ran 500 metres";
     if (r.game === "daily-quest") return "All of today’s quests";
     if (isAward(r.game)) return r.set_name || "Win";
     return r.set_name || ("Plays " + r.plays);
   }
-  const GAME_NAMES = { "daily-quest": "Daily quests", "stadium-league": "Stadium League", "keep-ball": "Keep Ball", "swim-iq": "Swim IQ", "pitch-crew": "Pitch Crew", "aqua-rush": "Aqua Rush", "penalty-duel": "Penalty Duel", "street-3v3": "Street 3v3", "road-to-glory": "Road to Glory" };
+  const GAME_NAMES = { "daily-quest": "Daily quests", "stadium-league": "Stadium League", "draw-the-play": "Draw the Play", "dream-draft": "Dream Draft", "skill-runner": "Skill Runner", "keep-ball": "Keep Ball", "swim-iq": "Swim IQ", "pitch-crew": "Pitch Crew", "aqua-rush": "Aqua Rush", "penalty-duel": "Penalty Duel", "street-3v3": "Street 3v3", "road-to-glory": "Road to Glory" };
   function actMetrics(list) {
     return el("div", { class: "metrics act-metrics" }, list.map(function (m) {
       return el("div", { class: "metric" }, [el("div", { class: "mk", text: m[0] }), el("div", { class: "mv" }, [el("span", { text: String(m[1]) })]),

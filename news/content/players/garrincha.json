@@ -1,0 +1,105 @@
+{
+  "slug": "garrincha",
+  "name": "Garrincha",
+  "wikipedia": "Garrincha",
+  "status": "legend",
+  "country": "Brazil",
+  "position": "Forward",
+  "born": "1933-10-28",
+  "birthplace": "Pau Grande, Magé, Brazil",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Botafogo",
+      "years": "1953-1965"
+    },
+    {
+      "name": "Corinthians",
+      "years": "1966"
+    },
+    {
+      "name": "Atlético Junior",
+      "years": "1968"
+    },
+    {
+      "name": "Flamengo",
+      "years": "1968-1969"
+    },
+    {
+      "name": "Olaria",
+      "years": "1971-1972"
+    }
+  ],
+  "honours": [
+    "2-time World Cup winner (1958, 1962)",
+    "Best player of the 1962 World Cup",
+    "Joint top scorer of the 1962 World Cup (4 goals)",
+    "3 Rio de Janeiro state titles with Botafogo (1957, 1961, 1962)"
+  ],
+  "title": "Garrincha: the little bird who became the Joy of the People",
+  "description": "Garrincha was born with bent legs, yet became one of the best dribblers ever and led Brazil to the 1962 World Cup. Read the story of the Joy of the People.",
+  "nickname": "Alegria do Povo (Joy of the People)",
+  "story": [
+    "In a small village called Pau Grande, near Rio de Janeiro, a baby boy was born with legs that were not straight. They curved in different directions, and one leg was a little shorter than the other. Some people thought he might struggle even to run. His name was Manuel Francisco dos Santos. But the world would remember him by a different name.",
+    "Manuel was small for his age, so his sister started calling him Garrincha, the name of a little brown bird. The nickname stuck. And the little bird loved to fly. Garrincha played football whenever he could, on dusty fields and village pitches, and his curved legs did not stop him. In fact, they helped him wobble and wriggle in ways defenders could not predict.",
+    "When he was about twenty, Garrincha went for a trial with the big Rio club Botafogo. In the practice game he faced Nílton Santos, one of the best defenders in Brazil. Garrincha danced past him and even pushed the ball between his legs. Instead of being angry, Nílton Santos told the club to sign this amazing young player right away.",
+    "Garrincha played on the right wing. Everybody knew his favourite trick. He would stop, shake his hips, and then burst past the defender on the outside. Defenders knew it was coming, and still they could not stop him. Crowds laughed and cheered with delight, and people called him the Joy of the People.",
+    "He won the World Cup with Brazil in 1958, playing beside a young Pelé. Four years later, at the 1962 World Cup in Chile, Pelé got hurt early in the tournament. Garrincha took charge. He dribbled, he crossed and he scored, finishing as joint top scorer with four goals. Brazil won the World Cup again, and Garrincha was named the best player of the tournament.",
+    "Garrincha passed away in 1983, and the national stadium in Brazil's capital, Brasília, carries his name. His story teaches us that what makes you different can become your greatest strength."
+  ],
+  "fun_facts": [
+    "Garrincha is the name of a small bird, the wren, and his sister gave him the nickname because he was so small.",
+    "It is often said that Brazil never lost a match when Garrincha and Pelé played together.",
+    "The national stadium in Brasília is called the Estádio Nacional Mané Garrincha."
+  ],
+  "lesson": "What makes you different can become your greatest strength, so play your own way with confidence.",
+  "quiz": [
+    {
+      "q": "What does the name Garrincha refer to?",
+      "options": [
+        "A little bird",
+        "A fast horse",
+        "A river"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which famous defender did Garrincha dribble past at his Botafogo trial?",
+      "options": [
+        "Franz Beckenbauer",
+        "Bobby Moore",
+        "Nílton Santos"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "At which World Cup was Garrincha named the best player?",
+      "options": [
+        "1958",
+        "1962",
+        "1970"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Brazil",
+    "Botafogo",
+    "Forward",
+    "Winger",
+    "World Cup winner",
+    "Dribbler",
+    "Legend"
+  ],
+  "related": [
+    "pele",
+    "ronaldinho",
+    "zico"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Garrincha"
+    }
+  ]
+}

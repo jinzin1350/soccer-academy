@@ -1,0 +1,111 @@
+{
+  "slug": "ousmane-dembele",
+  "name": "Ousmane Dembele",
+  "wikipedia": "Ousmane_Dembélé",
+  "status": "current",
+  "country": "France",
+  "position": "Forward",
+  "born": "1997-05-15",
+  "birthplace": "Vernon, France",
+  "current_club": "Paris Saint-Germain",
+  "clubs": [
+    {
+      "name": "Rennes",
+      "years": "2015-2016"
+    },
+    {
+      "name": "Borussia Dortmund",
+      "years": "2016-2017"
+    },
+    {
+      "name": "Barcelona",
+      "years": "2017-2023"
+    },
+    {
+      "name": "Paris Saint-Germain",
+      "years": "2023-present"
+    }
+  ],
+  "honours": [
+    "Ballon d'Or winner (2025)",
+    "2 Champions League titles (2025, 2026)",
+    "World Cup winner (2018)",
+    "FIFA The Best Men's Player (2025)",
+    "3 Ligue 1 titles with PSG",
+    "3 La Liga titles with Barcelona"
+  ],
+  "title": "Ousmane Dembele: the two-footed winger who won the Ballon d'Or",
+  "description": "Ousmane Dembele can shoot with both feet, won the World Cup in 2018 and the Ballon d'Or in 2025, then led PSG to a second Champions League. Read his story here.",
+  "nickname": null,
+  "story": [
+    "In the town of Vernon, in the north of France, a boy named Ousmane loved to play football more than anything else. He practised with both feet, again and again, until nobody could tell which one was his favourite. Even today, defenders never know which way he will go.",
+    "Ousmane began his career with Rennes, and at eighteen he was dazzling defenders in France's top league. A year later he moved to Borussia Dortmund in Germany, where he won the German Cup. Then, in 2017, Barcelona signed him. In 2018, at just twenty-one, he won the World Cup with France.",
+    "His years in Barcelona were not always easy. Ousmane spent a lot of time recovering from injuries, and some people doubted him. But he never stopped smiling, and he never stopped working. He won the Spanish league three times, and slowly he became stronger and more reliable.",
+    "In 2023 he joined Paris Saint-Germain. His coach, Luis Enrique, had a bold idea. Instead of playing on the wing, Ousmane would play in the centre of the attack. It worked like magic. In the 2024-25 season he scored thirty-three goals, and PSG won the French league, the French Cup and, for the first time ever, the Champions League.",
+    "In September 2025, in Paris, Ousmane was named the winner of the Ballon d'Or. He had tears in his eyes as he held the golden ball. A few months later, he was named FIFA's best men's player too. Then, in May 2026, PSG reached the Champions League final again, against Arsenal. Ousmane scored a penalty to make it one each, and PSG won the shootout to become champions of Europe for the second year in a row.",
+    "At the 2026 World Cup he scored six goals, including a hat-trick against Norway, and France finished fourth. He came seventh in the 2026 Ballon d'Or voting. Today Ousmane still plays for Paris Saint-Germain. He is twenty-nine, and he still has a big smile and two magic feet."
+  ],
+  "fun_facts": [
+    "Dembele can shoot and dribble so well with both feet that defenders cannot tell which is his stronger foot.",
+    "He won the Ballon d'Or in 2025 and FIFA The Best Men's Player award in the same year.",
+    "He scored a hat-trick against Norway at the 2026 World Cup."
+  ],
+  "lesson": "Ousmane shows that practising with both feet makes you harder to stop, and that staying positive through hard times pays off.",
+  "quiz": [
+    {
+      "q": "Which French club did Ousmane Dembele start his career with?",
+      "options": [
+        "Rennes",
+        "Lyon",
+        "Marseille"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "In which year did Dembele win the Ballon d'Or?",
+      "options": [
+        "2018",
+        "2025",
+        "2022"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which team did PSG beat in the 2026 Champions League final?",
+      "options": [
+        "Inter Milan",
+        "Bayern Munich",
+        "Arsenal"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "France",
+    "Paris Saint-Germain",
+    "Barcelona",
+    "Forward",
+    "Ballon d'Or winner",
+    "Champions League winner"
+  ],
+  "related": [
+    "kylian-mbappe",
+    "khvicha-kvaratskhelia",
+    "achraf-hakimi",
+    "desire-doue"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ousmane_Dembélé"
+    },
+    {
+      "name": "UEFA",
+      "url": "https://www.uefa.com/uefachampionsleague/news/029d-1ec96c30aa3f-f6868c869cbd-1000--ousmane-dembele-wins-2025-mens-ballon-d-or/"
+    },
+    {
+      "name": "theScore",
+      "url": "https://www.thescore.com/news/3548028"
+    }
+  ]
+}

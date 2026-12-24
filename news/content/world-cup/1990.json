@@ -1,0 +1,83 @@
+{
+  "year": 1990,
+  "slug": "1990",
+  "host": "Italy",
+  "teams": 24,
+  "winner": "West Germany",
+  "runner_up": "Argentina",
+  "final_score": "1-0",
+  "final_venue": "Stadio Olimpico, Rome",
+  "final_date": "1990-07-08",
+  "third": "Italy",
+  "top_scorer": "Salvatore Schillaci (Italy), 6 goals",
+  "best_player": "Salvatore Schillaci (Italy)",
+  "title": "World Cup 1990: Roger Milla dances and West Germany win",
+  "description": "The 1990 World Cup in Italy: Cameroon's dancing Roger Milla, Toto Schillaci's goals, and West Germany beating Argentina 1-0 in the final in Rome.",
+  "story": [
+    "The 1990 World Cup in Italy began with a big surprise. In the very first game, the champions, Argentina, lost 1-0 to Cameroon. And Cameroon were only getting started.",
+    "Cameroon had a striker named Roger Milla, who was thirty-eight years old. Most players his age had already retired. But Milla came off the bench and scored four goals. After each one, he ran to the corner flag and did a happy little dance, swinging his hips. Children everywhere copied it. Cameroon became the first team from Africa to reach the quarter-finals.",
+    "The host country had its own surprise hero. Salvatore Schillaci, known as Toto, had played his first game for Italy only a few months before the tournament. Then he started scoring and could not stop. With his wide, excited eyes after every goal, he finished as the top scorer with six and won the Golden Ball. Italy's young Roberto Baggio also scored a wonderful solo goal.",
+    "In the final in Rome, West Germany played Argentina again, just like in 1986. This time it was a tight, tough game with few chances. Then, with five minutes left, West Germany won a penalty. Andreas Brehme stepped up and calmly placed the ball into the corner. West Germany won 1-0.",
+    "Captain Lothar Matthäus lifted the trophy, and West Germany were champions for the third time. Their coach was Franz Beckenbauer, who had already won the World Cup as a player in 1974. Italy beat England to finish third. The lesson from 1990 is that it is never too late, and never too early, to shine. Milla was thirty-eight, Schillaci was a newcomer, and both became stars."
+  ],
+  "fun_facts": [
+    "Franz Beckenbauer became only the second person to win the World Cup as a player and as a coach, after Brazil's Mário Zagallo.",
+    "Italy's goalkeeper Walter Zenga went 517 minutes without letting in a goal at this World Cup, a tournament record.",
+    "Roger Milla was 38 at the 1990 World Cup, and four years later he became the oldest player ever to score at a World Cup."
+  ],
+  "quiz": [
+    {
+      "q": "Which team beat Argentina in the first game of the 1990 World Cup?",
+      "options": [
+        "Cameroon",
+        "Italy",
+        "England"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How did Roger Milla celebrate his goals?",
+      "options": [
+        "With a backflip",
+        "By dancing at the corner flag",
+        "By taking off his boots"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Who scored the winning penalty in the 1990 final?",
+      "options": [
+        "Lothar Matthäus",
+        "Salvatore Schillaci",
+        "Andreas Brehme"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "World Cup 1990",
+    "West Germany",
+    "Argentina",
+    "Italy",
+    "Roger Milla",
+    "Cameroon"
+  ],
+  "related_players": [
+    "lothar-matthaus",
+    "franz-beckenbauer",
+    "diego-maradona",
+    "roberto-baggio",
+    "paolo-maldini",
+    "franco-baresi"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 1990 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/1990_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

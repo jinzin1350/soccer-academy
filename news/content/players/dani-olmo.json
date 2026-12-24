@@ -1,0 +1,101 @@
+{
+  "slug": "dani-olmo",
+  "name": "Dani Olmo",
+  "wikipedia": "Dani_Olmo",
+  "status": "current",
+  "country": "Spain",
+  "position": "Midfielder",
+  "born": "1998-05-07",
+  "birthplace": "Terrassa, Spain",
+  "current_club": "Barcelona",
+  "clubs": [
+    {
+      "name": "Dinamo Zagreb",
+      "years": "2015-2020"
+    },
+    {
+      "name": "RB Leipzig",
+      "years": "2020-2024"
+    },
+    {
+      "name": "Barcelona",
+      "years": "2024-present"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2026)",
+    "European Champion (2024)",
+    "Joint top scorer at Euro 2024",
+    "La Liga champion (2025, 2026)",
+    "UEFA Nations League winner (2023)",
+    "European Under-21 Champion (2019)",
+    "Olympic silver medal (2021)"
+  ],
+  "title": "Dani Olmo: the brave boy who left home and won it all",
+  "description": "Discover Dani Olmo, the Spain playmaker who left Barcelona at 16 to play in Croatia, then came home to win Euro 2024, La Liga and the 2026 World Cup.",
+  "nickname": null,
+  "story": [
+    "In Terrassa, a city near Barcelona, a boy named Dani Olmo grew up in a football family. His father was a footballer and coach, and Dani was always kicking a ball around. When he was a young boy, he joined La Masia, Barcelona's famous academy, where many legends have learned to play.",
+    "But when Dani was sixteen, he made one of the bravest choices a young player can make. Instead of waiting for a chance at Barcelona, he moved far away to Croatia to join Dinamo Zagreb. He had to learn a new language, new food and a new way of life. Many people thought he was making a mistake.",
+    "Dani proved them wrong. In Zagreb he became a clever, creative midfielder who could dribble through tight spaces and score from anywhere. He won the Croatian league five times. In 2019 he also won the European Under-21 Championship with Spain.",
+    "In 2020 he moved to RB Leipzig in Germany, where he won the German Cup twice. Then came Euro 2024. Dani scored three goals and finished as one of the tournament's joint top scorers. In the final against England, he even headed the ball off his own goal line near the end to protect Spain's lead. Spain won, and Dani was a champion of Europe.",
+    "That summer, the boy who had left Barcelona came home. He joined the first team at Barcelona, the club of his childhood. He helped them win the Spanish league in 2025 and again in 2026.",
+    "At the 2026 World Cup, Dani was part of Spain's brilliant team. In the semi-final against France, he set up a goal as Spain won 2-0. Then he started in the final against Argentina, which Spain won 1-0 after extra time. Dani had now won the European Championship and the World Cup.",
+    "Today Dani Olmo wears the number twenty shirt for Barcelona. His story shows that sometimes you need to travel far away to find the path that leads you home."
+  ],
+  "fun_facts": [
+    "He left Barcelona's academy at sixteen to play for Dinamo Zagreb in Croatia.",
+    "He was one of the joint top scorers at Euro 2024, with three goals.",
+    "He has won the European Under-21 Championship, the Euros and the World Cup with Spain."
+  ],
+  "lesson": "Do not be afraid to take a brave path, because new places can help you grow into the player you want to be.",
+  "quiz": [
+    {
+      "q": "Which country did Dani move to when he was sixteen?",
+      "options": [
+        "Germany",
+        "Italy",
+        "Croatia"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which German club did he play for?",
+      "options": [
+        "Bayern Munich",
+        "RB Leipzig",
+        "Borussia Dortmund"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which team did Spain beat in the 2026 World Cup semi-final?",
+      "options": [
+        "France",
+        "Brazil",
+        "England"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "Spain",
+    "Barcelona",
+    "RB Leipzig",
+    "Midfielder",
+    "World Cup winner",
+    "European Champion"
+  ],
+  "related": [
+    "pedri",
+    "lamine-yamal",
+    "pau-cubarsi",
+    "luka-modric"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dani_Olmo"
+    }
+  ]
+}

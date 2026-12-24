@@ -1,0 +1,103 @@
+{
+  "slug": "kylian-mbappe",
+  "name": "Kylian Mbappe",
+  "wikipedia": "Kylian_Mbappé",
+  "status": "current",
+  "country": "France",
+  "position": "Forward",
+  "born": "1998-12-20",
+  "birthplace": "Paris, France",
+  "current_club": "Real Madrid",
+  "clubs": [
+    {
+      "name": "Monaco",
+      "years": "2015-2017"
+    },
+    {
+      "name": "Paris Saint-Germain",
+      "years": "2017-2024"
+    },
+    {
+      "name": "Real Madrid",
+      "years": "2024-present"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2018)",
+    "World Cup Golden Boot (2022, 2026)",
+    "European Golden Shoe (2024-25)",
+    "Champions League top scorer (2025-26)",
+    "Pichichi Trophy as La Liga top scorer (2024-25, 2025-26)",
+    "7 French league titles with Monaco and PSG"
+  ],
+  "title": "Kylian Mbappe: the lightning-fast boy from Bondy",
+  "description": "Kylian Mbappe grew up near Paris dreaming of football. Read how he won the World Cup at 19 and two Golden Boots, and now stars for Real Madrid.",
+  "nickname": null,
+  "story": [
+    "Just outside Paris there is a town called Bondy, with small football pitches squeezed between tall apartment buildings. That is where a boy named Kylian grew up. His dad coached the local team, and Kylian was always there, ball at his feet, racing the older boys and usually winning.",
+    "On his bedroom wall he had posters of his football heroes. He dreamed of one day playing on the biggest stages himself. He was not only fast. He was clever, calm and hungry to learn. At just sixteen he made his debut for Monaco, and soon defenders all over France were trying to catch a player who moved like lightning.",
+    "In 2018, when he was only nineteen, Kylian went to the World Cup in Russia with France. In the final he scored a brilliant goal, and France became world champions. Only Pele had ever scored in a World Cup final as a teenager before him. Four years later, in the 2022 final against Argentina, Kylian scored three goals. France lost on penalties, but the whole world talked about his amazing hat-trick.",
+    "After seven years with Paris Saint-Germain, Kylian made his childhood dream come true in 2024 and joined Real Madrid. In the 2025-26 season he was unstoppable. He was the top scorer in Spain's league and the top scorer in the Champions League.",
+    "Then came the 2026 World Cup in the United States, Canada and Mexico. Kylian scored ten goals and won the Golden Boot as the tournament's top scorer, his second World Cup Golden Boot. France finished fourth, but Kylian had done something very rare. He was the first player in sixty years to be top scorer in his league, in Europe and at the World Cup all in the same year.",
+    "In October 2026 he finished second in the Ballon d'Or voting. Today Kylian still plays for Real Madrid. He turned twenty-eight just a few days before Christmas, and he is still chasing his first Champions League trophy."
+  ],
+  "fun_facts": [
+    "Mbappe and Pele are the only teenagers to have scored in a World Cup final.",
+    "He scored a hat-trick in the 2022 World Cup final, the first in a final since 1966.",
+    "In 2026 he became the first player since Eusebio in 1966 to be top scorer in his league, the European Cup and the World Cup in one year."
+  ],
+  "lesson": "Mbappe shows that speed is great, but learning, staying calm and believing in your dream matter even more.",
+  "quiz": [
+    {
+      "q": "In which town near Paris did Kylian Mbappe grow up?",
+      "options": [
+        "Bondy",
+        "Lyon",
+        "Marseille"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many goals did Mbappe score in the 2022 World Cup final?",
+      "options": [
+        "One",
+        "Two",
+        "Three"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How many goals did Mbappe score at the 2026 World Cup?",
+      "options": [
+        "Six",
+        "Ten",
+        "Eight"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "France",
+    "Real Madrid",
+    "Paris Saint-Germain",
+    "Forward",
+    "World Cup winner",
+    "Golden Boot"
+  ],
+  "related": [
+    "thierry-henry",
+    "zinedine-zidane",
+    "pele",
+    "jude-bellingham"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kylian_Mbappé"
+    },
+    {
+      "name": "Sports Illustrated",
+      "url": "https://www.si.com/soccer/kylian-mbappe-goalscoring-triple-crown-smashing-historic-60-year-record"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "slug": "diego-maradona",
+  "name": "Diego Maradona",
+  "wikipedia": "Diego_Maradona",
+  "status": "legend",
+  "country": "Argentina",
+  "position": "Midfielder",
+  "born": "1960-10-30",
+  "birthplace": "Lanús, Argentina",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Argentinos Juniors",
+      "years": "1976-1981"
+    },
+    {
+      "name": "Boca Juniors",
+      "years": "1981-1982"
+    },
+    {
+      "name": "Barcelona",
+      "years": "1982-1984"
+    },
+    {
+      "name": "Napoli",
+      "years": "1984-1991"
+    },
+    {
+      "name": "Sevilla",
+      "years": "1992-1993"
+    },
+    {
+      "name": "Newell's Old Boys",
+      "years": "1993-1994"
+    },
+    {
+      "name": "Boca Juniors",
+      "years": "1995-1997"
+    }
+  ],
+  "honours": [
+    "World Cup winner (1986)",
+    "Golden Ball, best player of the 1986 World Cup",
+    "2 Serie A titles with Napoli (1987, 1990)",
+    "UEFA Cup winner (1989)",
+    "FIFA Player of the Century (2000, shared)"
+  ],
+  "title": "Diego Maradona: the Golden Boy who lit up Naples and Mexico",
+  "description": "Discover how Diego Maradona grew up in a poor neighbourhood in Argentina, scored the Goal of the Century and led his country to the 1986 World Cup title.",
+  "nickname": "El Pibe de Oro (The Golden Boy)",
+  "story": [
+    "On the edge of Buenos Aires, in a poor neighbourhood called Villa Fiorito, a little boy was given a present he would never forget. It was a football. He was just three years old. From that day on, Diego Maradona almost never let a ball leave his feet.",
+    "Diego was small, but his left foot seemed to be made of magic. He joined a famous youth team at Argentinos Juniors called the Cebollitas, which means the Little Onions. At half-time of big matches, young Diego would run onto the field and juggle the ball, and the crowd would cheer louder for him than for the grown-ups. He made his professional debut ten days before his sixteenth birthday.",
+    "After playing for Boca Juniors and Barcelona, Diego moved to Napoli in Italy in 1984. Napoli had never won the Italian league. The people of Naples dreamed of beating the rich clubs from the north, and Diego made their dream come true. Napoli became champions of Italy in 1987 and again in 1990, and they won the UEFA Cup in 1989. The fans loved him so much that the city's stadium now carries his name.",
+    "His greatest summer came in 1986, at the World Cup in Mexico. Diego was Argentina's captain. In the quarter-final against England, he picked up the ball in his own half and set off running. He dodged one English player, then another, then another, and finally slipped past the goalkeeper and rolled the ball into the net. People still call it the Goal of the Century.",
+    "In the final, Argentina played West Germany. The score was tied 2-2 with only a few minutes left when Diego slid a perfect pass to his teammate Jorge Burruchaga, who raced away and scored. Argentina were world champions, and Diego was named the best player of the whole tournament.",
+    "Diego passed away in 2020, but in Argentina and in Naples, people still paint his face on walls and sing his songs. He showed that a boy from a dusty street, with a ball and a big dream, can make millions of people smile. His story reminds us that where you start does not decide where you can go."
+  ],
+  "fun_facts": [
+    "Diego played in four World Cups: 1982, 1986, 1990 and 1994.",
+    "His first club, Argentinos Juniors, named its stadium after him in 2003, while he was still alive.",
+    "In 2000 he shared FIFA's Player of the Century award with Pelé."
+  ],
+  "lesson": "Where you start does not decide where you can go: work on the skill you love and use it to bring joy to your team.",
+  "quiz": [
+    {
+      "q": "What was the name of Diego's famous youth team?",
+      "options": [
+        "The Little Onions",
+        "The Little Tigers",
+        "The Golden Boots"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which Italian club did Diego lead to its first league title?",
+      "options": [
+        "Juventus",
+        "AC Milan",
+        "Napoli"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Who scored Argentina's winning goal in the 1986 final after Diego's pass?",
+      "options": [
+        "Lionel Messi",
+        "Jorge Burruchaga",
+        "Gabriel Batistuta"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Argentina",
+    "Napoli",
+    "Barcelona",
+    "Boca Juniors",
+    "World Cup winner",
+    "Legend"
+  ],
+  "related": [
+    "pele",
+    "lionel-messi",
+    "zico"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Diego_Maradona"
+    }
+  ]
+}

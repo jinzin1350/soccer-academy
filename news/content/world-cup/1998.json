@@ -1,0 +1,81 @@
+{
+  "year": 1998,
+  "slug": "1998",
+  "host": "France",
+  "teams": 32,
+  "winner": "France",
+  "runner_up": "Brazil",
+  "final_score": "3-0",
+  "final_venue": "Stade de France, Saint-Denis",
+  "final_date": "1998-07-12",
+  "third": "Croatia",
+  "top_scorer": "Davor Šuker (Croatia), 6 goals",
+  "best_player": "Ronaldo (Brazil)",
+  "title": "World Cup 1998: Zidane's headers win it for France",
+  "description": "The 1998 World Cup in France: 32 teams for the first time, the first golden goal, Croatia's amazing debut, and Zinedine Zidane's two headers in the final.",
+  "story": [
+    "In 1998 the World Cup came back to France, sixty years after the last time. It was bigger than ever, with thirty-two teams, and a shiny new stadium called the Stade de France was built for it, just outside Paris.",
+    "France had a team full of different stories. Zinedine Zidane, a calm playmaker with magic in his boots, was the heart of the team. A twenty-year-old named Thierry Henry was France's top scorer. In the round of sixteen, defender Laurent Blanc scored the first golden goal in World Cup history, a goal in extra time that ended the game at once. In the semi-final against Croatia, another defender, Lilian Thuram, scored both goals. They were the only two goals he ever scored for France.",
+    "Croatia were playing their very first World Cup, and they finished third! Their striker Davor Šuker scored six goals and won the Golden Boot. Brazil had Ronaldo, the most exciting young striker on the planet, and they reached the final too.",
+    "Before the final, Ronaldo was not feeling well, and Brazil looked a little shaky. France took full advantage. Twice in the first half, the ball was swung in from a corner, and twice Zidane rose and headed it into the net. Near the end, Emmanuel Petit ran through and scored a third. France won 3-0.",
+    "That night, more than a million people filled the famous Champs-Élysées avenue in Paris to celebrate France's first World Cup. Ronaldo still won the Golden Ball for his brilliant play during the tournament. The lesson from 1998 is that any player can be the hero. Strikers, playmakers and even defenders who almost never score all helped France win."
+  ],
+  "fun_facts": [
+    "Lilian Thuram played 142 games for France and scored only two goals, both in the 1998 World Cup semi-final.",
+    "Laurent Blanc's goal against Paraguay in 1998 was the first golden goal ever scored at a World Cup.",
+    "Croatia finished third at their very first World Cup as an independent country."
+  ],
+  "quiz": [
+    {
+      "q": "How many teams played at the 1998 World Cup?",
+      "options": [
+        "Twenty-four",
+        "Thirty-two",
+        "Forty-eight"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How did Zinedine Zidane score his two goals in the final?",
+      "options": [
+        "With his head",
+        "From free kicks",
+        "From penalties"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which team finished third at its very first World Cup?",
+      "options": [
+        "Netherlands",
+        "Brazil",
+        "Croatia"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "World Cup 1998",
+    "France",
+    "Brazil",
+    "Zinedine Zidane",
+    "Croatia",
+    "Thierry Henry"
+  ],
+  "related_players": [
+    "zinedine-zidane",
+    "thierry-henry",
+    "ronaldo-nazario",
+    "dennis-bergkamp"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 1998 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/1998_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

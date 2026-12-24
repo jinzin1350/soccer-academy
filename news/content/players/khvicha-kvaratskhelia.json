@@ -1,0 +1,115 @@
+{
+  "slug": "khvicha-kvaratskhelia",
+  "name": "Khvicha Kvaratskhelia",
+  "wikipedia": "Khvicha_Kvaratskhelia",
+  "status": "current",
+  "country": "Georgia",
+  "position": "Forward",
+  "born": "2001-02-12",
+  "birthplace": "Tbilisi, Georgia",
+  "current_club": "Paris Saint-Germain",
+  "clubs": [
+    {
+      "name": "Dinamo Tbilisi",
+      "years": "2017-2018"
+    },
+    {
+      "name": "Rustavi",
+      "years": "2018-2019"
+    },
+    {
+      "name": "Rubin Kazan",
+      "years": "2019-2022"
+    },
+    {
+      "name": "Dinamo Batumi",
+      "years": "2022"
+    },
+    {
+      "name": "Napoli",
+      "years": "2022-2025"
+    },
+    {
+      "name": "Paris Saint-Germain",
+      "years": "2025-present"
+    }
+  ],
+  "honours": [
+    "2 Champions League titles (2025, 2026)",
+    "Champions League Player of the Season (2025-26)",
+    "Serie A winner with Napoli (2022-23)",
+    "2 Ligue 1 titles with PSG (2024-25, 2025-26)",
+    "First Georgian to score in a European club final",
+    "Sixth in the 2026 Ballon d'Or"
+  ],
+  "title": "Khvicha Kvaratskhelia: Georgia's dribbling hero",
+  "description": "Khvicha Kvaratskhelia grew up in Georgia, became a hero at Napoli and won two Champions League titles with PSG. Read the story of the man they call Kvaradona.",
+  "nickname": "Kvaradona",
+  "story": [
+    "In Tbilisi, the capital of Georgia, a small country between Europe and Asia, a boy named Khvicha grew up in a football family. His dad had been a professional player, and he taught Khvicha to love the ball. Khvicha was skinny and full of energy, and when he dribbled, the ball seemed to dance around defenders.",
+    "He started his career with Dinamo Tbilisi, Georgia's most famous club, and then played in Russia for Rubin Kazan. Not many people outside Georgia knew his name yet. That changed in 2022, when Napoli in Italy signed him.",
+    "In his first season in Italy, Khvicha was electric. He twisted past defenders, scored beautiful goals and set up many more. Napoli won the Italian league for the first time in thirty-three years, and Khvicha was named the best player in the league. Napoli fans remembered the great Diego Maradona, who had led them to glory long ago, and they gave Khvicha a special nickname: Kvaradona.",
+    "In 2024 Georgia played at a major tournament for the very first time, the European Championship in Germany. Khvicha scored in the second minute against Portugal, and Georgia won two to nothing. The whole country celebrated. Georgia reached the round of sixteen, a dream come true for a small nation.",
+    "In January 2025 Khvicha joined Paris Saint-Germain. That May, he scored in a five to nothing win over Inter Milan in the Champions League final, becoming the first Georgian to score in a European club final. In 2026 he was even better. He scored twice in an amazing semifinal against Bayern Munich, and in the final against Arsenal he won the penalty that brought PSG level. PSG won the shootout, and Khvicha was named the Champions League Player of the Season.",
+    "Georgia did not qualify for the 2026 World Cup, but Khvicha still finished sixth in the Ballon d'Or voting. Today he plays for Paris Saint-Germain. He is twenty-five, and to children in Georgia he is proof that a player from a small country can become one of the best in the world."
+  ],
+  "fun_facts": [
+    "Napoli fans nicknamed him Kvaradona, after the Napoli legend Diego Maradona.",
+    "He was the first Georgian to score in a European club final, in the 2025 Champions League final.",
+    "His father also played professional football, including for Azerbaijan's national team."
+  ],
+  "lesson": "Khvicha shows that it does not matter how big your country is, because skill, courage and hard work can take you anywhere.",
+  "quiz": [
+    {
+      "q": "What nickname did Napoli fans give Khvicha?",
+      "options": [
+        "Kvaradona",
+        "The Wizard",
+        "Little Pele"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "In what year did Khvicha help Napoli win the Italian league?",
+      "options": [
+        "2020",
+        "2025",
+        "2023"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which award did Khvicha win for the 2025-26 Champions League?",
+      "options": [
+        "Golden Boot",
+        "Player of the Season",
+        "Best Goalkeeper"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Georgia",
+    "Paris Saint-Germain",
+    "Napoli",
+    "Forward",
+    "Champions League winner",
+    "Dribbler"
+  ],
+  "related": [
+    "diego-maradona",
+    "ousmane-dembele",
+    "achraf-hakimi",
+    "desire-doue"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Khvicha_Kvaratskhelia"
+    },
+    {
+      "name": "PSG",
+      "url": "https://www.psg.fr/en/content/khvicha-kvaratskhelia-named-uefa-champions-league-player-of-the-season-paris-saint-germain-uefa-champions-league-2025-2026"
+    }
+  ]
+}

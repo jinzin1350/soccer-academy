@@ -1,0 +1,106 @@
+{
+  "slug": "wayne-rooney",
+  "name": "Wayne Rooney",
+  "wikipedia": "Wayne_Rooney",
+  "status": "legend",
+  "country": "England",
+  "position": "Forward",
+  "born": "1985-10-24",
+  "birthplace": "Croxteth, Liverpool, England",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Everton",
+      "years": "2002-2004"
+    },
+    {
+      "name": "Manchester United",
+      "years": "2004-2017"
+    },
+    {
+      "name": "Everton",
+      "years": "2017-2018"
+    },
+    {
+      "name": "DC United",
+      "years": "2018-2019"
+    },
+    {
+      "name": "Derby County",
+      "years": "2020-2021"
+    }
+  ],
+  "honours": [
+    "Champions League winner (2008)",
+    "Five Premier League titles",
+    "Manchester United's all-time top scorer (253 goals)",
+    "53 goals for England, the record until 2023",
+    "120 caps for England"
+  ],
+  "title": "Wayne Rooney: the teenage wonder who became United's top scorer",
+  "description": "Meet Wayne Rooney, the boy from Liverpool who became Manchester United's all-time top scorer. A fun read-aloud football story for kids aged 8 to 14.",
+  "nickname": "Wazza",
+  "story": [
+    "In Croxteth, a neighbourhood in Liverpool, a sturdy boy named Wayne Rooney played football every chance he got. He loved Everton, and he joined their academy when he was only nine. Even then, coaches could see he was special. He was strong, brave and he struck the ball like a cannon.",
+    "Wayne made his first-team debut at sixteen. A few weeks later, in October 2002, Everton played Arsenal, the champions, who had not lost a league game in months. In the last minute, the ball dropped to Wayne about thirty yards from goal. He controlled it, turned and curled a shot that dipped in off the crossbar. The crowd went wild. The television commentator told everyone watching to remember the name. That goal made him, at the time, the youngest scorer in Premier League history.",
+    "In 2004, Wayne joined Manchester United. In his very first match for them, a Champions League game, he scored a hat-trick. It was the start of something amazing. He worked tirelessly, running back to defend as hard as he ran forward to attack. He scored tap-ins, long shots, free kicks and even a spectacular overhead kick against Manchester City.",
+    "With United he won five Premier League titles and, in 2008, the Champions League. By the time he left in 2017, he had scored two hundred and fifty-three goals for the club, more than anyone in its long history, even more than the great Bobby Charlton.",
+    "Wayne also scored fifty-three goals for England, the national record until Harry Kane passed him in 2023. Later he returned to Everton, played in the United States for DC United, and finished his career at Derby County before becoming a coach.",
+    "Wayne Rooney played every game as if it were his last. His story reminds young players that hard work and passion are just as important as talent."
+  ],
+  "fun_facts": [
+    "Rooney scored a hat-trick on his Manchester United debut, in a Champions League game in 2004.",
+    "When he scored against Arsenal in 2002, he became the youngest Premier League scorer at that time.",
+    "He scored 253 goals for Manchester United, beating Bobby Charlton's club record."
+  ],
+  "lesson": "Rooney teaches us that working hard for the team, in defence and in attack, is part of being a great player.",
+  "quiz": [
+    {
+      "q": "Which team did Rooney score his famous first Premier League goal against?",
+      "options": [
+        "Liverpool",
+        "Chelsea",
+        "Arsenal"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What did Rooney score in his first match for Manchester United?",
+      "options": [
+        "A hat-trick",
+        "An own goal",
+        "One penalty"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Who passed Rooney as England's top scorer in 2023?",
+      "options": [
+        "Bukayo Saka",
+        "Harry Kane",
+        "Phil Foden"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "England",
+    "Manchester United",
+    "Everton",
+    "Forward",
+    "Champions League winner",
+    "Legend"
+  ],
+  "related": [
+    "bobby-charlton",
+    "cristiano-ronaldo",
+    "steven-gerrard",
+    "harry-kane"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wayne_Rooney"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "slug": "cole-palmer",
+  "name": "Cole Palmer",
+  "wikipedia": "Cole_Palmer",
+  "status": "current",
+  "country": "England",
+  "position": "Midfielder",
+  "born": "2002-05-06",
+  "birthplace": "Wythenshawe, Manchester, England",
+  "current_club": "Chelsea",
+  "clubs": [
+    {
+      "name": "Manchester City",
+      "years": "2020-2023"
+    },
+    {
+      "name": "Chelsea",
+      "years": "2023-present"
+    }
+  ],
+  "honours": [
+    "Club World Cup winner and best player of the tournament (2025)",
+    "Conference League winner (2025)",
+    "Champions League winner with Manchester City (2023)",
+    "PFA Young Player of the Year (2024)",
+    "Scored in the Euro 2024 final for England"
+  ],
+  "title": "Cole Palmer: the coolest player in the Premier League",
+  "description": "Cole Palmer grew up in Manchester, moved to Chelsea and became a big-game star, scoring twice in the 2025 Club World Cup final. Read the story of Cold Palmer.",
+  "nickname": "Cold Palmer",
+  "story": [
+    "In Wythenshawe, in the south of Manchester, a skinny boy named Cole spent hours playing football with his dad. He was not the strongest boy, so he learned to use his brain instead. He learned to slow the game down, look up, and slide the ball exactly where it needed to go.",
+    "Cole joined the academy of Manchester City when he was eight. He grew up surrounded by some of the best players in the world. He was part of the City squad that won the Champions League in 2023, and he scored in the European Super Cup that summer. But he wanted to play every week, so he made a big decision.",
+    "In September 2023, Cole moved to Chelsea in London. It was the best decision of his life. In his very first season, he scored twenty-two Premier League goals and was named the best young player in England. Fans loved his special celebration, where he rubs his arms and pretends to shiver, because he is so cool under pressure. They nicknamed him Cold Palmer.",
+    "That summer, at Euro 2024, Cole came on as a substitute in the final and scored a brilliant equaliser for England, although Spain won the match. A few months later, he did something no one had ever done before. He scored four goals in the first half of one Premier League game, against Brighton.",
+    "In 2025 Cole helped Chelsea win the Conference League. Then came the Club World Cup in the United States. In the final against Paris Saint-Germain, at MetLife Stadium in New Jersey, Cole scored twice and set up another goal. Chelsea won three to nothing, and Cole was named the best player of the whole tournament.",
+    "Today Cole still plays for Chelsea, where he is working with a new head coach and fighting to get back to his very best. He is twenty-four years old. Whenever the pressure is highest, Chelsea fans know that Cole might be the calmest person in the stadium."
+  ],
+  "fun_facts": [
+    "Palmer was the first player to score four goals in the first half of a Premier League match.",
+    "He scored two goals in the 2025 Club World Cup final at MetLife Stadium, where the 2026 World Cup final was also played.",
+    "His famous shivering celebration earned him the nickname Cold Palmer."
+  ],
+  "lesson": "Cole shows that you do not have to be the strongest, because staying calm and thinking clearly can help you win the biggest games.",
+  "quiz": [
+    {
+      "q": "Which club's academy did Cole Palmer grow up in?",
+      "options": [
+        "Manchester United",
+        "Manchester City",
+        "Liverpool"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What is Cole Palmer's famous nickname?",
+      "options": [
+        "Cold Palmer",
+        "The Rocket",
+        "Little Magic"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which team did Chelsea beat in the 2025 Club World Cup final?",
+      "options": [
+        "Real Madrid",
+        "Bayern Munich",
+        "Paris Saint-Germain"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "England",
+    "Chelsea",
+    "Manchester City",
+    "Midfielder",
+    "Club World Cup",
+    "Premier League"
+  ],
+  "related": [
+    "phil-foden",
+    "frank-lampard",
+    "didier-drogba",
+    "bukayo-saka"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cole_Palmer"
+    },
+    {
+      "name": "ESPN",
+      "url": "https://www.espn.com/soccer/player/_/id/296395/"
+    }
+  ]
+}

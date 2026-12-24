@@ -1,0 +1,133 @@
+{
+  "slug": "ronaldinho",
+  "name": "Ronaldinho",
+  "wikipedia": "Ronaldinho",
+  "status": "legend",
+  "country": "Brazil",
+  "position": "Forward",
+  "born": "1980-03-21",
+  "birthplace": "Porto Alegre, Brazil",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Grêmio",
+      "years": "1998-2001"
+    },
+    {
+      "name": "Paris Saint-Germain",
+      "years": "2001-2003"
+    },
+    {
+      "name": "Barcelona",
+      "years": "2003-2008"
+    },
+    {
+      "name": "AC Milan",
+      "years": "2008-2011"
+    },
+    {
+      "name": "Flamengo",
+      "years": "2011-2012"
+    },
+    {
+      "name": "Atlético Mineiro",
+      "years": "2012-2014"
+    },
+    {
+      "name": "Querétaro",
+      "years": "2014-2015"
+    },
+    {
+      "name": "Fluminense",
+      "years": "2015"
+    },
+    {
+      "name": "Ravenna",
+      "years": "2026"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2002)",
+    "Copa América winner (1999)",
+    "Ballon d'Or (2005)",
+    "2 FIFA World Player of the Year awards (2004, 2005)",
+    "Champions League winner with Barcelona (2006)",
+    "Copa Libertadores winner (2013)"
+  ],
+  "title": "Ronaldinho: the smiling magician of football",
+  "description": "Ronaldinho played football with a giant smile, won the World Cup and the Ballon d'Or and was applauded by rival fans in Madrid. Read the story of the magician.",
+  "nickname": null,
+  "story": [
+    "Some players make football look like hard work. Ronaldinho made it look like a party. He danced with the ball, he flicked it over defenders' heads, and he passed without even looking. And through it all, he smiled the biggest smile in football.",
+    "Ronaldinho was born Ronaldo de Assis Moreira in 1980, in the city of Porto Alegre in the south of Brazil. His older brother, Roberto, was a professional footballer, and little Ronaldo wanted to be just like him. He played on the street, on the beach and on futsal courts. Because he was the youngest and smallest player in his teams, people called him Ronaldinho, which means little Ronaldo. When he was thirteen, he scored all twenty-three goals in a youth match that his team won twenty-three to nil.",
+    "He became a star at Grêmio, his hometown club, and in 1999 he won the Copa América with Brazil. Then he moved to Paris Saint-Germain in France. At the 2002 World Cup, in the quarter-final against England, he curled a free kick from far out that floated over the goalkeeper and into the net. Brazil went on to win the World Cup.",
+    "In 2003 Ronaldinho joined Barcelona, and the club came alive. In November 2005, Barcelona played their great rivals Real Madrid in Madrid. Ronaldinho raced past defenders and scored two brilliant goals. Then something amazing happened. Many of the Real Madrid fans stood up and clapped for him. That year he won the Ballon d'Or, and in 2006 he helped Barcelona win the Champions League. A young teammate named Lionel Messi was learning from him.",
+    "Later he played in Italy for AC Milan and back home in Brazil, where he won the Copa Libertadores with Atlético Mineiro in 2013. And in 2026, at the age of forty-six, he joined the Italian club Ravenna to help as a coach, and even played the first half of a league match in November, which his team won.",
+    "Ronaldinho reminds us why we fall in love with football in the first place. Be creative, try new tricks, and never forget to have fun."
+  ],
+  "fun_facts": [
+    "Ronaldinho's older brother Roberto was also a professional footballer and later became his manager.",
+    "He was named FIFA World Player of the Year two years in a row, in 2004 and 2005.",
+    "When he played for Ravenna in November 2026, it was his first competitive match in about eleven years."
+  ],
+  "lesson": "Play with joy and creativity: the more fun you have with the ball, the more new tricks you will discover.",
+  "quiz": [
+    {
+      "q": "What does the name Ronaldinho mean?",
+      "options": [
+        "Little Ronaldo",
+        "Golden Boy",
+        "Happy Feet"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many goals did Ronaldinho score in his famous youth match at age thirteen?",
+      "options": [
+        "Five",
+        "Ten",
+        "Twenty-three"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which rival team's fans stood and clapped for Ronaldinho in 2005?",
+      "options": [
+        "Juventus",
+        "Real Madrid",
+        "Bayern Munich"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Brazil",
+    "Barcelona",
+    "Paris Saint-Germain",
+    "AC Milan",
+    "Forward",
+    "World Cup winner",
+    "Ballon d'Or winner",
+    "Legend"
+  ],
+  "related": [
+    "ronaldo-nazario",
+    "lionel-messi",
+    "rivaldo",
+    "kaka"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ronaldinho"
+    },
+    {
+      "name": "theScore",
+      "url": "https://www.thescore.com/news/3656152"
+    },
+    {
+      "name": "CTV News",
+      "url": "https://www.ctvnews.ca/sports/article/after-11-years-ronaldinho-returns-to-soccer-with-a-primary-goal/"
+    }
+  ]
+}

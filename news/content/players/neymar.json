@@ -1,0 +1,111 @@
+{
+  "slug": "neymar",
+  "name": "Neymar",
+  "wikipedia": "Neymar",
+  "status": "current",
+  "country": "Brazil",
+  "position": "Forward",
+  "born": "1992-02-05",
+  "birthplace": "Mogi das Cruzes, Brazil",
+  "current_club": "Santos",
+  "clubs": [
+    {
+      "name": "Santos",
+      "years": "2009-2013"
+    },
+    {
+      "name": "Barcelona",
+      "years": "2013-2017"
+    },
+    {
+      "name": "Paris Saint-Germain",
+      "years": "2017-2023"
+    },
+    {
+      "name": "Al-Hilal",
+      "years": "2023-2025"
+    },
+    {
+      "name": "Santos",
+      "years": "2025-present"
+    }
+  ],
+  "honours": [
+    "Olympic gold medal (2016)",
+    "Champions League winner (2015)",
+    "Copa Libertadores winner (2011)",
+    "Confederations Cup winner and Golden Ball (2013)",
+    "Brazil's all-time top goalscorer",
+    "South American Footballer of the Year (2011, 2012)"
+  ],
+  "title": "Neymar: Brazil's record goalscorer and dribbling wizard",
+  "description": "Read the story of Neymar, the Brazil dribbling wizard who won Olympic gold, the Champions League with Barcelona, and became Brazil's all-time top scorer.",
+  "nickname": "Ney",
+  "story": [
+    "In the state of São Paulo, in Brazil, a skinny boy with quick feet played football everywhere: in the street, in the yard and on small indoor futsal courts. His father, who had been a footballer too, taught him and cheered him on. The boy's name was Neymar da Silva Santos Júnior, but the world would simply call him Neymar.",
+    "As a boy, Neymar joined the youth teams of Santos, the club where the great Pelé had played. He dribbled with flicks, tricks and step-overs that made crowds gasp. In 2009, at just seventeen, he made his debut for the first team. Two years later he helped Santos win the Copa Libertadores, the biggest club trophy in South America.",
+    "In 2013 he moved to Barcelona in Spain, where he played in a famous attacking trio with Lionel Messi and Luis Suárez. In 2015 Barcelona won the Champions League, and Neymar scored in the final against Juventus. Later he moved to Paris Saint-Germain, where he won the French league several times.",
+    "With Brazil, Neymar had one of his proudest moments at the 2016 Olympic Games in Rio de Janeiro. In the final at the Maracanã stadium, he scored the winning penalty in the shootout. Brazil won its first Olympic gold medal in men's football, and the whole country celebrated. In 2023 he passed Pelé to become Brazil's all-time top goalscorer.",
+    "In his later years, injuries often stopped him from playing as much as he wanted. But Neymar kept fighting. In 2025 he went home to Santos. In 2026 he played at his fourth World Cup and scored a penalty against Norway in the round of sixteen, though Brazil lost 2-1. Afterwards he said goodbye to the national team, proud that he had given everything.",
+    "Today Neymar is still playing for Santos, the club where it all began. In December 2026 he signed a new contract to stay there until the end of 2027. The boy with the magic feet is still dancing past defenders at home."
+  ],
+  "fun_facts": [
+    "He scored the winning penalty in the shootout that gave Brazil its first men's Olympic football gold medal, in 2016.",
+    "He has scored more goals for Brazil's men's team than anyone else, even more than Pelé.",
+    "He has played at four World Cups, in 2014, 2018, 2022 and 2026."
+  ],
+  "lesson": "Enjoy expressing yourself with the ball, and keep fighting to come back whenever setbacks slow you down.",
+  "quiz": [
+    {
+      "q": "Which club did Neymar start his career with and return to in 2025?",
+      "options": [
+        "Flamengo",
+        "Santos",
+        "Palmeiras"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What did Neymar win with Brazil at the 2016 Rio Olympics?",
+      "options": [
+        "Bronze medal",
+        "Silver medal",
+        "Gold medal"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which team knocked Brazil out of the 2026 World Cup?",
+      "options": [
+        "Norway",
+        "France",
+        "Spain"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "Brazil",
+    "Santos",
+    "Barcelona",
+    "Paris Saint-Germain",
+    "Forward",
+    "Olympic gold"
+  ],
+  "related": [
+    "pele",
+    "lionel-messi",
+    "ronaldinho",
+    "alisson-becker"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Neymar"
+    },
+    {
+      "name": "Al Jazeera",
+      "url": "https://www.aljazeera.com/sports/2026/7/6/neymar-quits-international-football-after-brazils-world-cup-knockout-loss"
+    }
+  ]
+}

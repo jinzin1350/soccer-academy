@@ -1,0 +1,94 @@
+{
+  "slug": "declan-rice",
+  "name": "Declan Rice",
+  "wikipedia": "Declan_Rice",
+  "status": "current",
+  "country": "England",
+  "position": "Midfielder",
+  "born": "1999-01-14",
+  "birthplace": "Kingston upon Thames, London, England",
+  "current_club": "Arsenal",
+  "clubs": [
+    {
+      "name": "West Ham United",
+      "years": "2017-2023"
+    },
+    {
+      "name": "Arsenal",
+      "years": "2023-present"
+    }
+  ],
+  "honours": [
+    "Premier League winner (2025-26)",
+    "Conference League winner as West Ham captain (2023)",
+    "World Cup third place with England (2026)",
+    "2 Arsenal Player of the Season awards (2024-25, 2025-26)",
+    "European Championship runner-up (2020, 2024)"
+  ],
+  "title": "Declan Rice: the boy who was let go and came back stronger",
+  "description": "Declan Rice was released by Chelsea's academy at 14, then captained West Ham to a trophy and won the Premier League with Arsenal. Read his comeback story.",
+  "nickname": "Dec",
+  "story": [
+    "Declan was seven years old when he joined the academy of Chelsea, one of the biggest clubs in London. He loved it there. He trained hard and made good friends. Then, when he was fourteen, the club told him they were letting him go. Declan cried. He wondered if his football dream was over.",
+    "But a few weeks later, West Ham United invited him for a trial. Declan took his chance, and soon he was in the West Ham academy, working harder than ever. He grew taller and stronger, and his coaches moved him into the middle of the pitch, where he could win the ball and start attacks.",
+    "At eighteen he played for West Ham's first team, and before long he was one of the best young midfielders in England. He played a few games for the Republic of Ireland, where his grandparents came from, before deciding to play for England. In 2023 Declan was West Ham's captain when they won the Conference League in Prague, the club's first European trophy in more than forty years.",
+    "That summer he moved to Arsenal. In April 2025 he did something amazing in a Champions League match against Real Madrid. He scored two stunning free kicks in one game, curling the ball perfectly into the net. Arsenal fans could hardly believe their eyes.",
+    "The 2025-26 season was a dream. Arsenal won the Premier League for the first time in twenty-two years, and Declan was named the club's Player of the Season. Arsenal also reached the Champions League final, and Declan bravely scored his penalty in the shootout, though Paris Saint-Germain won in the end.",
+    "At the 2026 World Cup, Declan wore the captain's armband for England in the match for third place against France. He scored after just over two minutes, and England won six to four. Today Declan still plays for Arsenal. He is twenty-seven, and the boy who was once let go has become one of the most important midfielders in the world."
+  ],
+  "fun_facts": [
+    "Rice scored two direct free kicks in one Champions League game against Real Madrid in April 2025.",
+    "He played three senior matches for the Republic of Ireland before choosing to play for England.",
+    "He captained England in the 2026 World Cup third-place match and scored in the third minute."
+  ],
+  "lesson": "Declan shows that being let go by a club can be the start of a new chance, if you keep believing and keep working.",
+  "quiz": [
+    {
+      "q": "Which club let Declan Rice go when he was fourteen?",
+      "options": [
+        "Chelsea",
+        "Arsenal",
+        "Tottenham"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which trophy did Declan win as West Ham captain in 2023?",
+      "options": [
+        "The FA Cup",
+        "The Europa League",
+        "The Conference League"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which team did Declan score two free kicks against in April 2025?",
+      "options": [
+        "Bayern Munich",
+        "Real Madrid",
+        "Barcelona"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "England",
+    "Arsenal",
+    "West Ham United",
+    "Midfielder",
+    "Premier League winner",
+    "World Cup 2026"
+  ],
+  "related": [
+    "bukayo-saka",
+    "martin-odegaard",
+    "bobby-moore",
+    "william-saliba"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Declan_Rice"
+    }
+  ]
+}

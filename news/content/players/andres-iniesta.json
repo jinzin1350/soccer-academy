@@ -1,0 +1,104 @@
+{
+  "slug": "andres-iniesta",
+  "name": "Andrés Iniesta",
+  "wikipedia": "Andrés_Iniesta",
+  "status": "legend",
+  "country": "Spain",
+  "position": "Midfielder",
+  "born": "1984-05-11",
+  "birthplace": "Fuentealbilla, Spain",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Barcelona",
+      "years": "2002-2018"
+    },
+    {
+      "name": "Vissel Kobe",
+      "years": "2018-2023"
+    },
+    {
+      "name": "Emirates Club",
+      "years": "2023-2024"
+    }
+  ],
+  "honours": [
+    "World Cup winner, scoring the winning goal in the final (2010)",
+    "2 European Championships (2008, 2012)",
+    "Best player of Euro 2012",
+    "4 Champions League titles (2006, 2009, 2011, 2015)",
+    "9 Spanish league titles",
+    "Emperor's Cup winner with Vissel Kobe (2019)"
+  ],
+  "title": "Andrés Iniesta: the quiet hero who won Spain the World Cup",
+  "description": "Andrés Iniesta left his village at 12 to join Barcelona and later scored the goal that won Spain the 2010 World Cup. Read the story of this quiet hero.",
+  "nickname": null,
+  "story": [
+    "In a tiny village in Spain called Fuentealbilla, a quiet, pale boy named Andrés Iniesta played football whenever he could. He was not big, and he did not shout. But when he had the ball, something magical happened. He glided past other children as if they were standing still.",
+    "When Andrés was twelve, Barcelona invited him to join La Masia, its famous youth academy. It was a dream come true, but it meant leaving home and moving far away from his family. On the first nights, Andrés cried because he missed his mum, his dad and his little village so much. But he was brave. He stayed, he trained hard and he made new friends.",
+    "Andrés made his first-team debut for Barcelona in 2002. He played in midfield, often next to his friend Xavi Hernández. Andrés had a special way of moving with the ball. He would slow down, then suddenly speed up and slip between two defenders. He passed and dribbled so smoothly that it looked easy, even though it was very hard.",
+    "In 2009, Barcelona were losing their Champions League semi-final against Chelsea in London. In the very last minute, the ball came to Andrés outside the box. He struck it perfectly into the top corner, and Barcelona were through to the final, which they won. With Barcelona, Andrés won the Champions League four times and the Spanish league nine times.",
+    "His most famous moment came on 11 July 2010, in the World Cup final in South Africa. Spain and the Netherlands were tied at nil after almost two hours. In the 116th minute, the ball fell to Andrés in the penalty area, and he smashed it into the net. Spain were champions of the world for the first time. When he celebrated, he showed a message on his undershirt for his friend Dani Jarque, a footballer who had passed away the year before.",
+    "Later Andrés played in Japan for Vissel Kobe, where he won the club's first major trophy, and in the United Arab Emirates. He retired in 2024, and in 2026 he started his coaching career at Gulf United in Dubai. Andrés Iniesta shows that you do not have to be loud to be a hero. Kindness, calm and courage can speak for you."
+  ],
+  "fun_facts": [
+    "Andrés Iniesta scored the only goal of the 2010 World Cup final in the 116th minute.",
+    "He was named UEFA's Best Player in Europe in 2012.",
+    "He finished second in the 2010 Ballon d'Or, between his teammates Lionel Messi and Xavi."
+  ],
+  "lesson": "You do not need to be the loudest player to be a leader: stay calm, be brave and let your football speak.",
+  "quiz": [
+    {
+      "q": "How old was Andrés when he joined La Masia?",
+      "options": [
+        "Eight",
+        "Twelve",
+        "Eighteen"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "In which minute did Andrés score the winning goal in the 2010 World Cup final?",
+      "options": [
+        "116th",
+        "45th",
+        "90th"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which Japanese club did Andrés play for?",
+      "options": [
+        "Kashima Antlers",
+        "Urawa Reds",
+        "Vissel Kobe"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Spain",
+    "Barcelona",
+    "Vissel Kobe",
+    "Midfielder",
+    "World Cup winner",
+    "European champion",
+    "Legend"
+  ],
+  "related": [
+    "xavi-hernandez",
+    "lionel-messi",
+    "iker-casillas",
+    "pedri"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Andr%C3%A9s_Iniesta"
+    },
+    {
+      "name": "The National",
+      "url": "https://www.thenationalnews.com/sport/football/2026/06/01/andres-iniesta-glad-to-begin-new-chapter-in-dubai-as-gulf-united-coach/"
+    }
+  ]
+}

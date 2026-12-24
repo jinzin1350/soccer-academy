@@ -1,0 +1,584 @@
+{
+  "slug": "ballon-dor",
+  "title": "Ballon d'Or: the story of football's golden ball (1956-2026)",
+  "description": "Discover the Ballon d'Or, football's golden ball: how it began with Stanley Matthews in 1956, how voting works, and every winner up to Harry Kane in 2026.",
+  "name": "Ballon d'Or",
+  "story": [
+    "Picture a cold December in 1956. In the seaside town of Blackpool, in England, a slim winger named Stanley Matthews was still dancing past defenders at the age of forty-one. Far away in Paris, the writers of a French football magazine called France Football had a brand-new idea. They would choose the best footballer in Europe and hand him a shining golden ball. When the votes were counted, the very first winner was Stanley Matthews. To this day, he is the oldest player ever to win it.",
+    "That golden ball is the Ballon d'Or. The words are French, and they simply mean golden ball. Teams lift trophies together, but this prize goes to just one person: the player who shone the brightest. It has become the most famous award a single footballer can win.",
+    "So who decides? For many years only European players could win, and only journalists voted. In 1995 the rules opened up, so any player at a European club could be chosen. That very year George Weah of Liberia, playing for AC Milan, became the first winner from outside Europe. Since 2007, players at any club in the world can win. For six years, from 2010 to 2015, the prize joined with FIFA's own award and was called the FIFA Ballon d'Or, before going back to its old name in 2016.",
+    "Today the voting works like this. One football journalist from each of the top one hundred countries in the world rankings looks at a shortlist of thirty players. Each journalist picks a top ten, and the points are added up. The player with the most points takes home the golden ball. Since 2022 the voters judge one full season, from late summer to early summer, instead of a calendar year.",
+    "The Ballon d'Or has seen some wonderful moments. In 1963 the Soviet goalkeeper Lev Yashin, nicknamed the Black Spider because he seemed to have arms everywhere, won it. He is still the only goalkeeper ever to do so. Michel Platini of France won three in a row, from 1983 to 1985. In 1997 the Brazilian striker Ronaldo won it at just twenty-one, the youngest winner ever. And in 2020 there was no winner at all, because the world was dealing with a pandemic and football had stopped for months.",
+    "Then came a rivalry like no other. For more than ten years, two players passed the golden ball back and forth between them. Cristiano Ronaldo of Portugal won it five times. Lionel Messi of Argentina won it eight times, more than anyone in history, including four in a row from 2009 to 2012. His eighth came in 2023, after he had led Argentina to the World Cup.",
+    "Girls and women have their own golden ball too. The women's Ballon d'Or began in 2018, and Ada Hegerberg of Norway was the first winner. Since then, two Spanish midfielders have made it their own. Aitana Bonmatí won it three years running, from 2023 to 2025. Alexia Putellas won it in 2021 and 2022, and after a long time away from the pitch, she fought her way back to win a third in 2026.",
+    "The newest chapter was written in October 2026. The ceremony came to London for the very first time, seventy years after Stanley Matthews held the first golden ball. The winner was Harry Kane, England's captain, who had scored goal after goal for Bayern Munich and helped them win the German league and cup. The race was incredibly close. Kane finished just twenty-eight points ahead of Kylian Mbappé, with Lamine Yamal in third. Kane became the first English winner since Michael Owen in 2001.",
+    "Every name on this list started as a child kicking a ball somewhere, in a street, a park or a backyard. The golden ball reminds us that working hard, season after season, can take you further than you ever dreamed."
+  ],
+  "winners": [
+    {
+      "year": 1956,
+      "winner": "Stanley Matthews",
+      "country": "England",
+      "club": "Blackpool",
+      "slug": null
+    },
+    {
+      "year": 1957,
+      "winner": "Alfredo Di Stéfano",
+      "country": "Spain",
+      "club": "Real Madrid",
+      "slug": "alfredo-di-stefano"
+    },
+    {
+      "year": 1958,
+      "winner": "Raymond Kopa",
+      "country": "France",
+      "club": "Real Madrid",
+      "slug": null
+    },
+    {
+      "year": 1959,
+      "winner": "Alfredo Di Stéfano",
+      "country": "Spain",
+      "club": "Real Madrid",
+      "slug": "alfredo-di-stefano"
+    },
+    {
+      "year": 1960,
+      "winner": "Luis Suárez Miramontes",
+      "country": "Spain",
+      "club": "Barcelona",
+      "slug": null
+    },
+    {
+      "year": 1961,
+      "winner": "Omar Sívori",
+      "country": "Italy",
+      "club": "Juventus",
+      "slug": null
+    },
+    {
+      "year": 1962,
+      "winner": "Josef Masopust",
+      "country": "Czechoslovakia",
+      "club": "Dukla Prague",
+      "slug": null
+    },
+    {
+      "year": 1963,
+      "winner": "Lev Yashin",
+      "country": "Soviet Union",
+      "club": "Dynamo Moscow",
+      "slug": "lev-yashin"
+    },
+    {
+      "year": 1964,
+      "winner": "Denis Law",
+      "country": "Scotland",
+      "club": "Manchester United",
+      "slug": null
+    },
+    {
+      "year": 1965,
+      "winner": "Eusébio",
+      "country": "Portugal",
+      "club": "Benfica",
+      "slug": "eusebio"
+    },
+    {
+      "year": 1966,
+      "winner": "Bobby Charlton",
+      "country": "England",
+      "club": "Manchester United",
+      "slug": "bobby-charlton"
+    },
+    {
+      "year": 1967,
+      "winner": "Flórián Albert",
+      "country": "Hungary",
+      "club": "Ferencváros",
+      "slug": null
+    },
+    {
+      "year": 1968,
+      "winner": "George Best",
+      "country": "Northern Ireland",
+      "club": "Manchester United",
+      "slug": "george-best"
+    },
+    {
+      "year": 1969,
+      "winner": "Gianni Rivera",
+      "country": "Italy",
+      "club": "AC Milan",
+      "slug": null
+    },
+    {
+      "year": 1970,
+      "winner": "Gerd Müller",
+      "country": "West Germany",
+      "club": "Bayern Munich",
+      "slug": "gerd-muller"
+    },
+    {
+      "year": 1971,
+      "winner": "Johan Cruyff",
+      "country": "Netherlands",
+      "club": "Ajax",
+      "slug": "johan-cruyff"
+    },
+    {
+      "year": 1972,
+      "winner": "Franz Beckenbauer",
+      "country": "West Germany",
+      "club": "Bayern Munich",
+      "slug": "franz-beckenbauer"
+    },
+    {
+      "year": 1973,
+      "winner": "Johan Cruyff",
+      "country": "Netherlands",
+      "club": "Barcelona",
+      "slug": "johan-cruyff"
+    },
+    {
+      "year": 1974,
+      "winner": "Johan Cruyff",
+      "country": "Netherlands",
+      "club": "Barcelona",
+      "slug": "johan-cruyff"
+    },
+    {
+      "year": 1975,
+      "winner": "Oleg Blokhin",
+      "country": "Soviet Union",
+      "club": "Dynamo Kyiv",
+      "slug": null
+    },
+    {
+      "year": 1976,
+      "winner": "Franz Beckenbauer",
+      "country": "West Germany",
+      "club": "Bayern Munich",
+      "slug": "franz-beckenbauer"
+    },
+    {
+      "year": 1977,
+      "winner": "Allan Simonsen",
+      "country": "Denmark",
+      "club": "Borussia Mönchengladbach",
+      "slug": null
+    },
+    {
+      "year": 1978,
+      "winner": "Kevin Keegan",
+      "country": "England",
+      "club": "Hamburger SV",
+      "slug": null
+    },
+    {
+      "year": 1979,
+      "winner": "Kevin Keegan",
+      "country": "England",
+      "club": "Hamburger SV",
+      "slug": null
+    },
+    {
+      "year": 1980,
+      "winner": "Karl-Heinz Rummenigge",
+      "country": "West Germany",
+      "club": "Bayern Munich",
+      "slug": "karl-heinz-rummenigge"
+    },
+    {
+      "year": 1981,
+      "winner": "Karl-Heinz Rummenigge",
+      "country": "West Germany",
+      "club": "Bayern Munich",
+      "slug": "karl-heinz-rummenigge"
+    },
+    {
+      "year": 1982,
+      "winner": "Paolo Rossi",
+      "country": "Italy",
+      "club": "Juventus",
+      "slug": null
+    },
+    {
+      "year": 1983,
+      "winner": "Michel Platini",
+      "country": "France",
+      "club": "Juventus",
+      "slug": "michel-platini"
+    },
+    {
+      "year": 1984,
+      "winner": "Michel Platini",
+      "country": "France",
+      "club": "Juventus",
+      "slug": "michel-platini"
+    },
+    {
+      "year": 1985,
+      "winner": "Michel Platini",
+      "country": "France",
+      "club": "Juventus",
+      "slug": "michel-platini"
+    },
+    {
+      "year": 1986,
+      "winner": "Igor Belanov",
+      "country": "Soviet Union",
+      "club": "Dynamo Kyiv",
+      "slug": null
+    },
+    {
+      "year": 1987,
+      "winner": "Ruud Gullit",
+      "country": "Netherlands",
+      "club": "AC Milan",
+      "slug": "ruud-gullit"
+    },
+    {
+      "year": 1988,
+      "winner": "Marco van Basten",
+      "country": "Netherlands",
+      "club": "AC Milan",
+      "slug": "marco-van-basten"
+    },
+    {
+      "year": 1989,
+      "winner": "Marco van Basten",
+      "country": "Netherlands",
+      "club": "AC Milan",
+      "slug": "marco-van-basten"
+    },
+    {
+      "year": 1990,
+      "winner": "Lothar Matthäus",
+      "country": "Germany",
+      "club": "Inter Milan",
+      "slug": "lothar-matthaus"
+    },
+    {
+      "year": 1991,
+      "winner": "Jean-Pierre Papin",
+      "country": "France",
+      "club": "Marseille",
+      "slug": null
+    },
+    {
+      "year": 1992,
+      "winner": "Marco van Basten",
+      "country": "Netherlands",
+      "club": "AC Milan",
+      "slug": "marco-van-basten"
+    },
+    {
+      "year": 1993,
+      "winner": "Roberto Baggio",
+      "country": "Italy",
+      "club": "Juventus",
+      "slug": "roberto-baggio"
+    },
+    {
+      "year": 1994,
+      "winner": "Hristo Stoichkov",
+      "country": "Bulgaria",
+      "club": "Barcelona",
+      "slug": "hristo-stoichkov"
+    },
+    {
+      "year": 1995,
+      "winner": "George Weah",
+      "country": "Liberia",
+      "club": "AC Milan",
+      "slug": "george-weah"
+    },
+    {
+      "year": 1996,
+      "winner": "Matthias Sammer",
+      "country": "Germany",
+      "club": "Borussia Dortmund",
+      "slug": null
+    },
+    {
+      "year": 1997,
+      "winner": "Ronaldo",
+      "country": "Brazil",
+      "club": "Inter Milan",
+      "slug": "ronaldo-nazario"
+    },
+    {
+      "year": 1998,
+      "winner": "Zinedine Zidane",
+      "country": "France",
+      "club": "Juventus",
+      "slug": "zinedine-zidane"
+    },
+    {
+      "year": 1999,
+      "winner": "Rivaldo",
+      "country": "Brazil",
+      "club": "Barcelona",
+      "slug": "rivaldo"
+    },
+    {
+      "year": 2000,
+      "winner": "Luís Figo",
+      "country": "Portugal",
+      "club": "Real Madrid",
+      "slug": "luis-figo"
+    },
+    {
+      "year": 2001,
+      "winner": "Michael Owen",
+      "country": "England",
+      "club": "Liverpool",
+      "slug": null
+    },
+    {
+      "year": 2002,
+      "winner": "Ronaldo",
+      "country": "Brazil",
+      "club": "Real Madrid",
+      "slug": "ronaldo-nazario"
+    },
+    {
+      "year": 2003,
+      "winner": "Pavel Nedvěd",
+      "country": "Czech Republic",
+      "club": "Juventus",
+      "slug": null
+    },
+    {
+      "year": 2004,
+      "winner": "Andriy Shevchenko",
+      "country": "Ukraine",
+      "club": "AC Milan",
+      "slug": "andriy-shevchenko"
+    },
+    {
+      "year": 2005,
+      "winner": "Ronaldinho",
+      "country": "Brazil",
+      "club": "Barcelona",
+      "slug": "ronaldinho"
+    },
+    {
+      "year": 2006,
+      "winner": "Fabio Cannavaro",
+      "country": "Italy",
+      "club": "Real Madrid",
+      "slug": "fabio-cannavaro"
+    },
+    {
+      "year": 2007,
+      "winner": "Kaká",
+      "country": "Brazil",
+      "club": "AC Milan",
+      "slug": "kaka"
+    },
+    {
+      "year": 2008,
+      "winner": "Cristiano Ronaldo",
+      "country": "Portugal",
+      "club": "Manchester United",
+      "slug": "cristiano-ronaldo"
+    },
+    {
+      "year": 2009,
+      "winner": "Lionel Messi",
+      "country": "Argentina",
+      "club": "Barcelona",
+      "slug": "lionel-messi"
+    },
+    {
+      "year": 2010,
+      "winner": "Lionel Messi",
+      "country": "Argentina",
+      "club": "Barcelona",
+      "slug": "lionel-messi",
+      "note": "FIFA Ballon d'Or (joint award with FIFA, 2010-2015)"
+    },
+    {
+      "year": 2011,
+      "winner": "Lionel Messi",
+      "country": "Argentina",
+      "club": "Barcelona",
+      "slug": "lionel-messi",
+      "note": "FIFA Ballon d'Or (joint award with FIFA, 2010-2015)"
+    },
+    {
+      "year": 2012,
+      "winner": "Lionel Messi",
+      "country": "Argentina",
+      "club": "Barcelona",
+      "slug": "lionel-messi",
+      "note": "FIFA Ballon d'Or (joint award with FIFA, 2010-2015)"
+    },
+    {
+      "year": 2013,
+      "winner": "Cristiano Ronaldo",
+      "country": "Portugal",
+      "club": "Real Madrid",
+      "slug": "cristiano-ronaldo",
+      "note": "FIFA Ballon d'Or (joint award with FIFA, 2010-2015)"
+    },
+    {
+      "year": 2014,
+      "winner": "Cristiano Ronaldo",
+      "country": "Portugal",
+      "club": "Real Madrid",
+      "slug": "cristiano-ronaldo",
+      "note": "FIFA Ballon d'Or (joint award with FIFA, 2010-2015)"
+    },
+    {
+      "year": 2015,
+      "winner": "Lionel Messi",
+      "country": "Argentina",
+      "club": "Barcelona",
+      "slug": "lionel-messi",
+      "note": "FIFA Ballon d'Or (joint award with FIFA, 2010-2015)"
+    },
+    {
+      "year": 2016,
+      "winner": "Cristiano Ronaldo",
+      "country": "Portugal",
+      "club": "Real Madrid",
+      "slug": "cristiano-ronaldo"
+    },
+    {
+      "year": 2017,
+      "winner": "Cristiano Ronaldo",
+      "country": "Portugal",
+      "club": "Real Madrid",
+      "slug": "cristiano-ronaldo"
+    },
+    {
+      "year": 2018,
+      "winner": "Luka Modrić",
+      "country": "Croatia",
+      "club": "Real Madrid",
+      "slug": "luka-modric"
+    },
+    {
+      "year": 2019,
+      "winner": "Lionel Messi",
+      "country": "Argentina",
+      "club": "Barcelona",
+      "slug": "lionel-messi"
+    },
+    {
+      "year": 2020,
+      "winner": null,
+      "country": null,
+      "club": null,
+      "slug": null,
+      "note": "Not awarded: the 2020 award was cancelled because of the COVID-19 pandemic"
+    },
+    {
+      "year": 2021,
+      "winner": "Lionel Messi",
+      "country": "Argentina",
+      "club": "Paris Saint-Germain",
+      "slug": "lionel-messi"
+    },
+    {
+      "year": 2022,
+      "winner": "Karim Benzema",
+      "country": "France",
+      "club": "Real Madrid",
+      "slug": null
+    },
+    {
+      "year": 2023,
+      "winner": "Lionel Messi",
+      "country": "Argentina",
+      "club": "Inter Miami",
+      "slug": "lionel-messi"
+    },
+    {
+      "year": 2024,
+      "winner": "Rodri",
+      "country": "Spain",
+      "club": "Manchester City",
+      "slug": "rodri"
+    },
+    {
+      "year": 2025,
+      "winner": "Ousmane Dembélé",
+      "country": "France",
+      "club": "Paris Saint-Germain",
+      "slug": "ousmane-dembele"
+    },
+    {
+      "year": 2026,
+      "winner": "Harry Kane",
+      "country": "England",
+      "club": "Bayern Munich",
+      "slug": "harry-kane"
+    }
+  ],
+  "records": [
+    "Lionel Messi has won it 8 times, more than anyone, including four in a row from 2009 to 2012.",
+    "Cristiano Ronaldo is second on the list with 5 wins.",
+    "Michel Platini, Johan Cruyff and Marco van Basten each won it 3 times; Platini won his three in a row (1983 to 1985).",
+    "Stanley Matthews is the oldest winner, at 41 in 1956; Ronaldo of Brazil is the youngest, at 21 in 1997.",
+    "Lev Yashin (1963) is the only goalkeeper ever to win it.",
+    "George Weah (1995) was the first winner from outside Europe and is still the only African winner."
+  ],
+  "fun_facts": [
+    "The Ballon d'Or was created by the French magazine France Football, and its name simply means golden ball in French.",
+    "In 2020 nobody won the Ballon d'Or, the only year it has been skipped since it began in 1956.",
+    "Harry Kane won the 2026 award in London, the first time the ceremony was held there, exactly seventy years after Stanley Matthews won the first one."
+  ],
+  "quiz": [
+    {
+      "q": "Who won the very first Ballon d'Or in 1956?",
+      "options": [
+        "Pelé",
+        "Stanley Matthews",
+        "Alfredo Di Stéfano"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which player has won the Ballon d'Or the most times?",
+      "options": [
+        "Lionel Messi",
+        "Cristiano Ronaldo",
+        "Michel Platini"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Who is the only goalkeeper ever to win the Ballon d'Or?",
+      "options": [
+        "Gianluigi Buffon",
+        "Manuel Neuer",
+        "Lev Yashin"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Ballon d'Or",
+    "Football awards",
+    "Lionel Messi",
+    "Cristiano Ronaldo",
+    "Harry Kane",
+    "Women's Ballon d'Or",
+    "Football history"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: Ballon d'Or",
+      "url": "https://en.wikipedia.org/wiki/Ballon_d%27Or"
+    },
+    {
+      "name": "UEFA: Harry Kane wins 2026 men's Ballon d'Or",
+      "url": "https://www.uefa.com/uefachampionsleague/news/02aa-21ec463bf005-96f0689e3106-1000--harry-kane-wins-2026-men-s-ballon-d-or/"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "slug": "erling-haaland",
+  "name": "Erling Haaland",
+  "wikipedia": "Erling_Haaland",
+  "status": "current",
+  "country": "Norway",
+  "position": "Forward",
+  "born": "2000-07-21",
+  "birthplace": "Leeds, England",
+  "current_club": "Manchester City",
+  "clubs": [
+    {
+      "name": "Bryne",
+      "years": "2016-2017"
+    },
+    {
+      "name": "Molde",
+      "years": "2017-2019"
+    },
+    {
+      "name": "Red Bull Salzburg",
+      "years": "2019-2020"
+    },
+    {
+      "name": "Borussia Dortmund",
+      "years": "2020-2022"
+    },
+    {
+      "name": "Manchester City",
+      "years": "2022-present"
+    }
+  ],
+  "honours": [
+    "Champions League winner (2023)",
+    "2 Premier League titles (2022-23, 2023-24)",
+    "3 Premier League Golden Boots (2023, 2024, 2026)",
+    "Record 36 goals in one Premier League season (2022-23)",
+    "FA Cup and League Cup winner (2025-26)",
+    "Led Norway to its first World Cup quarterfinal (2026)"
+  ],
+  "title": "Erling Haaland: Norway's goal machine",
+  "description": "Erling Haaland grew up in a small Norwegian town and became a record-breaking striker for Manchester City. Read how he carried Norway to the 2026 World Cup.",
+  "nickname": null,
+  "story": [
+    "In a small Norwegian town called Bryne, surrounded by fields and cold sea winds, a tall, skinny boy practised shooting until his legs were tired. His name was Erling. His father had been a professional footballer in England, and Erling was actually born in Leeds before the family moved back to Norway when he was three.",
+    "Erling loved every kind of sport. When he was five, he jumped so far from a standing start that people said it was a world record for his age. But football was his true love. He was not always the biggest or the best in his team, and then he suddenly grew very tall. Soon he was strong, fast and almost impossible to stop.",
+    "He scored goals for Molde in Norway, then moved to Salzburg in Austria, where he scored a hat-trick in his very first Champions League game. Next came Borussia Dortmund in Germany, and then, in 2022, Manchester City. In his first season in England he scored thirty-six Premier League goals, a new record, and helped City win the Premier League, the FA Cup and the Champions League.",
+    "In the 2025-26 season he won the Premier League Golden Boot again, and City lifted the FA Cup and the League Cup. But the greatest adventure was still to come. Norway had not played at a World Cup for almost thirty years. Erling and his teammates fought their way to the 2026 tournament.",
+    "In the round of sixteen, Norway faced mighty Brazil. Erling scored twice, and Norway won two to one, reaching the quarterfinals for the very first time. He called it one of the most incredible days in his country's history. Norway lost to England after extra time, but Erling had scored seven goals and made a whole nation proud.",
+    "Today Erling still plays for Manchester City, where he keeps finding the back of the net. He finished eighth in the 2026 Ballon d'Or voting, and he is still only twenty-six."
+  ],
+  "fun_facts": [
+    "Haaland was born in Leeds, England, where his father played football.",
+    "He scored a hat-trick in his very first Champions League match, for Salzburg in 2019.",
+    "His 36 Premier League goals in 2022-23 are the most ever scored in one Premier League season."
+  ],
+  "lesson": "Haaland shows that a late growth spurt or a slow start does not matter if you keep training and believing.",
+  "quiz": [
+    {
+      "q": "In which city was Erling Haaland born?",
+      "options": [
+        "Oslo",
+        "Leeds",
+        "Manchester"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which team did Norway beat to reach the 2026 World Cup quarterfinals?",
+      "options": [
+        "Brazil",
+        "Spain",
+        "Germany"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many Premier League goals did Haaland score in his first season?",
+      "options": [
+        "Twenty",
+        "Thirty",
+        "Thirty-six"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Norway",
+    "Manchester City",
+    "Borussia Dortmund",
+    "Forward",
+    "Golden Boot",
+    "Premier League"
+  ],
+  "related": [
+    "martin-odegaard",
+    "robert-lewandowski",
+    "kevin-de-bruyne"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Erling_Haaland"
+    },
+    {
+      "name": "Al Jazeera",
+      "url": "https://www.aljazeera.com/amp/sports/2026/7/6/haaland-rewrites-history-by-carrying-norway-into-world-cup-quarterfinals"
+    },
+    {
+      "name": "Premier League",
+      "url": "https://www.premierleague.com/en/news/4668605/everything-thats-been-decided-in-202526-premier-league"
+    }
+  ]
+}

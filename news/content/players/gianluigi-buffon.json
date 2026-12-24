@@ -1,0 +1,106 @@
+{
+  "slug": "gianluigi-buffon",
+  "name": "Gianluigi Buffon",
+  "wikipedia": "Gianluigi_Buffon",
+  "status": "legend",
+  "country": "Italy",
+  "position": "Goalkeeper",
+  "born": "1978-01-28",
+  "birthplace": "Carrara, Italy",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Parma",
+      "years": "1995-2001"
+    },
+    {
+      "name": "Juventus",
+      "years": "2001-2018"
+    },
+    {
+      "name": "Paris Saint-Germain",
+      "years": "2018-2019"
+    },
+    {
+      "name": "Juventus",
+      "years": "2019-2021"
+    },
+    {
+      "name": "Parma",
+      "years": "2021-2023"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2006)",
+    "10 Serie A titles with Juventus",
+    "UEFA Cup winner with Parma (1999)",
+    "Euro 2012 runner-up",
+    "176 caps for Italy, a national record"
+  ],
+  "title": "Gianluigi Buffon: Italy's legendary World Cup goalkeeper",
+  "description": "Meet Gianluigi Buffon, the Italian goalkeeper who won the 2006 World Cup and played until he was 45. A warm read-aloud football story for kids aged 8 to 14.",
+  "nickname": "Gigi",
+  "story": [
+    "In the seaside town of Carrara, in Italy, a tall boy named Gianluigi Buffon loved to play in midfield. Everyone called him Gigi. He liked running, tackling and passing. Being a goalkeeper was not his plan at all.",
+    "Then, in 1990, he watched the World Cup on television. One goalkeeper caught his eye: Thomas N'Kono of Cameroon. N'Kono leapt and dived and seemed to fly. Gigi was amazed. He decided he wanted to do that too. He pulled on the gloves, and he never took them off again. Years later, he even named one of his sons Thomas, to say thank you.",
+    "Gigi grew up fast. When he was only seventeen, Parma put him in goal for a top-division match against the mighty AC Milan. Many teenagers would have been frightened. Gigi made save after save and kept a clean sheet. Italy had found a new star. With Parma he won the UEFA Cup in 1999.",
+    "In 2001 he moved to Juventus, and Turin became his home for most of his career. He stayed loyal to the club through good times and hard times, and he won ten Serie A titles there. He was famous for his big voice, organizing his defenders, and for his huge smile after every win.",
+    "His proudest night came in 2006 in Berlin. Italy faced France in the World Cup final. In extra time, Zinedine Zidane headed the ball toward goal, and Gigi sprang up to push it over the bar. Italy won on penalties, and Gigi was a world champion. Over the whole tournament, Italy let in only two goals, and one of those was an own goal while the other was a penalty.",
+    "Buffon played for his country one hundred and seventy-six times, more than any other Italian. He kept going until he was forty-five years old, finishing at Parma, the club where it all began. He showed that a goalkeeper must be brave, patient and ready for the one big moment that can decide everything."
+  ],
+  "fun_facts": [
+    "Buffon switched from midfield to goal after watching Cameroon's goalkeeper Thomas N'Kono at the 1990 World Cup.",
+    "He played 176 times for Italy, more than anyone else in the country's history.",
+    "Buffon retired in 2023 at the age of 45, back at Parma, his first club."
+  ],
+  "lesson": "Buffon shows that staying focused and brave for the whole game can help you win the biggest moments.",
+  "quiz": [
+    {
+      "q": "Which goalkeeper inspired Buffon to stop playing in midfield?",
+      "options": [
+        "Lev Yashin",
+        "Dino Zoff",
+        "Thomas N'Kono"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How old was Buffon when he first played for Parma against AC Milan?",
+      "options": [
+        "Seventeen",
+        "Twenty-one",
+        "Fifteen"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which club did Buffon win ten Serie A titles with?",
+      "options": [
+        "Parma",
+        "Juventus",
+        "AC Milan"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Italy",
+    "Juventus",
+    "Parma",
+    "Goalkeeper",
+    "World Cup winner",
+    "Legend"
+  ],
+  "related": [
+    "fabio-cannavaro",
+    "andrea-pirlo",
+    "lev-yashin",
+    "iker-casillas"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gianluigi_Buffon"
+    }
+  ]
+}

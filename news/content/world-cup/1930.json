@@ -1,0 +1,77 @@
+{
+  "year": 1930,
+  "slug": "1930",
+  "host": "Uruguay",
+  "teams": 13,
+  "winner": "Uruguay",
+  "runner_up": "Argentina",
+  "final_score": "4-2",
+  "final_venue": "Estadio Centenario, Montevideo",
+  "final_date": "1930-07-30",
+  "third": null,
+  "note": "There was no third-place match in 1930. The two losing semi-finalists were the United States and Yugoslavia, and FIFA's records list the United States in third place because of their better overall results.",
+  "top_scorer": "Guillermo Stábile (Argentina), 8 goals",
+  "best_player": null,
+  "title": "World Cup 1930: Uruguay wins the very first World Cup",
+  "description": "The story of the first World Cup in 1930: thirteen teams, a stadium built in a rush, two different balls in the final, and Uruguay crowned champions.",
+  "story": [
+    "Picture a brand-new stadium in Montevideo, Uruguay, in the summer of 1930. Workers rushed to build it so fast that it was not even ready for the first games. It was called the Centenario, which means one hundred years, because Uruguay was celebrating a century as a nation with its first constitution.",
+    "This was the very first World Cup, and only thirteen teams came. Nobody had to qualify. Teams were simply invited. Getting there from Europe meant about two weeks on a giant ocean ship, so only four European teams made the trip. Players kept fit by running laps on the deck, dodging the lifeboats as they went.",
+    "The first goal in World Cup history was scored by Lucien Laurent of France, in a game against Mexico. Then the South American stars took over. Argentina's Guillermo Stábile began the tournament on the bench, but once he got his chance he scored eight goals, more than anyone else. The United States surprised everybody by reaching the semi-finals.",
+    "The final was a huge rivalry between two neighbours, Uruguay and Argentina. The teams could not even agree on which ball to use! So they played the first half with Argentina's ball and the second half with Uruguay's. At half-time Argentina led 2-1, and their fans were singing. But after the break, with their own ball at their feet, Uruguay came storming back. They scored three times and won 4-2.",
+    "Montevideo burst with joy, and the next day became a national holiday. A small country had become the first champions of the world. The lesson from 1930 is a simple one. Someone always has to go first, and it takes courage to start something brand new."
+  ],
+  "fun_facts": [
+    "The World Cup trophy sailed to South America on the same ship as the French, Belgian and Romanian teams, with FIFA president Jules Rimet on board.",
+    "Uruguay was chosen to host partly because it had won the Olympic football gold medal in both 1924 and 1928.",
+    "Guillermo Stábile played only four games for Argentina in his whole career, and he scored eight goals in them, all at this World Cup."
+  ],
+  "quiz": [
+    {
+      "q": "Which country won the very first World Cup in 1930?",
+      "options": [
+        "Argentina",
+        "Uruguay",
+        "United States"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How many teams played at the 1930 World Cup?",
+      "options": [
+        "Thirteen",
+        "Sixteen",
+        "Thirty-two"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What was unusual about the ball in the 1930 final?",
+      "options": [
+        "It was painted gold",
+        "It was made of rubber",
+        "Each team's ball was used for one half"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "World Cup 1930",
+    "Uruguay",
+    "Argentina",
+    "First World Cup",
+    "Montevideo",
+    "World Cup history"
+  ],
+  "related_players": [],
+  "sources": [
+    {
+      "name": "Wikipedia: 1930 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

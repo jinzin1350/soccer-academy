@@ -1,0 +1,79 @@
+{
+  "year": 1962,
+  "slug": "1962",
+  "host": "Chile",
+  "teams": 16,
+  "winner": "Brazil",
+  "runner_up": "Czechoslovakia",
+  "final_score": "3-1",
+  "final_venue": "Estadio Nacional, Santiago",
+  "final_date": "1962-06-17",
+  "third": "Chile",
+  "top_scorer": "Six players with 4 goals: Garrincha and Vavá (Brazil), Leonel Sánchez (Chile), Flórián Albert (Hungary), Valentin Ivanov (Soviet Union), Dražan Jerković (Yugoslavia)",
+  "best_player": null,
+  "title": "World Cup 1962: Garrincha leads Brazil to a second title",
+  "description": "The 1962 World Cup in Chile: Pelé is hurt early, Garrincha takes over, Chile finish third at home, and Brazil win the World Cup for the second time.",
+  "story": [
+    "In 1962 the World Cup travelled to Chile, a long and narrow country squeezed between the Andes mountains and the Pacific Ocean. Two years earlier, a terrible earthquake had damaged many towns. Chile could have given up hosting. Instead, the people worked hard to be ready, and they welcomed the world.",
+    "Brazil arrived as champions, with Pelé now a big star. But in the second game he hurt a muscle in his leg and could not play again. Many people thought Brazil's chances had gone. Then Garrincha stepped forward.",
+    "Garrincha was small, cheerful and full of surprises. His nickname meant little bird. He dribbled past defenders as if they were standing still, and against England and the hosts, Chile, he scored twice in each match. Pelé's replacement, a young forward named Amarildo, also played brilliantly and scored important goals.",
+    "In the final in Santiago, Brazil met Czechoslovakia. Josef Masopust gave the Czechoslovaks the lead, but Brazil stayed cool. Amarildo scored from a tight angle to make it 1-1. Zito headed Brazil in front, and Vavá added a third. Brazil won 3-1, becoming champions for the second time in a row.",
+    "The hosts had their own party too. Chile beat Yugoslavia to finish third, still the best result in their history. Six different players shared the top scorer title with four goals each, including Garrincha and Vavá. The lesson from 1962 is that a team is more than one star. When Pelé could not play, his teammates found the courage to shine."
+  ],
+  "fun_facts": [
+    "Vavá scored in the 1958 final and again in the 1962 final, making him one of very few players to score in two World Cup finals.",
+    "Six players finished level as top scorer in 1962, each with four goals, the biggest tie in World Cup history.",
+    "Third place in 1962 is still Chile's best ever finish at a World Cup."
+  ],
+  "quiz": [
+    {
+      "q": "Why could Pelé not play most of the 1962 World Cup?",
+      "options": [
+        "He was too young",
+        "He hurt a leg muscle",
+        "He was a coach"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What does Garrincha's nickname mean?",
+      "options": [
+        "Little bird",
+        "Black diamond",
+        "Flying horse"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Where did hosts Chile finish at their own World Cup?",
+      "options": [
+        "First",
+        "Second",
+        "Third"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "World Cup 1962",
+    "Brazil",
+    "Chile",
+    "Garrincha",
+    "Pele",
+    "Czechoslovakia"
+  ],
+  "related_players": [
+    "garrincha",
+    "pele"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 1962 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/1962_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

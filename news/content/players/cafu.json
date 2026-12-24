@@ -1,0 +1,111 @@
+{
+  "slug": "cafu",
+  "name": "Cafu",
+  "wikipedia": "Cafu",
+  "status": "legend",
+  "country": "Brazil",
+  "position": "Defender",
+  "born": "1970-06-07",
+  "birthplace": "Itaquaquecetuba, São Paulo, Brazil",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "São Paulo",
+      "years": "1989-1994"
+    },
+    {
+      "name": "Zaragoza",
+      "years": "1995"
+    },
+    {
+      "name": "Juventude",
+      "years": "1995"
+    },
+    {
+      "name": "Palmeiras",
+      "years": "1995-1997"
+    },
+    {
+      "name": "Roma",
+      "years": "1997-2003"
+    },
+    {
+      "name": "AC Milan",
+      "years": "2003-2008"
+    }
+  ],
+  "honours": [
+    "World Cup winner (1994) and captain of the 2002 winners",
+    "Played in three World Cup finals in a row",
+    "Champions League winner (2007)",
+    "Serie A champion with Roma (2001) and AC Milan (2004)",
+    "142 caps, the most for Brazil's men's team"
+  ],
+  "title": "Cafu: the only player to play in three World Cup finals in a row",
+  "description": "Meet Cafu, the tireless Brazilian right-back who played in three World Cup finals in a row and captained Brazil to glory in 2002. A read-aloud story for kids.",
+  "nickname": "Il Pendolino (The Express Train)",
+  "story": [
+    "Marcos Evangelista de Morais grew up in Jardim Irene, a poor neighbourhood on the edge of São Paulo, Brazil. His family did not have much, but young Marcos had a ball and a dream. He ran up and down the bumpy local pitches until the sun went down. People started calling him Cafu, after a speedy Brazilian winger they admired, and the name stuck.",
+    "When Cafu was a teenager, he went to trials at some of Brazil's biggest clubs. Again and again, he was told he was not good enough. Many young players would have stopped trying. Cafu did not. He kept going to trials until São Paulo finally gave him a chance.",
+    "At first he played in midfield and on the wing. Then his coach moved him to right-back, the defender on the right side. It was the perfect fit. Cafu could defend, but he could also run forward all game long without getting tired. With São Paulo he won the Copa Libertadores, South America's biggest club competition.",
+    "In Italy, he starred for Roma and later for AC Milan. Italian fans called him Il Pendolino, the express train, because he zoomed up and down the right wing like a train that never stopped. He won the Italian league with both clubs, and the Champions League with Milan in 2007.",
+    "But his most amazing record came at the World Cup. Cafu played in the final in 1994, in 1998 and again in 2002. No other player has ever played in three World Cup finals in a row. In 1994, Brazil won. In 2002, Cafu was the captain. After Brazil beat Germany in Yokohama, he climbed onto the stage and lifted the trophy high. On his shirt he had written \"100% Jardim Irene,\" to honour the neighbourhood where he grew up.",
+    "Cafu played one hundred and forty-two times for Brazil, more than any other man. Later he started a foundation to help children in Jardim Irene. His story shows that no is not the end of the road. Keep knocking, and one day a door will open."
+  ],
+  "fun_facts": [
+    "Cafu is the only player to have played in three World Cup finals in a row: 1994, 1998 and 2002.",
+    "He was given the name Cafu after a fast Brazilian winger called Cafuringa.",
+    "When he lifted the World Cup in 2002, his shirt said \"100% Jardim Irene,\" the name of his home neighbourhood."
+  ],
+  "lesson": "Cafu teaches us that being told no is not the end, so keep trying and never stop running.",
+  "quiz": [
+    {
+      "q": "What did Italian fans call Cafu?",
+      "options": [
+        "The Express Train",
+        "The Little Bird",
+        "The Rock"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which club finally gave Cafu his chance after many failed trials?",
+      "options": [
+        "Palmeiras",
+        "Santos",
+        "São Paulo"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What did Cafu write on his shirt when he lifted the 2002 World Cup?",
+      "options": [
+        "Brazil Forever",
+        "100% Jardim Irene",
+        "Thank you, Mom"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Brazil",
+    "AC Milan",
+    "Roma",
+    "Defender",
+    "World Cup winner",
+    "Captain",
+    "Legend"
+  ],
+  "related": [
+    "roberto-carlos",
+    "ronaldo-nazario",
+    "rivaldo",
+    "paolo-maldini"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Cafu"
+    }
+  ]
+}

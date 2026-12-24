@@ -1,0 +1,108 @@
+{
+  "slug": "thierry-henry",
+  "name": "Thierry Henry",
+  "wikipedia": "Thierry_Henry",
+  "status": "legend",
+  "country": "France",
+  "position": "Forward",
+  "born": "1977-08-17",
+  "birthplace": "Les Ulis, France",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Monaco",
+      "years": "1994-1999"
+    },
+    {
+      "name": "Juventus",
+      "years": "1999"
+    },
+    {
+      "name": "Arsenal",
+      "years": "1999-2007"
+    },
+    {
+      "name": "Barcelona",
+      "years": "2007-2010"
+    },
+    {
+      "name": "New York Red Bulls",
+      "years": "2010-2014"
+    }
+  ],
+  "honours": [
+    "World Cup winner (1998)",
+    "European Championship winner (2000)",
+    "Champions League winner with Barcelona (2009)",
+    "2 Premier League titles with Arsenal (2002, 2004)",
+    "4 Premier League Golden Boots",
+    "Arsenal's all-time top scorer (228 goals)"
+  ],
+  "title": "Thierry Henry: Arsenal's king of goals and style",
+  "description": "Thierry Henry went from a Paris suburb to world champion, became Arsenal's all-time top scorer and later coached in Montreal. Read his story here.",
+  "nickname": "Titi",
+  "story": [
+    "In Les Ulis, a town just outside Paris, a young boy named Thierry Henry ran and ran. He was tall, thin and incredibly fast. His father believed in him and took him to training again and again, often standing on the sidelines, cheering and giving advice. When Thierry was a teenager, the club Monaco invited him to join its academy.",
+    "At Monaco, his coach was Arsène Wenger, a man who would become very important in his life. Thierry made his first-team debut at seventeen, playing mostly on the wing. In 1998, when he was only twenty, he was part of the France team that won the World Cup at home, and he was France's top scorer in that tournament with three goals. Two years later, France won the European Championship too.",
+    "In 1999 Thierry joined Arsenal in London, where Arsène Wenger was now the manager. Wenger had an idea. He told Thierry he should play in the middle, as a striker. Thierry was not sure at first, but he listened, practised and learned. Soon he was the most exciting striker in England. He would glide past defenders and then calmly side-foot the ball into the far corner, as if he were passing it into the net.",
+    "In the 2003-04 season, Arsenal did something incredible. They played the whole Premier League season without losing a single match, and people called them the Invincibles. Thierry was their star. He won the Premier League's Golden Boot four times and scored 228 goals for Arsenal, more than anyone in the club's history. Today a statue of him stands outside Arsenal's stadium.",
+    "Later he won the Champions League with Barcelona in 2009 and then played for the New York Red Bulls. After retiring, he became a coach. He even coached in Canada, at the Montreal Impact, now called CF Montréal, and in 2024 he led France's Olympic team to a silver medal in Paris.",
+    "Thierry Henry's story shows that being coachable is a superpower. When a wise coach asked him to try something new, he gave it his all, and he became a legend."
+  ],
+  "fun_facts": [
+    "In 2012 Thierry came back to Arsenal on a short loan and scored the winning goal in his first match back.",
+    "He scored 51 goals for France, which was a national record for many years.",
+    "He won the European Golden Shoe twice, in 2004 and 2005, as the top league scorer in Europe."
+  ],
+  "lesson": "Be coachable: when a good coach asks you to try a new position or skill, give it your best effort.",
+  "quiz": [
+    {
+      "q": "Which coach turned Thierry from a winger into a striker?",
+      "options": [
+        "Arsène Wenger",
+        "Johan Cruyff",
+        "Zinedine Zidane"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What nickname did Arsenal's unbeaten 2003-04 team get?",
+      "options": [
+        "The Untouchables",
+        "The Gunners of Gold",
+        "The Invincibles"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which Canadian club did Thierry coach?",
+      "options": [
+        "Toronto FC",
+        "Montreal Impact",
+        "Vancouver Whitecaps"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "France",
+    "Arsenal",
+    "Barcelona",
+    "Monaco",
+    "Forward",
+    "World Cup winner",
+    "Premier League",
+    "Legend"
+  ],
+  "related": [
+    "zinedine-zidane",
+    "dennis-bergkamp",
+    "kylian-mbappe"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Thierry_Henry"
+    }
+  ]
+}

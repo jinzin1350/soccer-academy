@@ -1,0 +1,98 @@
+{
+  "slug": "florian-wirtz",
+  "name": "Florian Wirtz",
+  "wikipedia": "Florian_Wirtz",
+  "status": "current",
+  "country": "Germany",
+  "position": "Midfielder",
+  "born": "2003-05-03",
+  "birthplace": "Pulheim, Germany",
+  "current_club": "Liverpool",
+  "clubs": [
+    {
+      "name": "Bayer Leverkusen",
+      "years": "2020-2025"
+    },
+    {
+      "name": "Liverpool",
+      "years": "2025-present"
+    }
+  ],
+  "honours": [
+    "Bundesliga winner, unbeaten all season, with Leverkusen (2023-24)",
+    "DFB-Pokal winner (2024)",
+    "Bundesliga Player of the Season (2023-24)",
+    "German Footballer of the Year (2025)",
+    "European Under-21 Championship winner (2021)"
+  ],
+  "title": "Florian Wirtz: the playmaker who helped Leverkusen go unbeaten",
+  "description": "Florian Wirtz grew up near Cologne, starred in Leverkusen's unbeaten title season and moved to Liverpool in 2025. Read the story of Germany's gifted playmaker.",
+  "nickname": null,
+  "story": [
+    "In a small town near the German city of Cologne, a boy named Florian grew up in a family that loved football. His family spent many weekends at the local football club, and his sister Juliane loved the game too, and later became a professional player herself. Florian was small and skinny, but he could twist and turn with the ball like no one else.",
+    "He spent ten years at the academy of 1. FC Koln, his local club. Then, when he was sixteen, he moved to Bayer Leverkusen. Just a few months later, he made his debut in the Bundesliga, and soon after he scored his first goal. At seventeen years and thirty-four days old, he was the youngest scorer in the league's history at that time.",
+    "Florian kept getting better. He had a magical first touch and could slip passes through the tiniest gaps. In the 2023-24 season, Leverkusen did something nobody had done before. They won the Bundesliga without losing a single league match all season. On the day they clinched the title, Florian scored a hat-trick. Leverkusen also won the German Cup, and Florian was named the Bundesliga's Player of the Season.",
+    "In the summer of 2025, Florian made a big move to Liverpool in England. At first it was hard. The Premier League is fast and physical, and he had to wait a long time for his first goal. But Florian stayed patient. In December 2025 he finally scored for Liverpool against Wolves, and his teammates rushed to hug him.",
+    "At the 2026 World Cup, Germany's journey ended early when they lost to Paraguay in a penalty shootout. It was a sad day, but Florian looked ahead. He came back to Liverpool full of energy, and by December 2026 he was scoring goals again.",
+    "Today Florian still plays for Liverpool. He is twenty-three, and the skinny boy from near Cologne has become one of the most gifted playmakers in the world."
+  ],
+  "fun_facts": [
+    "Wirtz scored a hat-trick on the day Leverkusen clinched their unbeaten Bundesliga title in 2024.",
+    "His sister Juliane is also a professional footballer.",
+    "At 17 he became the youngest scorer in Bundesliga history at that time."
+  ],
+  "lesson": "Florian shows that settling into a new place takes time, and that staying patient and positive helps you find your best again.",
+  "quiz": [
+    {
+      "q": "Which club did Florian Wirtz help to an unbeaten Bundesliga season?",
+      "options": [
+        "Bayern Munich",
+        "Bayer Leverkusen",
+        "Borussia Dortmund"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which English club did Florian join in 2025?",
+      "options": [
+        "Liverpool",
+        "Arsenal",
+        "Chelsea"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Against which team did Florian score his first Liverpool goal?",
+      "options": [
+        "Everton",
+        "Manchester United",
+        "Wolves"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Germany",
+    "Liverpool",
+    "Bayer Leverkusen",
+    "Midfielder",
+    "Bundesliga winner",
+    "Playmaker"
+  ],
+  "related": [
+    "jamal-musiala",
+    "joshua-kimmich",
+    "mohamed-salah",
+    "alexis-mac-allister"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Florian_Wirtz"
+    },
+    {
+      "name": "Liverpool FC",
+      "url": "https://www.liverpoolfc.com/news/florian-wirtz-wins-lfc-goal-month-award-december"
+    }
+  ]
+}

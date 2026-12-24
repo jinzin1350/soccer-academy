@@ -1,0 +1,98 @@
+{
+  "slug": "dennis-bergkamp",
+  "name": "Dennis Bergkamp",
+  "wikipedia": "Dennis_Bergkamp",
+  "status": "legend",
+  "country": "Netherlands",
+  "position": "Forward",
+  "born": "1969-05-10",
+  "birthplace": "Amsterdam, Netherlands",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Ajax",
+      "years": "1986-1993"
+    },
+    {
+      "name": "Inter Milan",
+      "years": "1993-1995"
+    },
+    {
+      "name": "Arsenal",
+      "years": "1995-2006"
+    }
+  ],
+  "honours": [
+    "Three Premier League titles, including the unbeaten 2003-04 season",
+    "Four FA Cups",
+    "Two UEFA Cups (1992, 1994)",
+    "European Cup Winners' Cup (1987)",
+    "37 goals for the Netherlands"
+  ],
+  "title": "Dennis Bergkamp: Arsenal's Dutch master of the first touch",
+  "description": "Meet Dennis Bergkamp, the Dutch forward with a magical first touch who starred for Ajax and Arsenal's Invincibles. A read-aloud football story for kids.",
+  "nickname": "The Iceman",
+  "story": [
+    "Dennis Bergkamp was born in Amsterdam, and his dad loved football so much that he named his son after a famous Scottish striker, Denis Law. Little Dennis practised for hours, kicking a ball against a wall, again and again. He wanted to control it perfectly, whatever speed or angle it came at him.",
+    "He joined Ajax's famous youth academy. There, the coaches taught him to think about space, angles and the perfect pass. When he was seventeen, the great Johan Cruyff, who was coaching Ajax, gave him his first-team debut. Soon Dennis was winning trophies, including the UEFA Cup.",
+    "After two seasons with Inter Milan in Italy, he moved to Arsenal in London in 1995. That is where he became a legend. Dennis was not the fastest player, but his first touch was like magic. He could kill a long pass dead with one gentle touch, or flick it past a defender and spin away. Fans called him the Iceman because he stayed so cool and calm.",
+    "At the 1998 World Cup, the Netherlands played Argentina in the quarter-final. In the very last minute, a long pass flew toward Dennis. With his first touch, he brought the ball down out of the sky. With his second, he slipped past a defender. With his third, he flicked it into the net. Many people call it one of the most beautiful World Cup goals ever.",
+    "There was one thing Dennis did not like: flying in planes. It made him very anxious, so he often travelled to away matches by car, train or boat instead. People nicknamed him the Non-Flying Dutchman. He did not let that fear stop him from being great.",
+    "With Arsenal he won three Premier League titles and four FA Cups. In the 2003-04 season, Arsenal went the whole league season without losing a single game, and fans called that team the Invincibles. Today a statue of Dennis stands outside Arsenal's stadium. His story shows how practising the basics, like your first touch, can turn into pure art."
+  ],
+  "fun_facts": [
+    "Bergkamp's father named him after the Scottish striker Denis Law.",
+    "Because he did not like flying, he was nicknamed the Non-Flying Dutchman.",
+    "A statue of Bergkamp was unveiled outside Arsenal's Emirates Stadium in 2014."
+  ],
+  "lesson": "Bergkamp teaches us that practising the basics, like controlling the ball, can make you truly special.",
+  "quiz": [
+    {
+      "q": "Which coach gave Bergkamp his first-team debut at Ajax?",
+      "options": [
+        "Arsène Wenger",
+        "Louis van Gaal",
+        "Johan Cruyff"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What did people call Bergkamp because he did not like flying?",
+      "options": [
+        "The Non-Flying Dutchman",
+        "The Train Driver",
+        "The Grounded Gunner"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What was the name given to Arsenal's unbeaten 2003-04 team?",
+      "options": [
+        "The Untouchables",
+        "The Invincibles",
+        "The Champions"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Netherlands",
+    "Arsenal",
+    "Ajax",
+    "Forward",
+    "Premier League",
+    "Legend"
+  ],
+  "related": [
+    "johan-cruyff",
+    "thierry-henry",
+    "marco-van-basten",
+    "ruud-gullit"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dennis_Bergkamp"
+    }
+  ]
+}

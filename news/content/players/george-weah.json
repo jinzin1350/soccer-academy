@@ -1,0 +1,138 @@
+{
+  "slug": "george-weah",
+  "name": "George Weah",
+  "wikipedia": "George_Weah",
+  "status": "legend",
+  "country": "Liberia",
+  "position": "Forward",
+  "born": "1966-10-01",
+  "birthplace": "Monrovia, Liberia",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Young Survivors",
+      "years": "1981-1984"
+    },
+    {
+      "name": "Bong Range United",
+      "years": "1984-1985"
+    },
+    {
+      "name": "Mighty Barrolle",
+      "years": "1985-1986"
+    },
+    {
+      "name": "Invincible Eleven",
+      "years": "1986-1987"
+    },
+    {
+      "name": "Africa Sports",
+      "years": "1987"
+    },
+    {
+      "name": "Tonnerre Yaoundé",
+      "years": "1987-1988"
+    },
+    {
+      "name": "Monaco",
+      "years": "1988-1992"
+    },
+    {
+      "name": "Paris Saint-Germain",
+      "years": "1992-1995"
+    },
+    {
+      "name": "AC Milan",
+      "years": "1995-2000"
+    },
+    {
+      "name": "Chelsea",
+      "years": "2000"
+    },
+    {
+      "name": "Manchester City",
+      "years": "2000"
+    },
+    {
+      "name": "Marseille",
+      "years": "2000-2001"
+    },
+    {
+      "name": "Al Jazira",
+      "years": "2001-2003"
+    }
+  ],
+  "honours": [
+    "Ballon d'Or (1995), the first African winner",
+    "FIFA World Player of the Year (1995)",
+    "Two Serie A titles with AC Milan",
+    "French league title with Paris Saint-Germain",
+    "FA Cup winner with Chelsea (2000)"
+  ],
+  "title": "George Weah: Africa's first Ballon d'Or winner",
+  "description": "Meet George Weah, the striker from Liberia who became the first African to win the Ballon d'Or in 1995. An inspiring read-aloud football story for kids.",
+  "nickname": "King George",
+  "story": [
+    "George Weah grew up in Monrovia, the capital of Liberia, a small country on the west coast of Africa. He was raised mostly by his grandmother, who taught him to be humble and kind. George played football on rough, dusty fields with his friends, and he dreamed of playing for a big team one day.",
+    "He started with local clubs in Liberia. He was tall, fast and powerful, and he scored a lot of goals. Then he moved to Ivory Coast and to Cameroon, where he kept scoring. In 1988, a young French coach named Arsène Wenger heard about him and brought him to Monaco. Wenger believed in George and helped him grow as a player. George never forgot that kindness.",
+    "At Monaco and then at Paris Saint-Germain, George became one of the most exciting strikers in Europe. In 1995 he moved to AC Milan in Italy. That year he won the Ballon d'Or, the most famous award in football. He was the first African player ever to win it, and millions of people across Africa celebrated with him.",
+    "At Milan, George scored one of the greatest goals of all time. In a match against Verona at the San Siro, he picked up the ball near his own penalty area. He ran and ran, past one player after another, all the way down the pitch, and then he scored. The crowd could hardly believe it. With George, Milan won the Italian league twice.",
+    "George's own country, Liberia, never managed to reach a World Cup, even though he played for them for many years. He loved his national team so much that he helped support it in difficult times, and he kept playing for it with pride.",
+    "Later in life, George Weah went on to serve his country. His son, Timothy Weah, became a footballer too, and he scored for the United States at the 2022 World Cup. George's story shows that greatness can come from anywhere, and that remembering where you come from makes you even stronger."
+  ],
+  "fun_facts": [
+    "In 1995, George Weah became the first African player to win the Ballon d'Or.",
+    "Arsène Wenger, who later became a famous Arsenal manager, brought Weah to Monaco in 1988.",
+    "His son Timothy Weah scored for the United States at the 2022 World Cup."
+  ],
+  "lesson": "George Weah teaches us to stay humble, remember the people who helped us and never forget where we come from.",
+  "quiz": [
+    {
+      "q": "Which coach brought George Weah to Monaco in 1988?",
+      "options": [
+        "Arsène Wenger",
+        "Johan Cruyff",
+        "Fabio Capello"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "In which year did Weah win the Ballon d'Or?",
+      "options": [
+        "1988",
+        "2000",
+        "1995"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which country's team did Weah's son Timothy score for at the 2022 World Cup?",
+      "options": [
+        "Liberia",
+        "The United States",
+        "France"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Liberia",
+    "AC Milan",
+    "Paris Saint-Germain",
+    "Forward",
+    "Ballon d'Or winner",
+    "Legend"
+  ],
+  "related": [
+    "didier-drogba",
+    "samuel-etoo",
+    "paolo-maldini",
+    "eusebio"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/George_Weah"
+    }
+  ]
+}

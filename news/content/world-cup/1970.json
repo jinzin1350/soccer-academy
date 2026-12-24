@@ -1,0 +1,80 @@
+{
+  "year": 1970,
+  "slug": "1970",
+  "host": "Mexico",
+  "teams": 16,
+  "winner": "Brazil",
+  "runner_up": "Italy",
+  "final_score": "4-1",
+  "final_venue": "Estadio Azteca, Mexico City",
+  "final_date": "1970-06-21",
+  "third": "West Germany",
+  "top_scorer": "Gerd Müller (West Germany), 10 goals",
+  "best_player": null,
+  "title": "World Cup 1970: Pelé and the beautiful Brazil team",
+  "description": "The 1970 World Cup in Mexico: Pelé's third title, Jairzinho scoring in every game, the first yellow cards, and Brazil keeping the Jules Rimet trophy.",
+  "story": [
+    "The 1970 World Cup was the first one that many families around the world watched in colour on television. And what a show they saw! The tournament was in Mexico, where the sun was fierce and the air high in the mountains was thin, so players had to save their energy and let the ball do the work.",
+    "No team did that better than Brazil. They had Pelé, now thirty years old and wiser than ever. They had Jairzinho, a powerful winger who scored in every single game Brazil played. They had Tostão, Rivelino and Gérson, who could pass the ball as if it were on a string. People still call this one of the most beautiful teams ever.",
+    "There were great moments everywhere. England's goalkeeper Gordon Banks dived to make a famous save from a Pelé header. In the semi-finals Italy beat West Germany 4-3 in an incredible match with five goals in extra time. West Germany's Franz Beckenbauer kept playing even with his arm strapped to his body, and his teammate Gerd Müller scored ten goals.",
+    "The final at the giant Estadio Azteca was Brazil against Italy. Pelé leapt high to head the first goal. Italy equalised, but in the second half Brazil took over. Gérson and Jairzinho scored. Then came the perfect ending. The ball passed through many Brazilian feet until Pelé rolled it gently to his captain, Carlos Alberto, who thundered it into the net. Brazil won 4-1.",
+    "It was Brazil's third World Cup, so they were allowed to keep the Jules Rimet trophy forever. Pelé became the only player to win the World Cup three times. The lesson from 1970 is that football is a team game. The best goals happen when everyone works together and shares the ball."
+  ],
+  "fun_facts": [
+    "Yellow and red cards were used for the first time at the 1970 World Cup, and not a single player was sent off.",
+    "1970 was also the first World Cup where teams were allowed to make substitutions during a match.",
+    "The ball used in 1970, called the Telstar, had black and white panels so that it would be easy to see on black-and-white televisions."
+  ],
+  "quiz": [
+    {
+      "q": "Which Brazilian player scored in every game at the 1970 World Cup?",
+      "options": [
+        "Gérson",
+        "Tostão",
+        "Jairzinho"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Who scored Brazil's famous fourth goal in the final?",
+      "options": [
+        "Carlos Alberto",
+        "Pelé",
+        "Gordon Banks"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Why did Brazil get to keep the Jules Rimet trophy?",
+      "options": [
+        "They bought it",
+        "They won the World Cup for the third time",
+        "They hosted the tournament"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "World Cup 1970",
+    "Brazil",
+    "Pele",
+    "Italy",
+    "Mexico",
+    "Jules Rimet trophy"
+  ],
+  "related_players": [
+    "pele",
+    "gerd-muller",
+    "franz-beckenbauer"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 1970 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/1970_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

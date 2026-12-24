@@ -1,0 +1,78 @@
+{
+  "year": 1954,
+  "slug": "1954",
+  "host": "Switzerland",
+  "teams": 16,
+  "winner": "West Germany",
+  "runner_up": "Hungary",
+  "final_score": "3-2",
+  "final_venue": "Wankdorf Stadium, Bern",
+  "final_date": "1954-07-04",
+  "third": "Austria",
+  "top_scorer": "Sándor Kocsis (Hungary), 11 goals",
+  "best_player": null,
+  "title": "World Cup 1954: the Miracle of Bern",
+  "description": "The 1954 World Cup in Switzerland: Hungary's Mighty Magyars, Ferenc Puskás, record goal-scoring, and West Germany's surprise comeback in the final.",
+  "story": [
+    "In 1954 the World Cup came to Switzerland, a country of mountains and lakes. One team arrived as the clear favourite. Hungary were called the Mighty Magyars. They had not lost a match in four years, and their captain, Ferenc Puskás, had one of the deadliest left feet the game has ever seen.",
+    "Hungary played like a wonderful machine. The players swapped positions and passed the ball so quickly that defenders got dizzy. Their striker Sándor Kocsis was amazing in the air and scored eleven goals. In the group stage, Hungary even crushed West Germany 8-3. Goals were everywhere at this tournament. One game, Austria against Switzerland, finished 7-5!",
+    "Hungary and West Germany met again in the final in Bern. It was pouring with rain. Puskás was not fully fit, but he played anyway, and within eight minutes Hungary were winning 2-0. Everyone thought the game was over.",
+    "But the Germans did not panic. They scored twice and made it 2-2 before half-time. The muddy pitch slowed down Hungary's quick passing. Then, with six minutes left, Helmut Rahn picked up the ball on the edge of the box, shifted it onto his left foot and fired a low shot into the corner. West Germany led 3-2. Puskás scored near the end, but the goal was ruled offside.",
+    "West Germany had won their first World Cup. People in Germany still call it the Miracle of Bern. For Hungary it was a sad ending to a golden run. The lesson from 1954 is that being the favourite does not win a match. You still have to play every minute, and the team that believes can surprise anyone."
+  ],
+  "fun_facts": [
+    "The 1954 World Cup has the highest scoring rate in history, with more than five goals per game on average.",
+    "Austria beat Switzerland 7-5 in a quarter-final, the highest-scoring match ever played at a World Cup.",
+    "The 1954 World Cup was the first to be shown live on television."
+  ],
+  "quiz": [
+    {
+      "q": "What was the nickname of Hungary's great team?",
+      "options": [
+        "The Mighty Magyars",
+        "The Clockwork Orange",
+        "The Azzurri"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What was the score when Hungary and West Germany met in the group stage?",
+      "options": [
+        "2-2",
+        "3-2 to West Germany",
+        "8-3 to Hungary"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Who scored West Germany's winning goal in the final?",
+      "options": [
+        "Ferenc Puskás",
+        "Helmut Rahn",
+        "Sándor Kocsis"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "World Cup 1954",
+    "West Germany",
+    "Hungary",
+    "Miracle of Bern",
+    "Ferenc Puskas",
+    "Switzerland"
+  ],
+  "related_players": [
+    "ferenc-puskas"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 1954 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/1954_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

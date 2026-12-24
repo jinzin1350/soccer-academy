@@ -1,0 +1,82 @@
+{
+  "year": 2018,
+  "slug": "2018",
+  "host": "Russia",
+  "teams": 32,
+  "winner": "France",
+  "runner_up": "Croatia",
+  "final_score": "4-2",
+  "final_venue": "Luzhniki Stadium, Moscow",
+  "final_date": "2018-07-15",
+  "third": "Belgium",
+  "top_scorer": "Harry Kane (England), 6 goals",
+  "best_player": "Luka Modrić (Croatia)",
+  "title": "World Cup 2018: young Mbappé and France win in Moscow",
+  "description": "The 2018 World Cup in Russia: the first with VAR, teenage star Kylian Mbappé, Croatia's brave run to the final, and France winning their second title.",
+  "story": [
+    "The 2018 World Cup in Russia brought something new to football. For the first time, referees could check tricky moments on a video screen at the side of the pitch. This was called VAR, which stands for video assistant referee.",
+    "France arrived with an exciting young team. The fastest of them all was Kylian Mbappé, who was only nineteen. Against Argentina, he sprinted half the length of the field with the ball to win a penalty, then scored twice in a wild 4-3 win. Next to him were the clever Antoine Griezmann and the powerful Paul Pogba.",
+    "The surprise team was Croatia, a country of only about four million people. Their captain and playmaker, Luka Modrić, seemed to run forever. Croatia played three knockout games in a row that went to extra time, and they found a way to win every one, beating England in the semi-final. England's captain Harry Kane scored six goals and won the Golden Boot.",
+    "The final in Moscow was full of goals. France took the lead, Croatia equalised, and Griezmann scored a penalty after the referee checked the video screen. In the second half, Pogba curled in a third goal, and then Mbappé fired a low shot from outside the box. He was the first teenager to score in a World Cup final since Pelé in 1958. Croatia scored again, but France won 4-2.",
+    "As France celebrated, rain poured down on the trophy ceremony, and nobody minded one bit. Modrić won the Golden Ball. France's coach, Didier Deschamps, had also won the World Cup as their captain in 1998. The lesson from 2018 is that heart and stamina can take a small team a very long way, all the way to a World Cup final."
+  ],
+  "fun_facts": [
+    "Iceland played at their first World Cup in 2018 and became the smallest country by population ever to qualify, a record that stood until 2026.",
+    "Didier Deschamps became only the third person to win the World Cup as both a player and a head coach.",
+    "Belgium beat England 2-0 to finish third in 2018, their best World Cup result ever."
+  ],
+  "quiz": [
+    {
+      "q": "What does VAR stand for?",
+      "options": [
+        "Very active referee",
+        "Video assistant referee",
+        "Victory and reward"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How old was Kylian Mbappé at the 2018 World Cup?",
+      "options": [
+        "Nineteen",
+        "Twenty-three",
+        "Seventeen"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which country did France beat in the 2018 final?",
+      "options": [
+        "Belgium",
+        "England",
+        "Croatia"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "World Cup 2018",
+    "France",
+    "Croatia",
+    "Kylian Mbappe",
+    "Luka Modric",
+    "VAR"
+  ],
+  "related_players": [
+    "kylian-mbappe",
+    "luka-modric",
+    "antoine-griezmann",
+    "harry-kane",
+    "kevin-de-bruyne"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 2018 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/2018_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

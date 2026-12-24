@@ -1,0 +1,108 @@
+{
+  "slug": "viktor-gyokeres",
+  "name": "Viktor Gyökeres",
+  "wikipedia": "Viktor_Gyökeres",
+  "status": "current",
+  "country": "Sweden",
+  "position": "Forward",
+  "born": "1998-06-04",
+  "birthplace": "Stockholm, Sweden",
+  "current_club": "Arsenal",
+  "clubs": [
+    {
+      "name": "IF Brommapojkarna",
+      "years": "2015-2017"
+    },
+    {
+      "name": "Brighton & Hove Albion",
+      "years": "2018-2021"
+    },
+    {
+      "name": "Coventry City",
+      "years": "2021-2023"
+    },
+    {
+      "name": "Sporting CP",
+      "years": "2023-2025"
+    },
+    {
+      "name": "Arsenal",
+      "years": "2025-present"
+    }
+  ],
+  "honours": [
+    "Premier League champion (2026)",
+    "Primeira Liga champion (2024, 2025)",
+    "Primeira Liga Player of the Year (2024, 2025)",
+    "Gerd Müller Trophy (2025)",
+    "Swedish Golden Ball (2024, 2026)",
+    "Champions League runner-up (2026)"
+  ],
+  "title": "Viktor Gyökeres: the goal machine who never gave up",
+  "description": "Discover Viktor Gyökeres, the Sweden striker who went from loan spells to goal machine at Sporting, then helped Arsenal win the 2025-26 Premier League.",
+  "nickname": null,
+  "story": [
+    "In Stockholm, a strong and determined boy named Viktor Gyökeres played for a club with a big name: Brommapojkarna. That means the Bromma Boys. Viktor was not the flashiest player, but he had power, speed and a hunger for goals that never went away.",
+    "In 2018 he moved to England to join Brighton. It sounded like a dream. But Viktor never played a single game for Brighton's first team. Instead, he was sent on loan, first to St. Pauli in Germany, then to Swansea in Wales, then to Coventry City in England's second division. Many players would have felt forgotten. Viktor just kept running at defenders.",
+    "At Coventry, everything clicked. He scored and scored, and Coventry made his move permanent. In 2023 he joined Sporting in Lisbon, Portugal, and he turned into a real goal machine. He won the Portuguese league twice and was named the league's best player both times. In 2025 he won the Gerd Müller Trophy, a prize for the world's deadliest goalscorer.",
+    "When Viktor scores, he does something special. He crosses his hands over his face like a mask. Fans love to copy it in the stands and in school playgrounds.",
+    "In 2025 he joined Arsenal in London, wearing the number fourteen shirt. That season was historic. Viktor was Arsenal's top scorer, and the team won the Premier League for the first time in twenty-two years. They also reached the Champions League final, where they lost to Paris Saint-Germain in a penalty shootout.",
+    "Viktor was a hero for Sweden too. In the play-offs he scored a hat-trick against Ukraine and then the winning goal against Poland to send Sweden to the 2026 World Cup. At the tournament he scored in a 5-1 win over Tunisia before Sweden were knocked out by France.",
+    "Today Viktor Gyökeres leads the line for Arsenal, a Premier League champion and a true never-give-up striker."
+  ],
+  "fun_facts": [
+    "His famous goal celebration is to cross his hands over his face like a mask.",
+    "He never played a first-team game for Brighton, even though he was on their books for three years.",
+    "He won the Gerd Müller Trophy in 2025 as one of the most prolific goalscorers in the world."
+  ],
+  "lesson": "Even if a big club does not give you a chance, keep scoring wherever you are, and your moment will come.",
+  "quiz": [
+    {
+      "q": "Which English club did Viktor help win the Premier League in 2025-26?",
+      "options": [
+        "Chelsea",
+        "Liverpool",
+        "Arsenal"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which Portuguese club did he star for before Arsenal?",
+      "options": [
+        "Benfica",
+        "Sporting",
+        "Porto"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What does Viktor do when he celebrates a goal?",
+      "options": [
+        "Crosses his hands over his face like a mask",
+        "Does a cartwheel",
+        "Pretends to sleep"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "Sweden",
+    "Arsenal",
+    "Sporting CP",
+    "Forward",
+    "Premier League champion",
+    "Gerd Müller Trophy"
+  ],
+  "related": [
+    "alexander-isak",
+    "declan-rice",
+    "bukayo-saka",
+    "william-saliba"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Viktor_Gyökeres"
+    }
+  ]
+}

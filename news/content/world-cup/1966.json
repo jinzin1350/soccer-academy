@@ -1,0 +1,81 @@
+{
+  "year": 1966,
+  "slug": "1966",
+  "host": "England",
+  "teams": 16,
+  "winner": "England",
+  "runner_up": "West Germany",
+  "final_score": "4-2 (after extra time)",
+  "final_venue": "Wembley Stadium, London",
+  "final_date": "1966-07-30",
+  "third": "Portugal",
+  "top_scorer": "Eusébio (Portugal), 9 goals",
+  "best_player": null,
+  "title": "World Cup 1966: England win at Wembley",
+  "description": "The 1966 World Cup in England: a missing trophy found by a dog, Eusébio's nine goals, and Geoff Hurst's hat-trick as England beat West Germany at Wembley.",
+  "story": [
+    "A few months before the 1966 World Cup began in England, something alarming happened. The trophy went missing from an exhibition in London! Everybody searched. A week later, a black and white dog named Pickles was out for a walk when he sniffed at a bundle of newspaper under a hedge. Inside was the World Cup. Pickles became a hero.",
+    "The tournament was full of stories. North Korea, a small team that few people knew, beat Italy and reached the quarter-finals. Against Portugal, they even went 3-0 up. But Portugal had Eusébio, a powerful striker known as the Black Panther. He scored four goals in that one game, and Portugal won 5-3. Eusébio finished with nine goals, more than anyone.",
+    "England had a strong, hard-working team. Their captain, Bobby Moore, read the game like a book. Bobby Charlton could hit the ball with tremendous power from far away. Together they reached the final at Wembley against West Germany, a team that included a young Franz Beckenbauer.",
+    "The final was a rollercoaster. West Germany scored first. England replied twice. Then, in the very last minute, the Germans equalised, and the match went to extra time. Geoff Hurst struck a shot that bounced down off the crossbar, and the goal was given. In the final seconds he scored again. England won 4-2, and Hurst became the first player to score a hat-trick in a World Cup final.",
+    "Bobby Moore wiped his muddy hands before shaking hands with the Queen and lifting the trophy. It is still England's only men's World Cup. The lesson from 1966 is that teamwork and patience can carry you through even the wildest game."
+  ],
+  "fun_facts": [
+    "England's mascot, World Cup Willie, a lion in a Union Jack shirt, was the first official mascot in World Cup history.",
+    "Pickles the dog, who found the stolen trophy, was invited to the celebration party after England won.",
+    "Geoff Hurst stayed the only player with a hat-trick in a World Cup final until Kylian Mbappé did it in 2022."
+  ],
+  "quiz": [
+    {
+      "q": "Who found the missing World Cup trophy in 1966?",
+      "options": [
+        "A police officer",
+        "A dog named Pickles",
+        "Bobby Moore"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which player scored nine goals at the 1966 World Cup?",
+      "options": [
+        "Eusébio",
+        "Bobby Charlton",
+        "Franz Beckenbauer"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What did Geoff Hurst achieve in the 1966 final?",
+      "options": [
+        "He saved a penalty",
+        "He scored an own goal",
+        "He scored a hat-trick"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "World Cup 1966",
+    "England",
+    "West Germany",
+    "Wembley",
+    "Eusebio",
+    "Bobby Moore"
+  ],
+  "related_players": [
+    "bobby-moore",
+    "bobby-charlton",
+    "eusebio",
+    "franz-beckenbauer"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 1966 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/1966_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

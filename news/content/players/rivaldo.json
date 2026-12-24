@@ -1,0 +1,144 @@
+{
+  "slug": "rivaldo",
+  "name": "Rivaldo",
+  "wikipedia": "Rivaldo",
+  "status": "legend",
+  "country": "Brazil",
+  "position": "Midfielder",
+  "born": "1972-04-19",
+  "birthplace": "Recife, Brazil",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Santa Cruz",
+      "years": "1988-1992"
+    },
+    {
+      "name": "Mogi Mirim",
+      "years": "1992-1994"
+    },
+    {
+      "name": "Palmeiras",
+      "years": "1994-1996"
+    },
+    {
+      "name": "Deportivo La Coruña",
+      "years": "1996-1997"
+    },
+    {
+      "name": "Barcelona",
+      "years": "1997-2002"
+    },
+    {
+      "name": "AC Milan",
+      "years": "2002-2003"
+    },
+    {
+      "name": "Cruzeiro",
+      "years": "2004"
+    },
+    {
+      "name": "Olympiacos",
+      "years": "2004-2007"
+    },
+    {
+      "name": "AEK Athens",
+      "years": "2007-2008"
+    },
+    {
+      "name": "Bunyodkor",
+      "years": "2008-2011"
+    },
+    {
+      "name": "São Paulo",
+      "years": "2011"
+    },
+    {
+      "name": "Kabuscorp",
+      "years": "2012"
+    },
+    {
+      "name": "São Caetano",
+      "years": "2013"
+    },
+    {
+      "name": "Mogi Mirim",
+      "years": "2014-2015"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2002)",
+    "Ballon d'Or (1999)",
+    "FIFA World Player of the Year (1999)",
+    "Champions League winner (2003)",
+    "Copa América winner (1999)",
+    "Two La Liga titles with Barcelona"
+  ],
+  "title": "Rivaldo: Brazil's left-footed magician and Ballon d'Or winner",
+  "description": "Discover Rivaldo, the Brazilian star with a magic left foot who won the 1999 Ballon d'Or and the 2002 World Cup. A fun read-aloud football story for kids.",
+  "nickname": null,
+  "story": [
+    "In the hot, busy city of Recife, in the northeast of Brazil, a skinny boy named Rivaldo played football on dusty streets. His family did not have much money, and life was not always easy. But when the ball touched his left foot, something special happened. It seemed to listen to him.",
+    "Rivaldo started his career with a local club, Santa Cruz. He was tall and thin, and some people thought he looked too fragile to become a star. Rivaldo did not argue. He simply kept playing, and his goals did the talking. He moved to bigger Brazilian clubs, then to Deportivo La Coruña in Spain, and in 1997 he joined the famous club Barcelona.",
+    "At Barcelona he became a hero. He could curl free kicks over the wall, dribble through tiny gaps and shoot from almost anywhere. In 1999 he won the Ballon d'Or and was also named FIFA World Player of the Year. That same summer he helped Brazil win the Copa América.",
+    "His most famous goal came on a tense June evening in 2001. Barcelona needed to beat Valencia to reach the next season's Champions League. The score was two to two, and the clock showed eighty-nine minutes. The ball floated toward Rivaldo with his back to goal. He chested it up, threw himself into the air and smashed a bicycle kick into the top corner. It was his third goal of the night. The stadium shook with joy.",
+    "In 2002, Rivaldo starred at the World Cup alongside Ronaldo and Ronaldinho. Fans called them the three Rs, and together they brought the trophy home to Brazil. A year later, playing for AC Milan, he won the Champions League too.",
+    "Rivaldo loved the game so much that he kept playing until he was forty-three. He played in Greece, in Uzbekistan and even in Angola, sharing his skills with fans all over the world. His story reminds us that how you look does not decide how good you can become. What counts is what you do with the ball, and how hard you keep trying."
+  ],
+  "fun_facts": [
+    "Rivaldo's hat-trick against Valencia in 2001 was finished with a bicycle kick in the 89th minute.",
+    "He played professional football in Brazil, Spain, Italy, Greece, Uzbekistan and Angola.",
+    "Rivaldo kept playing until 2015, when he was 43 years old."
+  ],
+  "lesson": "Rivaldo teaches us to let our effort and our play answer anyone who doubts us.",
+  "quiz": [
+    {
+      "q": "Which club did Rivaldo join in Spain in 1997?",
+      "options": [
+        "Valencia",
+        "Real Madrid",
+        "Barcelona"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What kind of kick did Rivaldo use to finish his famous hat-trick in 2001?",
+      "options": [
+        "A bicycle kick",
+        "A penalty",
+        "A back-heel"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What did fans call Rivaldo, Ronaldo and Ronaldinho at the 2002 World Cup?",
+      "options": [
+        "The Brazil Brothers",
+        "The three Rs",
+        "The Samba Squad"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Brazil",
+    "Barcelona",
+    "AC Milan",
+    "Midfielder",
+    "World Cup winner",
+    "Ballon d'Or winner",
+    "Legend"
+  ],
+  "related": [
+    "ronaldo-nazario",
+    "ronaldinho",
+    "romario",
+    "luis-figo"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rivaldo"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "year": 2022,
+  "slug": "2022",
+  "host": "Qatar",
+  "teams": 32,
+  "winner": "Argentina",
+  "runner_up": "France",
+  "final_score": "3-3 (after extra time; Argentina won 4-2 on penalties)",
+  "final_venue": "Lusail Stadium, Lusail",
+  "final_date": "2022-12-18",
+  "third": "Croatia",
+  "top_scorer": "Kylian Mbappé (France), 8 goals",
+  "best_player": "Lionel Messi (Argentina)",
+  "title": "World Cup 2022: Messi's dream comes true in Qatar",
+  "description": "The 2022 World Cup in Qatar: Morocco's historic run, Mbappé's hat-trick in the final, and Lionel Messi finally lifting the trophy after a penalty shootout.",
+  "story": [
+    "The 2022 World Cup was different from every World Cup before it. It took place in Qatar, in the Middle East, and because summers there are so hot, it was played in November and December. Some fans watched the final while decorating their holiday trees!",
+    "Argentina had Lionel Messi, who was thirty-five and had never won the World Cup. Then, in their very first game, Argentina lost to Saudi Arabia. It was a huge shock. But Messi and his teammates did not give up. With the young striker Julián Álvarez scoring goals and the whole team fighting for every ball, they won game after game. Meanwhile, Morocco amazed the world by becoming the first team from Africa to reach the semi-finals.",
+    "The final against France may be the most exciting ever played. Messi scored a penalty, and Ángel Di María added a second. Argentina led 2-0 with only ten minutes left. Then France's Kylian Mbappé scored twice in about ninety seconds. It was 2-2! In extra time Messi scored again, but Mbappé answered with another penalty. It finished 3-3, and Mbappé had become only the second player to score a hat-trick in a World Cup final.",
+    "In the very last seconds, Argentina's goalkeeper Emiliano Martínez stretched out a leg to make an incredible save. Then, in the penalty shootout, he saved again. When Gonzalo Montiel scored the winning kick, Argentina had won 4-2 on penalties.",
+    "Messi lifted the trophy at last, and he became the first player to win the Golden Ball twice. Mbappé won the Golden Boot with eight goals, and Croatia finished third. The lesson from 2022 is that dreams can take a long time. Messi waited his whole career, and he never stopped trying."
+  ],
+  "fun_facts": [
+    "The 2022 World Cup was the first to be played in the Middle East and the first held in November and December.",
+    "Lionel Messi is the only player to have won the Golden Ball twice, in 2014 and 2022.",
+    "Argentina lost their first game in 2022 and still won the World Cup, just as Spain had done in 2010."
+  ],
+  "quiz": [
+    {
+      "q": "In which months was the 2022 World Cup played?",
+      "options": [
+        "June and July",
+        "November and December",
+        "March and April"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which team became the first from Africa to reach a World Cup semi-final?",
+      "options": [
+        "Morocco",
+        "Cameroon",
+        "Senegal"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many goals did Kylian Mbappé score in the 2022 final?",
+      "options": [
+        "One",
+        "Two",
+        "Three"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "World Cup 2022",
+    "Argentina",
+    "France",
+    "Lionel Messi",
+    "Kylian Mbappe",
+    "Qatar"
+  ],
+  "related_players": [
+    "lionel-messi",
+    "kylian-mbappe",
+    "julian-alvarez",
+    "luka-modric",
+    "achraf-hakimi"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 2022 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

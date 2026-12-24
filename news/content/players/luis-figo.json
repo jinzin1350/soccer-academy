@@ -1,0 +1,104 @@
+{
+  "slug": "luis-figo",
+  "name": "Luís Figo",
+  "wikipedia": "Luís_Figo",
+  "status": "legend",
+  "country": "Portugal",
+  "position": "Midfielder",
+  "born": "1972-11-04",
+  "birthplace": "Almada, Portugal",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Sporting CP",
+      "years": "1989-1995"
+    },
+    {
+      "name": "Barcelona",
+      "years": "1995-2000"
+    },
+    {
+      "name": "Real Madrid",
+      "years": "2000-2005"
+    },
+    {
+      "name": "Inter Milan",
+      "years": "2005-2009"
+    }
+  ],
+  "honours": [
+    "Ballon d'Or (2000)",
+    "FIFA World Player of the Year (2001)",
+    "Champions League winner (2002)",
+    "Four La Liga titles and four Serie A titles",
+    "World Youth Championship winner (1991)",
+    "127 caps for Portugal"
+  ],
+  "title": "Luís Figo: Portugal's dazzling winger and Ballon d'Or winner",
+  "description": "Meet Luís Figo, the Portuguese winger who won the 2000 Ballon d'Or and starred for Barcelona, Real Madrid and Inter. A fun read-aloud story for young fans.",
+  "nickname": null,
+  "story": [
+    "Across the river from Lisbon, in the town of Almada, a boy named Luís Figo learned football on the street. He played with a small team of local kids, and he also played futsal, a fast game on a hard court with a smaller, heavier ball. On those tight courts, there was no room for mistakes. Luís learned to keep the ball close, change direction in a flash and make quick decisions.",
+    "When he was twelve, he joined the youth academy of Sporting, one of Portugal's biggest clubs. In 1991, Portugal hosted the World Youth Championship for under-twenty players, and Luís was part of a brilliant young team that won it. People called them the golden generation.",
+    "In 1995 he moved to Barcelona. Fans loved him. He raced down the wing, faced up to defenders and danced past them with stepovers and sudden bursts of speed. Then he would whip in perfect crosses for his teammates. He helped Barcelona win two Spanish league titles.",
+    "In 2000 he made a surprising move to Real Madrid, Barcelona's biggest rivals, for a world record transfer fee at the time. That same year he won the Ballon d'Or. At Real Madrid he joined stars like Zinedine Zidane and Ronaldo, and in 2002 they won the Champions League together. In 2001 he was also named FIFA World Player of the Year.",
+    "Luís later moved to Inter Milan, where he won four Italian league titles in a row before retiring in 2009. For Portugal, he played one hundred and twenty-seven times. In 2004, his country hosted the European Championship, and Luís helped the team reach the final, a proud moment for the whole nation.",
+    "Luís Figo always said that the street and futsal made him the player he became. His story shows that you can practise anywhere, on a court, in a park or on the street, and every touch helps you improve."
+  ],
+  "fun_facts": [
+    "Figo played futsal as a boy, which helped him learn close control and quick thinking.",
+    "When he moved from Barcelona to Real Madrid in 2000, it was a world record transfer fee at the time.",
+    "He won four league titles in Spain and four more in Italy."
+  ],
+  "lesson": "Figo shows that practising in small spaces, like futsal courts, can sharpen your skills and your decisions.",
+  "quiz": [
+    {
+      "q": "What fast indoor game did Figo play as a boy?",
+      "options": [
+        "Basketball",
+        "Futsal",
+        "Handball"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which club did Figo join in 1995?",
+      "options": [
+        "Barcelona",
+        "Real Madrid",
+        "Inter Milan"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "In which year did Figo win the Ballon d'Or?",
+      "options": [
+        "1995",
+        "2004",
+        "2000"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Portugal",
+    "Barcelona",
+    "Real Madrid",
+    "Inter Milan",
+    "Midfielder",
+    "Ballon d'Or winner",
+    "Legend"
+  ],
+  "related": [
+    "zinedine-zidane",
+    "cristiano-ronaldo",
+    "rivaldo",
+    "roberto-carlos"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lu%C3%ADs_Figo"
+    }
+  ]
+}

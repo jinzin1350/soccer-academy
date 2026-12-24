@@ -1,0 +1,119 @@
+{
+  "slug": "ruud-gullit",
+  "name": "Ruud Gullit",
+  "wikipedia": "Ruud_Gullit",
+  "status": "legend",
+  "country": "Netherlands",
+  "position": "Midfielder",
+  "born": "1962-09-01",
+  "birthplace": "Amsterdam, Netherlands",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Haarlem",
+      "years": "1979-1982"
+    },
+    {
+      "name": "Feyenoord",
+      "years": "1982-1985"
+    },
+    {
+      "name": "PSV Eindhoven",
+      "years": "1985-1987"
+    },
+    {
+      "name": "AC Milan",
+      "years": "1987-1993"
+    },
+    {
+      "name": "Sampdoria",
+      "years": "1993-1994"
+    },
+    {
+      "name": "AC Milan",
+      "years": "1994"
+    },
+    {
+      "name": "Sampdoria",
+      "years": "1994-1995"
+    },
+    {
+      "name": "Chelsea",
+      "years": "1995-1998"
+    }
+  ],
+  "honours": [
+    "Ballon d'Or (1987)",
+    "European Championship winner as captain (1988)",
+    "Two European Cups with AC Milan (1989, 1990)",
+    "FA Cup winner as Chelsea player-manager (1997)",
+    "League titles in the Netherlands and Italy"
+  ],
+  "title": "Ruud Gullit: the Dutch star who could play everywhere",
+  "description": "Meet Ruud Gullit, the Dutch star who won the 1987 Ballon d'Or, captained the Netherlands to Euro 1988 and won the FA Cup as a manager. A story for kids.",
+  "nickname": "The Black Tulip",
+  "story": [
+    "Ruud Gullit grew up in Amsterdam, in the Netherlands. His father had moved there from Suriname, in South America. Ruud spent his childhood playing football in the streets and small squares of the city. One of the boys he played with was Frank Rijkaard, who would also become a famous footballer. Years later, the two friends would win big trophies side by side.",
+    "Ruud was tall, strong and very fast, and he had amazing skill too. That rare mix meant he could play almost anywhere: in defence, in midfield or up front. At sixteen he made his debut for Haarlem. Then he moved to Feyenoord, where he played alongside the great Johan Cruyff and won the Dutch league and cup. Next came PSV Eindhoven, and two more league titles.",
+    "In 1987, AC Milan brought him to Italy. Ruud, with his famous dreadlocks bouncing as he ran, became the star of a brilliant team that also included his Dutch teammates Marco van Basten and his old street friend Frank Rijkaard. That year, Ruud won the Ballon d'Or. With Milan he won the European Cup twice, and he scored two goals in the 1989 final.",
+    "In 1988 he was captain of the Netherlands at the European Championship. In the final against the Soviet Union, Ruud rose high and headed the first goal. Then van Basten scored a famous volley, and the Netherlands won their first major international trophy.",
+    "Near the end of his career, Ruud joined Chelsea in London. Soon he became the team's player-manager, which means he played and coached at the same time. In 1997 he led Chelsea to the FA Cup. He was the first manager from outside Britain and Ireland, and the first Black manager, to win a major trophy in British football.",
+    "Ruud's story shows the value of being an all-round player. Learn to defend, to pass and to score, and your team will always find a place for you."
+  ],
+  "fun_facts": [
+    "Ruud Gullit was born with the name Rudi Dil.",
+    "He played street football in Amsterdam with Frank Rijkaard, who later became his teammate at AC Milan and for the Netherlands.",
+    "As Chelsea's player-manager, he won the FA Cup in 1997."
+  ],
+  "lesson": "Gullit teaches young players to learn every part of the game, so they can help the team anywhere on the pitch.",
+  "quiz": [
+    {
+      "q": "Which childhood friend of Gullit later became his teammate at AC Milan?",
+      "options": [
+        "Frank Rijkaard",
+        "Dennis Bergkamp",
+        "Johan Cruyff"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How did Gullit score in the Euro 1988 final?",
+      "options": [
+        "A penalty",
+        "A header",
+        "A free kick"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which English club did Gullit lead to the FA Cup as player-manager?",
+      "options": [
+        "Arsenal",
+        "Liverpool",
+        "Chelsea"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Netherlands",
+    "AC Milan",
+    "Chelsea",
+    "Feyenoord",
+    "Midfielder",
+    "Ballon d'Or winner",
+    "Legend"
+  ],
+  "related": [
+    "marco-van-basten",
+    "johan-cruyff",
+    "dennis-bergkamp",
+    "franco-baresi"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ruud_Gullit"
+    }
+  ]
+}

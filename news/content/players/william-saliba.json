@@ -1,0 +1,95 @@
+{
+  "slug": "william-saliba",
+  "name": "William Saliba",
+  "wikipedia": "William_Saliba",
+  "status": "current",
+  "country": "France",
+  "position": "Defender",
+  "born": "2001-03-24",
+  "birthplace": "Bondy, France",
+  "current_club": "Arsenal",
+  "clubs": [
+    {
+      "name": "Saint-Étienne",
+      "years": "2018-2019"
+    },
+    {
+      "name": "Arsenal",
+      "years": "2019-present"
+    }
+  ],
+  "honours": [
+    "Premier League champion (2026)",
+    "World Cup runner-up (2022)",
+    "Champions League runner-up (2026)",
+    "Ligue 1 Young Player of the Year (2021-22)",
+    "PFA Team of the Year (four seasons in a row)"
+  ],
+  "title": "William Saliba: the patient defender who conquered England",
+  "description": "Read the story of William Saliba, the France defender from Bondy who waited through three loans, then helped Arsenal win the 2025-26 Premier League.",
+  "nickname": null,
+  "story": [
+    "In Bondy, a busy town just outside Paris, a six-year-old boy turned up for his first training session at the local club, AS Bondy. His name was William Saliba. One of his very first coaches was a man named Wilfried, whose own son, Kylian Mbappé, would one day become one of the most famous players on the planet.",
+    "William grew bigger and stronger, and he learned to defend with calm and confidence. He joined the academy of Saint-Étienne, a famous club in the centre of France, and made his first-team debut there in 2018.",
+    "In 2019 Arsenal signed William. It was exciting, but there was a twist. Arsenal decided he was not ready yet and sent him back to Saint-Étienne on loan. Then he went on loan to Nice. Then he went on loan to Marseille. For three whole seasons, he waited to play for Arsenal. Some people might have felt forgotten, but William used every season to learn. At Marseille he was named the best young player in the French league.",
+    "When William finally returned to London in 2022, he was ready. Tall, fast and almost impossible to dribble past, he became a rock at the heart of Arsenal's defence. That same year, he played for France at the World Cup in Qatar, where France reached the final.",
+    "The 2025-26 season was the one Arsenal fans had dreamed about. William and his teammates won the Premier League, Arsenal's first league title in twenty-two years. They also reached the Champions League final, losing only in a penalty shootout against Paris Saint-Germain. William even scored his only goal of the season in a 2-1 win over Chelsea.",
+    "At the 2026 World Cup, William helped France reach the semi-finals. In the semi-final against Spain, he hurt his back, and he spent the following months working hard on his recovery.",
+    "Today William Saliba wears the number two shirt for Arsenal, where he has agreed to stay until 2030. His story shows that patience is not wasted time. It is time to grow."
+  ],
+  "fun_facts": [
+    "One of his first coaches at AS Bondy was the father of Kylian Mbappé.",
+    "Arsenal sent him on loan three times before he played a Premier League game for them.",
+    "His only goal of the 2025-26 season helped Arsenal beat Chelsea 2-1."
+  ],
+  "lesson": "Patience is not wasted time, so use every waiting season to learn and get better.",
+  "quiz": [
+    {
+      "q": "Whose father coached William when he was a young boy?",
+      "options": [
+        "Thierry Henry",
+        "Kylian Mbappé",
+        "Zinedine Zidane"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How many years had Arsenal waited for a league title before 2026?",
+      "options": [
+        "22",
+        "5",
+        "50"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which shirt number does William wear at Arsenal?",
+      "options": [
+        "4",
+        "6",
+        "2"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "France",
+    "Arsenal",
+    "Defender",
+    "Premier League champion",
+    "Marseille",
+    "Saint-Étienne"
+  ],
+  "related": [
+    "kylian-mbappe",
+    "declan-rice",
+    "bukayo-saka",
+    "viktor-gyokeres"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/William_Saliba"
+    }
+  ]
+}

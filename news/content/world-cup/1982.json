@@ -1,0 +1,81 @@
+{
+  "year": 1982,
+  "slug": "1982",
+  "host": "Spain",
+  "teams": 24,
+  "winner": "Italy",
+  "runner_up": "West Germany",
+  "final_score": "3-1",
+  "final_venue": "Santiago Bernabéu Stadium, Madrid",
+  "final_date": "1982-07-11",
+  "third": "Poland",
+  "top_scorer": "Paolo Rossi (Italy), 6 goals",
+  "best_player": "Paolo Rossi (Italy)",
+  "title": "World Cup 1982: Paolo Rossi and Italy's third title",
+  "description": "The 1982 World Cup in Spain: 24 teams for the first time, Paolo Rossi's sudden goal rush, Brazil's dazzling team, and Italy's victory in Madrid.",
+  "story": [
+    "In 1982 the World Cup grew bigger. For the first time, twenty-four teams came, and Spain was the host. One player arrived with a lot to prove. Paolo Rossi had not played much football for two years before the tournament, and in Italy's first four matches he did not score once. People said he looked slow and rusty.",
+    "Then Italy met Brazil. That Brazil team was a joy to watch, with Zico, Sócrates and Falcão weaving passing patterns like dancers. Most people thought Brazil would win the whole thing. But Rossi woke up. He scored a hat-trick, and Italy won 3-2 in one of the greatest World Cup games ever played. In the semi-final he scored twice more against Poland.",
+    "The other semi-final, between France and West Germany, was a thriller too. Michel Platini's France and Karl-Heinz Rummenigge's West Germany drew 3-3, and for the first time in history a World Cup match was decided by a penalty shootout. West Germany won it.",
+    "The final in Madrid was Italy against West Germany. Italy missed a penalty in the first half, but they did not let that bother them. In the second half Rossi scored with a header. Then Marco Tardelli fired in a second goal and ran across the pitch shouting with joy, his arms wide open. That celebration is one of the most famous in football. Alessandro Altobelli made it 3-0, and Italy won 3-1.",
+    "Italy's captain, the goalkeeper Dino Zoff, was forty years old, the oldest player ever to win the World Cup. Rossi won the top scorer award and the first official Golden Ball. The lesson from 1982 is to never give up on yourself. Rossi started slowly, but when his moment came, he was ready."
+  ],
+  "fun_facts": [
+    "Dino Zoff was 40 years old when he lifted the trophy in 1982, making him the oldest World Cup winner ever.",
+    "Northern Ireland's Norman Whiteside played at the 1982 World Cup aged just 17 years and 41 days, the youngest player in World Cup history.",
+    "France against West Germany in the 1982 semi-final was the first World Cup match ever decided by a penalty shootout."
+  ],
+  "quiz": [
+    {
+      "q": "How many teams played at the 1982 World Cup?",
+      "options": [
+        "Sixteen",
+        "Twenty-four",
+        "Thirty-two"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which team did Paolo Rossi score a hat-trick against?",
+      "options": [
+        "Brazil",
+        "Poland",
+        "West Germany"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Who was Italy's 40-year-old captain?",
+      "options": [
+        "Marco Tardelli",
+        "Paolo Rossi",
+        "Dino Zoff"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "World Cup 1982",
+    "Italy",
+    "West Germany",
+    "Paolo Rossi",
+    "Spain",
+    "Golden Ball"
+  ],
+  "related_players": [
+    "zico",
+    "michel-platini",
+    "karl-heinz-rummenigge",
+    "diego-maradona"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 1982 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/1982_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

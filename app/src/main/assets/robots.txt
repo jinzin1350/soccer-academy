@@ -6,3 +6,4 @@ Disallow: /v/
 Disallow: /kid
 
 Sitemap: https://kickademy.ca/sitemap.xml
+Sitemap: https://kickademy.ca/news-sitemap.xml

@@ -1,0 +1,846 @@
+{
+  "slug": "golden-boot",
+  "title": "Golden Boot: Europe's and the World Cup's top scorers",
+  "description": "Meet the Golden Boot winners: the European Golden Shoe since 1967-68 and its points system, plus every World Cup top scorer from 1930 to Kylian Mbappé in 2026.",
+  "name": "Golden Boot (European Golden Shoe and World Cup Golden Boot)",
+  "story": [
+    "Every football fan loves a goal. The net ripples, the crowd leaps to its feet, and the scorer runs off with arms spread wide. So it makes sense that there are special prizes for the players who score the most. The two most famous ones are both shaped like a shining golden boot.",
+    "The first is the European Golden Shoe, which some people call the European Golden Boot. It goes to the top league scorer in the whole of Europe across one season. It began in the 1967-68 season, and the very first winner was Eusébio, the great Portuguese striker from Benfica, who scored forty-two league goals.",
+    "At first, the prize simply went to whoever scored the most league goals, no matter where they played. But scoring in some leagues is much harder than in others. So since 1997 there has been a points system. In Europe's five strongest leagues, which are usually England, Spain, Germany, Italy and France, every goal is worth two points. In the next group of leagues, each goal is worth one and a half points. Everywhere else, a goal is worth one point. The player with the most points wins. If two players are level, the one who needed fewer minutes on the pitch wins. Three times in history, two players have shared it.",
+    "There is a curious gap in the list. In the early 1990s, people in Cyprus claimed that a player there had scored forty league goals, but the official records showed far fewer. The argument caused such a muddle that the prize stopped being official. From 1992 to 1996 no golden shoe was handed out. Some record books still name the top scorers from those years, like Scotland's Ally McCoist of Rangers, who scored thirty-four league goals two seasons in a row, but they are not official winners. The prize came back in 1997 with the new points system, and Brazil's Ronaldo won it with Barcelona.",
+    "Lionel Messi has won the European Golden Shoe six times, more than anyone else. In the 2011-12 season he scored fifty league goals for Barcelona, the record, worth one hundred points. Cristiano Ronaldo won it four times. In recent years, Erling Haaland, Kylian Mbappé and Harry Kane have taken turns. Kane won it in 2023-24 and again in 2025-26, both times with thirty-six goals for Bayern Munich.",
+    "The second famous boot belongs to the World Cup. At every tournament, the player who scores the most goals is crowned top scorer. FIFA began handing out an official trophy in 1982. It was first called the Golden Shoe and later renamed the Golden Boot. But fans remember the top scorers all the way back to 1930, when Argentina's Guillermo Stábile scored eight. Today, if players finish level on goals, the one with more assists wins, and after that the one who played fewer minutes. Back in 1962, before any tie-breaks, six players finished level on four goals each.",
+    "The record for a single World Cup belongs to Just Fontaine of France, who scored thirteen goals in 1958. Nobody has come close to that since. At the 1994 World Cup, Oleg Salenko of Russia scored five goals in one game, and he shared the top scorer prize with Bulgaria's Hristo Stoichkov.",
+    "At the 2026 World Cup, played across the United States, Canada and Mexico, Kylian Mbappé of France scored ten goals. That made him the first player to finish as top scorer at two different World Cups, after his eight goals in 2022. Lionel Messi was next with eight.",
+    "Goals win games, but even the greatest scorers will tell you they needed teammates to pass them the ball. Every golden boot is really a team story, with one very happy finisher at the end."
+  ],
+  "winners": [
+    {
+      "season": "1967-68",
+      "winner": "Eusébio",
+      "country": "Portugal",
+      "club": "Benfica",
+      "goals": 42,
+      "slug": "eusebio"
+    },
+    {
+      "season": "1968-69",
+      "winner": "Petar Zhekov",
+      "country": "Bulgaria",
+      "club": "CSKA Sofia",
+      "goals": 36,
+      "slug": null
+    },
+    {
+      "season": "1969-70",
+      "winner": "Gerd Müller",
+      "country": "West Germany",
+      "club": "Bayern Munich",
+      "goals": 38,
+      "slug": "gerd-muller"
+    },
+    {
+      "season": "1970-71",
+      "winner": "Josip Skoblar",
+      "country": "Yugoslavia",
+      "club": "Marseille",
+      "goals": 44,
+      "slug": null
+    },
+    {
+      "season": "1971-72",
+      "winner": "Gerd Müller",
+      "country": "West Germany",
+      "club": "Bayern Munich",
+      "goals": 40,
+      "slug": "gerd-muller"
+    },
+    {
+      "season": "1972-73",
+      "winner": "Eusébio",
+      "country": "Portugal",
+      "club": "Benfica",
+      "goals": 40,
+      "slug": "eusebio"
+    },
+    {
+      "season": "1973-74",
+      "winner": "Héctor Yazalde",
+      "country": "Argentina",
+      "club": "Sporting CP",
+      "goals": 46,
+      "slug": null
+    },
+    {
+      "season": "1974-75",
+      "winner": "Dudu Georgescu",
+      "country": "Romania",
+      "club": "Dinamo Bucharest",
+      "goals": 33,
+      "slug": null
+    },
+    {
+      "season": "1975-76",
+      "winner": "Sotiris Kaiafas",
+      "country": "Cyprus",
+      "club": "Omonia Nicosia",
+      "goals": 39,
+      "slug": null
+    },
+    {
+      "season": "1976-77",
+      "winner": "Dudu Georgescu",
+      "country": "Romania",
+      "club": "Dinamo Bucharest",
+      "goals": 47,
+      "slug": null
+    },
+    {
+      "season": "1977-78",
+      "winner": "Hans Krankl",
+      "country": "Austria",
+      "club": "Rapid Vienna",
+      "goals": 41,
+      "slug": null
+    },
+    {
+      "season": "1978-79",
+      "winner": "Kees Kist",
+      "country": "Netherlands",
+      "club": "AZ",
+      "goals": 34,
+      "slug": null
+    },
+    {
+      "season": "1979-80",
+      "winner": "Erwin Vandenbergh",
+      "country": "Belgium",
+      "club": "Lierse",
+      "goals": 39,
+      "slug": null
+    },
+    {
+      "season": "1980-81",
+      "winner": "Georgi Slavkov",
+      "country": "Bulgaria",
+      "club": "Botev Plovdiv",
+      "goals": 31,
+      "slug": null
+    },
+    {
+      "season": "1981-82",
+      "winner": "Wim Kieft",
+      "country": "Netherlands",
+      "club": "Ajax",
+      "goals": 32,
+      "slug": null
+    },
+    {
+      "season": "1982-83",
+      "winner": "Fernando Gomes",
+      "country": "Portugal",
+      "club": "Porto",
+      "goals": 36,
+      "slug": null
+    },
+    {
+      "season": "1983-84",
+      "winner": "Ian Rush",
+      "country": "Wales",
+      "club": "Liverpool",
+      "goals": 32,
+      "slug": null
+    },
+    {
+      "season": "1984-85",
+      "winner": "Fernando Gomes",
+      "country": "Portugal",
+      "club": "Porto",
+      "goals": 39,
+      "slug": null
+    },
+    {
+      "season": "1985-86",
+      "winner": "Marco van Basten",
+      "country": "Netherlands",
+      "club": "Ajax",
+      "goals": 37,
+      "slug": "marco-van-basten"
+    },
+    {
+      "season": "1986-87",
+      "winner": "Toni Polster",
+      "country": "Austria",
+      "club": "Austria Vienna",
+      "goals": 39,
+      "slug": null,
+      "note": "Rodion Cămătaru (Dinamo Bucharest, 44 goals) was first named winner but was later disqualified; the shoe went to Polster in 1990"
+    },
+    {
+      "season": "1987-88",
+      "winner": "Tanju Çolak",
+      "country": "Turkey",
+      "club": "Galatasaray",
+      "goals": 39,
+      "slug": null
+    },
+    {
+      "season": "1988-89",
+      "winner": "Dorin Mateuț",
+      "country": "Romania",
+      "club": "Dinamo Bucharest",
+      "goals": 43,
+      "slug": null
+    },
+    {
+      "season": "1989-90",
+      "winner": "Hristo Stoichkov",
+      "country": "Bulgaria",
+      "club": "CSKA Sofia",
+      "goals": 38,
+      "slug": "hristo-stoichkov",
+      "note": "Shared award: both players finished level"
+    },
+    {
+      "season": "1989-90",
+      "winner": "Hugo Sánchez",
+      "country": "Mexico",
+      "club": "Real Madrid",
+      "goals": 38,
+      "slug": null,
+      "note": "Shared award: both players finished level"
+    },
+    {
+      "season": "1990-91",
+      "winner": "Darko Pančev",
+      "country": "Yugoslavia",
+      "club": "Red Star Belgrade",
+      "goals": 34,
+      "slug": null,
+      "note": "Pančev was only handed his trophy in 2006, after a protest from Cyprus delayed it"
+    },
+    {
+      "season": "1991-92",
+      "winner": "Ally McCoist",
+      "country": "Scotland",
+      "club": "Rangers",
+      "goals": 34,
+      "slug": null,
+      "official": false,
+      "note": "Unofficial: no Golden Shoe was awarded from 1991-92 to 1995-96; some record books list this player as the top league scorer in Europe that season"
+    },
+    {
+      "season": "1992-93",
+      "winner": "Ally McCoist",
+      "country": "Scotland",
+      "club": "Rangers",
+      "goals": 34,
+      "slug": null,
+      "official": false,
+      "note": "Unofficial: no Golden Shoe was awarded from 1991-92 to 1995-96; some record books list this player as the top league scorer in Europe that season"
+    },
+    {
+      "season": "1993-94",
+      "winner": "David Taylor",
+      "country": "Wales",
+      "club": "Porthmadog",
+      "goals": 43,
+      "slug": null,
+      "official": false,
+      "note": "Unofficial: no Golden Shoe was awarded from 1991-92 to 1995-96; some record books list this player as the top league scorer in Europe that season"
+    },
+    {
+      "season": "1994-95",
+      "winner": "Arsen Avetisyan",
+      "country": "Armenia",
+      "club": "Homenetmen Yerevan",
+      "goals": 39,
+      "slug": null,
+      "official": false,
+      "note": "Unofficial: no Golden Shoe was awarded from 1991-92 to 1995-96; some record books list this player as the top league scorer in Europe that season"
+    },
+    {
+      "season": "1995-96",
+      "winner": "Zviad Endeladze",
+      "country": "Georgia",
+      "club": "Margveti Zestaponi",
+      "goals": 40,
+      "slug": null,
+      "official": false,
+      "note": "Unofficial: no Golden Shoe was awarded from 1991-92 to 1995-96; some record books list this player as the top league scorer in Europe that season"
+    },
+    {
+      "season": "1996-97",
+      "winner": "Ronaldo",
+      "country": "Brazil",
+      "club": "Barcelona",
+      "goals": 34,
+      "slug": "ronaldo-nazario",
+      "points": 68
+    },
+    {
+      "season": "1997-98",
+      "winner": "Nikos Machlas",
+      "country": "Greece",
+      "club": "Vitesse",
+      "goals": 34,
+      "slug": null,
+      "points": 68
+    },
+    {
+      "season": "1998-99",
+      "winner": "Mário Jardel",
+      "country": "Brazil",
+      "club": "Porto",
+      "goals": 36,
+      "slug": null,
+      "points": 54
+    },
+    {
+      "season": "1999-2000",
+      "winner": "Kevin Phillips",
+      "country": "England",
+      "club": "Sunderland",
+      "goals": 30,
+      "slug": null,
+      "points": 60
+    },
+    {
+      "season": "2000-01",
+      "winner": "Henrik Larsson",
+      "country": "Sweden",
+      "club": "Celtic",
+      "goals": 35,
+      "slug": null,
+      "points": 52.5
+    },
+    {
+      "season": "2001-02",
+      "winner": "Mário Jardel",
+      "country": "Brazil",
+      "club": "Sporting CP",
+      "goals": 42,
+      "slug": null,
+      "points": 63
+    },
+    {
+      "season": "2002-03",
+      "winner": "Roy Makaay",
+      "country": "Netherlands",
+      "club": "Deportivo La Coruña",
+      "goals": 29,
+      "slug": null,
+      "points": 58
+    },
+    {
+      "season": "2003-04",
+      "winner": "Thierry Henry",
+      "country": "France",
+      "club": "Arsenal",
+      "goals": 30,
+      "slug": "thierry-henry",
+      "points": 60
+    },
+    {
+      "season": "2004-05",
+      "winner": "Thierry Henry",
+      "country": "France",
+      "club": "Arsenal",
+      "goals": 25,
+      "slug": "thierry-henry",
+      "points": 50,
+      "note": "Shared award: both players finished level"
+    },
+    {
+      "season": "2004-05",
+      "winner": "Diego Forlán",
+      "country": "Uruguay",
+      "club": "Villarreal",
+      "goals": 25,
+      "slug": null,
+      "points": 50,
+      "note": "Shared award: both players finished level"
+    },
+    {
+      "season": "2005-06",
+      "winner": "Luca Toni",
+      "country": "Italy",
+      "club": "Fiorentina",
+      "goals": 31,
+      "slug": null,
+      "points": 62
+    },
+    {
+      "season": "2006-07",
+      "winner": "Francesco Totti",
+      "country": "Italy",
+      "club": "Roma",
+      "goals": 26,
+      "slug": null,
+      "points": 52
+    },
+    {
+      "season": "2007-08",
+      "winner": "Cristiano Ronaldo",
+      "country": "Portugal",
+      "club": "Manchester United",
+      "goals": 31,
+      "slug": "cristiano-ronaldo",
+      "points": 62
+    },
+    {
+      "season": "2008-09",
+      "winner": "Diego Forlán",
+      "country": "Uruguay",
+      "club": "Atlético Madrid",
+      "goals": 32,
+      "slug": null,
+      "points": 64
+    },
+    {
+      "season": "2009-10",
+      "winner": "Lionel Messi",
+      "country": "Argentina",
+      "club": "Barcelona",
+      "goals": 34,
+      "slug": "lionel-messi",
+      "points": 68
+    },
+    {
+      "season": "2010-11",
+      "winner": "Cristiano Ronaldo",
+      "country": "Portugal",
+      "club": "Real Madrid",
+      "goals": 40,
+      "slug": "cristiano-ronaldo",
+      "points": 80
+    },
+    {
+      "season": "2011-12",
+      "winner": "Lionel Messi",
+      "country": "Argentina",
+      "club": "Barcelona",
+      "goals": 50,
+      "slug": "lionel-messi",
+      "points": 100
+    },
+    {
+      "season": "2012-13",
+      "winner": "Lionel Messi",
+      "country": "Argentina",
+      "club": "Barcelona",
+      "goals": 46,
+      "slug": "lionel-messi",
+      "points": 92
+    },
+    {
+      "season": "2013-14",
+      "winner": "Luis Suárez",
+      "country": "Uruguay",
+      "club": "Liverpool",
+      "goals": 31,
+      "slug": null,
+      "points": 62,
+      "note": "Shared award: both players finished level"
+    },
+    {
+      "season": "2013-14",
+      "winner": "Cristiano Ronaldo",
+      "country": "Portugal",
+      "club": "Real Madrid",
+      "goals": 31,
+      "slug": "cristiano-ronaldo",
+      "points": 62,
+      "note": "Shared award: both players finished level"
+    },
+    {
+      "season": "2014-15",
+      "winner": "Cristiano Ronaldo",
+      "country": "Portugal",
+      "club": "Real Madrid",
+      "goals": 48,
+      "slug": "cristiano-ronaldo",
+      "points": 96
+    },
+    {
+      "season": "2015-16",
+      "winner": "Luis Suárez",
+      "country": "Uruguay",
+      "club": "Barcelona",
+      "goals": 40,
+      "slug": null,
+      "points": 80
+    },
+    {
+      "season": "2016-17",
+      "winner": "Lionel Messi",
+      "country": "Argentina",
+      "club": "Barcelona",
+      "goals": 37,
+      "slug": "lionel-messi",
+      "points": 74
+    },
+    {
+      "season": "2017-18",
+      "winner": "Lionel Messi",
+      "country": "Argentina",
+      "club": "Barcelona",
+      "goals": 34,
+      "slug": "lionel-messi",
+      "points": 68
+    },
+    {
+      "season": "2018-19",
+      "winner": "Lionel Messi",
+      "country": "Argentina",
+      "club": "Barcelona",
+      "goals": 36,
+      "slug": "lionel-messi",
+      "points": 72
+    },
+    {
+      "season": "2019-20",
+      "winner": "Ciro Immobile",
+      "country": "Italy",
+      "club": "Lazio",
+      "goals": 36,
+      "slug": null,
+      "points": 72
+    },
+    {
+      "season": "2020-21",
+      "winner": "Robert Lewandowski",
+      "country": "Poland",
+      "club": "Bayern Munich",
+      "goals": 41,
+      "slug": "robert-lewandowski",
+      "points": 82
+    },
+    {
+      "season": "2021-22",
+      "winner": "Robert Lewandowski",
+      "country": "Poland",
+      "club": "Bayern Munich",
+      "goals": 35,
+      "slug": "robert-lewandowski",
+      "points": 70
+    },
+    {
+      "season": "2022-23",
+      "winner": "Erling Haaland",
+      "country": "Norway",
+      "club": "Manchester City",
+      "goals": 36,
+      "slug": "erling-haaland",
+      "points": 72
+    },
+    {
+      "season": "2023-24",
+      "winner": "Harry Kane",
+      "country": "England",
+      "club": "Bayern Munich",
+      "goals": 36,
+      "slug": "harry-kane",
+      "points": 72
+    },
+    {
+      "season": "2024-25",
+      "winner": "Kylian Mbappé",
+      "country": "France",
+      "club": "Real Madrid",
+      "goals": 31,
+      "slug": "kylian-mbappe",
+      "points": 62
+    },
+    {
+      "season": "2025-26",
+      "winner": "Harry Kane",
+      "country": "England",
+      "club": "Bayern Munich",
+      "goals": 36,
+      "slug": "harry-kane",
+      "points": 72
+    }
+  ],
+  "world_cup_winners": [
+    {
+      "year": 1930,
+      "winner": "Guillermo Stábile",
+      "country": "Argentina",
+      "goals": 8,
+      "slug": null
+    },
+    {
+      "year": 1934,
+      "winner": "Oldřich Nejedlý",
+      "country": "Czechoslovakia",
+      "goals": 5,
+      "slug": null
+    },
+    {
+      "year": 1938,
+      "winner": "Leônidas",
+      "country": "Brazil",
+      "goals": 7,
+      "slug": null,
+      "note": "FIFA first credited him with 8 goals and corrected it to 7 in 2006"
+    },
+    {
+      "year": 1950,
+      "winner": "Ademir",
+      "country": "Brazil",
+      "goals": 9,
+      "slug": null
+    },
+    {
+      "year": 1954,
+      "winner": "Sándor Kocsis",
+      "country": "Hungary",
+      "goals": 11,
+      "slug": null
+    },
+    {
+      "year": 1958,
+      "winner": "Just Fontaine",
+      "country": "France",
+      "goals": 13,
+      "slug": null
+    },
+    {
+      "year": 1962,
+      "winner": "Flórián Albert",
+      "country": "Hungary",
+      "goals": 4,
+      "slug": null,
+      "note": "Shared: several players finished level as top scorer"
+    },
+    {
+      "year": 1962,
+      "winner": "Valentin Ivanov",
+      "country": "Soviet Union",
+      "goals": 4,
+      "slug": null,
+      "note": "Shared: several players finished level as top scorer"
+    },
+    {
+      "year": 1962,
+      "winner": "Garrincha",
+      "country": "Brazil",
+      "goals": 4,
+      "slug": "garrincha",
+      "note": "Shared: several players finished level as top scorer"
+    },
+    {
+      "year": 1962,
+      "winner": "Vavá",
+      "country": "Brazil",
+      "goals": 4,
+      "slug": null,
+      "note": "Shared: several players finished level as top scorer"
+    },
+    {
+      "year": 1962,
+      "winner": "Dražan Jerković",
+      "country": "Yugoslavia",
+      "goals": 4,
+      "slug": null,
+      "note": "Shared: several players finished level as top scorer"
+    },
+    {
+      "year": 1962,
+      "winner": "Leonel Sánchez",
+      "country": "Chile",
+      "goals": 4,
+      "slug": null,
+      "note": "Shared: several players finished level as top scorer"
+    },
+    {
+      "year": 1966,
+      "winner": "Eusébio",
+      "country": "Portugal",
+      "goals": 9,
+      "slug": "eusebio"
+    },
+    {
+      "year": 1970,
+      "winner": "Gerd Müller",
+      "country": "West Germany",
+      "goals": 10,
+      "slug": "gerd-muller"
+    },
+    {
+      "year": 1974,
+      "winner": "Grzegorz Lato",
+      "country": "Poland",
+      "goals": 7,
+      "slug": null
+    },
+    {
+      "year": 1978,
+      "winner": "Mario Kempes",
+      "country": "Argentina",
+      "goals": 6,
+      "slug": null
+    },
+    {
+      "year": 1982,
+      "winner": "Paolo Rossi",
+      "country": "Italy",
+      "goals": 6,
+      "slug": null,
+      "note": "First tournament with an official top scorer trophy (then called the Golden Shoe)"
+    },
+    {
+      "year": 1986,
+      "winner": "Gary Lineker",
+      "country": "England",
+      "goals": 6,
+      "slug": null
+    },
+    {
+      "year": 1990,
+      "winner": "Salvatore Schillaci",
+      "country": "Italy",
+      "goals": 6,
+      "slug": null
+    },
+    {
+      "year": 1994,
+      "winner": "Oleg Salenko",
+      "country": "Russia",
+      "goals": 6,
+      "slug": null,
+      "note": "Shared: several players finished level as top scorer"
+    },
+    {
+      "year": 1994,
+      "winner": "Hristo Stoichkov",
+      "country": "Bulgaria",
+      "goals": 6,
+      "slug": "hristo-stoichkov",
+      "note": "Shared: several players finished level as top scorer"
+    },
+    {
+      "year": 1998,
+      "winner": "Davor Šuker",
+      "country": "Croatia",
+      "goals": 6,
+      "slug": null
+    },
+    {
+      "year": 2002,
+      "winner": "Ronaldo",
+      "country": "Brazil",
+      "goals": 8,
+      "slug": "ronaldo-nazario"
+    },
+    {
+      "year": 2006,
+      "winner": "Miroslav Klose",
+      "country": "Germany",
+      "goals": 5,
+      "slug": null
+    },
+    {
+      "year": 2010,
+      "winner": "Thomas Müller",
+      "country": "Germany",
+      "goals": 5,
+      "slug": null,
+      "note": "Won the tie-break on assists over David Villa, Wesley Sneijder and Diego Forlán, who also scored 5"
+    },
+    {
+      "year": 2014,
+      "winner": "James Rodríguez",
+      "country": "Colombia",
+      "goals": 6,
+      "slug": null
+    },
+    {
+      "year": 2018,
+      "winner": "Harry Kane",
+      "country": "England",
+      "goals": 6,
+      "slug": "harry-kane"
+    },
+    {
+      "year": 2022,
+      "winner": "Kylian Mbappé",
+      "country": "France",
+      "goals": 8,
+      "slug": "kylian-mbappe"
+    },
+    {
+      "year": 2026,
+      "winner": "Kylian Mbappé",
+      "country": "France",
+      "goals": 10,
+      "slug": "kylian-mbappe"
+    }
+  ],
+  "records": [
+    "Lionel Messi has won the European Golden Shoe 6 times, more than anyone; Cristiano Ronaldo is next with 4.",
+    "Messi's 50 league goals (100 points) for Barcelona in 2011-12 are the most ever in a Golden Shoe season.",
+    "Just Fontaine scored 13 goals at the 1958 World Cup, still the most by one player at a single tournament.",
+    "Kylian Mbappé is the only player to finish as World Cup top scorer twice (8 goals in 2022, 10 in 2026).",
+    "Harry Kane has topped the scoring charts at a World Cup (2018) and won the European Golden Shoe twice (2023-24 and 2025-26)."
+  ],
+  "fun_facts": [
+    "Dudu Georgescu of Romania scored 47 league goals in 1976-77, the most by any Golden Shoe winner before the points system began.",
+    "At the 1962 World Cup, six different players shared the title of top scorer with just four goals each.",
+    "Oleg Salenko scored five goals in a single World Cup game against Cameroon in 1994, a record that still stands."
+  ],
+  "quiz": [
+    {
+      "q": "Who won the very first European Golden Shoe in 1967-68?",
+      "options": [
+        "Gerd Müller",
+        "Pelé",
+        "Eusébio"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "In Europe's strongest leagues, how many points is each goal worth in the Golden Shoe race?",
+      "options": [
+        "Two points",
+        "One point",
+        "Three points"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many goals did Just Fontaine score at the 1958 World Cup?",
+      "options": [
+        "Ten",
+        "Thirteen",
+        "Eight"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Golden Boot",
+    "European Golden Shoe",
+    "World Cup",
+    "Top scorers",
+    "Lionel Messi",
+    "Kylian Mbappé",
+    "Harry Kane",
+    "Football awards"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: European Golden Shoe",
+      "url": "https://en.wikipedia.org/wiki/European_Golden_Shoe"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup awards",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_awards"
+    },
+    {
+      "name": "Topend Sports: European Golden Shoe winners",
+      "url": "https://www.topendsports.com/sport/soccer/awards/golden-shoe-europe.htm"
+    }
+  ]
+}

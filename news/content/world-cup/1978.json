@@ -1,0 +1,76 @@
+{
+  "year": 1978,
+  "slug": "1978",
+  "host": "Argentina",
+  "teams": 16,
+  "winner": "Argentina",
+  "runner_up": "Netherlands",
+  "final_score": "3-1 (after extra time)",
+  "final_venue": "Estadio Monumental, Buenos Aires",
+  "final_date": "1978-06-25",
+  "third": "Brazil",
+  "top_scorer": "Mario Kempes (Argentina), 6 goals",
+  "best_player": null,
+  "title": "World Cup 1978: Kempes and Argentina's first title",
+  "description": "The 1978 World Cup in Argentina: clouds of paper confetti, Mario Kempes scoring twice in the final, and a Dutch shot that hit the post in the last minute.",
+  "story": [
+    "Imagine a stadium where, every time the home team walks out, the air fills with millions of tiny pieces of white paper. It looks like a snowstorm in the middle of winter. That was the 1978 World Cup in Argentina, where the fans greeted their team with clouds of confetti.",
+    "Argentina had a striker with long hair and a big heart named Mario Kempes. In the first group stage he did not score a single goal. His coach told him to try shaving off his moustache for luck. Whether it was the shave or not, Kempes suddenly could not stop scoring. He finished with six goals, the most of anyone.",
+    "Their opponents in the final were the Netherlands, playing in their second final in a row. Their great star Johan Cruyff had not come to this World Cup, but the team was still excellent. Brazil were unlucky. They did not lose a single game, but they missed out on the final and finished third.",
+    "The final in Buenos Aires was tense and exciting. Kempes slid in to score first. Late in the game Dick Nanninga headed in an equaliser for the Dutch. Then, in the very last minute, Rob Rensenbrink stretched out his foot and hit the post! If it had gone in, the Netherlands would have been champions. Instead the game went to extra time. Kempes scored again, and Daniel Bertoni added a third. Argentina won 3-1.",
+    "Argentina's captain Daniel Passarella lifted the trophy, and the country celebrated its first World Cup. The lesson from 1978 is that a slow start does not decide your story. Kempes did not score at all at first, but he kept going and became the hero of the final."
+  ],
+  "fun_facts": [
+    "A 17-year-old Diego Maradona was left out of Argentina's 1978 squad because the coach thought he was too young.",
+    "Tunisia beat Mexico 3-1 in 1978, the first time a team from Africa won a match at the World Cup.",
+    "Brazil went through the whole 1978 World Cup without losing a game but still did not reach the final."
+  ],
+  "quiz": [
+    {
+      "q": "What did Argentine fans throw to welcome their team?",
+      "options": [
+        "Flowers",
+        "Paper confetti",
+        "Hats"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "What happened to Rob Rensenbrink's shot in the last minute?",
+      "options": [
+        "It hit the post",
+        "It went into the net",
+        "It was caught by the goalkeeper"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many goals did Mario Kempes score at the 1978 World Cup?",
+      "options": [
+        "Two",
+        "Four",
+        "Six"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "World Cup 1978",
+    "Argentina",
+    "Netherlands",
+    "Mario Kempes",
+    "Buenos Aires",
+    "World Cup history"
+  ],
+  "related_players": [],
+  "sources": [
+    {
+      "name": "Wikipedia: 1978 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/1978_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

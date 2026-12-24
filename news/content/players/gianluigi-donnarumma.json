@@ -1,0 +1,99 @@
+{
+  "slug": "gianluigi-donnarumma",
+  "name": "Gianluigi Donnarumma",
+  "wikipedia": "Gianluigi_Donnarumma",
+  "status": "current",
+  "country": "Italy",
+  "position": "Goalkeeper",
+  "born": "1999-02-25",
+  "birthplace": "Castellammare di Stabia, Italy",
+  "current_club": "Manchester City",
+  "clubs": [
+    {
+      "name": "AC Milan",
+      "years": "2015-2021"
+    },
+    {
+      "name": "Paris Saint-Germain",
+      "years": "2021-2025"
+    },
+    {
+      "name": "Manchester City",
+      "years": "2025-present"
+    }
+  ],
+  "honours": [
+    "European Champion (Euro 2020)",
+    "Player of the Tournament at Euro 2020",
+    "Champions League winner (2025)",
+    "Yashin Trophy (2021, 2025)",
+    "The Best FIFA Goalkeeper (2025)",
+    "Ligue 1 champion (2022, 2023, 2024, 2025)"
+  ],
+  "title": "Gianluigi Donnarumma: Italy's penalty-saving giant",
+  "description": "Meet Gianluigi Donnarumma, the Italy goalkeeper who debuted at 16, won Euro 2020 with penalty saves and lifted the Champions League before joining City.",
+  "nickname": "Gigio",
+  "story": [
+    "Near the beautiful Bay of Naples, in the town of Castellammare di Stabia, there was a family with two goalkeepers. The big brother, Antonio, played in goal. And so did the little brother, Gianluigi, whom everyone called Gigio. Gigio was tall even as a child, with long arms that seemed to reach from one post to the other.",
+    "At fourteen, Gigio joined the youth teams of AC Milan, one of Italy's most famous clubs. He trained so well that, in October 2015, the coach put him in goal for a real Serie A match. Gigio was only sixteen years old. Most young keepers wait years for that moment. Gigio was ready, and he never gave the shirt back.",
+    "Soon he became Italy's number one too. In the summer of 2021, Italy played at Euro 2020, which had been delayed by a year. In the semi-final against Spain, Gigio saved a penalty in the shootout. In the final against England at Wembley Stadium, he did it again, diving to stop the last kick. Italy were champions of Europe, and Gigio became the first goalkeeper ever named Player of the Tournament.",
+    "Next he moved to Paris Saint-Germain in France. There he won the French league again and again, and in 2025 he helped Paris win the Champions League for the first time. That year he was named the world's best goalkeeper.",
+    "In September 2025, Gigio joined Manchester City in England, where he played forty-three games in his first season. There was a sad moment too. Italy missed out on the 2026 World Cup after losing a qualifying play-off on penalties. For a keeper who loves shootouts, that was a hard night. But Gigio knows that great players bounce back.",
+    "Today Gianluigi Donnarumma guards the goal for Manchester City. The tall boy from the Bay of Naples is still stretching out those long arms to keep the ball out of the net."
+  ],
+  "fun_facts": [
+    "He made his Serie A debut for AC Milan when he was only sixteen years old.",
+    "He was the first goalkeeper ever named Player of the Tournament at a European Championship.",
+    "His older brother, Antonio, is also a goalkeeper."
+  ],
+  "lesson": "Stay calm under pressure, because the players who keep cool heads are the ones who make the big saves.",
+  "quiz": [
+    {
+      "q": "How old was Gigio when he made his Serie A debut?",
+      "options": [
+        "Nineteen",
+        "Sixteen",
+        "Twenty-one"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which trophy did he win with Italy in 2021?",
+      "options": [
+        "World Cup",
+        "Copa América",
+        "Euro 2020"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which club did he join in September 2025?",
+      "options": [
+        "Manchester City",
+        "Juventus",
+        "Arsenal"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "Italy",
+    "Manchester City",
+    "Paris Saint-Germain",
+    "AC Milan",
+    "Goalkeeper",
+    "European Champion"
+  ],
+  "related": [
+    "gianluigi-buffon",
+    "desire-doue",
+    "vitinha",
+    "ruben-dias"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gianluigi_Donnarumma"
+    }
+  ]
+}

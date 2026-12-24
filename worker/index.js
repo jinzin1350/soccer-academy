@@ -17,6 +17,7 @@ import { sendCode } from "./email.js";
 import { ask } from "./ask.js";
 import { play, tidyPlay } from "./play.js";
 import { duelRoute, DuelLobby } from "./duel.js";
+import { newsRoute, newsUpload } from "./news.js";
 export { DuelLobby };   // Penalty Duel online: one lobby per academy
 
 const SUPABASE_URL = "https://pklgynkyabqfyazmzuvu.supabase.co";
@@ -67,6 +68,15 @@ export default {
     if (url.pathname.startsWith("/a/") || url.pathname.startsWith("/join/")) {
       try { return await academyPage(request, env, url); }
       catch (e) { console.log("academy page error", e && e.stack || e); return env.ASSETS.fetch(request); }
+    }
+    // football news for kids: the daily stories and their audio (worker/news.js)
+    if (url.pathname.startsWith("/api/news/audio/")) {
+      try { return await newsUpload(request, env, url, { rpcPublic: rpc }); }
+      catch (e) { console.log("news upload error", e && e.stack || e); return new Response(JSON.stringify({ error: "server_error" }), { status: 500 }); }
+    }
+    if (url.pathname === "/news" || url.pathname.startsWith("/news/") || url.pathname.startsWith("/audio/daily/") || url.pathname === "/news-sitemap.xml") {
+      try { return await newsRoute(request, env, url, { rpcPublic: rpc }); }
+      catch (e) { console.log("news error", e && e.stack || e); return new Response("Something went wrong. Please try again.", { status: 503 }); }
     }
     // the free games: names, points, the public board and saves (their own D1 database, PLAY)
     if (url.pathname === "/api/play") return play(request, env);

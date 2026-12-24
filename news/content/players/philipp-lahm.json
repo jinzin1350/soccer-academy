@@ -1,0 +1,95 @@
+{
+  "slug": "philipp-lahm",
+  "name": "Philipp Lahm",
+  "wikipedia": "Philipp_Lahm",
+  "status": "legend",
+  "country": "Germany",
+  "position": "Defender",
+  "born": "1983-11-11",
+  "birthplace": "Munich, Germany",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Bayern Munich",
+      "years": "2002-2017"
+    },
+    {
+      "name": "VfB Stuttgart",
+      "years": "2003-2005"
+    }
+  ],
+  "honours": [
+    "World Cup winner as captain (2014)",
+    "Champions League winner as captain (2013)",
+    "Eight Bundesliga titles",
+    "Six German Cups",
+    "113 caps for Germany"
+  ],
+  "title": "Philipp Lahm: Germany's clever World Cup-winning captain",
+  "description": "Meet Philipp Lahm, the small but brilliant defender who captained Bayern Munich and Germany to the biggest trophies. A read-aloud football story for kids.",
+  "nickname": null,
+  "story": [
+    "Philipp Lahm grew up in Munich, in the south of Germany. As a boy he loved Bayern Munich so much that he became a ball boy at the city's Olympic Stadium, where the team played. He would stand by the touchline and watch every move the players made. When he was eleven, he joined Bayern's youth teams.",
+    "Philipp was small. Even as an adult, he was only one metre seventy tall, shorter than most of the players he faced. But he was quick, he was smart and he almost never made a mistake. He read the game like a book, always knowing what would happen next.",
+    "To get more playing time, Bayern sent him on loan to Stuttgart for two seasons. There he grew in confidence and showed he was ready for the top. When he came back to Bayern, he became a regular, and he stayed for the rest of his career.",
+    "In 2006, Germany hosted the World Cup. In the very first match of the whole tournament, against Costa Rica, Philipp cut inside and curled a beautiful shot into the top corner. It was the first goal of that World Cup, and the home crowd roared.",
+    "Philipp could play on either side of defence and even in midfield. His coaches trusted him so much that he became captain of both Bayern and Germany. In 2013 he lifted the Champions League trophy as Bayern won the league, the cup and the Champions League in one season. A year later, in 2014, he captained Germany at the World Cup in Brazil. Germany beat Argentina in the final, and Philipp lifted the golden trophy in Rio de Janeiro.",
+    "Right after becoming world champion, he decided to stop playing for Germany, and three years later he retired from Bayern too, while he was still one of the best. Later he helped lead the organization of Euro 2024 in Germany. Philipp's story shows that you do not need to be big to be a giant. Intelligence, focus and calm leadership can carry you to the very top."
+  ],
+  "fun_facts": [
+    "Lahm scored the very first goal of the 2006 World Cup, against Costa Rica.",
+    "As a boy, he was a ball boy at Munich's Olympic Stadium.",
+    "He retired from international football right after captaining Germany to the 2014 World Cup."
+  ],
+  "lesson": "Lahm shows that being smart, calm and reliable can make you a leader, whatever your size.",
+  "quiz": [
+    {
+      "q": "Which team did Germany play in the first match of the 2006 World Cup?",
+      "options": [
+        "Costa Rica",
+        "Argentina",
+        "Brazil"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which club was Lahm loaned to for two seasons?",
+      "options": [
+        "Borussia Dortmund",
+        "VfB Stuttgart",
+        "Hamburg"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which team did Germany beat in the 2014 World Cup final?",
+      "options": [
+        "Brazil",
+        "France",
+        "Argentina"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Germany",
+    "Bayern Munich",
+    "Defender",
+    "World Cup winner",
+    "Champions League winner",
+    "Captain",
+    "Legend"
+  ],
+  "related": [
+    "franz-beckenbauer",
+    "lothar-matthaus",
+    "karl-heinz-rummenigge",
+    "joshua-kimmich"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Philipp_Lahm"
+    }
+  ]
+}

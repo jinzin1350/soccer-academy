@@ -1,0 +1,86 @@
+{
+  "year": 2026,
+  "slug": "2026",
+  "host": "United States, Canada and Mexico",
+  "teams": 48,
+  "winner": "Spain",
+  "runner_up": "Argentina",
+  "final_score": "1-0 (after extra time)",
+  "final_venue": "MetLife Stadium, East Rutherford, New Jersey",
+  "final_date": "2026-07-19",
+  "third": "England",
+  "top_scorer": "Kylian Mbappé (France), 10 goals",
+  "best_player": "Rodri (Spain)",
+  "title": "World Cup 2026: Spain win the first 48-team World Cup",
+  "description": "The 2026 World Cup in the USA, Canada and Mexico: 48 teams, Canada's best run ever, Mbappé's scoring record, and Spain beating Argentina in the final.",
+  "story": [
+    "The 2026 World Cup was the biggest ever. For the first time, three countries shared it, the United States, Canada and Mexico, and for the first time forty-eight teams took part. That meant 104 matches, and it all began at Mexico City's famous Estadio Azteca, now the only stadium to host games at three different World Cups.",
+    "For fans in Canada it was unforgettable. Canada played their first ever World Cup match at home, in Toronto. Then, in Vancouver, Jonathan David scored a hat-trick as Canada beat Qatar 6-0 for their first World Cup win. Canada won a knockout game for the first time too, before Morocco stopped them in the round of sixteen.",
+    "Spain had a team full of skill and calm. In midfield was Rodri, who controlled games like a conductor leading an orchestra. On the wing was the young magician Lamine Yamal, and at the back the teenage defender Pau Cubarsí. Spain beat France 2-0 in the semi-final. Argentina, the champions, came too, with Lionel Messi still playing at thirty-nine. They beat England to reach the final.",
+    "The final in New Jersey was tense. Spain had the ball for most of the game, but Argentina defended bravely. It went to extra time. Then Nico Williams cushioned a pass across the box, and Ferran Torres swept it into the net. Spain held on and won 1-0.",
+    "Spain were champions for the second time, and they let in only one goal in the whole tournament. Rodri won the Golden Ball. France's Kylian Mbappé won the Golden Boot with ten goals and passed Messi as the top scorer in World Cup history. England beat France 6-4 to finish third. The lesson from 2026 is that patience pays off. Spain kept passing, kept believing, and the winning moment finally came."
+  ],
+  "fun_facts": [
+    "Kylian Mbappé finished the 2026 World Cup with 22 World Cup goals in his career, the most of any player in history.",
+    "Bukayo Saka scored a hat-trick as England beat France 6-4 in the match for third place, a ten-goal thriller.",
+    "Cape Verde, Curaçao, Jordan and Uzbekistan all played at their very first World Cup in 2026."
+  ],
+  "quiz": [
+    {
+      "q": "How many teams played at the 2026 World Cup?",
+      "options": [
+        "Thirty-two",
+        "Forty",
+        "Forty-eight"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Who scored Spain's winning goal in the final?",
+      "options": [
+        "Ferran Torres",
+        "Lamine Yamal",
+        "Rodri"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which Canadian player scored a hat-trick against Qatar?",
+      "options": [
+        "Alphonso Davies",
+        "Jonathan David",
+        "Cyle Larin"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "World Cup 2026",
+    "Spain",
+    "Argentina",
+    "Canada",
+    "Kylian Mbappe",
+    "Rodri",
+    "48 teams"
+  ],
+  "related_players": [
+    "rodri",
+    "lamine-yamal",
+    "pau-cubarsi",
+    "nico-williams",
+    "kylian-mbappe",
+    "lionel-messi",
+    "bukayo-saka",
+    "jude-bellingham"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 2026 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/2026_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

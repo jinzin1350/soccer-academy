@@ -1,0 +1,99 @@
+{
+  "slug": "pedri",
+  "name": "Pedri",
+  "wikipedia": "Pedri",
+  "status": "current",
+  "country": "Spain",
+  "position": "Midfielder",
+  "born": "2002-11-25",
+  "birthplace": "Tegueste, Tenerife, Spain",
+  "current_club": "Barcelona",
+  "clubs": [
+    {
+      "name": "Las Palmas",
+      "years": "2019-2020"
+    },
+    {
+      "name": "Barcelona",
+      "years": "2020-present"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2026)",
+    "European Championship winner (2024)",
+    "3 La Liga titles (2022-23, 2024-25, 2025-26)",
+    "Golden Boy award (2021)",
+    "Kopa Trophy as best young player (2021)",
+    "Young Player of the Tournament at Euro 2020"
+  ],
+  "title": "Pedri: the island boy who plays like a magician",
+  "description": "Pedri grew up on the island of Tenerife, joined Barcelona at 17 and became a European and world champion with Spain. Read the story of the quiet magician.",
+  "nickname": null,
+  "story": [
+    "On the island of Tenerife, far out in the Atlantic Ocean, there is a small village called Tegueste. A slim boy named Pedro grew up there, and his friends called him Pedri. He played football everywhere he could, and he had a special gift. He always seemed to know where the ball should go before it even reached him.",
+    "As a teenager, Pedri went for a trial at a famous big club on the mainland, but they did not sign him. He went home to the islands and kept working. He joined Las Palmas, on the neighbouring island of Gran Canaria, and played for their first team when he was just sixteen. His touch was so soft and his passes so clever that people began to compare him to Barcelona's great midfielders.",
+    "Barcelona agreed. In 2020, at seventeen, Pedri joined them. In his first season he played more matches than almost anyone in Europe, gliding through the midfield with the ball glued to his feet. That summer he played for Spain at Euro 2020 and was named the best young player of the tournament. Later that year he won the Golden Boy award as the best young player in Europe.",
+    "Pedri is not loud. He does not do big, flashy celebrations. He simply makes the game look easy. In 2024 he helped Spain win the European Championship. With Barcelona he won the Spanish league in 2023, 2025 and 2026, and in the 2025 Spanish Cup final against Real Madrid he scored the opening goal in a thrilling win.",
+    "In the summer of 2026, Pedri was part of the Spain squad that travelled to North America for the World Cup. Spain beat Argentina in the final, and the boy from the little island village was a world champion.",
+    "Today Pedri still plays for Barcelona, alongside his teammates Lamine Yamal and Rodri. In December 2026 he came back after a short injury, ready to help his team again. He is twenty-four, and he is still the quiet magician in the middle of the pitch."
+  ],
+  "fun_facts": [
+    "Pedri won the Golden Boy award as the best young player in Europe in 2021.",
+    "He scored the opening goal for Barcelona in the 2025 Spanish Cup final against Real Madrid.",
+    "He was named the best young player of Euro 2020 when he was 18."
+  ],
+  "lesson": "Pedri shows that you do not need to be the biggest or the loudest, because smart thinking and a good first touch can win games.",
+  "quiz": [
+    {
+      "q": "On which island did Pedri grow up?",
+      "options": [
+        "Mallorca",
+        "Tenerife",
+        "Sicily"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which club did Pedri play for before Barcelona?",
+      "options": [
+        "Las Palmas",
+        "Valencia",
+        "Real Betis"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which award for the best young player in Europe did Pedri win in 2021?",
+      "options": [
+        "Golden Ball",
+        "Golden Shoe",
+        "Golden Boy"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Spain",
+    "Barcelona",
+    "Las Palmas",
+    "Midfielder",
+    "World Cup winner",
+    "Euro 2024"
+  ],
+  "related": [
+    "andres-iniesta",
+    "xavi-hernandez",
+    "lamine-yamal",
+    "rodri"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pedri"
+    },
+    {
+      "name": "Ahram Online",
+      "url": "https://english.ahram.org.eg/News/586193.aspx"
+    }
+  ]
+}

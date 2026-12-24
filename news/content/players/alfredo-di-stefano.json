@@ -1,0 +1,103 @@
+{
+  "slug": "alfredo-di-stefano",
+  "name": "Alfredo Di Stéfano",
+  "wikipedia": "Alfredo_Di_Stéfano",
+  "status": "legend",
+  "country": "Argentina",
+  "position": "Forward",
+  "born": "1926-07-04",
+  "birthplace": "Buenos Aires, Argentina",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "River Plate",
+      "years": "1945-1949"
+    },
+    {
+      "name": "Millonarios",
+      "years": "1949-1953"
+    },
+    {
+      "name": "Real Madrid",
+      "years": "1953-1964"
+    },
+    {
+      "name": "Espanyol",
+      "years": "1964-1966"
+    }
+  ],
+  "honours": [
+    "5 European Cups in a row with Real Madrid (1956-1960)",
+    "2 Ballon d'Or awards (1957, 1959)",
+    "Super Ballon d'Or (1989)",
+    "8 Spanish league titles",
+    "5-time top scorer in Spain's league (Pichichi)"
+  ],
+  "title": "Alfredo Di Stéfano: the Blond Arrow of Real Madrid",
+  "description": "Alfredo Di Stéfano, the Blond Arrow, scored in five European Cup finals in a row for Real Madrid. Read the story of the player who seemed to be everywhere.",
+  "nickname": "La Saeta Rubia (The Blond Arrow)",
+  "story": [
+    "Imagine a football player who is everywhere at once. One moment he is helping his defenders win the ball back. The next moment he is carrying it through midfield. And a few seconds later, he is in front of the goal, scoring. That was Alfredo Di Stéfano, and many people who saw him play say there was never anyone quite like him.",
+    "Alfredo was born in 1926 in Buenos Aires, Argentina. He grew up playing football in the city and joined the big club River Plate. He had fair hair and ran with amazing speed, so a journalist gave him a nickname: the Blond Arrow. After River Plate, he played for Millonarios in Colombia, and then, in 1953, he joined Real Madrid in Spain.",
+    "At that time Real Madrid had not yet become the giant club we know today. Alfredo changed everything. In 1956 a brand new competition began, the European Cup, for the champion clubs of Europe. Real Madrid won it. Then they won it again, and again, and again, and again. Five European Cups in a row, from 1956 to 1960, and Alfredo scored in every one of those five finals.",
+    "The most famous of them was the 1960 final in Glasgow, Scotland, against Eintracht Frankfurt. Real Madrid won by seven goals to three. Alfredo scored three goals, and his teammate Ferenc Puskás scored four. People who were there still talk about it as one of the most beautiful matches ever played.",
+    "Alfredo won the Ballon d'Or in 1957 and again in 1959. In 1989 he received a very rare prize, the Super Ballon d'Or, and he is the only player who has ever won it. He played for Argentina and later for Spain, but surprisingly, he never got to play a single World Cup match.",
+    "After he stopped playing, Alfredo stayed close to Real Madrid, and the stadium where its young players train carries his name. He passed away in 2014. His story teaches us that the best players do not wait for the ball to come to them. They work hard all over the field, and they make their whole team better."
+  ],
+  "fun_facts": [
+    "Alfredo Di Stéfano played international matches for Argentina and Spain, and also appeared in unofficial games for Colombia.",
+    "He is the only player ever to receive the Super Ballon d'Or, a special award given in 1989.",
+    "Real Madrid's stadium for its youth and reserve teams is called the Estadio Alfredo Di Stéfano."
+  ],
+  "lesson": "Do not wait for the ball to come to you: work hard all over the field and you will make your whole team better.",
+  "quiz": [
+    {
+      "q": "What was Alfredo's nickname?",
+      "options": [
+        "The Little Bird",
+        "The Blond Arrow",
+        "The Black Spider"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How many European Cups in a row did Real Madrid win with Alfredo?",
+      "options": [
+        "Two",
+        "Three",
+        "Five"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which teammate scored four goals in the 1960 final?",
+      "options": [
+        "Ferenc Puskás",
+        "Pelé",
+        "Johan Cruyff"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "Argentina",
+    "Spain",
+    "Real Madrid",
+    "River Plate",
+    "Forward",
+    "Ballon d'Or winner",
+    "European Cup",
+    "Legend"
+  ],
+  "related": [
+    "ferenc-puskas",
+    "zinedine-zidane",
+    "pele"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alfredo_Di_St%C3%A9fano"
+    }
+  ]
+}

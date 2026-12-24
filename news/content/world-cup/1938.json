@@ -1,0 +1,76 @@
+{
+  "year": 1938,
+  "slug": "1938",
+  "host": "France",
+  "teams": 15,
+  "winner": "Italy",
+  "runner_up": "Hungary",
+  "final_score": "4-2",
+  "final_venue": "Stade Olympique de Colombes, Colombes (Paris)",
+  "final_date": "1938-06-19",
+  "third": "Brazil",
+  "top_scorer": "Leônidas (Brazil), 7 goals",
+  "best_player": null,
+  "title": "World Cup 1938: Italy become the first back-to-back champions",
+  "description": "The 1938 World Cup in France: Brazil's flying striker Leônidas, the first team from Asia, and Italy winning the trophy for the second time in a row.",
+  "story": [
+    "In 1938 the World Cup came to France, the home country of Jules Rimet, the man who had dreamed up the whole tournament. Sixteen teams were meant to play, but one, Austria, could not take part, so fifteen teams kicked off. Once again it was a knockout from the very first round.",
+    "The star everyone talked about was a Brazilian striker named Leônidas. Fans called him the Black Diamond. He was quick, bouncy and full of tricks, and he loved acrobatic kicks that sent the ball flying over his own head. He scored seven goals, the most of anyone, and helped Brazil finish third. People in Europe had never seen anything quite like him.",
+    "Some brand-new teams joined the party too. The Dutch East Indies, which is now Indonesia, became the first team from Asia ever to play at a World Cup. Cuba also made their first appearance and even won a game.",
+    "But the strongest team was Italy, the champions from four years before. Their coach, Vittorio Pozzo, was still in charge, and his players were fit and well organised. In the final in Paris they met Hungary, a team full of skilful passers. Italy scored early, kept attacking, and won 4-2. Silvio Piola and Gino Colaussi scored two goals each.",
+    "Italy became the first country to win the World Cup twice in a row, and Pozzo became the only coach in history to win it two times. After that, the world went quiet for a long while. There would be no World Cup for twelve years. The lesson from 1938 is that staying at the top is even harder than getting there, and Italy did it with teamwork and hard work."
+  ],
+  "fun_facts": [
+    "Vittorio Pozzo is still the only head coach to have won the World Cup twice.",
+    "The Dutch East Indies played only one World Cup match ever, against Hungary, and it was the first World Cup game played by a team from Asia.",
+    "Brazil were the only team from South America at the 1938 World Cup."
+  ],
+  "quiz": [
+    {
+      "q": "What nickname did fans give Brazil's striker Leônidas?",
+      "options": [
+        "The Black Diamond",
+        "The Golden Boy",
+        "The Flea"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which team became the first from Asia to play at a World Cup?",
+      "options": [
+        "Japan",
+        "India",
+        "Dutch East Indies"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What record did Italy set by winning in 1938?",
+      "options": [
+        "Most goals in one game",
+        "First to win twice in a row",
+        "First team to win on penalties"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "World Cup 1938",
+    "Italy",
+    "Hungary",
+    "Brazil",
+    "France",
+    "World Cup history"
+  ],
+  "related_players": [],
+  "sources": [
+    {
+      "name": "Wikipedia: 1938 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/1938_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

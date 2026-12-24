@@ -1,0 +1,122 @@
+{
+  "slug": "hristo-stoichkov",
+  "name": "Hristo Stoichkov",
+  "wikipedia": "Hristo_Stoichkov",
+  "status": "legend",
+  "country": "Bulgaria",
+  "position": "Forward",
+  "born": "1966-02-08",
+  "birthplace": "Plovdiv, Bulgaria",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Hebros Harmanli",
+      "years": "1982-1983"
+    },
+    {
+      "name": "CSKA Sofia",
+      "years": "1984-1990"
+    },
+    {
+      "name": "Barcelona",
+      "years": "1990-1995"
+    },
+    {
+      "name": "Parma",
+      "years": "1995-1996"
+    },
+    {
+      "name": "Barcelona",
+      "years": "1996-1998"
+    },
+    {
+      "name": "Al-Nassr",
+      "years": "1998"
+    },
+    {
+      "name": "Kashiwa Reysol",
+      "years": "1998-1999"
+    },
+    {
+      "name": "Chicago Fire",
+      "years": "2000-2002"
+    },
+    {
+      "name": "DC United",
+      "years": "2003"
+    }
+  ],
+  "honours": [
+    "Ballon d'Or (1994)",
+    "European Cup winner with Barcelona (1992)",
+    "World Cup Golden Boot (1994, shared)",
+    "European Golden Shoe (1990)",
+    "Four La Liga titles in a row (1991-1994)"
+  ],
+  "title": "Hristo Stoichkov: Bulgaria's fiery star and Ballon d'Or winner",
+  "description": "Meet Hristo Stoichkov, the Bulgarian striker who starred in Barcelona's Dream Team and led Bulgaria to the 1994 World Cup semi-final. A story for kids.",
+  "nickname": "El Pistolero",
+  "story": [
+    "Hristo Stoichkov grew up in Plovdiv, one of the oldest cities in Bulgaria. He was a fiery, passionate boy who hated losing at anything. When he played football, he gave every ounce of energy he had. His left foot was so powerful that goalkeepers were scared of his shots.",
+    "He became a star with CSKA Sofia, Bulgaria's most famous club. In the 1989-90 season he scored so many goals that he won the European Golden Shoe, the prize for the top scorer in Europe's leagues. Big clubs began to notice.",
+    "In 1990 he joined Barcelona, coached by Johan Cruyff. Cruyff was building a team so exciting that people called it the Dream Team. Hristo fit right in. He was quick, brave and deadly in front of goal. Barcelona won the Spanish league four times in a row, and in 1992, at Wembley in London, they won the European Cup for the very first time. Fans in Spain gave Hristo the nickname El Pistolero, the gunslinger, because his shots were so fast.",
+    "Then came the 1994 World Cup in the United States. Bulgaria had played in five World Cups before, and they had never won a single match. Nobody expected much. But Hristo led his team like a captain on a mission. Bulgaria beat Greece, then Argentina, then Mexico. In the quarter-final they faced the world champions, Germany. Hristo curled in a stunning free kick, and Bulgaria won two to one. Millions of people back home danced in the streets.",
+    "Bulgaria lost in the semi-final, but Hristo finished as the joint top scorer of the tournament, with six goals. At the end of the year he won the Ballon d'Or, the first and only Bulgarian to do so.",
+    "Later, Hristo played in Italy, Saudi Arabia and Japan, and then in the United States for Chicago Fire and DC United. His story shows how passion and belief can lift a whole team, and even a whole country, higher than anyone imagined."
+  ],
+  "fun_facts": [
+    "Before 1994, Bulgaria had never won a World Cup match, but that year they reached the semi-finals.",
+    "Stoichkov shared the 1994 World Cup Golden Boot with Oleg Salenko of Russia, with six goals each.",
+    "He is the only Bulgarian player to have won the Ballon d'Or."
+  ],
+  "lesson": "Stoichkov shows that passion and belief can help a team achieve things nobody thought were possible.",
+  "quiz": [
+    {
+      "q": "What nickname did fans in Spain give Stoichkov?",
+      "options": [
+        "The Bulldozer",
+        "El Pistolero",
+        "The Flash"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which world champions did Bulgaria beat in the 1994 World Cup quarter-final?",
+      "options": [
+        "Brazil",
+        "Italy",
+        "Germany"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which American club did Stoichkov play for?",
+      "options": [
+        "Chicago Fire",
+        "Seattle Sounders",
+        "LA Galaxy"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "Bulgaria",
+    "Barcelona",
+    "CSKA Sofia",
+    "Forward",
+    "Ballon d'Or winner",
+    "Golden Boot",
+    "Legend"
+  ],
+  "related": [
+    "johan-cruyff",
+    "romario",
+    "michel-platini"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hristo_Stoichkov"
+    }
+  ]
+}

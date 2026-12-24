@@ -1,0 +1,90 @@
+{
+  "slug": "paolo-maldini",
+  "name": "Paolo Maldini",
+  "wikipedia": "Paolo_Maldini",
+  "status": "legend",
+  "country": "Italy",
+  "position": "Defender",
+  "born": "1968-06-26",
+  "birthplace": "Milan, Italy",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "AC Milan",
+      "years": "1984-2009"
+    }
+  ],
+  "honours": [
+    "5 European Cup / Champions League titles (1989, 1990, 1994, 2003, 2007)",
+    "7 Serie A titles",
+    "126 caps for Italy",
+    "World Cup runner-up (1994)",
+    "902 games for AC Milan, his only club"
+  ],
+  "title": "Paolo Maldini: the one-club captain of AC Milan",
+  "description": "Paolo Maldini played 25 seasons for one club, AC Milan, won five European Cups and followed in his father's footsteps as captain. Read his story.",
+  "nickname": "Il Capitano (The Captain)",
+  "story": [
+    "In 1963, a defender named Cesare Maldini lifted a shiny silver trophy above his head. He was the captain of AC Milan, and his team had just won the European Cup, the biggest prize in club football. Five years later, in 1968, his son Paolo was born in Milan. Nobody knew it yet, but Paolo would one day lift that very same trophy, forty years after his father.",
+    "Paolo joined Milan's youth teams when he was a boy. He was tall, quick and very calm. In January 1985, when he was only sixteen years old, the coach sent him onto the field for his first Serie A match. It was the start of something amazing. Paolo would play for AC Milan for twenty-five seasons and never play for any other club.",
+    "Paolo was a defender, but he did not need wild, sliding tackles. He watched the game so carefully that he could guess where the ball was going before the attacker did. He would step in, take the ball cleanly and pass it out. He could play on the left side of defence or in the middle, and he used both feet well.",
+    "With Milan he won the Italian league seven times and the European Cup, later called the Champions League, five times. In 2003, the final was played in Manchester, and this time Paolo was the captain. When Milan won, he lifted the trophy, just like his dad had done forty years before. In the 2005 final, he scored after less than a minute, the fastest goal ever in a Champions League final.",
+    "Paolo played 126 times for Italy and reached the final of the 1994 World Cup. He kept playing for Milan until he was forty years old. In all, he played 902 matches for the club.",
+    "When he retired, Milan retired his number 3 shirt. The club said only one of his sons could ever wear it, if they reached Milan's first team. His son Daniel later played for Milan's first team too, making three generations of Maldinis. Paolo's story shows the power of loyalty, patience and doing the simple things perfectly, again and again."
+  ],
+  "fun_facts": [
+    "Paolo Maldini scored about fifty seconds into the 2005 Champions League final, the fastest goal ever scored in a final of that competition.",
+    "AC Milan retired his number 3 shirt, but said one of his sons could wear it if he played for the first team.",
+    "His father Cesare and his son Daniel also played for AC Milan, three generations of one family."
+  ],
+  "lesson": "Great defending starts with your eyes and your brain: read the game early and you will not need to dive into tackles.",
+  "quiz": [
+    {
+      "q": "How old was Paolo when he made his Serie A debut for Milan?",
+      "options": [
+        "Sixteen",
+        "Twenty",
+        "Twenty-four"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many European Cup or Champions League titles did Paolo win?",
+      "options": [
+        "Two",
+        "Three",
+        "Five"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which shirt number did Milan retire for Paolo?",
+      "options": [
+        "Number 10",
+        "Number 3",
+        "Number 6"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Italy",
+    "AC Milan",
+    "Defender",
+    "Champions League winner",
+    "One-club man",
+    "Legend"
+  ],
+  "related": [
+    "franco-baresi",
+    "andrea-pirlo",
+    "fabio-cannavaro",
+    "marco-van-basten"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Paolo_Maldini"
+    }
+  ]
+}

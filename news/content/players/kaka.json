@@ -1,0 +1,108 @@
+{
+  "slug": "kaka",
+  "name": "Kaká",
+  "wikipedia": "Kaká",
+  "status": "legend",
+  "country": "Brazil",
+  "position": "Midfielder",
+  "born": "1982-04-22",
+  "birthplace": "Gama, Federal District, Brazil",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "São Paulo",
+      "years": "2000-2003"
+    },
+    {
+      "name": "AC Milan",
+      "years": "2003-2009"
+    },
+    {
+      "name": "Real Madrid",
+      "years": "2009-2013"
+    },
+    {
+      "name": "AC Milan",
+      "years": "2013-2014"
+    },
+    {
+      "name": "Orlando City",
+      "years": "2014-2017"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2002)",
+    "Ballon d'Or (2007)",
+    "FIFA World Player of the Year (2007)",
+    "Champions League winner (2007)",
+    "Serie A champion (2004)",
+    "Club World Cup winner (2007)"
+  ],
+  "title": "Kaká: the graceful Brazilian who won the Ballon d'Or",
+  "description": "Meet Kaká, the elegant Brazilian midfielder who won the 2002 World Cup and the 2007 Ballon d'Or. A warm football story for kids to read or hear aloud.",
+  "nickname": "Kaká (from his little brother's way of saying Ricardo)",
+  "story": [
+    "Near Brasília, the capital of Brazil, a boy named Ricardo loved to run with a ball at his feet. His little brother was still learning to talk, and he could not say the name Ricardo. It came out as \"Caca.\" Everyone laughed, and the nickname stuck. One day the whole world would know that boy as Kaká.",
+    "As a teenager, Kaká was thin and not very tall. Some coaches wondered if he was strong enough for the big game. He joined the youth teams of São Paulo and kept working, day after day. Then, when he was eighteen, a frightening accident at a swimming pool hurt his back. For a while, nobody knew if he would play again. Kaká rested, followed his doctors, stayed hopeful and made a full recovery.",
+    "Soon he was scoring goals for São Paulo. At only twenty, he was part of the Brazil squad that won the 2002 World Cup in Japan and South Korea. A year later he moved to AC Milan in Italy. Milan fans could hardly believe their eyes. Kaká glided past defenders with long, smooth strides, like a deer bounding across a meadow, and then slid the ball calmly into the net.",
+    "His greatest year was 2007. Kaká scored more goals than anyone else in that season's Champions League, and Milan lifted the trophy after beating Liverpool in the final in Athens. A few months later he won the Ballon d'Or, the most famous prize a footballer can win. He was the last player to win it before Lionel Messi and Cristiano Ronaldo took turns with it for ten straight years.",
+    "Later, Kaká played for Real Madrid, went back to Milan for one more season, and then crossed the ocean to the United States. There he became the first big star of a brand new club, Orlando City, and helped football grow in a new country. He said goodbye to playing in December 2017.",
+    "People remember Kaká for his speed and his skill, but also for his manners. He smiled, he thanked his teammates, and he treated opponents with respect. He showed that you can be one of the best players in the world and still be gentle and kind."
+  ],
+  "fun_facts": [
+    "Kaká got his famous nickname because his younger brother could not pronounce the name Ricardo.",
+    "He was the top scorer in the 2006-07 Champions League, the season Milan won the trophy.",
+    "Kaká was the last player to win the Ballon d'Or before Messi and Ronaldo shared it for ten years in a row."
+  ],
+  "lesson": "Kaká shows that a setback does not have to be the end, and that being kind matters as much as being brilliant.",
+  "quiz": [
+    {
+      "q": "Who gave Kaká his nickname?",
+      "options": [
+        "His younger brother",
+        "His first coach",
+        "A newspaper reporter"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which club did Kaká win the Champions League with in 2007?",
+      "options": [
+        "Real Madrid",
+        "AC Milan",
+        "São Paulo"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which American club did Kaká join near the end of his career?",
+      "options": [
+        "LA Galaxy",
+        "Inter Miami",
+        "Orlando City"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Brazil",
+    "AC Milan",
+    "Real Madrid",
+    "Midfielder",
+    "World Cup winner",
+    "Ballon d'Or winner",
+    "Legend"
+  ],
+  "related": [
+    "ronaldinho",
+    "ronaldo-nazario",
+    "andrea-pirlo",
+    "andriy-shevchenko"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kak%C3%A1"
+    }
+  ]
+}

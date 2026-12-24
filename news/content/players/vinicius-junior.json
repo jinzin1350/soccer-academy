@@ -1,0 +1,98 @@
+{
+  "slug": "vinicius-junior",
+  "name": "Vinicius Junior",
+  "wikipedia": "Vinícius_Júnior",
+  "status": "current",
+  "country": "Brazil",
+  "position": "Forward",
+  "born": "2000-07-12",
+  "birthplace": "Sao Goncalo, Rio de Janeiro, Brazil",
+  "current_club": "Real Madrid",
+  "clubs": [
+    {
+      "name": "Flamengo",
+      "years": "2017-2018"
+    },
+    {
+      "name": "Real Madrid",
+      "years": "2018-present"
+    }
+  ],
+  "honours": [
+    "2 Champions League titles (2022, 2024)",
+    "Scored in both the 2022 and 2024 Champions League finals",
+    "FIFA The Best Men's Player (2024)",
+    "3 La Liga titles with Real Madrid",
+    "Ballon d'Or runner-up (2024)"
+  ],
+  "title": "Vinicius Junior: the dancing winger from Sao Goncalo",
+  "description": "Vinicius Junior learned his tricks in Brazil, crossed the ocean at 18 and scored in two Champions League finals for Real Madrid. Read the story of Vini Jr.",
+  "nickname": "Vini Jr",
+  "story": [
+    "In Sao Goncalo, a busy city across the bay from Rio de Janeiro in Brazil, a little boy learned football on small indoor courts. The ball moved fast there, and the space was tight, so he had to be quick with his feet and quick with his mind. His name was Vinicius, and everyone soon called him Vini.",
+    "Vini joined the youth teams of Flamengo, one of Brazil's most loved clubs. He was so skilful that he played for the first team at sixteen. Real Madrid saw him and decided they had to have him. When he was eighteen, he packed his bags and flew across the Atlantic Ocean to Spain.",
+    "The first years were hard. Vini was full of tricks, but his shots did not always go in, and some people wondered if he would ever become a star. Vini did not give up. He kept practising his finishing every day, and slowly he turned into one of the most dangerous attackers in the world.",
+    "In 2022, Real Madrid played Liverpool in the Champions League final in Paris. Vini scored the only goal of the game, and Real Madrid were champions of Europe. Two years later, in the 2024 final at Wembley Stadium in London, he scored again, and Real Madrid won once more. That year FIFA named him the best men's player in the world.",
+    "Vini also cares about children back home. He started a project that helps kids in Brazil learn, using football to make school more fun. At the 2026 World Cup, Brazil's journey ended in the round of sixteen against Norway, but Vini kept his head high.",
+    "In August 2026 he signed a new contract to stay at Real Madrid until 2032. Today he still plays for Real Madrid, dancing down the left wing and celebrating his goals with a smile. He is twenty-six, and the boy from the little courts of Sao Goncalo is still dreaming big."
+  ],
+  "fun_facts": [
+    "Vinicius scored the winning goal in the 2022 Champions League final against Liverpool.",
+    "He started an education project to help children in Brazil learn through football.",
+    "He was named FIFA The Best Men's Player in 2024."
+  ],
+  "lesson": "Vini shows that if your first tries do not work, practising your weak spots every day can turn you into a star.",
+  "quiz": [
+    {
+      "q": "Which Brazilian club did Vinicius play for before Real Madrid?",
+      "options": [
+        "Santos",
+        "Flamengo",
+        "Palmeiras"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which team did Real Madrid beat in the 2022 Champions League final?",
+      "options": [
+        "Liverpool",
+        "Manchester City",
+        "Bayern Munich"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Until which year did Vinicius sign his new Real Madrid contract?",
+      "options": [
+        "2028",
+        "2030",
+        "2032"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Brazil",
+    "Real Madrid",
+    "Flamengo",
+    "Forward",
+    "Champions League winner",
+    "FIFA The Best"
+  ],
+  "related": [
+    "neymar",
+    "ronaldinho",
+    "kylian-mbappe",
+    "raphinha"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vinícius_Júnior"
+    },
+    {
+      "name": "Al Jazeera",
+      "url": "https://www.aljazeera.com/sports/2026/8/6/vinicius-jr-extends-real-madrid-deal-to-2032-ending-transfer-speculation"
+    }
+  ]
+}

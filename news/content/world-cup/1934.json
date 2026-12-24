@@ -1,0 +1,76 @@
+{
+  "year": 1934,
+  "slug": "1934",
+  "host": "Italy",
+  "teams": 16,
+  "winner": "Italy",
+  "runner_up": "Czechoslovakia",
+  "final_score": "2-1 (after extra time)",
+  "final_venue": "Stadio Nazionale PNF, Rome",
+  "final_date": "1934-06-10",
+  "third": "Germany",
+  "top_scorer": "Oldřich Nejedlý (Czechoslovakia), 5 goals",
+  "best_player": null,
+  "title": "World Cup 1934: Italy wins a nail-biting final in Rome",
+  "description": "The 1934 World Cup in Italy: the first tournament with qualifying, a knockout format from the first game, and Italy's comeback win in the final.",
+  "story": [
+    "Four years after the first World Cup, the tournament crossed the ocean to Italy. This time so many countries wanted to play that, for the first time, teams had to win qualifying matches just to get in. Even the hosts, Italy, had to qualify, something that has never happened again.",
+    "The 1934 World Cup was a knockout from the very first day. There were no groups. Sixteen teams played, and if you lost once, you went home. That meant every single match felt like a final. The champions from 1930, Uruguay, chose not to come, so there would be a brand-new winner.",
+    "Czechoslovakia had a clever team, and its striker Oldřich Nejedlý scored five goals, the most of the tournament. Italy had strong, fast players and a famous coach named Vittorio Pozzo. Both teams marched all the way to the final in Rome.",
+    "On a hot June afternoon, the final was tense and quiet for a long time. Then, with less than twenty minutes left, Czechoslovakia scored. Italy's fans held their breath. But with under ten minutes to go, Raimundo Orsi curled in a spinning shot to make it 1-1. The match went to extra time, and Angelo Schiavio found the winning goal. Italy had won 2-1.",
+    "Italy's goalkeeper and captain, Gianpiero Combi, lifted the trophy. Germany finished third after beating Austria. The big lesson from 1934 is to keep going when you fall behind. Italy were losing late in the final, but they never stopped believing, and they turned the game around."
+  ],
+  "fun_facts": [
+    "Italy is the only host nation that ever had to play qualifying matches to reach its own World Cup.",
+    "The United States and Mexico played a qualifying match in Rome, just three days before the tournament began, and the United States won 4-2.",
+    "Egypt played at this World Cup, making it the first team from Africa ever to take part."
+  ],
+  "quiz": [
+    {
+      "q": "What was new about how teams got into the 1934 World Cup?",
+      "options": [
+        "They had to win qualifying matches",
+        "They were picked by a lottery",
+        "Only European teams could enter"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Who scored Italy's winning goal in extra time in the final?",
+      "options": [
+        "Raimundo Orsi",
+        "Gianpiero Combi",
+        "Angelo Schiavio"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which player scored the most goals at the 1934 World Cup?",
+      "options": [
+        "Vittorio Pozzo",
+        "Oldřich Nejedlý",
+        "Lucien Laurent"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "World Cup 1934",
+    "Italy",
+    "Czechoslovakia",
+    "Rome",
+    "Extra time",
+    "World Cup history"
+  ],
+  "related_players": [],
+  "sources": [
+    {
+      "name": "Wikipedia: 1934 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/1934_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

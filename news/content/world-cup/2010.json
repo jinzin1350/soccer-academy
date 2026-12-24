@@ -1,0 +1,80 @@
+{
+  "year": 2010,
+  "slug": "2010",
+  "host": "South Africa",
+  "teams": 32,
+  "winner": "Spain",
+  "runner_up": "Netherlands",
+  "final_score": "1-0 (after extra time)",
+  "final_venue": "Soccer City, Johannesburg",
+  "final_date": "2010-07-11",
+  "third": "Germany",
+  "top_scorer": "Thomas Müller (Germany), 5 goals (level with David Villa, Wesley Sneijder and Diego Forlán; Müller won the Golden Boot on assists)",
+  "best_player": "Diego Forlán (Uruguay)",
+  "title": "World Cup 2010: Iniesta's goal gives Spain their first title",
+  "description": "The 2010 World Cup in South Africa: the first in Africa, buzzing vuvuzelas, Spain's passing game, and Andrés Iniesta's extra-time winner in the final.",
+  "story": [
+    "In 2010 the World Cup went to Africa for the first time. South Africa was the proud host, and the stadiums were full of colour, dancing and a sound like a giant swarm of bees. That sound came from the vuvuzela, a long plastic horn that thousands of fans blew all game long.",
+    "Spain arrived as one of the favourites. Their players, like Xavi and Andrés Iniesta, were small and clever, and they passed the ball again and again until the other team got tired of chasing. But in their very first game, Spain lost 1-0 to Switzerland! Fans were worried. The players stayed calm, kept passing, and won every game after that.",
+    "In the knockout rounds Spain won four games in a row by just 1-0. In the semi-final, their tough defender Carles Puyol thundered in a header to beat Germany. Uruguay's Diego Forlán scored brilliant long shots and was named best player of the tournament, and Ghana reached the quarter-finals, cheered on by fans all across Africa.",
+    "The final in Johannesburg was Spain against the Netherlands. It was a tough, battling match. The Dutch winger Arjen Robben ran clear twice, but Spain's goalkeeper and captain, Iker Casillas, stopped him both times. The game went to extra time. Then, with just four minutes left, the ball reached Iniesta inside the box. He let it bounce once and smashed it into the far corner. Spain won 1-0.",
+    "Spain were world champions for the first time. The lesson from 2010 is that a bad start does not have to mean a bad ending. Spain lost their first game, but they trusted their style and became the best team in the world."
+  ],
+  "fun_facts": [
+    "Spain scored only eight goals in the whole 2010 World Cup, the fewest ever by a champion.",
+    "Spain were the first European team to win a World Cup played outside Europe.",
+    "The Netherlands lost their third World Cup final in 2010, after also losing the finals of 1974 and 1978."
+  ],
+  "quiz": [
+    {
+      "q": "What was the loud plastic horn that fans blew in 2010?",
+      "options": [
+        "A vuvuzela",
+        "A trumpet",
+        "A drum"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which team beat Spain in their first game?",
+      "options": [
+        "Netherlands",
+        "Germany",
+        "Switzerland"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Who scored Spain's winning goal in the final?",
+      "options": [
+        "Andrés Iniesta",
+        "Iker Casillas",
+        "Arjen Robben"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "World Cup 2010",
+    "Spain",
+    "Netherlands",
+    "South Africa",
+    "Andres Iniesta",
+    "Vuvuzela"
+  ],
+  "related_players": [
+    "andres-iniesta",
+    "xavi-hernandez",
+    "iker-casillas"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 2010 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/2010_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

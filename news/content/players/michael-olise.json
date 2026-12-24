@@ -1,0 +1,98 @@
+{
+  "slug": "michael-olise",
+  "name": "Michael Olise",
+  "wikipedia": "Michael_Olise",
+  "status": "current",
+  "country": "France",
+  "position": "Forward",
+  "born": "2001-12-12",
+  "birthplace": "London, England",
+  "current_club": "Bayern Munich",
+  "clubs": [
+    {
+      "name": "Reading",
+      "years": "2019-2021"
+    },
+    {
+      "name": "Crystal Palace",
+      "years": "2021-2024"
+    },
+    {
+      "name": "Bayern Munich",
+      "years": "2024-present"
+    }
+  ],
+  "honours": [
+    "Bundesliga champion (2025, 2026)",
+    "German Cup winner (2026)",
+    "Bundesliga Player of the Season (2025-26)",
+    "World Cup record seven assists (2026)",
+    "Olympic silver medal (2024)"
+  ],
+  "title": "Michael Olise: the quiet magician with a record seven assists",
+  "description": "Meet Michael Olise, the London-born France winger who stars for Bayern Munich and set a World Cup record with seven assists at the 2026 tournament.",
+  "nickname": null,
+  "story": [
+    "In west London, a quiet boy named Michael Olise grew up with a football always close to his left foot. He did not shout or show off. He simply played, and when he had the ball, it looked as if it were glued to his boot.",
+    "Michael spent time in youth academies in England before Reading, a club in the second division, gave him his chance. He was brilliant there, and in 2021 he was named the league's best young player. Then he moved up to the Premier League with Crystal Palace, where fans loved his curling shots and clever passes.",
+    "Michael was born in London, but he also had family ties to France. When it was time to choose a national team, he picked France. At the 2024 Olympic Games in Paris, he made more assists than any other player as France won the silver medal.",
+    "That same summer, Michael joined Bayern Munich, the most successful club in Germany. In his first season, Bayern won the Bundesliga. In his second season, 2025-26, he was even better. He scored twenty-two goals in all competitions and set up more league goals than anyone else. In the Champions League, he scored a last-minute winner against Real Madrid in the quarter-final. Bayern won the German league and the German Cup, and Michael was named the Bundesliga Player of the Season.",
+    "Then came the 2026 World Cup. Michael was like a magician with his passes. Again and again he found his teammates, and by the end of the tournament he had made seven assists, a new record for a single World Cup. France reached the semi-final but lost to Spain, and then lost an exciting third-place match to England, 6-4.",
+    "Today Michael Olise plays for Bayern Munich, wearing the number seventeen shirt, alongside the 2026 Ballon d'Or winner Harry Kane. The quiet boy from London lets his left foot do all the talking."
+  ],
+  "fun_facts": [
+    "He set a World Cup record with seven assists at the 2026 tournament.",
+    "He was born in London but chose to play for France.",
+    "At the Paris 2024 Olympics he made more assists than any other player."
+  ],
+  "lesson": "You do not need to be loud to be great, because your effort and skill can speak for you.",
+  "quiz": [
+    {
+      "q": "In which city was Michael Olise born?",
+      "options": [
+        "Paris",
+        "London",
+        "Munich"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How many assists did Michael make at the 2026 World Cup?",
+      "options": [
+        "Seven",
+        "Three",
+        "Ten"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which German club does Michael play for?",
+      "options": [
+        "Borussia Dortmund",
+        "RB Leipzig",
+        "Bayern Munich"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "France",
+    "Bayern Munich",
+    "Crystal Palace",
+    "Forward",
+    "Bundesliga champion",
+    "World Cup record"
+  ],
+  "related": [
+    "harry-kane",
+    "kylian-mbappe",
+    "jamal-musiala",
+    "desire-doue"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Michael_Olise"
+    }
+  ]
+}

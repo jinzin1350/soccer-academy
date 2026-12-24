@@ -1,0 +1,107 @@
+{
+  "slug": "achraf-hakimi",
+  "name": "Achraf Hakimi",
+  "wikipedia": "Achraf_Hakimi",
+  "status": "current",
+  "country": "Morocco",
+  "position": "Defender",
+  "born": "1998-11-04",
+  "birthplace": "Madrid, Spain",
+  "current_club": "Paris Saint-Germain",
+  "clubs": [
+    {
+      "name": "Real Madrid",
+      "years": "2017-2020"
+    },
+    {
+      "name": "Borussia Dortmund",
+      "years": "2018-2020 (loan)"
+    },
+    {
+      "name": "Inter Milan",
+      "years": "2020-2021"
+    },
+    {
+      "name": "Paris Saint-Germain",
+      "years": "2021-present"
+    }
+  ],
+  "honours": [
+    "3 Champions League titles (2018, 2025, 2026)",
+    "African Footballer of the Year (2025)",
+    "Serie A winner with Inter Milan (2020-21)",
+    "5 Ligue 1 titles with PSG",
+    "World Cup semifinalist with Morocco (2022)",
+    "Olympic bronze medal (2024)"
+  ],
+  "title": "Achraf Hakimi: the flying full-back who made Morocco proud",
+  "description": "Achraf Hakimi grew up in Madrid with Moroccan parents, chose to play for Morocco and became a Champions League winner and African Footballer of the Year.",
+  "nickname": null,
+  "story": [
+    "Achraf was born in Madrid, the capital of Spain, to parents who had moved there from Morocco. His family worked very hard to give their children a good life, and Achraf has always said that everything he does is to make them proud.",
+    "When he was eight, he joined the academy of Real Madrid. He started as a winger but became a right-back, a defender who loves to attack. He was incredibly fast and could sprint up and down the right side all game long. Even though he grew up in Spain, Achraf chose to play for Morocco, the country of his parents.",
+    "Real Madrid sent him on loan to Borussia Dortmund in Germany, where he became famous for his amazing speed. Then he moved to Inter Milan and won the Italian league. In 2021 he joined Paris Saint-Germain.",
+    "At the 2022 World Cup in Qatar, Morocco played Spain in the round of sixteen. After a tense game, it came down to penalties. Achraf stepped up for the final kick and gently chipped the ball into the middle of the goal. Morocco won, and later they became the first African team ever to reach a World Cup semifinal. Millions of people celebrated all over Africa and the Arab world.",
+    "With PSG, Achraf kept winning. In the 2025 Champions League final he scored the opening goal in a five to nothing win over Inter Milan, his old club, and he politely did not celebrate. That year he was named African Footballer of the Year. In May 2026 PSG won the Champions League again, beating Arsenal on penalties. It was Achraf's third Champions League title.",
+    "At the 2026 World Cup, Achraf played his hundredth game for Morocco and scored his first World Cup goal. Morocco reached the quarterfinals, where they lost to France. Today Achraf still plays for Paris Saint-Germain. He is twenty-eight, and he is still flying up and down the right wing, making his family and his country proud."
+  ],
+  "fun_facts": [
+    "Hakimi won the deciding penalty against Spain at the 2022 World Cup with a gentle chip down the middle.",
+    "He scored the first goal of the 2025 Champions League final against his former club, Inter Milan.",
+    "In 2025 he was named African Footballer of the Year, the first Moroccan to win it since 1998."
+  ],
+  "lesson": "Achraf shows that speed is a gift, but staying humble and playing for the people you love is what makes you a true star.",
+  "quiz": [
+    {
+      "q": "In which city was Achraf Hakimi born?",
+      "options": [
+        "Casablanca",
+        "Madrid",
+        "Paris"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which country does Achraf play for?",
+      "options": [
+        "Morocco",
+        "Spain",
+        "France"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which award did Achraf win in 2025?",
+      "options": [
+        "Golden Boot",
+        "Golden Glove",
+        "African Footballer of the Year"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Morocco",
+    "Paris Saint-Germain",
+    "Inter Milan",
+    "Defender",
+    "Champions League winner",
+    "African Footballer of the Year"
+  ],
+  "related": [
+    "ousmane-dembele",
+    "khvicha-kvaratskhelia",
+    "mohamed-salah",
+    "cafu"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Achraf_Hakimi"
+    },
+    {
+      "name": "Paris Saint-Germain",
+      "url": "https://www.psg.fr/en/content/caf-awards-2025-achraf-hakimi-voted-african-player-of-the-year-2025"
+    }
+  ]
+}

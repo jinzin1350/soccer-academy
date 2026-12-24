@@ -1,0 +1,102 @@
+{
+  "slug": "zico",
+  "name": "Zico",
+  "wikipedia": "Zico_(footballer)",
+  "status": "legend",
+  "country": "Brazil",
+  "position": "Midfielder",
+  "born": "1953-03-03",
+  "birthplace": "Rio de Janeiro, Brazil",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Flamengo",
+      "years": "1971-1983"
+    },
+    {
+      "name": "Udinese",
+      "years": "1983-1985"
+    },
+    {
+      "name": "Flamengo",
+      "years": "1985-1989"
+    },
+    {
+      "name": "Kashima Antlers",
+      "years": "1991-1994"
+    }
+  ],
+  "honours": [
+    "Copa Libertadores winner with Flamengo (1981)",
+    "Intercontinental Cup winner (1981)",
+    "3 Brazilian league titles (1980, 1982, 1983)",
+    "Flamengo's all-time top scorer",
+    "Won the 2004 Asian Cup as Japan's coach"
+  ],
+  "title": "Zico: the White Pelé who became a hero in Brazil and Japan",
+  "description": "Zico was a skinny boy who trained hard to get stronger, became Flamengo's greatest scorer and later helped football grow in Japan. Read his story.",
+  "nickname": "The White Pelé",
+  "story": [
+    "In Quintino, a neighbourhood of Rio de Janeiro, there was a thin little boy who loved football. His real name was Arthur Antunes Coimbra, but his family called him Arthurzinho, and then, after a while, just Zico. He had quick feet and clever ideas. The only problem was his size. He was so skinny that many people thought he could never be strong enough to play against grown men.",
+    "When Zico joined the youth teams of Flamengo, the most popular club in Brazil, the club had a plan. A fitness teacher gave him a special programme of exercises, and the club helped him eat healthy meals to grow stronger. Zico worked hard every single day. Slowly his body became stronger, while his touch stayed as soft as ever.",
+    "Zico became an attacking midfielder who could do it all. He passed beautifully, dribbled past defenders and was one of the best free-kick takers the game has ever seen. Because he was so good, people began calling him the White Pelé. With Flamengo he won the Brazilian league three times, and in 1981 he led them to the Copa Libertadores. That December, in Tokyo, Flamengo beat Liverpool three goals to nil to become club champions of the world.",
+    "Zico played in three World Cups, in 1978, 1982 and 1986. The 1982 Brazil team, with Zico, Sócrates and Falcão, played some of the most beautiful football ever seen. They did not win the trophy, but people around the world still remember them with a smile.",
+    "After playing in Italy for Udinese, Zico did something unusual. In 1991 he went to Japan, where professional football was just beginning. He played for the club that became the Kashima Antlers and taught young Japanese players how to train like professionals. Later he became the coach of Japan's national team and won the Asian Cup in 2004.",
+    "Zico scored more goals for Flamengo than anyone else in the club's history. His story shows that if you are small, you can work to become stronger, and that a great player can also be a great teacher."
+  ],
+  "fun_facts": [
+    "Zico's name came from his childhood nickname Arthurzinho, which his family shortened over time.",
+    "He won the Beach Soccer World Championship with Brazil in 1995 and 1996.",
+    "He coached Japan at the 2006 World Cup."
+  ],
+  "lesson": "If you are small, work on your strength step by step and keep your skills sharp, because hard work can change your body and your future.",
+  "quiz": [
+    {
+      "q": "What was Zico's real first name?",
+      "options": [
+        "Edson",
+        "Arthur",
+        "Manuel"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which famous club did Flamengo beat in Tokyo in 1981?",
+      "options": [
+        "Liverpool",
+        "Real Madrid",
+        "Bayern Munich"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "In which country did Zico help professional football grow in the 1990s?",
+      "options": [
+        "Canada",
+        "Italy",
+        "Japan"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Brazil",
+    "Flamengo",
+    "Kashima Antlers",
+    "Midfielder",
+    "Free kicks",
+    "Japan",
+    "Legend"
+  ],
+  "related": [
+    "pele",
+    "garrincha",
+    "ronaldinho"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Zico_(footballer)"
+    }
+  ]
+}

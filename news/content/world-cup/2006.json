@@ -1,0 +1,83 @@
+{
+  "year": 2006,
+  "slug": "2006",
+  "host": "Germany",
+  "teams": 32,
+  "winner": "Italy",
+  "runner_up": "France",
+  "final_score": "1-1 (after extra time; Italy won 5-3 on penalties)",
+  "final_venue": "Olympiastadion, Berlin",
+  "final_date": "2006-07-09",
+  "third": "Germany",
+  "top_scorer": "Miroslav Klose (Germany), 5 goals",
+  "best_player": "Zinedine Zidane (France)",
+  "title": "World Cup 2006: Italy's wall of defenders wins in Berlin",
+  "description": "The 2006 World Cup in Germany: a summer of friendly fans, Italy's brilliant defence led by Cannavaro and Buffon, and a final decided by penalties in Berlin.",
+  "story": [
+    "In the summer of 2006, Germany welcomed the world, and the whole country turned into one big street party. Fans from every nation sang together in giant public squares, watching matches on huge screens. The hosts played fast, exciting football, and their striker Miroslav Klose scored five goals to win the Golden Boot.",
+    "Some future legends showed up for the first time. An eighteen-year-old from Argentina named Lionel Messi came off the bench and scored. And Brazil's Ronaldo scored his fifteenth World Cup goal, which at that time was the most by anyone in history.",
+    "But the strongest team was Italy, and their secret was defending. Captain Fabio Cannavaro was not very tall, yet he seemed to win every header. Behind him stood the goalkeeper Gianluigi Buffon, and in midfield Andrea Pirlo sprayed passes like a painter with a brush. In the semi-final against Germany, it was 0-0 until the last two minutes of extra time. Then Italy scored twice and won.",
+    "The final in Berlin was Italy against France and their great playmaker, Zinedine Zidane, who was playing the last match of his career. Zidane scored a cheeky penalty that bounced down off the crossbar and over the line. Marco Materazzi headed in an equaliser for Italy. Nobody else could score, so it went to penalties. Italy scored all five of theirs, and Fabio Grosso hit the winning kick. Italy won 5-3 on penalties.",
+    "It was Italy's fourth World Cup. Germany won the match for third place, and Zidane was named the best player of the tournament. The lesson from 2006 is that defending is a skill to be proud of. Italy let in only two goals in seven games, and teamwork at the back won them the trophy."
+  ],
+  "fun_facts": [
+    "Italy let in only two goals in the whole 2006 World Cup, and neither was scored by an opponent in open play: one was an own goal and the other a penalty.",
+    "Fabio Cannavaro, Italy's captain, won the Ballon d'Or later in 2006, a rare honour for a defender.",
+    "Germany's Philipp Lahm scored the very first goal of the 2006 World Cup with a curling shot against Costa Rica."
+  ],
+  "quiz": [
+    {
+      "q": "Which team won the 2006 World Cup?",
+      "options": [
+        "France",
+        "Germany",
+        "Italy"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Who was Italy's captain in 2006?",
+      "options": [
+        "Fabio Cannavaro",
+        "Andrea Pirlo",
+        "Gianluigi Buffon"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many goals did Italy let in during the whole tournament?",
+      "options": [
+        "None",
+        "Two",
+        "Seven"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "World Cup 2006",
+    "Italy",
+    "France",
+    "Germany",
+    "Fabio Cannavaro",
+    "Penalty shootout"
+  ],
+  "related_players": [
+    "fabio-cannavaro",
+    "gianluigi-buffon",
+    "andrea-pirlo",
+    "zinedine-zidane",
+    "philipp-lahm",
+    "lionel-messi"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 2006 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/2006_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

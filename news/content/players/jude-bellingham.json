@@ -1,0 +1,103 @@
+{
+  "slug": "jude-bellingham",
+  "name": "Jude Bellingham",
+  "wikipedia": "Jude_Bellingham",
+  "status": "current",
+  "country": "England",
+  "position": "Midfielder",
+  "born": "2003-06-29",
+  "birthplace": "Stourbridge, England",
+  "current_club": "Real Madrid",
+  "clubs": [
+    {
+      "name": "Birmingham City",
+      "years": "2019-2020"
+    },
+    {
+      "name": "Borussia Dortmund",
+      "years": "2020-2023"
+    },
+    {
+      "name": "Real Madrid",
+      "years": "2023-present"
+    }
+  ],
+  "honours": [
+    "Champions League winner (2024)",
+    "La Liga winner (2023-24)",
+    "DFB-Pokal winner with Dortmund (2021)",
+    "Kopa Trophy as best young player (2023)",
+    "England record: 7 goals at one major tournament (2026 World Cup)",
+    "World Cup third place with England (2026)"
+  ],
+  "title": "Jude Bellingham: England's record-breaking midfielder",
+  "description": "Jude Bellingham left Birmingham at 17, won the Champions League with Real Madrid and scored 7 goals at the 2026 World Cup, an England record. Read his story.",
+  "nickname": null,
+  "story": [
+    "In the town of Stourbridge, in the middle of England, a young boy named Jude loved football more than anything. His dad had scored lots of goals in non-league football, and he took Jude and his little brother to the park whenever he could. Jude watched, listened and learned.",
+    "Jude joined the academy of Birmingham City when he was very young. He was tall, strong and smart, and he played as if he were much older. At just sixteen he played for Birmingham's first team. He was so special that when he left the club a year later, Birmingham retired his shirt number, twenty-two, so that nobody else could wear it.",
+    "His next stop was Borussia Dortmund in Germany. Living in another country as a teenager was a big step, but Jude grew up fast. He won the German Cup and soon became one of the team's leaders, sometimes even wearing the captain's armband.",
+    "In 2023 Real Madrid came calling. In his first season in Spain, Jude scored goal after goal from midfield, and Real Madrid won the Spanish league and the Champions League. At Euro 2024 he scored an amazing overhead kick in the very last minute against Slovakia to keep England's dream alive. England reached the final but lost to Spain.",
+    "Then came the 2026 World Cup. Jude was brilliant. He scored twice against Mexico in the round of sixteen and then scored the winner against Norway in extra time. England lost a close semifinal to Argentina, but Jude scored again in a wild six to four win over France in the match for third place. His seven goals were the most ever scored by an England men's player at one major tournament.",
+    "Today Jude still plays for Real Madrid, where he is one of the team's biggest stars. He finished eleventh in the 2026 Ballon d'Or voting. He is only twenty-three, and he still plays every match with the same energy and joy as the boy from the park in Stourbridge."
+  ],
+  "fun_facts": [
+    "Birmingham City retired Bellingham's shirt number 22 when he was only 17.",
+    "His seven goals at the 2026 World Cup are an England men's record for one major tournament.",
+    "He scored an overhead kick in the last minute against Slovakia at Euro 2024."
+  ],
+  "lesson": "Jude shows that being brave enough to try new places and new challenges helps you grow as a player and as a person.",
+  "quiz": [
+    {
+      "q": "Which shirt number did Birmingham City retire for Jude Bellingham?",
+      "options": [
+        "Ten",
+        "Twenty-two",
+        "Seven"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which German club did Jude play for before Real Madrid?",
+      "options": [
+        "Bayern Munich",
+        "Bayer Leverkusen",
+        "Borussia Dortmund"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "How many goals did Jude score at the 2026 World Cup?",
+      "options": [
+        "Seven",
+        "Three",
+        "Ten"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "England",
+    "Real Madrid",
+    "Borussia Dortmund",
+    "Midfielder",
+    "Champions League winner",
+    "World Cup 2026"
+  ],
+  "related": [
+    "harry-kane",
+    "kylian-mbappe",
+    "bukayo-saka",
+    "steven-gerrard"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jude_Bellingham"
+    },
+    {
+      "name": "The FA",
+      "url": "https://www.englandfootball.com/articles/2026/Jul/18/jude-bellingham-major-tournament-record-scorer-england-20261807"
+    }
+  ]
+}

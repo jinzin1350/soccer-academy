@@ -14,6 +14,12 @@ The games are free, with no ads, no purchases, no download, no sign-up, no chat 
 - [Keep Ball](https://kickademy.ca/play/keep-ball): Keep Ball is a free soccer IQ game for kids that runs in the browser. It freezes a moment in a match and asks what you would do. You choose one of four moves and watch it happen on the pitch, so you see why one choice keeps the ball and another loses it. There are 54 moments in 12 sets. A set takes about three minutes.
 - [Safety and privacy](https://kickademy.ca/play/safety): what is kept about a child and how to delete it
 
+## Football stories for kids
+- [Football news for kids](https://kickademy.ca/news): new stories written for ages 8 to 14, read aloud
+- [100 football players](https://kickademy.ca/players): 50 legends and 50 stars of today, each with a story, a quiz and audio
+- [World Cup history](https://kickademy.ca/world-cup): every men's World Cup from 1930 to 2026
+- [Ballon d'Or](https://kickademy.ca/awards/ballon-dor) and [Golden Boot](https://kickademy.ca/awards/golden-boot): every winner
+
 ## Kickademy for clubs
 - [Kickademy for soccer clubs](https://kickademy.ca/soccer): registers, skill reports, an app for parents, chat, training videos, and games with the club's own leaderboard
 - [Kickademy for swim schools](https://kickademy.ca/swim): the same for swimming

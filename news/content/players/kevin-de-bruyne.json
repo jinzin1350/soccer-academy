@@ -1,0 +1,110 @@
+{
+  "slug": "kevin-de-bruyne",
+  "name": "Kevin De Bruyne",
+  "wikipedia": "Kevin_De_Bruyne",
+  "status": "current",
+  "country": "Belgium",
+  "position": "Midfielder",
+  "born": "1991-06-28",
+  "birthplace": "Drongen, Belgium",
+  "current_club": "Napoli",
+  "clubs": [
+    {
+      "name": "Genk",
+      "years": "2008-2012"
+    },
+    {
+      "name": "Chelsea",
+      "years": "2012-2014"
+    },
+    {
+      "name": "Wolfsburg",
+      "years": "2014-2015"
+    },
+    {
+      "name": "Manchester City",
+      "years": "2015-2025"
+    },
+    {
+      "name": "Napoli",
+      "years": "2025-present"
+    }
+  ],
+  "honours": [
+    "Champions League winner (2023)",
+    "6 Premier League titles with Manchester City",
+    "2 PFA Players' Player of the Year awards (2020, 2021)",
+    "Belgian league winner with Genk (2011)",
+    "World Cup third place with Belgium (2018)"
+  ],
+  "title": "Kevin De Bruyne: the master of the perfect pass",
+  "description": "Kevin De Bruyne went from a Belgian village to ten trophy-filled years at Manchester City. Read how the king of assists still plays for Napoli in Italy today.",
+  "nickname": "KDB",
+  "story": [
+    "In Drongen, a quiet village near the Belgian city of Ghent, a red-haired boy named Kevin played football in his garden from morning until night. He would kick the ball against the wall, again and again, trying to hit the very same spot each time. Without knowing it, he was training his most famous skill: the perfect pass.",
+    "At fourteen, Kevin moved away from home to join the academy of Genk. It was hard to live far from his family, but he kept improving. When he was nineteen, Genk won the Belgian league, and Kevin was one of their brightest young players.",
+    "Chelsea signed him next, but he hardly played. Some people might have felt sorry for themselves. Kevin went to Germany instead, first on loan to Werder Bremen and then to Wolfsburg, where he was named the best player in the Bundesliga in 2015. Suddenly everyone wanted him.",
+    "That summer he joined Manchester City, and the next ten years were magical. Kevin could see passes that nobody else could see. He would bend the ball between defenders and land it right at a teammate's feet. He won the Premier League six times, and in 2023 he finally won the Champions League. He made more than one hundred assists in the Premier League, more than almost anyone in history.",
+    "In 2025 Kevin said goodbye to City and moved to Napoli in Italy, where the fans welcomed him like a hero. With Belgium, he finished third at the 2018 World Cup, and at the 2026 World Cup he helped his country reach the quarterfinals, where they lost a close game to Spain, the team that went on to win it all.",
+    "Today Kevin still plays for Napoli. He is thirty-five, and he is still creating goals for his teammates. In December 2026 he even scored in the Champions League. The boy who practised passing against a garden wall became one of the finest playmakers football has ever seen."
+  ],
+  "fun_facts": [
+    "De Bruyne was named Bundesliga Player of the Year in 2015 while playing for Wolfsburg.",
+    "He made more than 100 assists in the Premier League for Manchester City.",
+    "He won the Belgian league with Genk when he was just 19 years old."
+  ],
+  "lesson": "Kevin shows that when one door closes, finding another path and practising one skill until it is perfect can make you special.",
+  "quiz": [
+    {
+      "q": "Which Belgian club did Kevin De Bruyne start his career with?",
+      "options": [
+        "Anderlecht",
+        "Club Brugge",
+        "Genk"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "In which year did De Bruyne win the Champions League with Manchester City?",
+      "options": [
+        "2023",
+        "2019",
+        "2021"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which Italian club does De Bruyne play for today?",
+      "options": [
+        "Juventus",
+        "Napoli",
+        "AC Milan"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Belgium",
+    "Manchester City",
+    "Napoli",
+    "Midfielder",
+    "Champions League winner",
+    "Premier League"
+  ],
+  "related": [
+    "erling-haaland",
+    "phil-foden",
+    "rodri",
+    "thibaut-courtois"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne"
+    },
+    {
+      "name": "ESPN",
+      "url": "https://www.espn.com/soccer/player/_/id/134947"
+    }
+  ]
+}

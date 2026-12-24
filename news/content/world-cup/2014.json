@@ -1,0 +1,80 @@
+{
+  "year": 2014,
+  "slug": "2014",
+  "host": "Brazil",
+  "teams": 32,
+  "winner": "Germany",
+  "runner_up": "Argentina",
+  "final_score": "1-0 (after extra time)",
+  "final_venue": "Maracanã Stadium, Rio de Janeiro",
+  "final_date": "2014-07-13",
+  "third": "Netherlands",
+  "top_scorer": "James Rodríguez (Colombia), 6 goals",
+  "best_player": "Lionel Messi (Argentina)",
+  "title": "World Cup 2014: Götze's extra-time winner for Germany",
+  "description": "The 2014 World Cup in Brazil: James Rodríguez's stunning volley, Germany's famous 7-1 semi-final, and Mario Götze's extra-time winner against Argentina.",
+  "story": [
+    "In 2014 the World Cup returned to Brazil, the land of football, for the first time since 1950. The stands were bright yellow and green, the music never stopped, and everyone hoped Brazil would finally win a World Cup at home.",
+    "There were wonderful moments. Colombia's James Rodríguez controlled a ball on his chest and volleyed it in off the crossbar, one of the best goals of the tournament. He finished with six goals and won the Golden Boot. Little Costa Rica topped a group that included three former champions. For the first time, referees used goal-line technology to tell whether the ball had crossed the line, and a special spray to mark where defenders should stand at free kicks.",
+    "Then came a semi-final nobody will forget. Germany played Brazil, and the Germans scored five goals in the first half hour. The final score was 7-1. Miroslav Klose scored that day, and it was his sixteenth World Cup goal, a new record. Brazil's fans were stunned, but many of them clapped the Germans for playing so beautifully.",
+    "The final at the Maracanã was Germany against Lionel Messi's Argentina. It was close and nervous, and the game went to extra time. Then, with seven minutes left, André Schürrle raced down the left and crossed. Mario Götze, who had come on as a substitute, caught the ball on his chest and volleyed it into the net. Germany won 1-0.",
+    "Captain Philipp Lahm lifted Germany's fourth World Cup, and they became the first European team to win a World Cup in the Americas. Messi won the Golden Ball. The lesson from 2014 is that substitutes matter. Götze did not start the final, but he was ready when his chance came."
+  ],
+  "fun_facts": [
+    "Goal-line technology was used at a World Cup for the first time in 2014.",
+    "United States goalkeeper Tim Howard made 16 saves against Belgium in 2014, the most in a World Cup match since records began.",
+    "Miroslav Klose finished his World Cup career with 16 goals, a record that stood until 2026."
+  ],
+  "quiz": [
+    {
+      "q": "What was the score of the semi-final between Germany and Brazil?",
+      "options": [
+        "2-1",
+        "7-1",
+        "3-0"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Who scored the winning goal in the 2014 final?",
+      "options": [
+        "Mario Götze",
+        "Lionel Messi",
+        "Miroslav Klose"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which player won the Golden Boot in 2014?",
+      "options": [
+        "Philipp Lahm",
+        "Lionel Messi",
+        "James Rodríguez"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "World Cup 2014",
+    "Germany",
+    "Argentina",
+    "Brazil",
+    "Lionel Messi",
+    "Mario Gotze"
+  ],
+  "related_players": [
+    "lionel-messi",
+    "philipp-lahm",
+    "neymar"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: 2014 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/2014_FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup top goalscorers",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_top_goalscorers"
+    }
+  ]
+}

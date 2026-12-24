@@ -1,0 +1,94 @@
+{
+  "slug": "ferenc-puskas",
+  "name": "Ferenc Puskás",
+  "wikipedia": "Ferenc_Puskás",
+  "status": "legend",
+  "country": "Hungary",
+  "position": "Forward",
+  "born": "1927-04-01",
+  "birthplace": "Budapest, Hungary",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Kispest / Budapest Honvéd",
+      "years": "1943-1956"
+    },
+    {
+      "name": "Real Madrid",
+      "years": "1958-1966"
+    }
+  ],
+  "honours": [
+    "Olympic gold medal with Hungary (1952)",
+    "3 European Cups with Real Madrid (1959, 1960, 1966)",
+    "World Cup runner-up (1954)",
+    "84 goals in 85 games for Hungary",
+    "4-time top scorer in Spain's league (Pichichi)"
+  ],
+  "title": "Ferenc Puskás: the Galloping Major and his magic left foot",
+  "description": "Ferenc Puskás led Hungary's Mighty Magyars, scored four goals in a European Cup final and gave his name to FIFA's prize for the year's most beautiful goal.",
+  "nickname": "The Galloping Major",
+  "story": [
+    "Every year, FIFA gives a special prize for the most beautiful goal scored anywhere in the world. It is called the Puskás Award. To understand why, we need to travel back to Budapest, the capital of Hungary, and meet a boy with a wonderful left foot.",
+    "Ferenc Puskás was born in 1927 and grew up in a part of Budapest called Kispest. He played football every day with the local children, and he soon joined the Kispest club, where his father also worked as a coach. Ferenc was short and a little bit chubby, and he hardly ever used his right foot. But with his left foot he could do almost anything. He could pass, dribble, curl the ball and smash it into the top corner.",
+    "His club became an army team called Honvéd, and the players were given army ranks. Ferenc became a major, and because of the way he ran with the ball, people called him the Galloping Major. With Hungary, he captained a team so good that it was called the Mighty Magyars. They won the Olympic gold medal in 1952. In 1953 they travelled to Wembley Stadium and beat England six goals to three. Ferenc scored twice, including one goal where he dragged the ball back with his sole, leaving a defender sliding past, and then fired it in.",
+    "Hungary reached the World Cup final in 1954, but they lost to West Germany, three goals to two, even though Ferenc scored. It was a painful day. But Ferenc did not give up on football.",
+    "In 1958, when he was already thirty-one, he joined Real Madrid in Spain. Some people thought he was too old and too heavy. He proved them wrong. Playing next to Alfredo Di Stéfano, he won the European Cup three times. In the 1960 final against Eintracht Frankfurt, he scored four goals in a seven to three win. He was also the top scorer in the Spanish league four times.",
+    "Ferenc passed away in 2006, and Hungary's national stadium is now called the Puskás Aréna. His story shows that it is never too late to shine, and that one brilliant skill, practised again and again, can make you a legend."
+  ],
+  "fun_facts": [
+    "Ferenc Puskás scored 84 goals in 85 matches for Hungary.",
+    "Later in his career he also played four matches for Spain.",
+    "Since 2009, FIFA has given the Puskás Award each year for the most beautiful goal."
+  ],
+  "lesson": "It is never too late to prove people wrong: keep sharpening your best skill and it can carry you a long way.",
+  "quiz": [
+    {
+      "q": "What was Ferenc's famous nickname?",
+      "options": [
+        "The Galloping Major",
+        "The Flying Dutchman",
+        "The Black Panther"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many goals did Ferenc score in the 1960 European Cup final?",
+      "options": [
+        "One",
+        "Two",
+        "Four"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which team did Hungary beat 6-3 at Wembley in 1953?",
+      "options": [
+        "Brazil",
+        "England",
+        "Italy"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Hungary",
+    "Real Madrid",
+    "Budapest Honvéd",
+    "Forward",
+    "Olympic champion",
+    "European Cup",
+    "Legend"
+  ],
+  "related": [
+    "alfredo-di-stefano",
+    "franz-beckenbauer",
+    "gerd-muller"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ferenc_Pusk%C3%A1s"
+    }
+  ]
+}

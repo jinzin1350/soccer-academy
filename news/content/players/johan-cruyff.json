@@ -1,0 +1,111 @@
+{
+  "slug": "johan-cruyff",
+  "name": "Johan Cruyff",
+  "wikipedia": "Johan_Cruyff",
+  "status": "legend",
+  "country": "Netherlands",
+  "position": "Forward",
+  "born": "1947-04-25",
+  "birthplace": "Amsterdam, Netherlands",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Ajax",
+      "years": "1964-1973"
+    },
+    {
+      "name": "Barcelona",
+      "years": "1973-1978"
+    },
+    {
+      "name": "Los Angeles Aztecs",
+      "years": "1979"
+    },
+    {
+      "name": "Washington Diplomats",
+      "years": "1980-1981"
+    },
+    {
+      "name": "Ajax",
+      "years": "1981-1983"
+    },
+    {
+      "name": "Feyenoord",
+      "years": "1983-1984"
+    }
+  ],
+  "honours": [
+    "3 Ballon d'Or awards (1971, 1973, 1974)",
+    "3 European Cups in a row with Ajax (1971, 1972, 1973)",
+    "Golden Ball, best player of the 1974 World Cup",
+    "World Cup runner-up (1974)",
+    "Won the 1992 European Cup as Barcelona coach"
+  ],
+  "title": "Johan Cruyff: the thinker who changed how football is played",
+  "description": "Learn how Johan Cruyff, the boy who grew up next to Ajax's stadium, won three Ballon d'Or awards, invented the Cruyff Turn and shaped modern football.",
+  "nickname": null,
+  "story": [
+    "In Amsterdam, a thin little boy lived just a short walk from the stadium of the football club Ajax. His mother worked there as a cleaner, and young Johan Cruyff spent every spare minute around the club, watching, helping and playing. He was so skinny that people wondered if he was strong enough. But Johan had something special. He could see the game like a chess player sees the board.",
+    "Johan made his first-team debut for Ajax at seventeen. Soon he was the leader of an amazing team that played a style called Total Football. In Total Football, everybody can do everything. A defender can attack, a striker can defend, and players swap places like dancers. With Johan in charge, Ajax won the European Cup three years in a row, in 1971, 1972 and 1973. He also won the Ballon d'Or three times.",
+    "At the 1974 World Cup, Johan showed the world a trick it had never seen on television. Against Sweden, with a defender right behind him, he pretended to pass, then dragged the ball behind his standing leg and spun away in the other direction. The defender was left looking the wrong way. Today kids everywhere practise it and call it the Cruyff Turn. The Netherlands reached the final, and although they lost to West Germany, Johan was named the best player of the tournament.",
+    "Johan moved to Barcelona in 1973 and helped the club win the Spanish league in his very first season. Years later he came back as their coach. He built a brilliant team that won Barcelona's first European Cup in 1992. He also helped shape the club's youth academy, La Masia, where young players learned to pass, move and think quickly. Stars like Xavi and Andrés Iniesta grew up with his ideas.",
+    "Johan always wore the number 14, which was unusual back then. He passed away in 2016, but his ideas are everywhere. His foundation builds small football pitches called Cruyff Courts in neighbourhoods so that children have a safe place to play.",
+    "Johan Cruyff proved that you do not have to be the biggest or the strongest. If you use your brain, keep the ball moving and help your teammates, you can change the whole game."
+  ],
+  "fun_facts": [
+    "Johan Cruyff wore the number 14 shirt for most of his career, at a time when starting players usually wore 1 to 11.",
+    "He also played in the United States, for the Los Angeles Aztecs and the Washington Diplomats.",
+    "He won the European Cup as a player with Ajax and later as a coach with Barcelona."
+  ],
+  "lesson": "Football is played with your head as well as your feet: think one step ahead and you can beat bigger, stronger players.",
+  "quiz": [
+    {
+      "q": "What job did Johan's mother do at Ajax?",
+      "options": [
+        "She was a coach",
+        "She was a cleaner",
+        "She sold tickets"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which team was Johan playing against when he showed the Cruyff Turn at the 1974 World Cup?",
+      "options": [
+        "Sweden",
+        "Brazil",
+        "Italy"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What is the name of Barcelona's youth academy that Johan helped shape?",
+      "options": [
+        "The Bernabéu",
+        "Old Trafford",
+        "La Masia"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Netherlands",
+    "Ajax",
+    "Barcelona",
+    "Forward",
+    "Ballon d'Or winner",
+    "Total Football",
+    "Legend"
+  ],
+  "related": [
+    "xavi-hernandez",
+    "andres-iniesta",
+    "marco-van-basten",
+    "franz-beckenbauer"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Johan_Cruyff"
+    }
+  ]
+}

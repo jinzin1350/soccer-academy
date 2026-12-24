@@ -1,0 +1,102 @@
+{
+  "slug": "lionel-messi",
+  "name": "Lionel Messi",
+  "wikipedia": "Lionel_Messi",
+  "status": "current",
+  "country": "Argentina",
+  "position": "Forward",
+  "born": "1987-06-24",
+  "birthplace": "Rosario, Argentina",
+  "current_club": "Inter Miami",
+  "clubs": [
+    {
+      "name": "Barcelona",
+      "years": "2004-2021"
+    },
+    {
+      "name": "Paris Saint-Germain",
+      "years": "2021-2023"
+    },
+    {
+      "name": "Inter Miami",
+      "years": "2023-present"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2022)",
+    "8 Ballon d'Or awards, a record",
+    "4 Champions League titles with Barcelona",
+    "2 Copa America titles (2021, 2024)",
+    "MLS Cup winner with Inter Miami (2025)",
+    "World Cup Golden Ball (2014, 2022)"
+  ],
+  "title": "Lionel Messi: the boy from Rosario who became a legend",
+  "description": "Meet Lionel Messi, the small boy from Rosario who won the World Cup and 8 Ballon d'Or awards, and who still plays for Inter Miami today. A story for young fans.",
+  "nickname": "La Pulga (The Flea)",
+  "story": [
+    "In the city of Rosario, in Argentina, a tiny boy chased a ball down a dusty street. His name was Lionel, but everyone called him Leo. He was much smaller than the other children, and some people thought he was too little to ever play football for real. But when the ball touched his feet, something magical happened. It seemed glued to his left boot, and nobody could take it away.",
+    "His grandmother loved watching him play, and she was the one who first took him to training. When Leo was thirteen, a big club far across the ocean noticed him. Barcelona, in Spain, believed in the little boy so much that his first agreement was written on a paper napkin in a restaurant. Leo and his family packed their bags and moved to a brand new country.",
+    "It was not easy. Leo missed home, and he was shy. But he trained every single day, and at seventeen he played for Barcelona's first team. Soon he was dancing past defenders, scoring incredible goals and winning trophy after trophy. He won the Champions League four times, and he won the Ballon d'Or, the prize for the best player in the world, eight times. No one in history has won it more.",
+    "There was one prize he wanted more than any other: the World Cup. He tried again and again and came very close. Then, in 2022 in Qatar, Argentina reached the final against France. It was one of the most exciting games ever played, and after a nervous penalty shootout, Leo finally lifted the golden trophy.",
+    "In 2023 he moved to Inter Miami in the United States, and in 2025 he helped them win their first MLS Cup. In the summer of 2026 he played in his sixth World Cup, a joint record. He scored eight goals and led Argentina all the way to the final again. They lost one to nothing to Spain after extra time, but fans everywhere cheered for the captain who had given them so much joy.",
+    "Today Leo still plays for Inter Miami, and his contract runs until 2028. He also finished fifth in the 2026 Ballon d'Or voting. The little boy who was told he was too small became one of the greatest players the world has ever seen."
+  ],
+  "fun_facts": [
+    "Messi's first agreement with Barcelona was famously written on a paper napkin in the year 2000.",
+    "At the 2026 World Cup he became the first player to start three World Cup finals.",
+    "He has won the Ballon d'Or eight times, more than any other player in history."
+  ],
+  "lesson": "Being small never stopped Messi, so focus on your own strengths and practise them every day.",
+  "quiz": [
+    {
+      "q": "In which city was Lionel Messi born?",
+      "options": [
+        "Buenos Aires",
+        "Rosario",
+        "Madrid"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which team did Messi play for when he won the MLS Cup in 2025?",
+      "options": [
+        "Inter Miami",
+        "LA Galaxy",
+        "Toronto FC"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many goals did Messi score at the 2026 World Cup?",
+      "options": [
+        "Four",
+        "Ten",
+        "Eight"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Argentina",
+    "Barcelona",
+    "Inter Miami",
+    "Forward",
+    "World Cup winner",
+    "Ballon d'Or winner"
+  ],
+  "related": [
+    "diego-maradona",
+    "cristiano-ronaldo",
+    "lamine-yamal"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lionel_Messi"
+    },
+    {
+      "name": "MLSsoccer.com",
+      "url": "https://www.mlssoccer.com/news/lionel-messi-s-legend-grows-with-2026-world-cup-to-remember"
+    }
+  ]
+}

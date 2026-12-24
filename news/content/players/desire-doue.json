@@ -1,0 +1,96 @@
+{
+  "slug": "desire-doue",
+  "name": "Désiré Doué",
+  "wikipedia": "Désiré_Doué",
+  "status": "current",
+  "country": "France",
+  "position": "Forward",
+  "born": "2005-06-03",
+  "birthplace": "Angers, France",
+  "current_club": "Paris Saint-Germain",
+  "clubs": [
+    {
+      "name": "Rennes",
+      "years": "2022-2024"
+    },
+    {
+      "name": "Paris Saint-Germain",
+      "years": "2024-present"
+    }
+  ],
+  "honours": [
+    "Champions League winner (2025, 2026)",
+    "Player of the Match in the 2025 Champions League final",
+    "Golden Boy (2025)",
+    "Ligue 1 champion (2025, 2026)",
+    "Ligue 1 Young Player of the Year (2025, 2026)",
+    "Olympic silver medal (2024)"
+  ],
+  "title": "Désiré Doué: the teenager who lit up a Champions League final",
+  "description": "Read the story of Désiré Doué, the young France star who scored twice in the 2025 Champions League final for PSG and won the Golden Boy award at 20.",
+  "nickname": null,
+  "story": [
+    "In the city of Angers, in the west of France, football was part of everyday life for the Doué family. Désiré's older brother, Guéla, became a professional footballer. Several cousins did too. Even his uncle was involved in the game, as an international referee. So when little Désiré picked up a ball, he was joining a family tradition.",
+    "Désiré joined the youth academy of Rennes, a club in Brittany known for producing brilliant young players. He was quick, clever and full of tricks, and he could play on the wing or in the middle. At seventeen, he made his debut for Rennes's first team. In 2022 he also won the European Under-17 Championship with France.",
+    "In 2024, Désiré moved to Paris Saint-Germain, the biggest club in France. That summer he also won a silver medal with France at the Olympic Games in Paris. At PSG, he had to fight for his place among many stars. He listened, learned and kept improving.",
+    "Then came the night of 31 May 2025, in Munich. PSG played Inter Milan in the Champions League final. Désiré, only nineteen years old, set up the first goal and then scored two of his own. PSG won 5-0, the biggest win ever in a Champions League final, and Désiré was named player of the match. Later that year he won the Golden Boy award as the best young player in Europe.",
+    "In the 2025-26 season, PSG did it again. They reached another Champions League final and beat Arsenal in a penalty shootout. Désiré had now won Europe's biggest club trophy twice before turning twenty-one.",
+    "At the 2026 World Cup, Désiré scored his first World Cup goal in a 4-1 win over Norway. France reached the semi-finals and finished fourth.",
+    "Today Désiré Doué wears the number fourteen shirt for Paris Saint-Germain. He is one of the brightest young talents in the world, and his story is only just beginning."
+  ],
+  "fun_facts": [
+    "His uncle and godfather was an international referee from Ivory Coast.",
+    "He scored twice and made an assist in the 2025 Champions League final when he was only nineteen.",
+    "His older brother, Guéla, is also a professional footballer."
+  ],
+  "lesson": "When you join a team full of stars, keep learning and working, and your big moment can arrive sooner than you think.",
+  "quiz": [
+    {
+      "q": "Which club did PSG beat 5-0 in the 2025 Champions League final?",
+      "options": [
+        "Arsenal",
+        "Inter Milan",
+        "Real Madrid"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which award for the best young player in Europe did Désiré win in 2025?",
+      "options": [
+        "Golden Glove",
+        "Puskás Award",
+        "Golden Boy"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "In which city was Désiré born?",
+      "options": [
+        "Angers",
+        "Lyon",
+        "Marseille"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "France",
+    "Paris Saint-Germain",
+    "Rennes",
+    "Forward",
+    "Champions League winner",
+    "Golden Boy"
+  ],
+  "related": [
+    "kylian-mbappe",
+    "ousmane-dembele",
+    "vitinha",
+    "michael-olise"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Désiré_Doué"
+    }
+  ]
+}

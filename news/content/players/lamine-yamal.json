@@ -1,0 +1,95 @@
+{
+  "slug": "lamine-yamal",
+  "name": "Lamine Yamal",
+  "wikipedia": "Lamine_Yamal",
+  "status": "current",
+  "country": "Spain",
+  "position": "Forward",
+  "born": "2007-07-13",
+  "birthplace": "Esplugues de Llobregat, Spain",
+  "current_club": "Barcelona",
+  "clubs": [
+    {
+      "name": "Barcelona",
+      "years": "2023-present"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2026)",
+    "European Championship winner (2024)",
+    "2 La Liga titles (2024-25, 2025-26)",
+    "3 Kopa Trophies as best young player (2024, 2025, 2026)",
+    "Ballon d'Or runner-up (2025)",
+    "Youngest player to win both the Euros and the World Cup"
+  ],
+  "title": "Lamine Yamal: the teenager who conquered the world",
+  "description": "Lamine Yamal joined Barcelona's academy at seven and won the Euros and the World Cup before he turned twenty. Read the story of football's brightest young star.",
+  "nickname": null,
+  "story": [
+    "In the seaside town of Mataro, near Barcelona, there is a neighbourhood called Rocafonda. Its postcode ends in the numbers three, zero, four. A boy named Lamine grew up there, playing on concrete courts with friends until it got dark. Today, when he scores, he often shows those three numbers with his fingers, to remember where he came from.",
+    "When Lamine was seven, Barcelona invited him to join La Masia, the famous academy where many great players learned the game. He was a left-footed winger who loved to dribble, and he could curl the ball into the top corner as if it were the easiest thing in the world.",
+    "In April 2023, when he was just fifteen, Lamine played his first match for Barcelona's first team. A year later he was playing for Spain at the European Championship. In the semifinal against France, he scored a stunning curling goal and became the youngest scorer in the history of the tournament. The day after his seventeenth birthday, Spain won the final.",
+    "Lamine kept growing. He won the Spanish league with Barcelona in 2025 and again in 2026, and he finished second in the 2025 Ballon d'Or voting. Then came the 2026 World Cup. Lamine became the youngest player ever to score for Spain at a World Cup, and he completed more dribbles than anyone else at the tournament.",
+    "On the nineteenth of July 2026, Spain beat Argentina one to nothing in the final after extra time. Lamine was just nineteen years and six days old. He became the youngest player ever to win both the European Championship and the World Cup.",
+    "In October he finished third in the Ballon d'Or voting and won the Kopa Trophy for the best young player for the third year in a row. Today Lamine still plays for Barcelona, wearing the famous number ten shirt. He is only nineteen, and many people believe his story has only just begun."
+  ],
+  "fun_facts": [
+    "Lamine celebrates goals by showing the numbers 304, from the postcode of his old neighbourhood.",
+    "He is the youngest scorer in the history of the European Championship.",
+    "He won the Kopa Trophy for the best young player three years in a row, from 2024 to 2026."
+  ],
+  "lesson": "Lamine never forgot where he came from, which shows that staying humble and proud of home can carry you a long way.",
+  "quiz": [
+    {
+      "q": "At what age did Lamine Yamal join Barcelona's academy?",
+      "options": [
+        "Seven",
+        "Twelve",
+        "Fifteen"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which team did Spain beat in the 2026 World Cup final?",
+      "options": [
+        "France",
+        "England",
+        "Argentina"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "What is the name of Barcelona's famous academy?",
+      "options": [
+        "La Fabrica",
+        "La Masia",
+        "Clairefontaine"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Spain",
+    "Barcelona",
+    "Forward",
+    "World Cup winner",
+    "Euro 2024",
+    "Young star"
+  ],
+  "related": [
+    "lionel-messi",
+    "pedri",
+    "rodri",
+    "pau-cubarsi"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lamine_Yamal"
+    },
+    {
+      "name": "World Soccer Talk",
+      "url": "https://worldsoccertalk.com/world-cup/every-world-cup-record-lamine-yamal-set-during-spains-2026-winning-campaign/"
+    }
+  ]
+}

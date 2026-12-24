@@ -1,0 +1,132 @@
+{
+  "slug": "eusebio",
+  "name": "Eusébio",
+  "wikipedia": "Eusébio",
+  "status": "legend",
+  "country": "Portugal",
+  "position": "Forward",
+  "born": "1942-01-25",
+  "birthplace": "Lourenço Marques (now Maputo), Mozambique",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Sporting de Lourenço Marques",
+      "years": "1957-1960"
+    },
+    {
+      "name": "Benfica",
+      "years": "1961-1975"
+    },
+    {
+      "name": "Boston Minutemen",
+      "years": "1975"
+    },
+    {
+      "name": "Monterrey",
+      "years": "1975-1976"
+    },
+    {
+      "name": "Toronto Metros-Croatia",
+      "years": "1975-1976"
+    },
+    {
+      "name": "Beira-Mar",
+      "years": "1976"
+    },
+    {
+      "name": "Las Vegas Quicksilvers",
+      "years": "1976-1977"
+    },
+    {
+      "name": "União de Tomar",
+      "years": "1977-1978"
+    },
+    {
+      "name": "New Jersey Americans",
+      "years": "1978-1979"
+    },
+    {
+      "name": "Buffalo Stallions",
+      "years": "1979-1980"
+    }
+  ],
+  "honours": [
+    "Ballon d'Or (1965)",
+    "European Cup winner with Benfica (1962)",
+    "11 Portuguese league titles",
+    "Top scorer of the 1966 World Cup (9 goals)",
+    "First winner of the European Golden Shoe (1968), and won it again in 1973"
+  ],
+  "title": "Eusébio: the Black Panther who became Portugal's hero",
+  "description": "Eusébio grew up in Mozambique, became Benfica's goal machine, won the Ballon d'Or and starred at the 1966 World Cup. He even won a title in Toronto.",
+  "nickname": "The Black Panther",
+  "story": [
+    "In Lourenço Marques, a city in Mozambique in southern Africa that is now called Maputo, a boy kicked a homemade ball around with his friends, often in bare feet. His name was Eusébio da Silva Ferreira. He was fast, strong and full of joy, and his right foot could hit the ball like a cannon.",
+    "Eusébio started playing for a local club, Sporting de Lourenço Marques. Scouts heard about the young player who scored goal after goal, and when he was eighteen he moved far away to Portugal to join Benfica, in the capital city, Lisbon. He was still a teenager, but he was ready.",
+    "In 1962, Benfica reached the European Cup final against the mighty Real Madrid. Real had legends like Ferenc Puskás, who scored three goals that night. But Benfica fought back, and Eusébio scored two powerful goals to help them win five to three. After the match, he swapped shirts with Puskás, one of his heroes. A new star had arrived.",
+    "At the 1966 World Cup in England, Eusébio played for Portugal. In the quarter-final against North Korea, Portugal were losing three goals to nil. Eusébio refused to give up. He scored four goals, and Portugal won five to three. He finished as the top scorer of the whole tournament with nine goals, and Portugal finished third. Because of his speed and power, people called him the Black Panther.",
+    "Eusébio won the Ballon d'Or in 1965 and the Portuguese league eleven times with Benfica. He was the very first winner of the European Golden Shoe, for Europe's top league scorer, in 1968. Later he played in North America, and in 1976 he helped the Toronto Metros-Croatia win the championship of the North American Soccer League.",
+    "Eusébio was also known as a true sportsman. In the 1968 European Cup final, when Manchester United's goalkeeper made a great save from his shot, Eusébio applauded him. He passed away in 2014, and a statue of him stands outside Benfica's stadium. His story reminds us to never give up, and to respect our opponents, even in the biggest games."
+  ],
+  "fun_facts": [
+    "Eusébio was the first player ever to win the European Golden Shoe, in 1968.",
+    "He scored four goals in one World Cup match, against North Korea in 1966, after his team had been losing 3-0.",
+    "He played for a Canadian team, the Toronto Metros-Croatia, which won the North American league title in 1976."
+  ],
+  "lesson": "Never give up when your team is losing, and always show respect to your opponents, even when you are competing hard.",
+  "quiz": [
+    {
+      "q": "In which country did Eusébio grow up?",
+      "options": [
+        "Brazil",
+        "Mozambique",
+        "Spain"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How many goals did Eusébio score against North Korea in 1966?",
+      "options": [
+        "Four",
+        "Two",
+        "One"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which Canadian team did Eusébio help win a title in 1976?",
+      "options": [
+        "Vancouver Whitecaps",
+        "Montreal Impact",
+        "Toronto Metros-Croatia"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Portugal",
+    "Mozambique",
+    "Benfica",
+    "Forward",
+    "Ballon d'Or winner",
+    "Golden Shoe",
+    "Toronto",
+    "Legend"
+  ],
+  "related": [
+    "ferenc-puskas",
+    "cristiano-ronaldo",
+    "bobby-charlton",
+    "luis-figo"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Eus%C3%A9bio"
+    },
+    {
+      "name": "Wikipedia: Soccer Bowl '76",
+      "url": "https://en.wikipedia.org/wiki/Soccer_Bowl_%2776"
+    }
+  ]
+}

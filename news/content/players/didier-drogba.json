@@ -1,0 +1,122 @@
+{
+  "slug": "didier-drogba",
+  "name": "Didier Drogba",
+  "wikipedia": "Didier_Drogba",
+  "status": "legend",
+  "country": "Ivory Coast",
+  "position": "Forward",
+  "born": "1978-03-11",
+  "birthplace": "Abidjan, Ivory Coast",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Le Mans",
+      "years": "1998-2002"
+    },
+    {
+      "name": "Guingamp",
+      "years": "2002-2003"
+    },
+    {
+      "name": "Marseille",
+      "years": "2003-2004"
+    },
+    {
+      "name": "Chelsea",
+      "years": "2004-2012"
+    },
+    {
+      "name": "Shanghai Shenhua",
+      "years": "2012-2013"
+    },
+    {
+      "name": "Galatasaray",
+      "years": "2013-2014"
+    },
+    {
+      "name": "Chelsea",
+      "years": "2014-2015"
+    },
+    {
+      "name": "Montreal Impact",
+      "years": "2015-2016"
+    },
+    {
+      "name": "Phoenix Rising",
+      "years": "2017-2018"
+    }
+  ],
+  "honours": [
+    "Champions League winner (2012)",
+    "Four Premier League titles",
+    "Four FA Cups, scoring in every final",
+    "African Footballer of the Year (2006, 2009)",
+    "Ivory Coast's all-time top scorer (65 goals)"
+  ],
+  "title": "Didier Drogba: Chelsea's hero of the 2012 Champions League final",
+  "description": "Meet Didier Drogba, the Ivory Coast striker who won the Champions League for Chelsea in 2012 and later played in Montreal. A read-aloud story for kids.",
+  "nickname": "Didi",
+  "story": [
+    "Didier Drogba was born in Abidjan, the biggest city in Ivory Coast, in West Africa. When he was only five years old, his parents sent him to live with his uncle in France, hoping he would have more chances there. His uncle was a professional footballer, and little Didier watched him closely. He missed his family very much, but football helped him feel at home.",
+    "Didier was not a child star. Many famous players sign big contracts as teenagers, but Didier was a late bloomer. He started his professional career in the French second division with Le Mans, and he did not play in the top league until he was in his mid-twenties, first with Guingamp and then Marseille. But once he got his chance, he grabbed it. He was big, strong and fearless, and he scored again and again.",
+    "In 2004 he joined Chelsea in London. Defenders found him almost impossible to stop. He could hold off two players at once, win every header and smash the ball into the net. He won four Premier League titles with Chelsea, and he played in four FA Cup finals and scored in every single one.",
+    "His greatest night came in May 2012 in Munich. Chelsea played Bayern Munich in the Champions League final, in Bayern's own stadium. With only two minutes left, Bayern were winning one to nothing. Then Chelsea won a corner. Didier ran toward the near post, leapt and powered a header into the net. The game went to penalties, and Chelsea's last kick was taken by Didier. He walked up calmly and scored. Chelsea were champions of Europe for the first time.",
+    "Didier also scored sixty-five goals for Ivory Coast, more than anyone else. Near the end of his career, he played in Canada for the Montreal Impact, where fans loved him. Off the pitch, he started a foundation to help children and families in Ivory Coast with health care and schooling.",
+    "Didier Drogba's story shows that it is never too late to shine, and that a big heart matters off the pitch as much as on it."
+  ],
+  "fun_facts": [
+    "Drogba played in four FA Cup finals for Chelsea and scored in all four.",
+    "He played in Canada for the Montreal Impact in 2015 and 2016.",
+    "He was named African Footballer of the Year twice, in 2006 and 2009."
+  ],
+  "lesson": "Drogba shows that late bloomers can become legends if they keep working and seize their chance.",
+  "quiz": [
+    {
+      "q": "Which Canadian club did Drogba play for?",
+      "options": [
+        "Toronto FC",
+        "Vancouver Whitecaps",
+        "Montreal Impact"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which team did Chelsea beat in the 2012 Champions League final?",
+      "options": [
+        "Bayern Munich",
+        "Barcelona",
+        "Real Madrid"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many goals did Drogba score for Ivory Coast?",
+      "options": [
+        "Twenty",
+        "Sixty-five",
+        "One hundred"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Ivory Coast",
+    "Chelsea",
+    "Montreal Impact",
+    "Forward",
+    "Champions League winner",
+    "Legend"
+  ],
+  "related": [
+    "frank-lampard",
+    "samuel-etoo",
+    "george-weah",
+    "thierry-henry"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Didier_Drogba"
+    }
+  ]
+}

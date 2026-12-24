@@ -1,0 +1,100 @@
+{
+  "slug": "bobby-charlton",
+  "name": "Bobby Charlton",
+  "wikipedia": "Bobby_Charlton",
+  "status": "legend",
+  "country": "England",
+  "position": "Midfielder",
+  "born": "1937-10-11",
+  "birthplace": "Ashington, England",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Manchester United",
+      "years": "1956-1973"
+    },
+    {
+      "name": "Preston North End",
+      "years": "1974-1975"
+    },
+    {
+      "name": "Waterford",
+      "years": "1976"
+    }
+  ],
+  "honours": [
+    "World Cup winner (1966)",
+    "Ballon d'Or (1966)",
+    "European Cup winner and captain with Manchester United (1968)",
+    "3 English league titles (1957, 1965, 1967)",
+    "FA Cup winner (1963)",
+    "49 goals for England"
+  ],
+  "title": "Bobby Charlton: England's gentleman hero of 1966",
+  "description": "Sir Bobby Charlton came from a football family, won the 1966 World Cup with England and captained Manchester United to the 1968 European Cup. His story.",
+  "nickname": null,
+  "story": [
+    "In the coal-mining town of Ashington, in the north-east of England, football ran in the family. Bobby Charlton's mother came from the Milburn family, and four of her brothers played professional football. Her cousin, Jackie Milburn, was a hero at Newcastle United. So it is no surprise that young Bobby and his big brother Jack spent every spare minute with a ball.",
+    "Bobby practised shooting with both feet until he could hit the ball just as hard with either one. As a teenager he joined Manchester United, and in 1956 he made his first-team debut and scored two goals. He was part of a young, exciting team that fans called the Busby Babes, after their manager, Matt Busby.",
+    "Then, in February 1958, something very sad happened. On the way home from a match in Europe, the team's plane crashed in Munich, in Germany. Many of Bobby's teammates and friends lost their lives. Bobby survived. He was only twenty, and his heart was broken. But he decided to keep playing, for himself and for the friends he had lost. He helped Manchester United rebuild, step by step.",
+    "Bobby became famous for his thunderbolt shots from long range. He won the FA Cup in 1963 and the league title in 1965 and 1967. In 1966 the World Cup was held in England. Bobby scored both goals when England beat Portugal in the semi-final, and then, with his brother Jack beside him in the team, England beat West Germany in the final at Wembley. England were world champions, and Bobby won the Ballon d'Or that year.",
+    "Two years later came the dream he had held since Munich. As captain, he scored twice as Manchester United beat Benfica four goals to one in the 1968 European Cup final. Ten years after the crash, they were champions of Europe.",
+    "Bobby scored 49 goals for England, a record for many years, and he was made a knight, Sir Bobby. He also ran soccer schools for children in Britain, the United States, Canada and other countries. He passed away in 2023, remembered as a true gentleman of the game. His story teaches us that, with courage and kindness, we can find strength even after the saddest days."
+  ],
+  "fun_facts": [
+    "Bobby Charlton and his brother Jack both played for England in the 1966 World Cup final.",
+    "He played 758 games for Manchester United, a club record that lasted until Ryan Giggs passed it in 2008.",
+    "A young David Beckham attended Bobby Charlton's soccer school and won its skills competition."
+  ],
+  "lesson": "Practise with both feet and stay kind and humble, because a true leader lifts up the people around them.",
+  "quiz": [
+    {
+      "q": "In which town did Bobby Charlton grow up?",
+      "options": [
+        "London",
+        "Ashington",
+        "Liverpool"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How many goals did Bobby score in the 1968 European Cup final?",
+      "options": [
+        "Two",
+        "One",
+        "None"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which family member played next to Bobby in the 1966 World Cup final?",
+      "options": [
+        "His cousin Jackie",
+        "His father",
+        "His brother Jack"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "England",
+    "Manchester United",
+    "Midfielder",
+    "World Cup winner",
+    "Ballon d'Or winner",
+    "European Cup",
+    "Legend"
+  ],
+  "related": [
+    "george-best",
+    "bobby-moore",
+    "eusebio",
+    "wayne-rooney"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bobby_Charlton"
+    }
+  ]
+}

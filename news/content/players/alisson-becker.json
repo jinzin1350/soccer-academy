@@ -1,0 +1,98 @@
+{
+  "slug": "alisson-becker",
+  "name": "Alisson Becker",
+  "wikipedia": "Alisson_Becker",
+  "status": "current",
+  "country": "Brazil",
+  "position": "Goalkeeper",
+  "born": "1992-10-02",
+  "birthplace": "Novo Hamburgo, Brazil",
+  "current_club": "Liverpool",
+  "clubs": [
+    {
+      "name": "Internacional",
+      "years": "2013-2016"
+    },
+    {
+      "name": "Roma",
+      "years": "2016-2018"
+    },
+    {
+      "name": "Liverpool",
+      "years": "2018-present"
+    }
+  ],
+  "honours": [
+    "Champions League winner (2019)",
+    "Premier League champion (2020, 2025)",
+    "Copa América winner (2019)",
+    "The Best FIFA Goalkeeper (2019)",
+    "Yashin Trophy (2019)",
+    "Premier League Golden Glove (2018-19, 2021-22)"
+  ],
+  "title": "Alisson Becker: Brazil's calm keeper who scored a goal",
+  "description": "Meet Alisson Becker, the Brazil and Liverpool goalkeeper who won the Champions League, the first Yashin Trophy, and even scored a famous header goal.",
+  "nickname": null,
+  "story": [
+    "In the south of Brazil, in a town called Novo Hamburgo, two brothers loved to play in goal. The older one was Muriel. The younger one was Alisson. They dived, they caught, and they pushed each other to get better every day.",
+    "Both brothers joined the youth teams of Internacional, a big club in the city of Porto Alegre. For a while, Alisson was the backup to his big brother. He had to wait for his chance. But Alisson stayed patient, trained hard and kept learning. When his moment came, he grabbed it, and he became the club's number one goalkeeper.",
+    "In 2016 Alisson moved to Italy to play for Roma. He was so calm and so good with his feet that people started to notice him everywhere. In 2018 Liverpool brought him to England. That first season was magical. In 2019 Liverpool won the Champions League, and Alisson also won the Copa América with Brazil. That same year he received the very first Yashin Trophy, a prize for the best goalkeeper in the world.",
+    "Alisson helped Liverpool win the Premier League in 2020, and again in 2025. But one of his most famous moments came in May 2021. Liverpool were drawing with West Bromwich Albion in the last minute. Alisson ran all the way up the pitch for a corner kick and headed the ball into the net. He became the first Liverpool goalkeeper ever to score in a competitive match, in a club history of more than one hundred and twenty years.",
+    "In the 2025-26 season he played thirty-five games for Liverpool. Then he travelled to the 2026 World Cup with Brazil. He kept a clean sheet against Haiti, but Brazil were knocked out by Norway in the round of sixteen.",
+    "Today Alisson Becker is still Liverpool's goalkeeper. He shows young players that a keeper is not only a shot-stopper but also a calm leader who can start attacks, and, once in a while, even score."
+  ],
+  "fun_facts": [
+    "His older brother, Muriel, is also a goalkeeper, and Alisson was once his backup at Internacional.",
+    "In 2021 he became the first Liverpool goalkeeper to score in a competitive match, with a header.",
+    "He won the very first Yashin Trophy for the world's best goalkeeper, in 2019."
+  ],
+  "lesson": "Be patient when you are waiting for your chance, and be ready to grab it when it comes.",
+  "quiz": [
+    {
+      "q": "What was special about Alisson's header against West Brom in 2021?",
+      "options": [
+        "It was an own goal",
+        "He became the first Liverpool keeper to score a competitive goal",
+        "It won the Champions League"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which Italian club did he play for before Liverpool?",
+      "options": [
+        "Roma",
+        "Lazio",
+        "Napoli"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which team beat Brazil in the round of sixteen at the 2026 World Cup?",
+      "options": [
+        "France",
+        "Argentina",
+        "Norway"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Brazil",
+    "Liverpool",
+    "Goalkeeper",
+    "Champions League winner",
+    "Copa América winner",
+    "Yashin Trophy"
+  ],
+  "related": [
+    "virgil-van-dijk",
+    "neymar",
+    "mohamed-salah"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Alisson_Becker"
+    }
+  ]
+}

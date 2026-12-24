@@ -1,0 +1,102 @@
+{
+  "slug": "martin-odegaard",
+  "name": "Martin Odegaard",
+  "wikipedia": "Martin_Ødegaard",
+  "status": "current",
+  "country": "Norway",
+  "position": "Midfielder",
+  "born": "1998-12-17",
+  "birthplace": "Drammen, Norway",
+  "current_club": "Arsenal",
+  "clubs": [
+    {
+      "name": "Stromsgodset",
+      "years": "2014-2015"
+    },
+    {
+      "name": "Real Madrid",
+      "years": "2015-2021"
+    },
+    {
+      "name": "Arsenal",
+      "years": "2021-present"
+    }
+  ],
+  "honours": [
+    "Premier League winner as Arsenal captain (2025-26)",
+    "Youngest player ever to play for Norway (aged 15)",
+    "Youngest debutant in Real Madrid history",
+    "2 Arsenal Player of the Season awards (2022-23, 2023-24)",
+    "Helped Norway reach its first World Cup quarterfinal (2026)"
+  ],
+  "title": "Martin Odegaard: the Norwegian captain who lifted the trophy",
+  "description": "Martin Odegaard played for Norway at 15 and joined Real Madrid as a teen. After years of loans, he found a home at Arsenal and lifted the Premier League trophy.",
+  "nickname": null,
+  "story": [
+    "In Drammen, a town in southern Norway, winters are long and cold. But that did not stop a young boy named Martin. Every day he practised with the ball, often with his dad, who was a football coach. Martin would juggle, pass and dribble for hours, even when snow covered the ground outside.",
+    "All that practice turned him into something special. At just fifteen he played for Stromsgodset in Norway's top league, and that same year he became the youngest player ever to play for Norway's national team. Big clubs from all over Europe wanted him. In 2015, when he was sixteen, he joined Real Madrid and became the youngest player ever to play for their first team.",
+    "But Real Madrid had many superstars, and it was hard for a teenager to get a chance. So Martin went on loan to the Netherlands and then to Spain, learning from every coach and every match. Some people said he had arrived too early. Martin simply kept improving, quietly and patiently.",
+    "In 2021 he joined Arsenal, first on loan and then for good. He found a home in London. A year later he was made captain. Arsenal's fans loved how he led by example, running hard, creating chances and always lifting his teammates.",
+    "On the twenty-fourth of May 2026, Martin lifted the Premier League trophy as Arsenal captain. It was the club's first league title in twenty-two years. Arsenal also reached the Champions League final that season. Then, at the 2026 World Cup, Martin and Erling Haaland led Norway to their first World Cup in almost thirty years. Martin set up goals in Norway's first three games, and Norway reached the quarterfinals for the very first time.",
+    "Today Martin still plays for Arsenal and is still their captain. He turned twenty-eight one week before Christmas. The boy who practised in the snow has become a leader for both his club and his country."
+  ],
+  "fun_facts": [
+    "Odegaard played for Norway's national team when he was only 15 years and 253 days old.",
+    "He is the youngest player ever to play for Real Madrid's first team, at 16 years old.",
+    "As Arsenal captain, he lifted the Premier League trophy in May 2026, ending a 22-year wait."
+  ],
+  "lesson": "Martin shows that a slow path is still a path, and that patience and practice can turn a young talent into a true leader.",
+  "quiz": [
+    {
+      "q": "How old was Martin Odegaard when he first played for Norway?",
+      "options": [
+        "Fifteen",
+        "Eighteen",
+        "Twenty"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which club did Martin join when he was sixteen?",
+      "options": [
+        "Barcelona",
+        "Bayern Munich",
+        "Real Madrid"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which trophy did Martin lift as Arsenal captain in May 2026?",
+      "options": [
+        "The Champions League",
+        "The Premier League",
+        "The FA Cup"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Norway",
+    "Arsenal",
+    "Real Madrid",
+    "Midfielder",
+    "Premier League winner",
+    "Captain"
+  ],
+  "related": [
+    "erling-haaland",
+    "bukayo-saka",
+    "declan-rice",
+    "dennis-bergkamp"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Martin_Ødegaard"
+    },
+    {
+      "name": "Premier League",
+      "url": "https://www.premierleague.com/en/news/4662306/arsenal-end-22-year-wait-for-premier-league-title/"
+    }
+  ]
+}

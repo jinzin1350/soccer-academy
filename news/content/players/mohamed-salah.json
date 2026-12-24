@@ -1,0 +1,113 @@
+{
+  "slug": "mohamed-salah",
+  "name": "Mohamed Salah",
+  "wikipedia": "Mohamed_Salah",
+  "status": "current",
+  "country": "Egypt",
+  "position": "Forward",
+  "born": "1992-06-15",
+  "birthplace": "Nagrig, Egypt",
+  "current_club": "Trabzonspor",
+  "clubs": [
+    {
+      "name": "Al Mokawloon Al Arab",
+      "years": "2010-2012"
+    },
+    {
+      "name": "Basel",
+      "years": "2012-2014"
+    },
+    {
+      "name": "Chelsea",
+      "years": "2014-2016"
+    },
+    {
+      "name": "Roma",
+      "years": "2015-2017"
+    },
+    {
+      "name": "Liverpool",
+      "years": "2017-2026"
+    },
+    {
+      "name": "Trabzonspor",
+      "years": "2026-present"
+    }
+  ],
+  "honours": [
+    "Champions League winner (2019)",
+    "2 Premier League titles (2019-20, 2024-25)",
+    "4 Premier League Golden Boots",
+    "2 African Footballer of the Year awards (2017, 2018)",
+    "257 goals in 442 games for Liverpool"
+  ],
+  "title": "Mohamed Salah: the Egyptian King's long journey",
+  "description": "Mohamed Salah travelled hours by bus to train as a boy in Egypt and became a Liverpool legend with 257 goals. Read his story and where he plays today.",
+  "nickname": "The Egyptian King",
+  "story": [
+    "In a small village called Nagrig, in the green farmlands of Egypt, a boy named Mohamed played football with his friends on dusty streets. He was fast, left-footed and full of dreams. When he was a teenager, he joined a club in Cairo, the capital city. There was just one problem. Cairo was very far away.",
+    "To get to training, Mohamed had to take several buses, one after another. The trip took around four hours each way, and he made it again and again, often coming home late at night. Many children would have given up, but Mohamed kept going.",
+    "His hard work paid off. A club in Switzerland, Basel, signed him, and then Chelsea in England. At Chelsea he did not get many chances to play, so he went to Italy, where he became a star with Fiorentina and Roma. In 2017 Liverpool brought him back to England, and everything changed.",
+    "In his first season at Liverpool, Mohamed scored thirty-two Premier League goals, a record at the time. Fans began to call him the Egyptian King. In 2019 he scored in the Champions League final, and Liverpool were champions of Europe. In 2020 he helped Liverpool win the league for the first time in thirty years, and in 2025 he won it again. He won the Premier League Golden Boot four times.",
+    "After nine years, Mohamed said goodbye to Liverpool in the summer of 2026, having scored two hundred and fifty-seven goals for the club. That summer he also played for Egypt at the World Cup, where they reached the round of sixteen and pushed Argentina hard before losing three to two.",
+    "In August 2026 Mohamed signed for Trabzonspor, a club by the Black Sea in Turkey. A big crowd of fans welcomed him when he arrived. Today, at thirty-four, he plays for Trabzonspor, and children across Egypt still wear his shirt and dream that one day they can make the long journey too."
+  ],
+  "fun_facts": [
+    "As a teenager, Salah travelled about four hours each way by bus to get to training in Cairo.",
+    "He scored 32 goals in his first Premier League season with Liverpool, a record at the time.",
+    "He has been named African Footballer of the Year twice, in 2017 and 2018."
+  ],
+  "lesson": "Salah shows that if the road to your dream is long, you can still get there by taking it one step, or one bus, at a time.",
+  "quiz": [
+    {
+      "q": "In which country was Mohamed Salah born?",
+      "options": [
+        "Morocco",
+        "Egypt",
+        "Turkey"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "In which year did Salah win the Champions League with Liverpool?",
+      "options": [
+        "2019",
+        "2022",
+        "2015"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which club did Salah join in August 2026?",
+      "options": [
+        "Al Nassr",
+        "Roma",
+        "Trabzonspor"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Egypt",
+    "Liverpool",
+    "Trabzonspor",
+    "Forward",
+    "Champions League winner",
+    "Golden Boot"
+  ],
+  "related": [
+    "didier-drogba",
+    "george-weah",
+    "achraf-hakimi"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mohamed_Salah"
+    },
+    {
+      "name": "Al Jazeera",
+      "url": "https://www.aljazeera.com/sports/2026/8/6/mohamed-salah-signs-two-year-deal-with-trabzonspor-after-liverpool-exit"
+    }
+  ]
+}

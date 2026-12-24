@@ -1,0 +1,90 @@
+{
+  "slug": "lev-yashin",
+  "name": "Lev Yashin",
+  "wikipedia": "Lev_Yashin",
+  "status": "legend",
+  "country": "Soviet Union",
+  "position": "Goalkeeper",
+  "born": "1929-10-22",
+  "birthplace": "Moscow, Russia",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Dynamo Moscow",
+      "years": "1950-1970"
+    }
+  ],
+  "honours": [
+    "Ballon d'Or (1963), the only goalkeeper ever to win it",
+    "Olympic gold medal (1956)",
+    "European Nations' Cup winner (1960)",
+    "5 Soviet league titles with Dynamo Moscow",
+    "Played at three World Cups (1958, 1962, 1966)"
+  ],
+  "title": "Lev Yashin: the Black Spider, football's greatest goalkeeper",
+  "description": "Lev Yashin, the Black Spider, is the only goalkeeper ever to win the Ballon d'Or. Discover how he changed goalkeeping and why a FIFA trophy carries his name.",
+  "nickname": "The Black Spider",
+  "story": [
+    "Long ago, goalkeepers mostly stayed on their goal line, waiting for shots. Then came a tall man dressed all in black, who seemed to have arms everywhere. He rushed off his line, caught crosses high in the air and shouted instructions to his defenders. Attackers said it felt like shooting at a giant spider. His name was Lev Yashin.",
+    "Lev was born in Moscow in 1929. When he was still a teenager, he worked in a factory to help his family, and he played football for the factory team after work. Soon the big club Dynamo Moscow noticed him. His first games for Dynamo did not go well, and he spent a long time on the bench. But Lev kept training, and he did not give up.",
+    "Here is a surprise. For a few winters, Lev also played in goal for Dynamo's ice hockey team, and in 1953 he won a national ice hockey cup. Stopping a tiny, fast puck helped his reactions. Then he decided to focus on football, and he became the number one goalkeeper for Dynamo and for the Soviet Union.",
+    "Lev was brave and clever. He was one of the first goalkeepers to punch the ball away when he could not catch it safely, and one of the first to rush out of his box to stop attacks early, like an extra defender. He played his whole career, twenty years, for one club, Dynamo Moscow.",
+    "With the Soviet Union, he won the Olympic gold medal in 1956 and the very first European Nations' Cup, which we now call the European Championship, in 1960. He played at three World Cups. And in 1963 he won the Ballon d'Or. In all the years since, he is still the only goalkeeper who has ever won it. FIFA credits him with saving more than 150 penalties in his career.",
+    "Lev passed away in 1990. Today, the best goalkeeper of the year receives the Yashin Trophy, named in his honour. His story shows that goalkeepers can be heroes and leaders too, and that hard work after a bad start can lead to greatness."
+  ],
+  "fun_facts": [
+    "Lev Yashin also played ice hockey as a goalkeeper and won a Soviet ice hockey cup in 1953.",
+    "The Yashin Trophy for the best goalkeeper has been given since 2019, and Unai Simón won it in 2026.",
+    "He always played in a black kit, which is why people called him the Black Spider."
+  ],
+  "lesson": "Goalkeepers are leaders: talk to your defenders, be brave, and do not let a bad start stop you.",
+  "quiz": [
+    {
+      "q": "What other sport did Lev Yashin play as a goalkeeper?",
+      "options": [
+        "Basketball",
+        "Tennis",
+        "Ice hockey"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which club did Lev play for during his whole career?",
+      "options": [
+        "Dynamo Moscow",
+        "Real Madrid",
+        "Bayern Munich"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What special award is Lev the only goalkeeper ever to win?",
+      "options": [
+        "The Golden Boot",
+        "The Ballon d'Or",
+        "The Puskás Award"
+      ],
+      "answer": 1
+    }
+  ],
+  "tags": [
+    "Soviet Union",
+    "Russia",
+    "Dynamo Moscow",
+    "Goalkeeper",
+    "Ballon d'Or winner",
+    "Olympic champion",
+    "Legend"
+  ],
+  "related": [
+    "gianluigi-buffon",
+    "iker-casillas",
+    "franz-beckenbauer"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lev_Yashin"
+    }
+  ]
+}

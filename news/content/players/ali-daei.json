@@ -1,0 +1,134 @@
+{
+  "slug": "ali-daei",
+  "name": "Ali Daei",
+  "wikipedia": "Ali_Daei",
+  "status": "legend",
+  "country": "Iran",
+  "position": "Forward",
+  "born": "1969-03-21",
+  "birthplace": "Ardabil, Iran",
+  "current_club": null,
+  "clubs": [
+    {
+      "name": "Esteghlal Ardabil",
+      "years": "1987-1989"
+    },
+    {
+      "name": "Taxirani",
+      "years": "1989-1990"
+    },
+    {
+      "name": "Bank Tejarat",
+      "years": "1990-1994"
+    },
+    {
+      "name": "Persepolis",
+      "years": "1994-1996"
+    },
+    {
+      "name": "Al Sadd",
+      "years": "1996-1997"
+    },
+    {
+      "name": "Arminia Bielefeld",
+      "years": "1997-1998"
+    },
+    {
+      "name": "Bayern Munich",
+      "years": "1998-1999"
+    },
+    {
+      "name": "Hertha BSC",
+      "years": "1999-2002"
+    },
+    {
+      "name": "Al Shabab",
+      "years": "2002-2003"
+    },
+    {
+      "name": "Persepolis",
+      "years": "2003-2004"
+    },
+    {
+      "name": "Saba Battery",
+      "years": "2004-2006"
+    },
+    {
+      "name": "Saipa",
+      "years": "2006-2007"
+    }
+  ],
+  "honours": [
+    "First man to score 100 international goals",
+    "Men's international scoring record holder until 2021",
+    "Bundesliga champion with Bayern Munich (1999)",
+    "Top scorer of the 1996 Asian Cup",
+    "First Asian player to appear in the Champions League"
+  ],
+  "title": "Ali Daei: Iran's goal king and international scoring legend",
+  "description": "Meet Ali Daei, the Iranian striker who became the first man to score 100 international goals and starred in Germany. A read-aloud football story for kids.",
+  "nickname": "Shahriar (The King)",
+  "story": [
+    "Ali Daei was born in Ardabil, a city in the northwest of Iran, where winters are long and cold. As a boy he was tall and strong, and he loved to score goals. But Ali also loved learning. Even when football became serious, he kept studying, and he later earned a university degree in materials engineering, the science of metals. Not many top strikers can say that!",
+    "Ali started with clubs in his home city and then in Tehran. He was brilliant in the air. When a cross came in, he would leap above the defenders and power the ball into the net with his head. In 1994 he joined Persepolis, one of Iran's most popular clubs, and fans fell in love with him.",
+    "In 1996, at the Asian Cup, Ali showed all of Asia what he could do. In one match against South Korea, he scored four goals as Iran won six to two. He finished as the top scorer of the whole tournament.",
+    "Soon, clubs in Europe came calling. Ali moved to Germany, first to Arminia Bielefeld and then to the famous Bayern Munich, where he won the German league. Next he joined Hertha Berlin. With Hertha, he became the first Asian player ever to appear in the Champions League. He opened a door that many Asian players have walked through since.",
+    "But Ali's greatest achievement came with Iran's national team. He played at two World Cups, in 1998 and 2006, and he scored goal after goal for his country. He passed the great Ferenc Puskás, and then he became the first man in history to score one hundred goals in international football. For many years, nobody in the world had scored more goals for their country. Only in 2021 did Cristiano Ronaldo finally pass him, and Ali congratulated him warmly.",
+    "Fans in Iran gave him the nickname Shahriar, which means king. Ali Daei's story shows that you can chase your dreams in sport and still keep learning in school. Both can help you become your best."
+  ],
+  "fun_facts": [
+    "Ali Daei has a university degree in materials engineering, the study of metals.",
+    "He scored four goals in one match against South Korea at the 1996 Asian Cup.",
+    "He was the first man to score 100 international goals, a record later passed by Cristiano Ronaldo."
+  ],
+  "lesson": "Ali Daei shows that hard work in school and in sport can go together, and that records are made one goal at a time.",
+  "quiz": [
+    {
+      "q": "What did Ali Daei study at university?",
+      "options": [
+        "Medicine",
+        "Materials engineering",
+        "Music"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which famous German club did Ali Daei win the league with?",
+      "options": [
+        "Bayern Munich",
+        "Borussia Dortmund",
+        "Schalke"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Who finally passed Ali Daei's international goals record in 2021?",
+      "options": [
+        "Lionel Messi",
+        "Harry Kane",
+        "Cristiano Ronaldo"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Iran",
+    "Persepolis",
+    "Bayern Munich",
+    "Hertha BSC",
+    "Forward",
+    "Record breaker",
+    "Legend"
+  ],
+  "related": [
+    "cristiano-ronaldo",
+    "ferenc-puskas",
+    "lothar-matthaus"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ali_Daei"
+    }
+  ]
+}

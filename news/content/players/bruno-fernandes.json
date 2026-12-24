@@ -1,0 +1,108 @@
+{
+  "slug": "bruno-fernandes",
+  "name": "Bruno Fernandes",
+  "wikipedia": "Bruno_Fernandes",
+  "status": "current",
+  "country": "Portugal",
+  "position": "Midfielder",
+  "born": "1994-09-08",
+  "birthplace": "Maia, Portugal",
+  "current_club": "Manchester United",
+  "clubs": [
+    {
+      "name": "Novara",
+      "years": "2012-2013"
+    },
+    {
+      "name": "Udinese",
+      "years": "2013-2016"
+    },
+    {
+      "name": "Sampdoria",
+      "years": "2016-2017"
+    },
+    {
+      "name": "Sporting CP",
+      "years": "2017-2020"
+    },
+    {
+      "name": "Manchester United",
+      "years": "2020-present"
+    }
+  ],
+  "honours": [
+    "Premier League Player of the Season (2025-26)",
+    "Premier League record 21 assists in a season (2025-26)",
+    "FA Cup winner (2024)",
+    "League Cup winner (2023)",
+    "UEFA Nations League winner (2019, 2025)",
+    "Manchester United captain"
+  ],
+  "title": "Bruno Fernandes: Manchester United's record-breaking captain",
+  "description": "Meet Bruno Fernandes, the Portugal playmaker who left home at 17, became Manchester United captain and set a Premier League record with 21 assists.",
+  "nickname": null,
+  "story": [
+    "In the town of Maia, near the city of Porto in Portugal, two brothers played football in the street until the sun went down. The older brother was Ricardo. The younger one, always trying to keep up, was Bruno Fernandes.",
+    "Bruno joined the youth teams of a local club called Boavista. Back then he was a centre-back, a defender. But his coaches noticed something. Bruno loved to pass forward and he could see openings that others could not. When he was fifteen, they moved him into attacking midfield, and it changed everything.",
+    "At seventeen, Bruno made a brave decision. He left Portugal and moved to Italy to join Novara, a club in the second division. He had to learn a new language and live far from home. But he worked hard, and soon he moved up to Serie A with Udinese and then Sampdoria.",
+    "In 2017 he returned to Portugal to play for Sporting, and he was brilliant. Twice he was named the best player in the Portuguese league. Then, in January 2020, he joined Manchester United, the club he had supported as a boy. In 2023 he became the team's captain.",
+    "Bruno has lifted trophies at Old Trafford, including the League Cup in 2023 and the FA Cup in 2024, when United beat Manchester City in the final. With Portugal, he has won the Nations League twice, in 2019 and 2025.",
+    "But his most amazing season came in 2025-26. Pass after pass, he set up goals for his teammates. By the end of the season he had twenty-one assists in the Premier League, a new record for a single season. He was named the Premier League Player of the Season, and the players and journalists chose him as their player of the year too.",
+    "At the 2026 World Cup, Bruno played for Portugal as they beat Croatia in Toronto before losing to the champions, Spain. Today Bruno Fernandes is still the captain of Manchester United, still looking for that perfect pass."
+  ],
+  "fun_facts": [
+    "He started his football life as a centre-back before moving into attacking midfield at fifteen.",
+    "In 2025-26 he set a Premier League record with twenty-one assists in one season.",
+    "He grew up supporting Manchester United, the club he now captains."
+  ],
+  "lesson": "Being brave enough to try new positions and new places can help you find your true strengths.",
+  "quiz": [
+    {
+      "q": "Which country did Bruno move to at seventeen to start his career?",
+      "options": [
+        "Spain",
+        "Italy",
+        "England"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "How many Premier League assists did he make in 2025-26?",
+      "options": [
+        "21",
+        "12",
+        "30"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which team knocked Portugal out of the 2026 World Cup?",
+      "options": [
+        "France",
+        "England",
+        "Spain"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Portugal",
+    "Manchester United",
+    "Midfielder",
+    "Captain",
+    "Premier League Player of the Season",
+    "Nations League winner"
+  ],
+  "related": [
+    "cristiano-ronaldo",
+    "ruben-dias",
+    "vitinha",
+    "rafael-leao"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bruno_Fernandes"
+    }
+  ]
+}

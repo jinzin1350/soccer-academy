@@ -1,0 +1,95 @@
+{
+  "slug": "nico-williams",
+  "name": "Nico Williams",
+  "wikipedia": "Nico_Williams",
+  "status": "current",
+  "country": "Spain",
+  "position": "Forward",
+  "born": "2002-07-12",
+  "birthplace": "Pamplona, Spain",
+  "current_club": "Athletic Bilbao",
+  "clubs": [
+    {
+      "name": "Bilbao Athletic",
+      "years": "2020-2021"
+    },
+    {
+      "name": "Athletic Bilbao",
+      "years": "2021-present"
+    }
+  ],
+  "honours": [
+    "World Cup winner (2026)",
+    "European Champion (2024)",
+    "Player of the Match in the Euro 2024 final",
+    "Copa del Rey winner (2024)",
+    "Euro 2024 Team of the Tournament"
+  ],
+  "title": "Nico Williams: Spain's flying winger and world champion",
+  "description": "Read the story of Nico Williams, the speedy Spain winger who scored in the Euro 2024 final, won the 2026 World Cup and stays loyal to Athletic Bilbao.",
+  "nickname": null,
+  "story": [
+    "In the city of Pamplona, in the north of Spain, a little boy loved to race after his big brother. The big brother was Iñaki. The little one was Nico. Wherever Iñaki went with a football, Nico followed, trying to keep up with his long legs.",
+    "Both brothers grew up to play for Athletic Bilbao, a very special club. For more than a hundred years, Athletic has chosen its players from the Basque Country and the area around it, instead of buying stars from all over the world. For the Williams brothers, wearing the red and white stripes was a dream come true.",
+    "Nico became a winger, and he was incredibly fast. When he got the ball near the touchline, defenders would back away, because they knew he could fly past them on either side. In 2024 he helped Athletic win the Spanish Cup, the Copa del Rey, for the first time in forty years. The whole city of Bilbao celebrated, with boats sailing down the river.",
+    "That summer, Nico played for Spain at Euro 2024 in Germany. In the final against England, he scored the first goal and was named player of the match. Spain won 2-1 and became champions of Europe.",
+    "Many big clubs wanted Nico after that. But in 2025 he decided to stay at home in Bilbao, signing a contract until 2035. The 2025-26 season was hard, because a stubborn injury kept bothering him. Still, he scored a beautiful solo goal against Real Oviedo that fans voted the goal of the month.",
+    "At the 2026 World Cup in North America, Nico was hurt again in a group game against Uruguay. He worked hard to recover, and he returned to the squad for the knockout rounds. On 19 July 2026, Spain beat Argentina 1-0 in the final, and Nico became a world champion.",
+    "Today Nico Williams still plays for Athletic Bilbao, alongside his brother Iñaki. Iñaki plays for Ghana and Nico plays for Spain, but at their club they are still teammates, racing down the wing together."
+  ],
+  "fun_facts": [
+    "His older brother, Iñaki, also plays for Athletic Bilbao, but he represents Ghana while Nico plays for Spain.",
+    "He scored the first goal of the Euro 2024 final and was named Player of the Match.",
+    "In 2025 he signed a contract to stay at Athletic Bilbao until 2035."
+  ],
+  "lesson": "Loyalty to the people and the club that helped you grow can be just as valuable as any trophy.",
+  "quiz": [
+    {
+      "q": "Which country does Nico's brother Iñaki play for?",
+      "options": [
+        "Spain",
+        "Ghana",
+        "Nigeria"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which team did Spain beat in the Euro 2024 final?",
+      "options": [
+        "France",
+        "Germany",
+        "England"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which club has Nico played for his whole career?",
+      "options": [
+        "Athletic Bilbao",
+        "Real Sociedad",
+        "Barcelona"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "Spain",
+    "Athletic Bilbao",
+    "Forward",
+    "World Cup winner",
+    "European Champion",
+    "Copa del Rey"
+  ],
+  "related": [
+    "lamine-yamal",
+    "pedri",
+    "dani-olmo",
+    "pau-cubarsi"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nico_Williams"
+    }
+  ]
+}

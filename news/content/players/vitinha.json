@@ -1,0 +1,99 @@
+{
+  "slug": "vitinha",
+  "name": "Vitinha",
+  "wikipedia": "Vitinha_(footballer,_born_2000)",
+  "status": "current",
+  "country": "Portugal",
+  "position": "Midfielder",
+  "born": "2000-02-13",
+  "birthplace": "Santo Tirso, Portugal",
+  "current_club": "Paris Saint-Germain",
+  "clubs": [
+    {
+      "name": "Porto",
+      "years": "2019-2022"
+    },
+    {
+      "name": "Wolverhampton Wanderers",
+      "years": "2020-2021"
+    },
+    {
+      "name": "Paris Saint-Germain",
+      "years": "2022-present"
+    }
+  ],
+  "honours": [
+    "Champions League winner (2025, 2026)",
+    "Ligue 1 champion (2023, 2024, 2025, 2026)",
+    "Ballon d'Or third place (2025)",
+    "UEFA Nations League winner (2025)",
+    "Primeira Liga champion (2020, 2022)"
+  ],
+  "title": "Vitinha: the little midfielder who runs the game for PSG",
+  "description": "Discover Vitinha, the Portugal midfielder who conducts the play for Paris Saint-Germain, won two Champions League titles and came third for the Ballon d'Or.",
+  "nickname": null,
+  "story": [
+    "In northern Portugal, not far from the city of Porto, a small boy named Vítor loved football more than anything. Everyone called him Vitinha, which means little Vítor. The name stuck, and today it is printed on the back of his shirt.",
+    "Vitinha joined the academy of FC Porto. He was never the biggest player on the pitch, so he learned to win in other ways. He kept the ball close, looked up before it arrived, and always knew where his next pass would go. He played like a conductor leading an orchestra.",
+    "In 2020 Porto sent him on loan to Wolverhampton Wanderers in England. He did not play very often, and it was a tough year. But Vitinha watched, trained and learned. When he went back to Porto, he was ready. In 2022 he helped Porto win the league and the cup, and he was named the best young player in Portugal.",
+    "That summer he joined Paris Saint-Germain. At first, some people wondered if such a small midfielder could shine among so many stars. Vitinha answered with his feet. He became the heartbeat of the team, controlling the tempo of every game.",
+    "In 2025 PSG won the Champions League for the first time, beating Inter Milan 5-0 in the final. That same year Vitinha won the Nations League with Portugal, and he finished third in the voting for the Ballon d'Or. In 2026 PSG did it again, winning another Champions League final, this time against Arsenal in a penalty shootout.",
+    "At the 2026 World Cup, Vitinha made one hundred and twenty-one passes in Portugal's first game against DR Congo, the most ever by a Portugal player in a single World Cup match. Portugal later lost to Spain in the round of sixteen.",
+    "Today Vitinha wears the number seventeen shirt for Paris Saint-Germain. He shows that you do not need to be big to run the game. You need clever feet, quick eyes and a calm mind."
+  ],
+  "fun_facts": [
+    "Vitinha is a nickname meaning little Vítor, and his full name is Vítor Machado Ferreira.",
+    "He finished third in the voting for the 2025 Ballon d'Or.",
+    "He made 121 passes in one 2026 World Cup game, the most ever by a Portugal player in a World Cup match."
+  ],
+  "lesson": "Look up before the ball arrives, because a quick mind can beat a bigger opponent.",
+  "quiz": [
+    {
+      "q": "What does the nickname Vitinha mean?",
+      "options": [
+        "Fast Vítor",
+        "Little Vítor",
+        "Lucky Vítor"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Where did Vitinha finish in the 2025 Ballon d'Or voting?",
+      "options": [
+        "First",
+        "Tenth",
+        "Third"
+      ],
+      "answer": 2
+    },
+    {
+      "q": "Which English club did he play for on loan?",
+      "options": [
+        "Wolverhampton Wanderers",
+        "Everton",
+        "Leeds United"
+      ],
+      "answer": 0
+    }
+  ],
+  "tags": [
+    "Portugal",
+    "Paris Saint-Germain",
+    "Porto",
+    "Midfielder",
+    "Champions League winner",
+    "Nations League winner"
+  ],
+  "related": [
+    "desire-doue",
+    "ousmane-dembele",
+    "achraf-hakimi",
+    "bruno-fernandes"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vitinha_(footballer,_born_2000)"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "slug": "thibaut-courtois",
+  "name": "Thibaut Courtois",
+  "wikipedia": "Thibaut_Courtois",
+  "status": "current",
+  "country": "Belgium",
+  "position": "Goalkeeper",
+  "born": "1992-05-11",
+  "birthplace": "Bree, Belgium",
+  "current_club": "Real Madrid",
+  "clubs": [
+    {
+      "name": "Genk",
+      "years": "2009-2011"
+    },
+    {
+      "name": "Atlético Madrid",
+      "years": "2011-2014"
+    },
+    {
+      "name": "Chelsea",
+      "years": "2014-2018"
+    },
+    {
+      "name": "Real Madrid",
+      "years": "2018-present"
+    }
+  ],
+  "honours": [
+    "Champions League winner (2022, 2024)",
+    "La Liga champion (2014, 2020, 2022, 2024)",
+    "Premier League champion (2015, 2017)",
+    "World Cup Golden Glove (2018)",
+    "Yashin Trophy (2022)",
+    "UEFA Europa League winner (2012)"
+  ],
+  "title": "Thibaut Courtois: the giant goalkeeper of Real Madrid",
+  "description": "Discover Thibaut Courtois, the 2.01-metre Belgium goalkeeper who grew up in a volleyball family and saved Real Madrid in a Champions League final.",
+  "nickname": null,
+  "story": [
+    "In the small Belgian town of Bree, there lived a family that loved volleyball. Mum played it. Dad played it. His big sister Valérie would one day play it for Belgium. So it was no surprise that young Thibaut Courtois spent his early years jumping and diving for a volleyball too.",
+    "But Thibaut had another love: football. When he was twelve, he made a big choice and decided to focus on the round ball with his feet. All those years of volleyball had given him quick hands, strong legs and excellent timing. He became a goalkeeper, and he kept growing, and growing, until he stood more than two metres tall.",
+    "At eighteen, Thibaut helped Genk win the Belgian league. Chelsea signed him, and then sent him to Atlético Madrid in Spain to gain experience. There he won the Europa League and the Spanish league title. Later he returned to Chelsea and won the Premier League twice.",
+    "In 2018 Thibaut had an amazing summer. Belgium finished third at the World Cup in Russia, and he won the Golden Glove as the tournament's best goalkeeper. Soon after, he joined Real Madrid.",
+    "His greatest night came in 2022, in the Champions League final against Liverpool. Shot after shot flew towards his goal, and Thibaut stopped them all. He made nine saves, a record for a final, and Real Madrid won 1-0. He won the Champions League again in 2024.",
+    "In the 2025-26 season, he even set up a goal against Manchester City, a rare record for a goalkeeper in the Champions League. At the 2026 World Cup, he played more World Cup games than any other Belgian in history. Sadly, he was hurt during the quarter-final against Spain, and Belgium lost 2-1.",
+    "Today Thibaut Courtois is still Real Madrid's goalkeeper. In November 2026 he agreed to stay at the club until 2028. The volleyball kid from Bree has become one of the safest pairs of hands in the world."
+  ],
+  "fun_facts": [
+    "He is 2.01 metres tall, which is about six feet seven inches.",
+    "His parents played volleyball, and his sister Valérie has played volleyball for Belgium.",
+    "In the 2022 Champions League final he made nine saves, a record for a final."
+  ],
+  "lesson": "Skills from other sports can make you a better footballer, so enjoy trying lots of activities.",
+  "quiz": [
+    {
+      "q": "Which sport did Thibaut play before choosing football at age twelve?",
+      "options": [
+        "Basketball",
+        "Volleyball",
+        "Tennis"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Which team did Real Madrid beat in the 2022 Champions League final?",
+      "options": [
+        "Liverpool",
+        "Chelsea",
+        "Bayern Munich"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which country knocked Belgium out of the 2026 World Cup?",
+      "options": [
+        "England",
+        "Argentina",
+        "Spain"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "Belgium",
+    "Real Madrid",
+    "Chelsea",
+    "Goalkeeper",
+    "Champions League winner",
+    "World Cup Golden Glove"
+  ],
+  "related": [
+    "federico-valverde",
+    "gianluigi-donnarumma",
+    "alisson-becker",
+    "kevin-de-bruyne"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Thibaut_Courtois"
+    }
+  ]
+}

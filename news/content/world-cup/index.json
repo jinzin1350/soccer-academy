@@ -1,0 +1,148 @@
+{
+  "slug": "index",
+  "title": "FIFA World Cup history: every tournament from 1930 to 2026",
+  "description": "How the men's FIFA World Cup began, how it works today, its famous trophies, and every champion from Uruguay in 1930 to Spain in 2026, told for young fans.",
+  "story": [
+    "Every four years, the whole world seems to stop and watch the same thing. Grandparents, parents and children gather around screens, and whole countries hold their breath at once. This is the FIFA World Cup, the biggest football tournament on the planet, where national teams play to become champions of the world.",
+    "The story begins with a Frenchman named Jules Rimet. He was the president of FIFA, the organisation that looks after football around the world, and he had a big dream. He wanted a tournament where the best teams from every continent could meet. In 1930 his dream came true. Thirteen teams travelled to Uruguay for the first World Cup, some of them sailing across the ocean for two weeks to get there. Uruguay won, and a tradition was born.",
+    "Since then, a World Cup has been held every four years, with one long gap. In 1942 and 1946 there was no World Cup at all, because the Second World War was happening and the world was not at peace. During those years, an Italian football official kept the trophy safe by hiding it in a shoebox under his bed. When the World Cup came back in 1950, it was ready.",
+    "The first trophy was called the Jules Rimet Trophy, a golden figure with her arms stretched up high. The rule was that any country winning it three times could keep it forever. Brazil did that in 1970, so a new trophy was made. Since 1974, teams have played for the FIFA World Cup Trophy, designed by the Italian artist Silvio Gazzaniga. It is made of solid gold and shows two people spiralling upwards to hold the Earth. The real one stays with FIFA, and the champions receive a special copy to keep.",
+    "Today, getting to the World Cup is a long adventure. Teams from every part of the world play qualifying matches for about two years. Since 2026, forty-eight teams reach the finals. They are split into twelve groups of four. The best teams go through to the round of thirty-two, and from then on, every match is a knockout. Lose once, and you go home. To lift the trophy, a team now has to play eight games.",
+    "Along the way, special awards are handed out. The Golden Ball goes to the best player, the Golden Boot to the top goalscorer, and the Golden Glove to the best goalkeeper. There is also an award for the best young player.",
+    "Only eight countries have ever won the men's World Cup. Brazil have won it five times, Germany and Italy four times each, Argentina three times, and France, Uruguay and Spain twice each. England have won it once. Women have their own World Cup too, which began in 1991.",
+    "The next World Cup will be in 2030, exactly one hundred years after the first. Spain, Portugal and Morocco will host it, and to celebrate the birthday, the first few games will be played in Uruguay, Argentina and Paraguay. Who will be the next champion? Maybe one of the players watching today."
+  ],
+  "fun_facts": [
+    "Brazil is the only country that has played at every single men's World Cup.",
+    "During the Second World War, the World Cup trophy was hidden in a shoebox under a bed in Italy to keep it safe.",
+    "Pelé is the only player who has won the World Cup three times, in 1958, 1962 and 1970.",
+    "Kylian Mbappé has scored 22 World Cup goals, more than any other player in history.",
+    "Just Fontaine of France scored 13 goals at the 1958 World Cup, still the most by one player at a single tournament."
+  ],
+  "quiz": [
+    {
+      "q": "Who dreamed up the World Cup?",
+      "options": [
+        "Pelé",
+        "Jules Rimet",
+        "Silvio Gazzaniga"
+      ],
+      "answer": 1
+    },
+    {
+      "q": "Why was there no World Cup in 1942 and 1946?",
+      "options": [
+        "Because of the Second World War",
+        "Because no country wanted to host",
+        "Because the trophy was lost"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "How many teams play at the World Cup since 2026?",
+      "options": [
+        "Sixteen",
+        "Thirty-two",
+        "Forty-eight"
+      ],
+      "answer": 2
+    }
+  ],
+  "tags": [
+    "World Cup",
+    "FIFA",
+    "World Cup history",
+    "World Cup winners",
+    "Jules Rimet",
+    "Football history",
+    "World Cup 2030"
+  ],
+  "sources": [
+    {
+      "name": "Wikipedia: FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup"
+    },
+    {
+      "name": "Wikipedia: FIFA World Cup Trophy",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup_Trophy"
+    },
+    {
+      "name": "Wikipedia: 2030 FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/2030_FIFA_World_Cup"
+    }
+  ],
+  "winners_count": [
+    {
+      "team": "Brazil",
+      "titles": 5,
+      "years": [
+        1958,
+        1962,
+        1970,
+        1994,
+        2002
+      ]
+    },
+    {
+      "team": "Germany",
+      "titles": 4,
+      "years": [
+        1954,
+        1974,
+        1990,
+        2014
+      ],
+      "note": "1954, 1974 and 1990 as West Germany"
+    },
+    {
+      "team": "Italy",
+      "titles": 4,
+      "years": [
+        1934,
+        1938,
+        1982,
+        2006
+      ]
+    },
+    {
+      "team": "Argentina",
+      "titles": 3,
+      "years": [
+        1978,
+        1986,
+        2022
+      ]
+    },
+    {
+      "team": "France",
+      "titles": 2,
+      "years": [
+        1998,
+        2018
+      ]
+    },
+    {
+      "team": "Uruguay",
+      "titles": 2,
+      "years": [
+        1930,
+        1950
+      ]
+    },
+    {
+      "team": "Spain",
+      "titles": 2,
+      "years": [
+        2010,
+        2026
+      ]
+    },
+    {
+      "team": "England",
+      "titles": 1,
+      "years": [
+        1966
+      ]
+    }
+  ]
+}

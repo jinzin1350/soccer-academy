@@ -25,11 +25,11 @@ self.addEventListener("fetch", function (event) {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   // the games open in a frame and stream their lesson clips: left to the network
-  if (url.pathname.startsWith("/game/")) return;
+  if (url.pathname.startsWith("/game/") || url.pathname.startsWith("/audio/")) return;
 
   if (req.mode === "navigate" && url.origin === self.location.origin) {
     // the free games, the blog and the other public pages are ordinary web pages: never kept as "the app"
-    if (/^\/(play|blog|manual|soccer|swim)(\/|$)/.test(url.pathname)) return;
+    if (/^\/(play|blog|manual|soccer|swim|news|players|world-cup|awards)(\/|$)/.test(url.pathname)) return;
     // each academy's app keeps its own copy (its own name, icon and colours), the rest share /app
     const own = url.pathname.match(/^\/a\/[a-z0-9-]+\//i);
     const key = url.pathname === "/" ? "/" : own ? own[0] : "/app";
