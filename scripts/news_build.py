@@ -19,7 +19,7 @@ CONTENT = os.path.join(ROOT, "news", "content")
 ASSETS = os.path.join(ROOT, "app", "src", "main", "assets")
 SITE = "https://kickademy.ca"
 TODAY = os.environ.get("NEWS_BUILD_DATE") or datetime.date.today().isoformat()
-CSS_V, JS_V = "2", "1"
+CSS_V, JS_V = "3", "2"
 
 def load(p): return json.load(open(p, encoding="utf-8"))
 def e(s): return html.escape(str(s if s is not None else ""), quote=True)
@@ -108,7 +108,28 @@ def audio_ld(key, name):
     s = int(round(DUR[key]))
     return {"@type": "AudioObject", "name": name, "contentUrl": SITE + "/audio/" + key + ".mp3", "encodingFormat": "audio/mpeg",
             "duration": "PT%dM%dS" % (s // 60, s % 60), "inLanguage": "en"}
-def story_html(paras): return '<div class="story">' + "".join("<p>%s</p>" % e(p) for p in paras) + "</div>"
+def story_html(paras, pics=None):
+    pics = pics or {}   # pictures between the paragraphs: {paragraph number: html}
+    return '<div class="story">' + "".join("<p>%s</p>%s" % (e(p), pics.get(i, "")) for i, p in enumerate(paras)) + "</div>"
+
+# a team's shirt, drawn in its colours: for the winners we have no photo of. (body, trim, pattern)
+SHIRTS = {"Argentina": ("#7cc4ee", "#ffffff", "s"), "Austria": ("#ffffff", "#c8202c", ""), "Brazil": ("#f8d41c", "#157a3c", ""), "Bulgaria": ("#ffffff", "#157a3c", ""), "Chile": ("#d0202c", "#ffffff", ""),
+    "Colombia": ("#f8d41c", "#1c3f94", ""), "Croatia": ("#ffffff", "#d9202e", "c"), "Czech Republic": ("#c8202c", "#1d3f94", ""), "Czechoslovakia": ("#c8202c", "#ffffff", ""), "Denmark": ("#c8202c", "#ffffff", ""),
+    "England": ("#ffffff", "#1b2a57", ""), "France": ("#1f3f9e", "#ffffff", ""), "Germany": ("#ffffff", "#111318", ""), "West Germany": ("#ffffff", "#111318", ""), "Hungary": ("#b5202b", "#ffffff", ""), "Italy": ("#1b55c4", "#ffffff", ""),
+    "Liberia": ("#c8202c", "#ffffff", "s"), "Netherlands": ("#f36c1c", "#ffffff", ""), "Northern Ireland": ("#12804a", "#ffffff", ""), "Poland": ("#ffffff", "#d0202c", ""), "Portugal": ("#a8172b", "#0f7a45", ""), "Russia": ("#ffffff", "#1d3f94", ""),
+    "Scotland": ("#17264f", "#ffffff", ""), "Soviet Union": ("#c8202c", "#ffffff", ""), "Spain": ("#cc1b2b", "#f6c51c", ""), "Sweden": ("#f7d117", "#0b56a4", ""), "Ukraine": ("#f8d41c", "#1c57b8", ""), "Uruguay": ("#6cb8ea", "#101014", ""), "Yugoslavia": ("#1d3f94", "#ffffff", "")}
+def shirt(country):
+    a, b, k = SHIRTS.get(country, ("#2b3676", "#ffc23a", "")); body = "M36 14 14 25 5 50l17 8 6-10v64h64V48l6 10 17-8-9-25-22-11c-4 9-13 13-24 13s-20-4-24-13z"
+    pat = "".join('<path d="M%d 10h9v110h-9z"/>' % x for x in (32, 50, 68, 86)) if k == "s" else "".join('<path d="M%d %dh16v16H%dz"/>' % (28 + 16 * x, 16 + 16 * y, 28 + 16 * x) for x in range(4) for y in range(6) if (x + y) % 2) if k == "c" else ""
+    i = "s" + re.sub(r"\W", "", country or "x")
+    return ('<svg class="shirt" viewBox="0 0 120 120" aria-hidden="true"><clipPath id="%s"><path d="%s"/></clipPath><path d="%s" fill="%s"/><g clip-path="url(#%s)" fill="%s">%s<path d="M5 50l17 8 3-5-18-8zM115 50l-17 8-3-5 18-8z"/></g><path d="M36 14c4 9 13 13 24 13s20-4 24-13" fill="none" stroke="%s" stroke-width="6"/><path d="%s" fill="none" stroke="#0b102e" stroke-opacity=".28" stroke-width="2.5"/></svg>'
+            % (i, body, body, a, i, b, pat, b, body))
+def winner_card(name, slug, country, when, line, note=""):
+    known = slug and slug in players; ph = PHOTOS.get(slug) if known else None
+    pic = ('<img src="%s" alt="%s" loading="lazy" width="500" height="550">' % (e(ph["thumb"]), e(name))) if ph else shirt(country)
+    tag, end = ('a href="/players/%s"' % slug, "a") if known else ("div", "div")
+    return '<%s class="wcard%s"><span class="pic">%s</span><span class="yr">%s</span><span class="tx"><b>%s</b><small>%s</small><small>%s</small>%s</span></%s>' % (tag, "" if ph else " kit", pic, e(when), e(name), e(country), e(line), note, end)
+def winners_grid(cards, tid, label): return ('<input class="find" type="search" placeholder="Find a player, country or club" data-table="%s" aria-label="%s">' % (tid, label) if label else "") + '<div class="wgrid" id="%s">%s</div>' % (tid, "".join(cards))
 def fun_html(facts):
     return '<h2>Fun facts</h2><ul class="fun">' + "".join('<li><b>%d</b>%s</li>' % (i + 1, e(f)) for i, f in enumerate(facts)) + "</ul>"
 def quiz_html(key, quiz):
@@ -120,13 +141,14 @@ def quiz_html(key, quiz):
     return "".join(out)
 def sources_html(sources, photo=None):
     bits = []
-    if sources: bits.append("Facts checked with: " + ", ".join('<a href="%s" rel="nofollow noopener" target="_blank">%s</a>' % (e(s["url"]), e(s["name"])) for s in sources) + ".")
+    if sources: bits.append("Facts checked with: " + ", ".join(e(s["name"]) for s in sources) + ".")
     if photo: bits.append(photo_credit(photo) + ".")
     bits.append("Story written for young readers by the Kickademy team. Last checked " + nice_date(TODAY) + ".")
     return '<p class="src">' + " ".join(bits) + "</p>"
 def photo_credit(p):
-    lic = ('<a href="%s" rel="license nofollow noopener" target="_blank">%s</a>' % (e(p["license_url"]), e(p["license"]))) if p["license_url"] else e(p["license"])
-    return 'Photo: <a href="%s" rel="nofollow noopener" target="_blank">%s</a>, %s, via Wikimedia Commons' % (e(p["page"]), e(p["author"]), lic)
+    # no links to other sites, anywhere: the credit is plain text, with the licence's address written out
+    where = re.sub(r"^https?://(www\.)?|/$|/deed.*$", "", p["license_url"] or "")
+    return "Photo: %s, %s%s, from Wikimedia Commons" % (e(p["author"]), e(p["license"]), " (%s)" % e(where) if where else "")
 def tags_html(tags): return '<ul class="tags">' + "".join("<li>%s</li>" % e(t) for t in tags) + "</ul>" if tags else ""
 
 TROPHY = ('<svg viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#ffc23a"/><stop offset="1" stop-color="#d98a00"/></linearGradient></defs>'
@@ -214,8 +236,17 @@ def players_index():
 
 # ---------------------------------------------------------------- World Cup
 def cup_card(c):
-    return ('<a class="card" href="/world-cup/%s"><div class="pic" style="aspect-ratio:16/10"><span class="big">%s</span></div><div class="tx"><b>%s</b><small>Winner: %s · Host: %s</small></div></a>'
-            % (c["slug"], c["year"], e(c["host"]), e(c["winner"]), e(c["host"])))
+    return ('<a class="card" href="/world-cup/%s"><div class="pic" style="aspect-ratio:16/10"><img src="/media/cups/%s-1.webp" alt="" loading="lazy" width="960" height="600"><span class="cy">%s</span></div><div class="tx"><b>%s</b><small>Winner: %s · Host: %s</small></div></a>'
+            % (c["slug"], c["year"], c["year"], e(c["host"]), e(c["winner"]), e(c["host"])))
+def cup_pics(c):
+    y = c["year"]; w, r = c["winner"], c["runner_up"]; score = (c.get("final_score") or "").split(" (")[0]; town = (c.get("final_venue") or "").split(",")[-1].strip()
+    m = re.match(r"^([^(,]+) \(([^)]+)\), (\d+) goals", c.get("top_scorer") or ""); top = "The shirt of %s, the team of top scorer %s, who scored %s goals." % (m.group(2), m.group(1).strip(), m.group(3)) if m else "A star of the tournament celebrates."
+    ball = "In those days the ball was made of leather, and it got heavy in the rain." if y <= 1966 else "The black and white ball, ready for a free kick." if y < 1998 else "The ball is ready. Who dares to shoot?"
+    cap = ["%s with the cup, champions of %d." % (w, y), "The final: %s against %s. It ended %s." % (w, r, score), "%s go for goal." % w, "Up they go! %s and %s fight for a high ball." % (r, w), "What a save! Every World Cup has a hero in gloves.",
+           "Goal! %s celebrate." % w, "Two captains, one ball, one cup. The final is about to begin.", top, ball, "The cup is waiting. Only one team can take it home."]
+    if y == 1950: cap[1] = "The last game: Uruguay against Brazil. It ended 2-1."; cap[6] = "Two captains, one ball. This game will decide who is champion."
+    return [('/media/cups/%d-%d.webp' % (y, i + 1), t) for i, t in enumerate(cap)]
+def fig(p, lazy=True): return '<figure class="cupic"><img src="%s" alt="%s" width="960" height="600"%s><figcaption>%s</figcaption></figure>' % (p[0], e(p[1]), ' loading="lazy"' if lazy else "", e(p[1]))
 def cup_page(c):
     y = c["year"]; key = "world-cup/%d" % y; path = "/world-cup/%d" % y
     i = YEARS.index(y); prev = cups[str(YEARS[i - 1])] if i else None; nxt = cups[str(YEARS[i + 1])] if i + 1 < len(YEARS) else None
@@ -229,11 +260,13 @@ def cup_page(c):
     pn = '<div class="pn">%s%s</div>' % (('<a href="/world-cup/%s">← %s, %s</a>' % (prev["slug"], prev["year"], e(prev["host"]))) if prev else "<span></span>",
                                          ('<a href="/world-cup/%s">%s, %s →</a>' % (nxt["slug"], nxt["year"], e(nxt["host"]))) if nxt else "")
     sub = c["title"].split(":", 1)[1].strip() if ":" in c["title"] else ""
+    pics = cup_pics(c); n = len(c["story"]); inside = {0: fig(pics[6]), max(1, n // 2): fig(pics[1]), n - 2: fig(pics[5])}
     body = f"""<div class="w art">
-<div class="art-hero"><div>{crumbs_html(crumbs)}<p class="kick">FIFA World Cup · {e(c["host"])}</p><h1>The {y} World Cup</h1><p class="sub">{e(sub)}</p></div><div class="art-badge"><span class="big">{y}</span></div></div>
+<div class="art-hero"><div>{crumbs_html(crumbs)}<p class="kick">FIFA World Cup · {e(c["host"])}</p><h1>The {y} World Cup</h1><p class="sub">{e(sub)}</p></div><div class="cup-hero"><img src="{pics[0][0]}" alt="{e(pics[0][1])}" width="960" height="600" fetchpriority="high"><span>{y}</span></div></div>
 <article class="sheet"><div class="cols"><div>
 {listen(key, "Listen to the story of " + str(y))}
-{story_html(c["story"])}
+{story_html(c["story"], inside)}
+<h2>{y} in pictures</h2><div class="cupics">{"".join(fig(pics[k]) for k in (2, 3, 4, 7, 8, 9))}</div><p class="aside picnote">Pictures by Kickademy, in the colours the teams wore. The players in them are made up.</p>
 {fun_html(c["fun_facts"])}
 {quiz_html(key, c["quiz"])}
 {('<h2>Stars of this World Cup</h2><div class="grid">' + "".join(player_card(r) for r in rel) + "</div>") if rel else ""}
@@ -283,16 +316,13 @@ def award_page(a):
     crumbs = [("News", "/news"), ("Awards", "/awards"), (a["name"].split(" (")[0], path)]
     tables = ""
     if slug == "ballon-dor":
-        rows = "".join("<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (w["year"], pl(w["winner"], w.get("slug")) if w.get("winner") else "<i>%s</i>" % e(w.get("note", "Not awarded")), e(w.get("country")), e(w.get("club")))
-                       for w in reversed(a["winners"]))
-        tables = f'<h2>Every winner</h2><input class="find" type="search" placeholder="Find a player, country or club" data-table="t1" aria-label="Find a winner"><div class="tbl-wrap"><table class="tbl" id="t1"><thead><tr><th>Year</th><th>Winner</th><th>Country</th><th>Club</th></tr></thead><tbody>{rows}</tbody></table></div>'
+        cards = [winner_card(w["winner"], w.get("slug"), w.get("country"), w["year"], w.get("club") or "") if w.get("winner") else '<div class="wcard none"><span class="yr">%d</span><span class="tx"><b>No winner</b><small>%s</small></span></div>' % (w["year"], e(w.get("note", "Not awarded"))) for w in reversed(a["winners"])]
+        tables = "<h2>Every winner</h2>" + winners_grid(cards, "t1", "Find a winner")
     if slug == "golden-boot":
-        rows = "".join("<tr><td>%s</td><td>%s%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (e(w["season"]), pl(w["winner"], w.get("slug")), "" if w.get("official", True) else ' <small style="color:var(--muted)">(not official)</small>', e(w.get("country")), e(w.get("club")), e(w.get("goals")))
-                       for w in reversed(a["winners"]))
-        rows2 = "".join("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (('<a href="/world-cup/%s">%s</a>' % (w["year"], w["year"])) if str(w["year"]) in cups else w["year"], pl(w["winner"], w.get("slug")), e(w.get("country")), e(w.get("goals")))
-                        for w in reversed(a["world_cup_winners"]))
-        tables = (f'<h2>European Golden Shoe winners</h2><input class="find" type="search" placeholder="Find a player, country or club" data-table="t1" aria-label="Find a Golden Shoe winner"><div class="tbl-wrap"><table class="tbl" id="t1"><thead><tr><th>Season</th><th>Winner</th><th>Country</th><th>Club</th><th>Goals</th></tr></thead><tbody>{rows}</tbody></table></div>'
-                  f'<h2>World Cup Golden Boot winners</h2><div class="tbl-wrap"><table class="tbl" id="t2"><thead><tr><th>World Cup</th><th>Top scorer</th><th>Country</th><th>Goals</th></tr></thead><tbody>{rows2}</tbody></table></div>')
+        un = ' <small>Not official</small>'
+        c1 = [winner_card(w["winner"], w.get("slug"), w.get("country"), w["season"], "%s goals, %s" % (w.get("goals"), w.get("club")), "" if w.get("official", True) else un) for w in reversed(a["winners"])]
+        c2 = [winner_card(w["winner"], w.get("slug"), w.get("country"), w["year"], "%s goals" % w.get("goals")) for w in reversed(a["world_cup_winners"])]
+        tables = "<h2>World Cup Golden Boot winners</h2>" + winners_grid(c2, "t2", "") + "<h2>European Golden Shoe winners</h2>" + winners_grid(c1, "t1", "Find a Golden Shoe winner")
     records = ('<div class="facts honours"><h3>Records</h3><ul>' + "".join("<li>%s</li>" % e(r) for r in a.get("records", [])) + "</ul></div>") if a.get("records") else ""
     badge = BALL if slug == "ballon-dor" else TROPHY
     other = '<div class="tiles" style="margin-top:30px">' + "".join('<a class="tile %s" href="/awards/%s"><b>%s</b><span>%s</span></a>' % (t, s, n, d) for t, s, n, d in

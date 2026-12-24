@@ -66,7 +66,7 @@ function frame(path, title, desc, body, section, image, ld, type) {
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b102e">
 <link rel="icon" type="image/png" href="/favicon-64.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="/game/street-3v3/lilita.woff2" crossorigin>
-<link rel="stylesheet" href="/site/news.css?v=2">
+<link rel="stylesheet" href="/site/news.css?v=3">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
@@ -77,7 +77,7 @@ ${body}
 </main>
 <footer><div class="w"><a href="/news">Football news for kids</a><a href="/players">100+ football players</a><a href="/world-cup">World Cup history</a><a href="/awards/ballon-dor">Ballon d'Or</a><a href="/awards/golden-boot">Golden Boot</a><a href="/play">Free soccer games</a><a href="/play/safety">For parents</a><a href="/">Kickademy for clubs</a>
 <p>Football stories for young fans, to read or to listen to. Each news story is written in our own words for children, with a link to where the facts came from. Made by Kickademy (InfraAI) in Holland Landing, Ontario, Canada.</p></div></footer>
-<script src="/site/js/news.js?v=1" defer></script>
+<script src="/site/js/news.js?v=2" defer></script>
 </body></html>`;
 }
 
@@ -119,7 +119,7 @@ function story(s, cards) {
     `<fieldset data-a="${Number(q.answer) || 0}"><legend>${i + 1}. ${esc(q.q)}</legend><div class="opts">${(q.options || []).map((o) => `<button class="opt" type="button">${esc(o)}</button>`).join("")}</div></fieldset>`).join("") + '<p class="score" aria-live="polite"></p></div>' : "";
   const ppl = (s.players || []).map((x) => cards[x]).filter(Boolean);
   const meet = ppl.length ? '<h2>Meet the players</h2><div class="grid">' + ppl.map((c) => `<a class="card" href="${esc(c.path)}"><div class="pic">${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.title)}" loading="lazy">` : ""}</div><div class="tx"><b>${esc(c.title)}</b><small>${esc(c.sub)}</small></div></a>`).join("") + "</div>" : "";
-  const src = (s.sources || []).filter((x) => /^https:\/\//.test(x.url || "")).map((x) => `<a href="${esc(x.url)}" rel="nofollow noopener" target="_blank">${esc(x.name)}</a>`).join(", ");
+  const src = (s.sources || []).filter((x) => /^https:\/\//.test(x.url || "")).map((x) => esc(x.name)).join(", ");
   const items = [["News", "/news"], [s.title, path]];
   const body = `<div class="w art"><div class="art-hero"><div>${crumbs(items)}<p class="kick">${esc(s.league || "Football")} · ${esc(day(s.published_on))}</p><h1>${esc(s.title)}</h1><p class="sub">${esc(s.summary)}</p></div>
 ${img ? `<figure class="photo"><img src="${esc(img)}" alt="" width="500" height="625"><figcaption>Photo of ${esc(ppl[0] ? ppl[0].title : "")}: Wikimedia Commons, see the player's page for the credit</figcaption></figure>` : `<div class="art-badge"><span class="big">${esc((s.league || "News").split(" ").map((w) => w[0]).join("").slice(0, 3))}</span></div>`}</div>

@@ -1192,6 +1192,8 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
 .nw-name b { font: 400 20px/1.02 "Lilita One", system-ui, sans-serif; }
 .nw-ticket { --t: #ffd21f; --i: #0a4d2e; display: grid; grid-template-columns: 128px 1fr; align-items: stretch; min-height: 92px; padding: 0; border: 0; text-align: left; cursor: pointer; color: var(--i); background: radial-gradient(circle at 128px 0, transparent 10px, var(--t) 10.5px) top / 100% 51% no-repeat, radial-gradient(circle at 128px 100%, transparent 10px, var(--t) 10.5px) bottom / 100% 51% no-repeat; border-radius: 18px; font: 800 15px/1.25 "Nunito", system-ui, sans-serif; }
 .nw-year { display: grid; place-items: center; text-align: center; font: 400 45px/.95 "Lilita One", system-ui, sans-serif; border-right: 3px dashed color-mix(in srgb, var(--i) 45%, transparent); margin: 14px 0; }
+.nw-cup { display: block; width: calc(100% - 12px); height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 40%; border-radius: 12px; margin: 10px 10px 0 2px; grid-column: 2; }
+.nw-ticket:has(.nw-cup) .nw-year { grid-row: 1 / 3; } .nw-ticket:has(.nw-cup) .nw-win { grid-column: 2; }
 .nw-win { display: grid; align-content: center; gap: 2px; padding: 12px 14px 12px 18px; } .nw-win b { font: 400 25px/1.02 "Lilita One", system-ui, sans-serif; }
 .nw-uy { --t: #6cc4f2; --i: #0b2150; } .nw-it { --t: #1f62d6; --i: #fff; } .nw-de { --t: #f5f5f2; --i: #14161c; } .nw-br { --t: #ffd21f; --i: #0a4d2e; } .nw-en { --t: #fff; --i: #c01733; } .nw-ar { --t: #a5dcfb; --i: #123a7a; } .nw-fr { --t: #1c36a0; --i: #fff; } .nw-es { --t: #d81e32; --i: #ffe06a; }
 .nw-all { --t: #7b3ff2; --i: #fff; } .nw-all .nw-year { font-size: 27px; padding: 0 12px; }
@@ -4199,7 +4201,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
   function newsTicket(i) {
     const year = /^\d{4}$/.test(i.slug) ? i.slug : "", won = year ? i.sub.replace("Winner: ", "") : "";
     return el("button", { type: "button", class: "nw-ticket nw-" + (CUP_SHIRT[won] || "all"), onclick: function () { openStory(i.title, i.path); } }, [
-      el("span", { class: "nw-year", text: year || "Start here" }), el("span", { class: "nw-win" }, [el("b", { text: won || i.title }), el("span", { text: year ? i.title.split(" · ")[1] : i.sub })])]);
+      el("span", { class: "nw-year", text: year || "Start here" }), year ? el("img", { class: "nw-cup", src: siteBase() + "/media/cups/" + year + "-1.webp", alt: "", loading: "lazy" }) : null, el("span", { class: "nw-win" }, [el("b", { text: won || i.title }), el("span", { text: year ? i.title.split(" · ")[1] : i.sub })])].filter(Boolean));
   }
   function newsStory(s, idx, n) {
     const who = (s.players || []).map(function (x) { return idx.find(function (i) { return i.kind === "player" && i.slug === x; }); }).find(Boolean);

@@ -1,0 +1,140 @@
+{
+ "1930": {
+  "win": "Uruguay",
+  "run": "Argentina",
+  "top": "Argentina",
+  "third": null
+ },
+ "1934": {
+  "win": "Italy",
+  "run": "Czechoslovakia",
+  "top": "Czechoslovakia",
+  "third": "Germany"
+ },
+ "1938": {
+  "win": "Italy",
+  "run": "Hungary",
+  "top": "Brazil",
+  "third": "Brazil"
+ },
+ "1950": {
+  "win": "Uruguay",
+  "run": "Brazil",
+  "top": "Brazil",
+  "third": "Sweden"
+ },
+ "1954": {
+  "win": "West Germany",
+  "run": "Hungary",
+  "top": "Hungary",
+  "third": "Austria"
+ },
+ "1958": {
+  "win": "Brazil",
+  "run": "Sweden",
+  "top": "France",
+  "third": "France"
+ },
+ "1962": {
+  "win": "Brazil",
+  "run": "Czechoslovakia",
+  "top": "Brazil",
+  "third": "Chile"
+ },
+ "1966": {
+  "win": "England",
+  "run": "West Germany",
+  "top": "Portugal",
+  "third": "Portugal"
+ },
+ "1970": {
+  "win": "Brazil",
+  "run": "Italy",
+  "top": "West Germany",
+  "third": "West Germany"
+ },
+ "1974": {
+  "win": "West Germany",
+  "run": "Netherlands",
+  "top": "Poland",
+  "third": "Poland"
+ },
+ "1978": {
+  "win": "Argentina",
+  "run": "Netherlands",
+  "top": "Argentina",
+  "third": "Brazil"
+ },
+ "1982": {
+  "win": "Italy",
+  "run": "West Germany",
+  "top": "Italy",
+  "third": "Poland"
+ },
+ "1986": {
+  "win": "Argentina",
+  "run": "West Germany",
+  "top": "England",
+  "third": "France"
+ },
+ "1990": {
+  "win": "West Germany",
+  "run": "Argentina",
+  "top": "Italy",
+  "third": "Italy"
+ },
+ "1994": {
+  "win": "Brazil",
+  "run": "Italy",
+  "top": "Bulgaria",
+  "third": "Sweden"
+ },
+ "1998": {
+  "win": "France",
+  "run": "Brazil",
+  "top": "Croatia",
+  "third": "Croatia"
+ },
+ "2002": {
+  "win": "Brazil",
+  "run": "Germany",
+  "top": "Brazil",
+  "third": "Turkey"
+ },
+ "2006": {
+  "win": "Italy",
+  "run": "France",
+  "top": "Germany",
+  "third": "Germany"
+ },
+ "2010": {
+  "win": "Spain",
+  "run": "Netherlands",
+  "top": "Germany",
+  "third": "Germany"
+ },
+ "2014": {
+  "win": "Germany",
+  "run": "Argentina",
+  "top": "Colombia",
+  "third": "Netherlands"
+ },
+ "2018": {
+  "win": "France",
+  "run": "Croatia",
+  "top": "England",
+  "third": "Belgium"
+ },
+ "2022": {
+  "win": "Argentina",
+  "run": "France",
+  "top": "France",
+  "third": "Croatia"
+ },
+ "2026": {
+  "win": "Spain",
+  "run": "Argentina",
+  "top": "France",
+  "third": "England"
+ }
+}

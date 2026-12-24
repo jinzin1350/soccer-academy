@@ -181,3 +181,15 @@ img.lost{visibility:hidden}
 .ban-ballon .bg{background:radial-gradient(80% 130% at 76% 40%,#ffe9a8 0,#e0246f 42%,#5b1170)}.ban-ballon img{right:14px;top:-26px;width:min(56%,290px)}
 .ban-boot .bg{background:repeating-linear-gradient(-58deg,rgba(255,255,255,.12) 0 14px,transparent 14px 40px),radial-gradient(80% 130% at 76% 50%,#baffdf 0,#12a37a 46%,#06493f)}.ban-boot img{right:14px;top:-18px;width:min(50%,250px);rotate:-9deg}.ban-ballon span,.ban-boot span{width:40%}
 @media (prefers-reduced-motion:reduce){.ban img{transition:none}}
+
+/* World Cup pictures and the winners' cards */
+.cup-hero{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 10px 0 rgba(0,0,0,.35)}.cup-hero img{display:block;width:100%;height:auto}.cup-hero span{position:absolute;right:16px;bottom:8px;font:400 clamp(54px,7vw,92px)/1 var(--head);color:var(--gold);text-shadow:0 4px 0 rgba(0,0,0,.45)}
+@media (max-width:760px){.cup-hero{order:-1}}
+.cupic{margin:22px 0 26px}.cupic img{display:block;width:100%;height:auto;border-radius:20px}.cupic figcaption{font-weight:800;font-size:16px;line-height:1.3;color:var(--muted);margin-top:8px}.story .cupic+p::first-letter{float:none}
+.cupics{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}.cupics .cupic{margin:0}@media (max-width:620px){.cupics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px}.cupics .cupic{flex:0 0 84%;scroll-snap-align:center}}
+.picnote{margin-top:14px;font-size:15px;color:var(--muted)}.card .pic{position:relative}.cy{position:absolute;left:12px;bottom:6px;font:400 40px/1 var(--head);color:var(--gold);text-shadow:0 3px 0 rgba(0,0,0,.5)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:16px}
+.wcard{position:relative;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--night);color:#fff;text-decoration:none;min-width:0}.wcard[hidden]{display:none}
+.wcard .pic{display:block;aspect-ratio:1/1.02;background:linear-gradient(160deg,#35b4ff,#1449b8 75%);overflow:hidden}.wcard .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block}.wcard.kit .pic{display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#ffe9a8,#e8b53a 72%)}.shirt{width:80%;height:auto;filter:drop-shadow(0 6px 0 rgba(11,16,46,.22))}
+.wcard .yr{position:absolute;left:9px;top:9px;font:400 20px/1 var(--head);background:var(--gold);color:var(--ink);border-radius:10px;padding:6px 9px}.wcard .tx{display:grid;gap:1px;padding:11px 12px 13px}.wcard .tx b{font:400 20px/1.05 var(--head)}.wcard .tx small{font-size:14px;line-height:1.3;font-weight:800;color:#c9d3f5}
+.wcard.none{justify-content:flex-end;min-height:180px;background:#5a6684}a.wcard:focus-visible{outline:4px solid var(--gold);outline-offset:3px}

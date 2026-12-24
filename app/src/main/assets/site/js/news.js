@@ -112,7 +112,7 @@
   }
   // ---- search in a winners table
   $$("input.find").forEach(function (inp) {
-    var rows = $$("tbody tr", document.getElementById(inp.getAttribute("data-table")));
+    var rows = $$("tbody tr, .wcard", document.getElementById(inp.getAttribute("data-table")));
     inp.addEventListener("input", function () {
       var q = inp.value.trim().toLowerCase();
       rows.forEach(function (r) { r.hidden = q && r.textContent.toLowerCase().indexOf(q) < 0; });
