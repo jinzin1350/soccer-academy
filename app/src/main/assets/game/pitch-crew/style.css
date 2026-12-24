@@ -66,3 +66,6 @@ h1{font:400 50px/.92 "Lilita One",sans-serif;text-shadow:0 4px 0 #0b102e}h1 em{f
 @media(max-height:480px){.city{gap:6px}.card .city button{min-height:46px;padding:4px 6px}.card .arena{min-height:46px;padding:7px 14px;flex-direction:row;align-items:baseline;gap:12px}.arena b{font-size:19px}}
 @media(max-aspect-ratio:8/10){.row:has(.nx),#menu .row:has(.big){flex-wrap:wrap}.row .nx,#menu .row .big{flex:1 0 100%}#obj b{font-size:15px}#obj{font-size:12.5px;gap:7px}#obj span{min-width:0}#chip{top:calc(max(10px,env(safe-area-inset-top)) + 74px)}}
 @media(max-aspect-ratio:8/10){.card .row .nx{grid-column:1/-1}}
+/* your player's page is taller than a sideways phone: it scrolls, and Done stays in reach */
+.rs{display:contents}
+@media (max-height:480px){.room{pointer-events:auto;min-height:0;max-height:100%;flex:0 1 auto;display:flex;flex-direction:column;overflow:hidden}.room>.row{flex:none;align-self:stretch}.room>.row .big{flex:1}.rs{display:grid;flex:0 1 auto;grid-template-columns:auto minmax(0,1fr);gap:7px 10px;align-items:center;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;scrollbar-width:none}.rs>label:first-child{align-self:start;padding-top:8px}.room .big,.room .alt{min-height:46px;padding-top:0;padding-bottom:0;font-size:20px}}

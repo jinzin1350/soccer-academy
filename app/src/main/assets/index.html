@@ -1119,38 +1119,9 @@
 .pod.mine .pod-name { color: var(--accent); }
 .pod1 .pod-name { font-size: 18px; }
 
-/* ---- My player: the child's 3D player, its level and skills ---- */
-.gp { --a: #1E56C8; --b: #0E2F7A; border-radius: 28px; padding: 16px; color: #fff; background: linear-gradient(160deg, var(--a), var(--b)); display: grid; gap: 14px; }
-.gp-zuri { --a: #C63A28; --b: #6E1710; } .gp-mika { --a: #6A35CF; --b: #321070; } .gp-ruby { --a: #0A8453; --b: #05432C; }
-.gp-head { display: flex; gap: 14px; align-items: center; }
-.gp-face { width: 104px; height: 104px; border-radius: 24px; flex: none; border: 3px solid rgba(255,255,255,.35); }
-.gp-who { flex: 1; min-width: 0; }
-.gp h3 { font: 400 30px/1 "Lilita One", system-ui, sans-serif; color: #fff; }
-.gp-who > p { font-weight: 800; font-size: 14.5px; opacity: .92; margin: 2px 0 8px; }
-.gp-lv { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; font-size: 13.5px; font-weight: 800; }
-.gp-lv b { font: 400 18px/1 "Lilita One", system-ui, sans-serif; color: #FFD23F; }
-.gp-bar { height: 12px; border-radius: 9px; background: rgba(0,0,0,.34); margin-top: 6px; overflow: hidden; }
-.gp-bar i { display: block; height: 100%; border-radius: 9px; background: #FFD23F; }
-.gp-free { display: flex; align-items: center; gap: 10px; background: #FFD23F; color: #14224A; border-radius: 18px; padding: 9px 14px; font-weight: 900; font-size: 15.5px; }
-.gp-free b { font: 400 26px/1 "Lilita One", system-ui, sans-serif; }
-.gp-skills { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.gp-skills li { display: flex; align-items: center; gap: 12px; background: rgba(0,0,0,.22); border-radius: 18px; padding: 10px 12px; min-height: 60px; }
-.gp-name { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 8px; margin-bottom: 7px; }
-.gp-name b { font: 400 18px/1.1 "Lilita One", system-ui, sans-serif; } .gp-name span { font-size: 13px; font-weight: 700; opacity: .92; }
-.gp-dots { display: flex; gap: 4px; } .gp-dots i { flex: 1; height: 11px; border-radius: 6px; background: rgba(255,255,255,.22); }
-.gp-dots i.end { background: rgba(255,255,255,.1); } .gp-dots i.on { background: #FFD23F; } .gp-dots i.coach { background: #7CF2C0; }
-.gp-add { flex: none; width: 52px; height: 48px; border: 0; border-radius: 16px; background: #FFD23F; color: #14224A; font: 400 28px/1 "Lilita One", system-ui, sans-serif; box-shadow: 0 4px 0 #C98F0A; touch-action: manipulation; }
-.gp-add:active { transform: translateY(3px); box-shadow: 0 1px 0 #C98F0A; } .gp-add[disabled] { background: rgba(255,255,255,.2); color: #fff; box-shadow: none; font-size: 15px; }
-.gp-say:empty { display: none; } .gp-say { font-weight: 900; text-align: center; }
-.gp-team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.gp-team button { border: 3px solid transparent; border-radius: 18px; padding: 0 0 6px; overflow: hidden; background: rgba(0,0,0,.24); color: #fff; font: 400 15px/1.2 "Lilita One", system-ui, sans-serif; touch-action: manipulation; }
-.gp-team img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin-bottom: 5px; }
-.gp-team button[aria-pressed="true"] { border-color: #FFD23F; background: #FFD23F; color: #14224A; }
-.gp button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-.gp-how { font-size: 13px; font-weight: 700; opacity: .92; line-height: 1.4; }
-@media (prefers-reduced-motion: no-preference) { .gp-up { animation: gpUp .6s ease-out; } @keyframes gpUp { 35% { transform: scale(1.04); background: rgba(255,210,63,.5); } } }
 
   /* a child's own tablet */
+  .kid-card > :empty { display: none; }
   .qr { width: min(240px, 72vw); margin: 4px auto; border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid var(--line, #dfe6e2); aspect-ratio: 1; }
   .qr svg { display: block; width: 100%; height: 100%; }
   .kid-code { text-align: center; font-size: 30px; font-weight: 800; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
@@ -2605,6 +2576,7 @@
     body.appendChild(eatingChartCard(p, days));
 
     body.appendChild(el("button", { class: "btn block", type: "button", id: "moreProgress", text: "See everything about " + name, onclick: function () { go("progress"); } }));
+    if (!S.kid && !inAdminView()) body.appendChild(kidCard(p, R));   // a child's own tablet is a parent's business
     body.appendChild(installCard());
     if (S.familyEmail === null) body.appendChild(emailCard());       // families from before email sign-in
     if (pushState() === "off") body.appendChild(notifyCard());      // until reminders are on
@@ -3222,7 +3194,7 @@
   function kidOut() { const was = [lsGet("pr.player"), lsGet("pr.handoff")]; lsSet("kid.token", ""); resetSession(); lsSet("pr.player", was[0] || ""); lsSet("pr.handoff", was[1] || ""); S.kid = false; S.kidHand = ""; applyKit("pitch"); applySport("football"); render(); window.scrollTo(0, 0); }
   function renderKidDoor() {
     const body = el("div", { class: "kid-door" }, [bolt(150, "kid-bolt"), el("h1", { text: "Hi! Ready to play?" }),
-      el("p", { class: "lede", text: "Ask mom or dad to open Kickademy on their phone, tap Game, then “Connect a tablet”. Type the code you see there." })]);
+      el("p", { class: "lede", text: "Ask mom or dad to open Kickademy on their phone, tap Home, then “Connect a tablet”. Type the code you see there." })]);
     const inp = el("input", { id: "kidCodeIn", type: "text", class: "codeinput", autocapitalize: "characters", autocomplete: "off", spellcheck: "false", maxlength: "12", placeholder: "ABCD-EFGH", "aria-label": "Code from mom or dad's phone" });
     const msg = el("div", { "aria-live": "polite" }), b = el("button", { class: "btn primary big block", type: "button", id: "kidGo", text: "Let's go!" });
     if (S.kidError) { msg.appendChild(msgBox("warn", S.kidError)); S.kidError = ""; }
@@ -3258,15 +3230,15 @@
   // each sport has its own game: Keep Ball on the pitch, Swim IQ at the pool
   const FOOTBALL_GAMES = [
     { id: "stadium-league", title: "Stadium League", sub: "Eleven a side in a full stadium. Build your club, collect player cards (a new one with every level you reach), make them better, and climb three divisions. Win a match for 20 points on the board, up to 3 a day.",
-      src: "/game/stadium-league/index.html?v=12", img: "/game/stadium-league/cover.webp", pitch: "3D club football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
+      src: "/game/stadium-league/index.html?v=13", img: "/game/stadium-league/cover.webp?v=2", pitch: "3D club football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
     { id: "street-3v3", title: "Street 3v3", sub: "Real 3D street football: dribble, pass, curl it into the corner. Easy, medium or hard. Win a match for 20 points on the board, up to 3 a day.",
-      src: "/game/street-3v3/index.html?v=12", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
+      src: "/game/street-3v3/index.html?v=13", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
     { id: "pitch-crew", title: "Pitch Crew", sub: "Explore twelve Toronto neighbourhoods with the ball. Each one has its own pitch, three different missions and a captain to beat. Missions make your player stronger, captains join your team, and your five play for the City Cup in three stadiums. Each win puts 20 points on the board, up to 8 a day. Your coach’s grades add training XP.",
-      src: "/game/pitch-crew/index.html?v=24", img: "/game/pitch-crew/cover.webp", pitch: "3D street adventure" },
+      src: "/game/pitch-crew/index.html?v=25", img: "/game/pitch-crew/cover.webp", pitch: "3D street adventure" },
     { id: "penalty-duel", title: "Penalty Duel", sub: "A 3D penalty shootout: shoot, then dive to save. Beat the computer, or another player from your academy live online, for 20 points on the board. Up to 3 wins a day.",
-      src: "/game/penalty-duel/index.html?v=8", img: "/game/penalty-duel/cover.webp", pitch: "3D penalty shootout" },
+      src: "/game/penalty-duel/index.html?v=9", img: "/game/penalty-duel/cover.webp", pitch: "3D penalty shootout" },
     { id: "road-to-glory", title: "Road to Glory", sub: "Free kicks over the wall: 50 levels, Wall Rush and a weekly cup. Each new level you clear puts 20 points on the board.",
-      src: "/game/road-to-glory/index.html?v=11", img: "/game/road-to-glory/cover.webp", pitch: "3D free kicks" },
+      src: "/game/road-to-glory/index.html?v=12", img: "/game/road-to-glory/cover.webp", pitch: "3D free kicks" },
     { id: "keep-ball", title: "Keep Ball", sub: "What would you do? 54 football moments in 3D, in 12 sets. Pick your move and watch it happen on the pitch. Each right answer is 10 points, once a day.",
     src: "/game/keep-ball/index.html?v=26", img: "/game/keep-ball/cover.webp", pitch: "54 football moves" }];
   const SWIM_GAMES = [
@@ -3352,14 +3324,9 @@
       const quests = el("div", { id: "questBox" });
       body.appendChild(quests);
       loadQuests(quests, p, R);
-      if (!isSwim()) {
-        const grow = el("div", { id: "growBox" });
-        body.appendChild(grow);
-        loadGrowth(grow, p, R);
-      }
+      if (!isSwim()) syncGrowth(p);
     }
 
-    if (p && !S.kid && !inAdminView()) body.appendChild(kidCard(p, R));
     games().forEach(function (g) {
       if (g.id === "penalty-duel" || g.id === "street-3v3" || g.id === "stadium-league") {
         const play = el("button", { class: "btn primary big block", type: "button", "data-game": g.id,
@@ -3460,70 +3427,41 @@
     const first = document.querySelector(".game-card");
     if (first) first.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  // My player: four players a child can bring on. Points from every game and the coach's sessions are
-  // XP; a level gives a skill point. The 3D games read the result from this phone (kickademy.growth.*).
-  const HEROES = [["kian", "Kian", "The Finisher"], ["zuri", "Zuri", "The Rocket"], ["mika", "Mika", "The Wizard"], ["ruby", "Ruby", "The Playmaker"]];
-  const GROW = [["shot", "Shot", "Harder shots, more curl"], ["dribble", "Dribble", "More tricks, harder to tackle"],
-    ["pass", "Pass", "Passes get past rivals"], ["speed", "Speed", "Runs faster"]];
+  // My player lives inside the games (hero.js): the child picks one there, sees the level and uses skill points.
+  // Points from every game and the coach's sessions are XP. The app brings the result to this phone for the games
+  // to read (kickademy.growth.*), and takes back what the child did in them: a new player, points used.
   function growKey(p) { return S.slug + "/" + p.id; }
-  function keepGrowth(p, g) {
+  function spentPoints(k) { try { const q = JSON.parse(localStorage.getItem("kickademy.spend." + k) || "[]"); return Array.isArray(q) ? q : []; } catch (e) { return []; } }
+  function keepGrowth(k, g) {
     try {
-      localStorage.setItem("kickademy.growth." + growKey(p), JSON.stringify({ level: g.level, heroes: g.heroes, coach: g.coach }));
-      if (g.hero) localStorage.setItem("kickademy.hero." + growKey(p), g.hero);
-      localStorage.removeItem("kickademy.heroNew." + growKey(p));
+      localStorage.setItem("kickademy.growth." + k, JSON.stringify({ level: g.level, xp: g.xp, from: g.from, next: g.next, max: g.max, heroes: g.heroes, coach: g.coach }));
+      if (g.hero) localStorage.setItem("kickademy.hero." + k, g.hero);
     } catch (e) { /* private mode: the games use an ordinary player */ }
   }
-  function loadGrowth(box, p, R) {
-    let picked = "";
-    try { if (localStorage.getItem("kickademy.heroNew." + growKey(p))) picked = localStorage.getItem("kickademy.hero." + growKey(p)) || ""; } catch (e) { /* none */ }
-    const args = { p_code: S.code, p_player: p.id };
-    (picked ? rpc("pr_growth_set", Object.assign({ p_hero: picked, p_skill: null }, args)) : rpc("pr_growth", args)).then(function (g) {
-      if (S.players.some(function (x) { return x.id === p.id; })) keepGrowth(p, g);
-      if (alive(R) && box.isConnected) box.replaceChildren(growCard(g, p, box, R));
-    }).catch(function () { if (alive(R)) box.replaceChildren(); });
-  }
-  function growCard(g, p, box, R) {
-    const id = g.hero || "kian", h = HEROES.find(function (x) { return x[0] === id; }), mine = g.heroes[id], free = mine.free;
-    let busy = false;
-    const say = el("p", { class: "gp-say", role: "status" });
-    function save(hero, skill, name) {
-      if (busy) return;
-      busy = true;
-      rpc("pr_growth_set", { p_code: S.code, p_player: p.id, p_hero: hero, p_skill: skill }).then(function (n) {
-        keepGrowth(p, n);
-        if (!alive(R) || !box.isConnected) return;
-        const card = growCard(n, p, box, R);
-        box.replaceChildren(card);
-        if (skill) { const row = card.querySelector('[data-row="' + skill + '"]'); row.classList.add("gp-up"); card.querySelector(".gp-say").textContent = name + " is up!"; }
-        const next = card.querySelector(skill ? '[data-add="' + skill + '"]:not([disabled])' : '[data-hero="' + hero + '"]');
-        if (next) next.focus({ preventScroll: true });
-      }).catch(function () { busy = false; say.textContent = "That didn’t save. Check the connection and try again."; });
-    }
-    const span = g.next ? g.next - g.from : 1, pct = g.next ? Math.round((g.xp - g.from) / span * 100) : 100;
-    const card = el("section", { class: "gp gp-" + id, id: "growCard", "aria-labelledby": "gpTitle" }, [
-      el("div", { class: "gp-head" }, [
-        el("img", { class: "gp-face", src: asset("game/street-3v3/hero-" + id + ".webp"), alt: "", width: "104", height: "104" }),
-        el("div", { class: "gp-who" }, [
-          el("h3", { id: "gpTitle", text: h[1] }), el("p", { text: h[2] }),
-          el("div", { class: "gp-lv" }, [el("b", { text: "Level " + g.level }), el("span", { text: g.next ? (g.next - g.xp) + " XP to level " + (g.level + 1) : "Top level!" })]),
-          el("div", { class: "gp-bar", role: "progressbar", "aria-label": "XP to the next level", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(pct) }, [el("i", { style: "width:" + Math.max(4, pct) + "%" })])])]),
-      free ? el("p", { class: "gp-free" }, [el("b", { text: String(free) }), el("span", { text: free === 1 ? "skill point! Tap + to use it." : "skill points! Tap + to use them." })]) : null,
-      el("ul", { class: "gp-skills" }, GROW.map(function (k) {
-        const v = mine.skills[k[0]], c = Math.min(2, (g.coach && g.coach[k[0]]) || 0), full = v >= g.max, dots = [];
-        for (let i = 0; i < g.max + 2; i++) dots.push(el("i", { class: i < v ? "on" : i < v + c ? "coach" : i >= g.max ? "end" : "" }));
-        return el("li", { "data-row": k[0] }, [
-          el("div", { class: "grow" }, [el("div", { class: "gp-name" }, [el("b", { text: k[1] }), el("span", { text: c ? "+" + c + " from your coach" : k[2] })]),
-            el("div", { class: "gp-dots", role: "img", "aria-label": k[1] + " " + (v + c) + " of " + (g.max + 2) }, dots)]),
-          free ? el("button", { type: "button", class: "gp-add", "data-add": k[0], text: full ? "Max" : "+", disabled: full ? "" : null, "aria-label": "Add a point to " + k[1],
-            onclick: function () { save(id, k[0], k[1]); } }) : null]);
-      })),
-      say,
-      el("div", { class: "gp-team", role: "group", "aria-label": "Choose your player" }, HEROES.map(function (x) {
-        return el("button", { type: "button", "data-hero": x[0], "aria-pressed": x[0] === id ? "true" : "false", onclick: function () { if (x[0] !== id) save(x[0], null, x[1]); } }, [
-          el("img", { src: asset("game/street-3v3/hero-" + x[0] + ".webp"), alt: "", width: "64", height: "64" }), el("span", { text: x[1] })]);
-      })),
-      el("p", { class: "gp-how", text: "Every point from any game is XP. A session graded by your coach is 20 XP, and a 4 or 5 lifts that skill." })]);
-    return card;
+  let growthQueue = Promise.resolve();
+  function syncGrowth(p) {
+    const code = S.code, k = growKey(p), args = { p_code: code, p_player: p.id };
+    const mine = function () { return S.code === code && S.players.some(function (x) { return x.id === p.id; }); };
+    growthQueue = growthQueue.then(async function () {
+      if (!mine()) return;
+      try {
+        let g = null, q;
+        while ((q = spentPoints(k)).length) {
+          let n = null;
+          try { n = await rpc("pr_growth_set", Object.assign({ p_hero: String(q[0][0]), p_skill: String(q[0][1]) }, args)); }
+          catch (e) { if (e.message === "offline") throw e; /* the server says no: that point is not there */ }
+          if (!mine()) return;
+          if (n) g = n;
+          localStorage.setItem("kickademy.spend." + k, JSON.stringify(spentPoints(k).slice(1)));
+        }
+        const picked = localStorage.getItem("kickademy.heroNew." + k) ? localStorage.getItem("kickademy.hero." + k) : "";
+        if (picked) { localStorage.removeItem("kickademy.heroNew." + k); try { g = await rpc("pr_growth_set", Object.assign({ p_hero: picked, p_skill: null }, args)); } catch (e) { localStorage.setItem("kickademy.heroNew." + k, "1"); throw e; } }
+        if (!g) g = await rpc("pr_growth", args);
+        // something was done in a game while we were asking: that comes first, next time round
+        if (mine() && !spentPoints(k).length && !localStorage.getItem("kickademy.heroNew." + k)) keepGrowth(k, g);
+      } catch (e) { /* offline or private mode: the games go on with what is here */ }
+    });
+    return growthQueue;
   }
   function ballIcon(cls) {
     // a small football for the progress path and the bars
@@ -3826,6 +3764,7 @@
       trGame("");
       shade.remove(); document.body.classList.remove("gaming"); activeDuel = null;
       if (refresh) render();
+      else if (linked && S.code === code) syncGrowth(p);
     }
     function esc(e) { if (e.key === "Escape") shut(); }
     function reply(text) { if (!done && port) port.postMessage({ type: "points", text: text }); }
