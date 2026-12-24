@@ -3,7 +3,7 @@ serve(8832); ims=[]
 GO="""([x,z,vx,vz,last])=>{const g=__g;g.toMenu();g.play();const s=g.sim,b=s.ball;for(let i=0;i<40;i++)g.tick(1/30);s.phase='play';s.set=null;s.next=null;b.owner=null;b.last=s.p[last];Object.assign(b,{x,z,y:.4,vx,vy:1,vz,target:null,shot:null});let k=0;while(s.phase==='play'&&k++<60)g.tick(1/30);k=0;while(!s.set&&k++<150)g.tick(1/30);return s.set&&[s.set.kind,s.set.team,k]}"""
 with sync_playwright() as p:
     b=p.chromium.launch(args=ARGS); g=b.new_page(viewport={'width':844,'height':390}); er=[]; g.on('pageerror',lambda e:er.append(str(e))); g.goto('http://127.0.0.1:8832/game/stadium-league/index.html#test'); g.wait_for_function("window.__g&&__g.mode==='menu'",timeout=120000); g.evaluate("__g.setLv(1);__g.S.seen=true")
-    for a in ([-9,3,-9,1,6],[7,15,3,8,7],[5,-15,1,-8,6]):
+    for a in ([-15.5,3,-9,1,12],[9,24,3,8,13],[6,-24,1,-8,12]):
         print(g.evaluate(GO,a),g.inner_text('#shoot'),g.inner_text('#pass')); ims.append(snap(g,8)); g.evaluate("()=>{__g.shootDown()}"); ims.append(snap(g,8)); ims.append(snap(g,14)); 
         if len(ims)==3:
             for at in (0,.15,.29,.42):

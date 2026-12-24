@@ -19,7 +19,7 @@ const MATE={sp:.95,think:.4,tackle:.5,aim:.7,gk:.86,press:.6};
 let SPOT=[[0,-3.2],[3.6,2.6],[-3.6,2.6]]; export const setSide=(n,spots)=>{N=n;SPOT=spots};
 const NONE={shot:0,dribble:0,pass:0,speed:0};
 export class Sim{
- constructor(rival,rand=Math.random,level=1,grown=null){ this.rand=rand; const P=this.pw={shot:0,dribble:0,pass:0,speed:0,...grown},lift=max(0,(P.shot+P.dribble+P.pass+P.speed)/4); const V=LEVELS[level]||LEVELS[1],R0={...rival};this.level=level;R0.sp*=V.sp*(1+.05*lift);R0.think*=V.think*(1-.12*lift);for(const k of ['tackle','aim','gk','press'])R0[k]=min(.97,R0[k]*V[k]);R0.cut=V.cut; this.ai=[{...MATE,sp:MATE.sp*V.mate,cut:.6},R0]; this.score=[0,0]; this.clock=120; this.golden=false; this.events=[]; this.t=0; this.stats={shots:0,passes:0,skills:0,steals:0};
+ constructor(rival,rand=Math.random,level=1,grown=null){ this.rand=rand; const P=this.pw={shot:0,dribble:0,pass:0,speed:0,...grown},lift=max(0,(P.shot+P.dribble+P.pass+P.speed)/4); const V=LEVELS[level]||LEVELS[1],R0={...rival};this.level=level;R0.sp*=V.sp*(1+.05*lift);R0.think*=V.think*(1-.12*lift);for(const k of ['tackle','aim','gk','press'])R0[k]=min(.97,R0[k]*V[k]);R0.cut=V.cut; this.ai=[{...MATE,sp:MATE.sp*V.mate,cut:.6},R0]; this.score=[0,0]; this.clock=this.mins||120; this.golden=false; this.events=[]; this.t=0; this.stats={shots:0,passes:0,skills:0,steals:0};
   this.p=[]; for(let team=0;team<2;team++)for(let i=0;i<N;i++)this.p.push({id:team*N+i,team,i,gk:i===N-1,x:0,z:0,vx:0,vz:0,yaw:team?PI:0,ph:Math.random(),act:null,at:0,cool:0,think:rand(),tx:0,tz:0,lean:0,near:0,v:0});
   this.ball={x:0,y:R,z:0,vx:0,vy:0,vz:0,curl:0,owner:null,last:null,free:0,shot:null}; this.ctl=1; this.kickoff(0) }
  say(type,o={}){this.events.push({type,...o})}
