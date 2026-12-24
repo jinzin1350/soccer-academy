@@ -86,7 +86,7 @@ export function playerMaterial(look){
  }; m.customProgramCacheKey=()=>'player4'; return m}
 // front (left half) and back (right half) of the shirt
 export function kitTexture(o){
- const S=512,c=document.createElement('canvas');c.width=S*2;c.height=S;const g=c.getContext('2d');
+ const S=512,q=o.tex||1,c=document.createElement('canvas');c.width=S*2*q;c.height=S*q;const g=c.getContext('2d');g.scale(q,q);
  for(let k=0;k<2;k++){g.save();g.beginPath();g.rect(k*S,0,S,S);g.clip();g.translate(k*S,0);g.fillStyle=o.a;g.fillRect(0,0,S,S);g.fillStyle=o.b;
   if(o.style==='stripes')for(let i=-2;i<=2;i++)g.fillRect(S/2+i*84-20,0,40,S);
   if(o.style==='hoops')for(let i=0;i<5;i++)g.fillRect(0,70+i*104,S,46);
@@ -99,7 +99,7 @@ export function kitTexture(o){
   if(k){g.font='400 232px Lilita One, Arial Black, sans-serif';g.lineWidth=20;g.strokeStyle=out;g.strokeText(num,S/2,262);g.fillStyle=ink;g.fillText(num,S/2,262); if(o.name){g.font='400 48px Lilita One, Arial Black, sans-serif';g.lineWidth=9;g.strokeText(o.name.toUpperCase().slice(0,9),S/2,112);g.fillText(o.name.toUpperCase().slice(0,9),S/2,112)}}
   else {g.font='400 84px Lilita One, Arial Black, sans-serif';g.lineWidth=12;g.strokeStyle=out;g.strokeText(num,S/2,235);g.fillStyle=ink;g.fillText(num,S/2,235);g.save();g.translate(338,150);g.fillStyle=ink;g.beginPath();g.moveTo(-24,-26);g.lineTo(24,-26);g.lineTo(24,6);g.quadraticCurveTo(20,26,0,34);g.quadraticCurveTo(-20,26,-24,6);g.fill();g.fillStyle=o.a;g.font='400 38px Lilita One, Arial Black';g.fillText('K',0,2);g.restore()}
   g.restore()}
- const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t}
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.addEventListener('dispose',()=>{c.width=c.height=1});return t}
 export class Player{
  constructor(look){ this.look=look; const mat=this.mat=playerMaterial({...look,kit:kitTexture(look)}); this.bones=makeBones(); this.group=new T.Group; this.tilt=new T.Group; this.group.add(this.tilt);
   this.skel=new T.Skeleton(this.bones,boneInverses()); for(const b of this.bones)this.tilt.add(b);

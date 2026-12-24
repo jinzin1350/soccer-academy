@@ -1,0 +1,12 @@
+import sys; sys.path.insert(0,'/home/claude/crew/tools'); from shot import *
+serve(8854); U='http://127.0.0.1:8854/game/stadium-league/index.html'; R=[]
+def check(c,l): R.append(bool(c)); print(('PASS ' if c else 'FAIL ')+l,flush=True)
+with sync_playwright() as p:
+    b=p.chromium.launch(args=ARGS); g=b.new_context(viewport={'width':844,'height':390},device_scale_factor=2.5,is_mobile=True,has_touch=True).new_page(); er=[]; g.on('pageerror',lambda e:er.append(str(e)))
+    g.goto(U+'#test'); g.wait_for_function("window.__g&&__g.mode==='menu'",timeout=120000); g.evaluate("()=>{__g.play();__g.setAuto(true);for(let i=0;i<300;i++)__g.tick(1/30);__g.draw()}"); g.screenshot(path='/tmp/phone.jpg',type='jpeg'); check(g.evaluate("document.querySelector('#c').width")==1350,'a phone draws at 1.6 dots: '+str(g.evaluate("document.querySelector('#c').width")))
+    q=lambda:g.evaluate("[localStorage.getItem('kickademy.league.quality'),localStorage.getItem('kickademy.league.run')]")
+    boot=lambda:(g.goto('about:blank'),g.goto(U),g.wait_for_selector('nav [data-t=cards]',timeout=120000,state='attached'))
+    g.evaluate("localStorage.removeItem('kickademy.league.quality');localStorage.setItem('kickademy.league.run','0')"); boot(); fl=g.evaluate("localStorage.getItem('kickademy.league.quality.floor')"); check(fl in ('2','3') and q()[1] is None,f'after a crash it starts two steps lighter, and stays there: {fl}')
+    g.goto(U+'#test'); g.evaluate("localStorage.clear()"); boot(); g.evaluate("document.querySelector('[data-a=play]').click()"); g.wait_for_timeout(1500); check(q()[1] is not None,f'a running match leaves a note {q()}'); g.goto('about:blank'); g.goto('http://127.0.0.1:8854/game/stadium-league/style.css'); check(q()[1] is None,f'and leaving takes it away {q()}')
+    g.evaluate("()=>{localStorage.clear();document.body.innerHTML='<iframe id=f style=\"width:800px;height:360px\"></iframe>';document.querySelector('#f').src='"+U+"'}"); f=g.frame_locator('#f'); f.locator('nav [data-t=cards]').wait_for(timeout=120000,state='attached'); g.evaluate("()=>{document.querySelector('#f').remove();localStorage.setItem('kickademy.league.run','0');const n=document.createElement('iframe');n.id='f';n.src='"+U+"';document.body.append(n)}"); f.locator('nav [data-t=cards]').wait_for(timeout=120000,state='attached'); fl=g.evaluate("localStorage.getItem('kickademy.league.quality.floor')"); check(fl is None and q()[1] is None,f'closing the game inside the app is not taken for a crash: {fl}')
+    print(er, sum(R),'/',len(R))
