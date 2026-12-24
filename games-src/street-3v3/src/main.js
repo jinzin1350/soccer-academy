@@ -31,7 +31,9 @@ stage.scene=scene; Object.defineProperty(stage,'sim',{get:()=>sim});
 function clearPlayers(){for(const a of players)a.dispose();players=[];if(hero){hero.dispose();hero=null}}
 // ---- camera
 const C={p:new T.Vector3(0,6,-14),t:new T.Vector3,f:50,shake:0},tp=new T.Vector3,tt=new T.Vector3,v1=new T.Vector3; let snap=true;
-function camera(dt,o){ const k=snap?1:1-exp(-dt*(o.k||4.5));C.p.lerp(o.p,k);C.t.lerp(o.t,snap?1:1-exp(-dt*(o.kt||o.k||6)));C.f+=(o.f-C.f)*k;snap=false;C.shake*=exp(-dt*7);cam.position.copy(C.p);if(C.shake>.002)cam.position.add(v1.set((Math.random()-.5)*C.shake,(Math.random()-.5)*C.shake,0));cam.lookAt(C.t);if(abs(cam.fov-C.f)>.01){cam.fov=C.f;cam.updateProjectionMatrix()} }
+// whatever happens, the picture never goes black: a place that is not a number is skipped, and a lost camera starts afresh
+const sane=v=>isFinite(v.x+v.y+v.z);
+function camera(dt,o){ if(!sane(o.p)||!sane(o.t)||!isFinite(o.f))return; if(!sane(C.p)||!sane(C.t)||!isFinite(C.f)){C.p.copy(o.p);C.t.copy(o.t);C.f=o.f;C.shake=0} const k=snap?1:1-exp(-dt*(o.k||4.5));C.p.lerp(o.p,k);C.t.lerp(o.t,snap?1:1-exp(-dt*(o.kt||o.k||6)));C.f+=(o.f-C.f)*k;snap=false;C.shake*=exp(-dt*7);cam.position.copy(C.p);if(C.shake>.002)cam.position.add(v1.set((Math.random()-.5)*C.shake,(Math.random()-.5)*C.shake,0));cam.lookAt(C.t);if(abs(cam.fov-C.f)>.01){cam.fov=C.f;cam.updateProjectionMatrix()} }
 const tall=()=>innerWidth/innerHeight<.8;
 function playCam(){ const b=sim.ball,p=sim.p[sim.ctl]; const x=mix(b.x,p.x,.35),z=mix(b.z,p.z,.35)+b.vz*.10; if(tall()){tp.set(x*.82,7.3,max(-L-5.4,z-6.9));tt.set(x*.80,.3,z+2.3);return {p:tp,t:tt,f:58,k:4.2}} return tvCam() }
 // the television view: from the side, up high, your goal on the left and theirs on the right
@@ -91,7 +93,7 @@ let acc=0,wasBehind=false;
 function tick(dt){ if(mode==='menu')return menuTick(dt); if(!sim)return; if(paused)return; readInput();
  if(held){held.t+=dt;if(!own())held=null;else if(held.t>.55)passUp()} if(aim.on)wasBehind=behind();if(aim.on){aim.t+=dt;aimNow();if(!own()){aim.on=false}else if(aim.t>2.6)endAim()} const p=sim.p[sim.ctl],st=sim.p.find(q=>q.team===0&&q.act&&q.act.type==='strike'&&q.act.shot); const want=mode==='goal'?(goalT<.7?.45:1):aim.on&&aim.t>.12?.16:st&&st.act.t<A.CONTACT[st.act.style]+.05&&st.act.pow>.5?.55:mode==='play'&&hang()?.62:1; slow+=(want-slow)*min(1,dt*16); const g=dt*slow;
  if(mode!=='replay'){ acc+=g;const h=1/90;let n=0;while(acc>=h&&n++<8){sim.step(h,inp);acc-=h} if(n>8)acc=0; for(const q of sim.p)players[q.id].update(q,g); drawBall(g); if(mode==='play'||mode==='goal'&&goalT<.75)record(g); if(sim.events.length)events() }
- if(mode==='play'){ camera(dt,aim.on&&aim.t>HOLD()?aimCam(p,aim.tx):st&&st.act&&st.act.shot&&st.act.t<.62&&(!tv()||wasBehind)?aimCam(st,st.act.shot.tx):playCam()) }
+ if(mode==='play'){ camera(dt,aim.on&&aim.t>HOLD()?aimCam(p,aim.tx):st&&st.act&&st.act.shot&&!st.act.first&&st.act.t<.62&&(!tv()||wasBehind)?aimCam(st,st.act.shot.tx):playCam()) }
  else if(mode==='goal'){ goalT+=dt; if(goalT<.8)camera(dt,{...playCam(),k:3}); else { if(!sim.cele){sim.cele=true;sim.celebrate()} const q=sim.scorer,a=.6+goalT*.35;const f=[sin(q.yaw),cos(q.yaw)];tp.set(q.x+sin(q.yaw+a)*3.4,1.5,q.z+cos(q.yaw+a)*3.4);tp.x=max(-W+.4,min(W-.4,tp.x));tp.z=max(-L+.5,min(L-.5,tp.z));tt.set(q.x,.95,q.z);camera(dt,{p:tp,t:tt,f:tall()?56:40,k:goalT<.86?60:5}) } if(goalT>2.9){sim.cele=false;startReplay()} }
  else if(mode==='replay')replayStep(dt);
  else if(mode==='end'){ endT+=dt;const q=sim.p[1],a=q.yaw+.4+endT*.18;tp.set(q.x+sin(a)*3.6,1.45,q.z+cos(a)*3.6);tp.x=max(-W+.4,min(W-.4,tp.x));tt.set(q.x,tall()?.75:.95,q.z);camera(dt,{p:tp,t:tt,f:tall()?58:40,k:4});if(endT>1.5&&!endShown)result() }

@@ -46,7 +46,9 @@ stage.scene=scene; Object.defineProperty(stage,'sim',{get:()=>sim});
 function clearPlayers(){for(const a of players)a.dispose();players=[];if(hero){hero.dispose();hero=null}}
 // ---- camera
 const C={p:new T.Vector3(0,6,-14),t:new T.Vector3,f:50,shake:0},tp=new T.Vector3,tt=new T.Vector3,v1=new T.Vector3; let snap=true;
-function camera(dt,o){ const k=snap?1:1-exp(-dt*(o.k||4.5));C.p.lerp(o.p,k);C.t.lerp(o.t,snap?1:1-exp(-dt*(o.kt||o.k||6)));C.f+=(o.f-C.f)*k;snap=false;C.shake*=exp(-dt*7);cam.position.copy(C.p);if(C.shake>.002)cam.position.add(v1.set((Math.random()-.5)*C.shake,(Math.random()-.5)*C.shake,0));cam.lookAt(C.t);if(abs(cam.fov-C.f)>.01){cam.fov=C.f;cam.updateProjectionMatrix()} }
+// whatever happens, the picture never goes black: a place that is not a number is skipped, and a lost camera starts afresh
+const sane=v=>isFinite(v.x+v.y+v.z);
+function camera(dt,o){ if(!sane(o.p)||!sane(o.t)||!isFinite(o.f))return; if(!sane(C.p)||!sane(C.t)||!isFinite(C.f)){C.p.copy(o.p);C.t.copy(o.t);C.f=o.f;C.shake=0} const k=snap?1:1-exp(-dt*(o.k||4.5));C.p.lerp(o.p,k);C.t.lerp(o.t,snap?1:1-exp(-dt*(o.kt||o.k||6)));C.f+=(o.f-C.f)*k;snap=false;C.shake*=exp(-dt*7);cam.position.copy(C.p);if(C.shake>.002)cam.position.add(v1.set((Math.random()-.5)*C.shake,(Math.random()-.5)*C.shake,0));cam.lookAt(C.t);if(abs(cam.fov-C.f)>.01){cam.fov=C.f;cam.updateProjectionMatrix()} }
 const tall=()=>innerWidth/innerHeight<.8;
 // behind the ball for a free kick in range or a penalty, whichever way it goes
 const deadBall=()=>sim.set&&sim.set.direct?sim.set:null;
@@ -111,7 +113,7 @@ let acc=0,wasBehind=false;
 function tick(dt){ detail(dt); if(mode==='menu')return menuTick(dt); if(!sim)return; if(paused)return; readInput();
  if(kickT>0&&!deadBall()){kickT-=dt;if(!sim.ball.shot&&kickT>.75)kickT=.75;if(kickT<=0)kickWas=null} if(held){held.t+=dt;if(!own())held=null;else if(held.t>.55)passUp()} if(deadBall()&&!deadBall().team&&aim.on)wasBehind=true;else if(aim.on)wasBehind=behind();if(aim.on){aim.t+=dt;aimNow();if(!own()){aim.on=false}else if(aim.t>(sim.set?7:2.6))endAim()} const p=sim.p[sim.ctl],st=sim.p.find(q=>q.team===0&&q.act&&q.act.type==='strike'&&q.act.shot); const want=mode==='goal'?(goalT<.7?.45:1):aim.on&&aim.t>.12?.16:st&&st.act.t<A.CONTACT[st.act.style]+.05&&st.act.pow>.5?.55:mode==='play'&&hang()?.62:1; slow+=(want-slow)*min(1,dt*16); const g=dt*slow;
  if(mode!=='replay'){ acc+=g;const h=1/90;let n=0;while(acc>=h&&n++<8){sim.step(h,inp);acc-=h} if(n>8)acc=0; for(const q of sim.p)players[q.id].update(q,g); drawBall(g); if(mode==='play'||mode==='goal'&&goalT<.75)record(g); if(sim.events.length)events();if(drill){drillTick(g);if(!drill)return} }
- if(mode==='play'){ camera(dt,aim.on&&aim.t>HOLD()&&!deadBall()?aimCam(p,aim.tx):st&&st.act&&st.act.shot&&st.act.t<.62&&(!tv()||wasBehind)&&!deadBall()?aimCam(st,st.act.shot.tx):playCam()) }
+ if(mode==='play'){ camera(dt,aim.on&&aim.t>HOLD()&&!deadBall()?aimCam(p,aim.tx):st&&st.act&&st.act.shot&&!st.act.first&&st.act.t<.62&&(!tv()||wasBehind)&&!deadBall()?aimCam(st,st.act.shot.tx):playCam()) }
  else if(mode==='goal'){ goalT+=dt; if(goalT<.8)camera(dt,{...playCam(),k:3}); else { if(!sim.cele){sim.cele=true;sim.celebrate()} const q=sim.scorer,a=.6+goalT*.35;const f=[sin(q.yaw),cos(q.yaw)];tp.set(q.x+sin(q.yaw+a)*3.4,1.5,q.z+cos(q.yaw+a)*3.4);tp.x=max(-W+.4,min(W-.4,tp.x));tp.z=max(-L+.5,min(L-.5,tp.z));tt.set(q.x,.95,q.z);camera(dt,{p:tp,t:tt,f:tall()?56:40,k:goalT<.86?60:5}) } if(goalT>2.9){sim.cele=false;startReplay()} }
  else if(mode==='replay')replayStep(dt);
  else if(mode==='end'){ endT+=dt;const q=sim.p[1],a=q.yaw+.4+endT*.18;tp.set(q.x+sin(a)*3.6,1.45,q.z+cos(a)*3.6);tp.x=max(-W+.4,min(W-.4,tp.x));tt.set(q.x,tall()?.75:.95,q.z);camera(dt,{p:tp,t:tt,f:tall()?58:40,k:4});if(endT>1.5&&!endShown)result() }
@@ -173,7 +175,7 @@ const near=(a,b)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),p=h(a)
 function crewKit(){ const n=K.KITS.length;let i=(Z.i*3+1)%n,t=0;while(near(K.KITS[i].a,Z.kit.a)&&t++<n)i=(i+1)%n;return K.KITS[i] }
 function crewFoe(){ const s=min(1,Z.foe.s/5),m=(a,b)=>a+(b-a)*s;return {id:'crew'+Z.i,i:Z.i+1,name:Z.foe.n,stars:Math.max(1,Math.round(Z.foe.s)),sp:m(.77,.985),think:m(.86,.40),tackle:m(.17,.54),aim:m(.22,.62),gk:m(.38,.85),press:m(.5,1)} }
 function crewHome(score){ try{localStorage.setItem(CK,JSON.stringify({v:1,i:Z.i,back:true,score:score||null}))}catch{} }
-const toCity=()=>{ if(TEST){window.__left=true;return}location.replace('../pitch-crew/index.html?v=23') };
+const toCity=()=>{ if(TEST){window.__left=true;return}location.replace('../pitch-crew/index.html?v=24') };
 function crewResult(){ const [a,b]=sim.score,w=a>b;crewHome([a,b]);if(w&&port){board='Saving board points…';try{port.postMessage({type:'win',ref:'stadium-'+(Z.i+1)})}catch{}}
  sheet(`<h2 class="${w?'win':''}">${w?(Z.i===5?'City Cup winners!':'You win!'):'So close!'}</h2><div class="fin"><b>${a}</b><i>–</i><b>${b}</b></div><p>${w?`${esc(Z.foe.n)} are out. Your team goes through.`:'Train a skill in the city or change your five, and come back.'}</p><div class="stat"><span><b>${sim.stats.shots}</b>shots</span><span><b>${sim.stats.passes}</b>passes</span><span><b>${sim.stats.steals}</b>steals</span></div>${w&&port?`<p id="board" role="status">${board}</p>`:''}${w?'<button class="big" data-a="city">Go on</button>':'<button class="big" data-a="again">Play again</button><button data-a="city">Back to the city</button>'}`) }
 // ---- the first minute: one thing at a time, the button to press glows, and a step that goes wrong simply starts again
