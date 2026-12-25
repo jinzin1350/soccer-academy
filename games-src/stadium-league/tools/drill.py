@@ -22,5 +22,7 @@ with sync_playwright() as p:
         elif i==5:
             if g.inner_text('#shoot') in ('HEADER','VOLLEY'): press('#shoot',2); T(80)
             else: T(4)
+        elif i==7: g.evaluate("()=>{const up=innerHeight>innerWidth;__g.inp.jx=up?0:1;__g.inp.jy=up?-1:0}"); q=g.locator('#sprint').bounding_box(); g.mouse.move(q['x']+40,q['y']+40); g.mouse.down(); T(30); g.mouse.up()
+        elif i==8: g.evaluate("()=>{const up=innerHeight>innerWidth;__g.inp.jx=up?0:1;__g.inp.jy=up?-1:0}"); T(25); q=g.locator('#skill').bounding_box(); g.mouse.click(q['x']+30,q['y']+30); T(20)
         elif i==6: g.evaluate("()=>{const s=__g.sim,p=s.p[s.ctl],b=s.ball,x=b.x-p.x,z=b.z-p.z,d=Math.hypot(x,z)||1,up=innerHeight>innerWidth;if(up){__g.inp.jx=-x/d;__g.inp.jy=-z/d}else{__g.inp.jx=z/d;__g.inp.jy=-x/d}}"); T(8); (press('#shoot',2) if g.evaluate("Math.hypot(__g.sim.ball.x-__g.sim.p[1].x,__g.sim.ball.z-__g.sim.p[1].z)<1.6") else None); T(10)
     print('steps seen',seen,'finished',g.evaluate("window.__over"),'turns',turn,er[:3]); sheet(ims,4,'/tmp/drill.jpg')

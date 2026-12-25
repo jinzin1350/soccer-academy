@@ -18,7 +18,7 @@ export class Match extends Sim{
  busy(p){ return super.busy(p)||p.act&&(p.act.type==='header'||p.act.type==='claim'||p.act.type==='throwin'||p.act.type==='fall') }
  kickoff(t){ super.kickoff(t); this.want=null;this.set=null;this.next=null;this.wall=null; if(!this.cage)for(const p of this.p)if(!p.gk&&!(p.team===t&&p.i===1)){ const s=p.team?-1:1,f=FORM[p.i],mine=p.team===t; p.x=s*f.x*W*(f.line===2?(mine?.72:.5):.70)+(p.i===1?s*1.2:0); p.z=-s*[L*.62,L*.32,mine?1.2:4.2][f.line]-(p.i===3?s*1.6:0); if(mine&&p.i===8){p.x=-s*2.6;p.z=-s*2.2} } this.ball.air=false; for(const p of this.p){p.go=null;p.run=0} }
  might(p){ return p.team&&p.pw?p.pw:super.might(p) } // a real club from the academy brings its own skills
- has(p,k){ return !!p.pw&&p.pw.power===k } // a card's own power
+ has(p,k){ return !!p.pw&&(p.pw.power===k||!!p.pw.powers&&p.pw.powers.includes(k)) } // a card's own power
  dir(p){ return p.team?-1:1 } toGoal(p){ return hypot(p.x,this.dir(p)*L-p.z) }
  // ---------------------------------------------------------------- passing
  // out wide in their half the pass becomes a cross, unless the stick asks for the way back

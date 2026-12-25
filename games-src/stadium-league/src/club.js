@@ -1,5 +1,5 @@
 // The club: who plays, what they are good at, and the season. No drawing here.
-import {HEROES,heroId,skills,powers,growth} from '../../street-3v3/src/hero.js';
+import {HEROES,heroId,skills,powers,growth} from '../../street-3v3/src/hero.js'; import {MOVES,boosted} from '../../street-3v3/src/moves.js';
 const SK=['#f6cfae','#e8b48c','#c98d5e','#a36a40','#7a4a2c','#553220'];
 const m=(id,name,role,cost,head,skin,hair,hairColor,girl,sk,x={})=>({id,name,role,cost,look:{head,skin:SK[skin],hair,hairColor,iris:x.iris||'#4a2c17',girl,freckles:x.freckles},sk:{shot:sk[0],dribble:sk[1],pass:sk[2],speed:sk[3],save:sk[4]}});
 // shot, dribble, pass, speed, save
@@ -51,6 +51,14 @@ export const starOwned=S=>STARS.filter(p=>S.own.includes(p.id)).length;
 export const gifts=S=>Math.max(0,reach(S)-starOwned(S));
 export const nextStar=S=>STARS.find(p=>!S.own.includes(p.id));
 export function openGift(S){ if(!gifts(S))return null;const p=nextStar(S);if(!p)return null;S.own.push(p.id);return p }
+// every player's own move, and how well he does it: the level of his card, a little for his tier and his dribbling
+const MOVE={maya:'rain',aria:'rain',kenji:'meg',leo9:'rain',nova:'rain',sana:'meg',nico:'meg',kai:'meg',suki:'rain',zola:'spin',yara:'spin',emi:'drag',theo2:'drag',luca:'spin',ivy:'step',dami:'spin',finn:'meg',atlas:'spin',rex:'drag'},ROLEMOVE={Striker:'spin',Winger:'meg',Midfielder:'drag',Defender:'step'};
+export const moveOf=p=>p.role==='Keeper'?null:MOVE[p.id]||ROLEMOVE[p.role]||'step';
+export const moveK=p=>Math.max(.1,Math.min(1,.12+.16*((p.level||1)-1)+({r:.06,s:.12,l:.2}[p.tier]||0)+.03*Math.max(0,p.sk.dribble-3)));
+// players without a power of their own find one at card level 3
+const LATENT={Striker:'rocket',Winger:'turbo',Midfielder:'radar',Defender:'lock',Keeper:'cat'}; export const OPENS=3;
+export const powerOf=p=>p.power||((p.level||1)>=OPENS?LATENT[p.role]:null); export const latent=p=>LATENT[p.role];
+const deep=p=>.6+.15*((p.level||1)-1)+(p.tier?.4:0); // a power grows with the card
 const PLUS={rocket:['shot',.35],banana:['shot',.25],turbo:['speed',.4],glue:['dribble',.4],radar:['pass',.35]};
 const START=['sam','ines','theo','ben','jo','bea','ali','eve','ty','nora'];
 export const mate=id=>MATES.find(x=>x.id===id)||JUNIORS.find(x=>x.id===id);
@@ -89,14 +97,14 @@ const m01=(a,b,v)=>a+(b-a)*Math.max(0,Math.min(1,v));
 export function cupRival(f,S){ if(!f.real){const s=f.s/5;return {id:f.id,cup:f,name:f.name,stars:Math.max(1,Math.round(f.s)),sp:m01(.78,.98,s),think:m01(.85,.4,s),tackle:m01(.18,.54,s),aim:m01(.22,.62,s),gk:m01(.4,.86,s),press:m01(.5,1,s)}}
  const e=cupEleven(f).filter(p=>!p.you),g=e[9],q=e.slice(0,9),k=f.skills||{},av=n=>(q.reduce((t,p)=>t+p.sk[n],0)+(+k[n]||3))/10,v=n=>(av(n)-2.2)/4.4,all=(v('shot')+v('dribble')+v('pass')+v('speed'))/4; return {id:f.id,cup:f,name:f.name,stars:Math.max(1,Math.min(5,Math.round(1+all*4))),sp:m01(.80,.985,v('speed')),think:m01(.80,.40,v('pass')),tackle:m01(.22,.52,v('dribble')),aim:m01(.26,.62,v('shot')),gk:Math.min(.92,m01(.40,.88,(g.sk.save-2)/7)+(g.power==='cat'?.04:0)),press:m01(.6,1,all)} }
 // what each of their players adds with the ball at his feet: a little less than for the child's own
-export const cupMights=f=>cupEleven(f).map(p=>{const m={};if(p.you)for(const n of ['shot','dribble','pass','speed'])m[n]=.7*f1(+(f.skills||{})[n]||3);else{for(const n in p.sk)m[n]=.7*f1(p.sk[n]);const q=PLUS[p.power];if(q)m[q[0]]+=q[1]*.7;m.power=p.power}return m});
+export const cupMights=f=>cupEleven(f).map(p=>{const m={};if(p.you)for(const n of ['shot','dribble','pass','speed'])m[n]=.7*f1(+(f.skills||{})[n]||3);else{for(const n in p.sk)m[n]=.7*f1(p.sk[n]);const w=powerOf(p),q=PLUS[w];if(q)m[q[0]]+=q[1]*.7*deep(p);m.power=w;m.move=moveOf(p);m.mv=moveK(p)}return m});
 export const cupRating=f=>{const y=f.skills||{};return Math.round(cupEleven(f).reduce((n,p)=>n+(p.you?((+y.shot||3)+(+y.dribble||3)+(+y.pass||3)+(+y.speed||3))/4:worth(p)),0)/11*10)};
 export const kitAgainst=(S,k)=>{const n=KITS.length;let i=0;while(i++<n&&(k===S.kit||clash(KITS[k].a,KITS[S.kit].a)))k=(k+1)%n;return KITS[k]};
 export function cupPaid(S,won,goals,first){const pay=(won?40:12)+goals*5+(first&&won?20:0);S.coins+=pay;S.played++;if(won)S.won++;return pay}
 const f=v=>Math.max(-.15,Math.min(1,(v-3)/7)),f1=f;
-export const mights=(S,Z)=>eleven(S,Z).map(p=>{if(p.you)return powers();const m=Object.fromEntries(Object.entries(p.sk).map(([k,v])=>[k,f(v)])),q=PLUS[p.power];if(q)m[q[0]]+=q[1];m.power=p.power;return m});
+export const mights=(S,Z)=>eleven(S,Z).map(p=>{if(p.you)return boosted(powers(),S.won);const m=Object.fromEntries(Object.entries(p.sk).map(([k,v])=>[k,f(v)])),w=powerOf(p),q=PLUS[w];if(q)m[q[0]]+=q[1]*deep(p);m.power=w;m.move=moveOf(p);m.mv=moveK(p);return m});
 // the team mates' own play: quicker, sharper minds the better they are
-export function teamAI(S,Z){ const e=eleven(S,Z).filter(p=>!p.you),g=e[9],q=e.slice(0,9),av=k=>q.reduce((n,p)=>n+p.sk[k],0)/9,u=(a,b,v)=>a+(b-a)*Math.max(0,Math.min(1,(v-2)/6)); return {sp:u(.88,.99,av('speed')),think:u(.5,.32,av('pass')),tackle:u(.4,.6,av('dribble')),aim:u(.55,.85,av('shot')),gk:Math.min(.98,u(.62,.94,g.sk.save)+(g.power==='cat'?.05:0)),press:.65} }
+export function teamAI(S,Z){ const e=eleven(S,Z).filter(p=>!p.you),g=e[9],q=e.slice(0,9),av=k=>q.reduce((n,p)=>n+p.sk[k],0)/9,u=(a,b,v)=>a+(b-a)*Math.max(0,Math.min(1,(v-2)/6)); return {sp:u(.88,.99,av('speed')),think:u(.5,.32,av('pass')),tackle:u(.4,.6,av('dribble')),aim:u(.55,.85,av('shot')),gk:Math.min(.98,u(.62,.94,g.sk.save)+(powerOf(g)==='cat'?.03+.01*(g.level||1):0)),press:.65} }
 export const worth=p=>p.role==='Keeper'?p.sk.save:(p.sk.shot+p.sk.dribble+p.sk.pass+p.sk.speed)/4;
 export const rating=S=>{const y=skills();return Math.round(eleven(S).reduce((n,p)=>n+(p.you?(y.shot+y.dribble+y.pass+y.speed)/4:worth(p)),0)/11*10)};
 // a result is in: the other three matches are played too. Returns what changed
