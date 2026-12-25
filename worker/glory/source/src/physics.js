@@ -17,7 +17,7 @@ export const WALL_LOW = 0.18, WALL_HIGH = 1.6;   // capsule segment; with the ra
 
 const v3 = (x = 0, y = 0, z = 0) => [x, y, z];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const len = a => Math.hypot(a[0], a[1], a[2]);
+const len = a => Math.sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]);
 
 // seeded random, so a level always lays out the same way
 export function rng(seed) {
@@ -156,8 +156,8 @@ export function makeBall(p) {
 
 function accel(b, out) {
   const v = b.v, w = b.w, s = len(v);
-  out[0] = -KD * s * v[0] + KM * (w[1] * v[2] - w[2] * v[1]);
-  out[1] = -G - KD * s * v[1] + KM * (w[2] * v[0] - w[0] * v[2]);
+  out[0] = -KD * s * v[0] + KM * (w[1] * v[2] - w[2] * v[1]) + (b.wind && b.p[1] > R + .02 ? b.wind[0] : 0);
+  out[1] = -(b.g || G) - KD * s * v[1] + KM * (w[2] * v[0] - w[0] * v[2]);
   out[2] = -KD * s * v[2] + KM * (w[0] * v[1] - w[1] * v[0]);
   const k = b.knuckle;
   if (k && s > 14 && b.p[1] > R + 0.02) {
@@ -169,14 +169,11 @@ function accel(b, out) {
 
 function hitSegment(b, a, c, r, e, keepSpin) {
   // closest point on segment a-c to the ball centre
-  const ab = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
-  const ap = [b.p[0] - a[0], b.p[1] - a[1], b.p[2] - a[2]];
-  const t = Math.max(0, Math.min(1, dot(ap, ab) / (dot(ab, ab) || 1)));
-  const q = [a[0] + ab[0] * t, a[1] + ab[1] * t, a[2] + ab[2] * t];
-  const d = [b.p[0] - q[0], b.p[1] - q[1], b.p[2] - q[2]];
-  const dl = len(d), min = R + r;
+  const x = c[0] - a[0], y = c[1] - a[1], z = c[2] - a[2], px = b.p[0] - a[0], py = b.p[1] - a[1], pz = b.p[2] - a[2];
+  const t = Math.max(0, Math.min(1, (px * x + py * y + pz * z) / ((x * x + y * y + z * z) || 1)));
+  const dx = px - x * t, dy = py - y * t, dz = pz - z * t, dl = Math.sqrt(dx * dx + dy * dy + dz * dz), min = R + r;
   if (dl >= min || dl === 0) return null;
-  const n = [d[0] / dl, d[1] / dl, d[2] / dl];
+  const q = [a[0] + x * t, a[1] + y * t, a[2] + z * t], n = [dx / dl, dy / dl, dz / dl];
   b.p[0] = q[0] + n[0] * min; b.p[1] = q[1] + n[1] * min; b.p[2] = q[2] + n[2] * min;
   const vn = dot(b.v, n);
   if (vn >= 0) return null;
@@ -192,11 +189,12 @@ function hitSegment(b, a, c, r, e, keepSpin) {
  Returns events into state.ev; state.result is set once it is decided.
 */
 export function makeShot(ball, world) {
-  return { b: ball, world, ev: [], result: null, flags: { wall: 0, keeper: 0, post: 0, crossed: false, goal: false },
+  return { b: ball, world, ev: [], result: null, flags: { head: false, ring: false, sheet: false, wall: 0, keeper: 0, post: 0, crossed: false, goal: false },
     time: 0, settle: 0, cross: null, inGoal: false };
 }
 
-const tmp = v3();
+let lastDt = 0, decay = 1;
+const tmp = v3(), POSTS = [[[-HALF, 0, 0], [-HALF, GOAL_H, 0]], [[HALF, 0, 0], [HALF, GOAL_H, 0]], [[-HALF, GOAL_H, 0], [HALF, GOAL_H, 0]]];
 export function step(S, dt) {
   const b = S.b, W = S.world, F = S.flags;
   S.time += dt; b.t += dt;
@@ -210,13 +208,13 @@ export function step(S, dt) {
       decide(S);
       return;
     }
-    keeperStep(k, dt, b, read => predictCross(b, read, W.wall));
+    keeperStep(k, dt, b, read => predictCross(b, read, W, S.time, k.z > 1 ? k.z : 0));
   }
   accel(b, tmp);
   b.v[0] += tmp[0] * dt; b.v[1] += tmp[1] * dt; b.v[2] += tmp[2] * dt;
   const pz = b.p[2];
   b.p[0] += b.v[0] * dt; b.p[1] += b.v[1] * dt; b.p[2] += b.v[2] * dt;
-  const decay = Math.exp(-dt / SPIN_TAU);
+  if (dt !== lastDt) { lastDt = dt; decay = Math.exp(-dt / SPIN_TAU); }
   b.w[0] *= decay; b.w[1] *= decay; b.w[2] *= decay;
 
   // ground
@@ -240,17 +238,20 @@ export function step(S, dt) {
 
   // wall
   if (W.wall) for (const m of W.wall) {
-    if (Math.abs(b.p[0] - m.x) > 0.6 || Math.abs(b.p[2] - m.z) > 0.6) continue;
+    let mx = m.x, mz = m.z, my = 0;
+    if (m.mv || m.jump) { const q = manAt(m, (W.at || 0) + S.time, S.time); mx = q[0]; mz = q[1]; my = q[2]; }
+    const mr = m.r || WALL_R, mh = (m.h || WALL_HIGH + WALL_R) - mr;
+    if (Math.abs(b.p[0] - mx) > 0.7 || Math.abs(b.p[2] - mz) > 0.7) continue;
     if (b.blast) {   // a wall breaker sends them flying and goes on
-      if (!(S.down || (S.down = [])).includes(m) && Math.hypot(b.p[0] - m.x, b.p[2] - m.z) < R + WALL_R && b.p[1] < WALL_HIGH + WALL_R) { S.down.push(m); if (S.down.length === 1) for (const i of [0, 1, 2]) b.v[i] *= 0.94; S.ev.push({ type: "blast", p: [...b.p], who: m }); }
+      if (!(S.down || (S.down = [])).includes(m) && Math.hypot(b.p[0] - mx, b.p[2] - mz) < R + mr && b.p[1] < mh + mr + my) { S.down.push(m); if (S.down.length === 1) for (const i of [0, 1, 2]) b.v[i] *= 0.94; S.ev.push({ type: "blast", p: [...b.p], who: m }); }
       continue;
     }
-    const h = hitSegment(b, [m.x, WALL_LOW, m.z], [m.x, WALL_HIGH, m.z], WALL_R, 0.3, false);
+    const h = hitSegment(b, [mx, WALL_LOW + my, mz], [mx, mh + my, mz], mr, 0.3, false);
     if (h) { F.wall++; S.ev.push({ type: "wall", speed: h.speed, p: [...b.p], who: m }); }
   }
 
   // keeper
-  if (W.keeper && !W.keeper.caught && b.p[2] < 3 && b.p[2] > -1) {
+  if (W.keeper && !W.keeper.caught && b.p[2] < W.keeper.z + 2.55 && b.p[2] > W.keeper.z - 1.45) {
     const k = W.keeper, c = keeperCapsule(k);
     const h = hitSegment(b, c.a, c.b, c.r, 0.28, false);
     if (h) {
@@ -270,19 +271,35 @@ export function step(S, dt) {
 
   // goal frame
   if (b.p[2] > -NET_D - 0.3 && b.p[2] < 0.5) {
-    const posts = [
-      [[-HALF, 0, 0], [-HALF, GOAL_H, 0]], [[HALF, 0, 0], [HALF, GOAL_H, 0]], [[-HALF, GOAL_H, 0], [HALF, GOAL_H, 0]]];
     for (let i = 0; i < 3; i++) {
-      const h = hitSegment(b, posts[i][0], posts[i][1], POST_R, 0.62, true);
+      if (i < 2 ? Math.abs(b.p[0] - POSTS[i][0][0]) > .4 : Math.abs(b.p[1] - GOAL_H) > .4) continue;
+      const h = hitSegment(b, POSTS[i][0], POSTS[i][1], POST_R, 0.62, true);
       if (h) { F.post++; S.ev.push({ type: i === 2 ? "bar" : "post", speed: h.speed, p: [...b.p] }); }
     }
   }
+
+  // the hoop on the way
+  const H = W.ring;
+  if (H && !F.ring) { const d = (b.p[0] - H.x) * H.nx + (b.p[2] - H.z) * H.nz, was = S.hoop; S.hoop = d;
+    if (was > 0 && d <= 0) { S.past = true; if (Math.hypot((b.p[0] - H.x) * H.nz - (b.p[2] - H.z) * H.nx, b.p[1] - H.y) < H.r) { F.ring = true; S.ev.push({ type: "ring", p: [...b.p] }); } } }
+  // a friend who heads it on, away from the keeper: the cleaner he gets it, the harder it goes
+  const M = W.mate;
+  if (M && !F.head && !F.wall) { const d = Math.hypot(b.p[0] - M.x, (b.p[1] - M.y) * .8, b.p[2] - M.z);
+    if (d < M.r && (S.md === undefined || d <= S.md)) S.md = d;
+    else if (S.md !== undefined) { const q = 1 - S.md / M.r, k = W.keeper, side = k ? (k.bx > M.x * .3 ? -1 : 1) : 1, v = 13 + 6 * q, tx = side * (1.5 + 1.5 * q), ty = q > .4 ? .45 : 1.0;
+      F.head = true; S.headQ = q; const dx = tx - b.p[0], dz = -b.p[2], far = Math.hypot(dx, dz), t = far / v;
+      b.v = [dx / t, (ty - b.p[1]) / t + .5 * (b.g || G) * t, dz / t]; b.w = [0, 0, 0]; b.knuckle = null; b.wind = null;
+      if (k) { k.x0 = k.bx; k.plan = null; k.t = .06; k.mode = "ready"; }
+      S.ev.push({ type: "head", p: [...b.p], q }); } }
+  // a sheet over the goal, with holes in it
+  if (W.sheet && !F.crossed && b.p[2] < 0 && pz >= 0 && Math.abs(b.p[0]) < HALF && b.p[1] < GOAL_H && !W.sheet.some(h => Math.hypot(b.p[0] - h.x, b.p[1] - h.y) < h.r)) {
+    F.sheet = true; S.ev.push({ type: "sheet", p: [...b.p], v: [...b.v] }); b.p[2] = .02; b.v[2] *= -.22; b.v[0] *= .4; b.v[1] *= .3; b.w = [0, 0, 0]; b.knuckle = null; }
 
   // crossing the goal line
   if (!F.crossed && b.p[2] < -R && pz >= -R) {
     F.crossed = true;
     S.cross = { x: b.p[0], y: b.p[1], t: S.time, speed: len(b.v) };
-    if (Math.abs(b.p[0]) < HALF && b.p[1] < GOAL_H) { F.goal = true; S.inGoal = true; S.ev.push({ type: "goal", p: [...b.p] }); }
+    if (Math.abs(b.p[0]) < HALF && b.p[1] < GOAL_H && (!W.ring || F.ring)) { F.goal = true; S.inGoal = true; S.ev.push({ type: "goal", p: [...b.p] }); }
   }
 
   // the net
@@ -309,12 +326,13 @@ function decide(S) {
   const speed = len(b.v);
   const stopped = speed < 0.4 && b.p[1] <= R + 0.01;
   const keeperHold = S.world.keeper && S.world.keeper.caught;
-  if (F.crossed || stopped || keeperHold || S.time > 5 || (F.keeper && S.time > (S.keeperAt || (S.keeperAt = S.time)) + 1.4)) {
+  if (F.crossed || stopped || keeperHold || F.sheet || S.time > (S.world.mate || b.g ? 7 : 5) || (F.keeper && S.time > (S.keeperAt || (S.keeperAt = S.time)) + 1.4)) {
     let r = "short";
-    if (F.keeper) r = "save";
+    if (F.sheet) r = "sheet";
+    else if (F.keeper) r = "save";
     else if (F.wall) r = "wall";
     else if (F.post) r = "post";
-    else if (F.crossed) r = S.cross.y >= GOAL_H ? "over" : "wide";
+    else if (F.crossed) r = S.cross.y >= GOAL_H ? "over" : S.world.ring && !F.ring && Math.abs(S.cross.x) < HALF ? "noring" : "wide";
     S.result = classify(S, r);
   }
 }
@@ -323,16 +341,20 @@ function classify(S, kind) {
   return { kind, at: S.time, cross: S.cross, post: S.flags.post > 0, keeper: S.flags.keeper > 0, wall: S.flags.wall > 0 };
 }
 
+// where a player of the wall stands: some walk from side to side, some jump when the ball is struck
+export function manAt(m, t, since = 0) { let x = m.x, z = m.z, y = 0; if (m.mv) { const q = Math.sin((t / m.mv[2] + m.mv[3]) * Math.PI * 2); x += m.mv[0] * q; z += m.mv[1] * q; }
+  if (m.jump && since > .10 && since < .92) y = m.jump * Math.sin((since - .10) / .82 * Math.PI); return [x, z, y]; }
+
 // where (and when) the ball will cross the goal line, as a keeper reads it: read 0..1 is how much of the bend he sees
-export function predictCross(b0, read, wall) {
-  const b = { p: [...b0.p], v: [...b0.v], w: [b0.w[0] * read, b0.w[1] * read, b0.w[2] * read], knuckle: null, blast: b0.blast, t: b0.t };
-  const S = makeShot(b, { wall, keeper: null });
+export function predictCross(b0, read, world, since = 0, line = 0) {
+  const b = { p: [...b0.p], v: [...b0.v], w: [b0.w[0] * read, b0.w[1] * read, b0.w[2] * read], knuckle: null, blast: b0.blast, t: b0.t, g: b0.g, wind: b0.wind && [b0.wind[0] * read, 0] };
+  const S = makeShot(b, { ...world, sheet: null, ring: null, mate: null, keeper: null, at: (world.at || 0) + since });
   for (let i = 0; i < 400; i++) {
     stepFlight(S, 1 / 120);
     if (S.flags.crossed || S.result) break;
-    if (b.p[2] < 0.6 && b.v[2] < 0) {
+    if (b.p[2] < line + 0.6 && b.v[2] < 0) {
       // close enough: extrapolate to the line
-      const t = (b.p[2] + 0.0) / -b.v[2];
+      const t = Math.max(0, b.p[2] - line) / -b.v[2];
       return { x: b.p[0] + b.v[0] * t, y: Math.max(R, b.p[1] + b.v[1] * t - 4.9 * t * t), t: S.time + t };
     }
   }
@@ -347,15 +369,15 @@ export function stepFlight(S, dt) {
 }
 
 // ball path for drawing: returns points until it crosses the line, stops or hits something
-export function path(p, v, w, wall, maxT = 2.2, dt = 1 / 60, shot = null) {
-  const b = makeBall(p); if (shot) { b.knuckle = shot.knuckle; b.blast = shot.blast; } b.v = [...v]; b.w = [...w];
-  const S = makeShot(b, { wall, keeper: null });
+export function path(p, v, w, world, maxT = 2.2, dt = 1 / 60, shot = null) {
+  const b = makeBall(p); b.g = world.g; b.wind = world.wind; if (shot) { b.knuckle = shot.knuckle; b.blast = shot.blast; } b.v = [...v]; b.w = [...w];
+  const S = makeShot(b, { ...world, keeper: null });
   const pts = [[...b.p]];
   const n = Math.ceil(maxT / dt);
   for (let i = 0; i < n; i++) {
     for (let j = 0; j < 4; j++) stepFlight(S, dt / 4);
     pts.push([...b.p]);
-    if (S.flags.wall || S.flags.post || b.p[2] < -0.3 || S.result) break;
+    if (S.flags.wall || S.flags.post || S.flags.head || S.flags.sheet || b.p[2] < -0.3 || S.result) break;
   }
   return { pts, hit: S.flags.wall ? "wall" : S.flags.post ? "post" : null };
 }
@@ -365,12 +387,12 @@ export function path(p, v, w, wall, maxT = 2.2, dt = 1 / 60, shot = null) {
 const dirOf = (yaw, pitch) => [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch)];
 
 // where a ball kicked this way crosses the goal line (no wall, no keeper)
-function crossAt(p, speed, yaw, pitch, w, kn) {
-  const b = makeBall(p); b.knuckle = kn || null;
+function crossAt(p, speed, yaw, pitch, w, kn, g) {
+  const b = makeBall(p); b.g = g; b.knuckle = kn || null;
   const d = dirOf(yaw, pitch);
   b.v = [d[0] * speed, d[1] * speed, d[2] * speed]; b.w = [...w];
   const S = makeShot(b, { wall: null, keeper: null });
-  for (let i = 0; i < 360; i++) {
+  for (let i = 0; i < 480; i++) {
     stepFlight(S, 1 / 120);
     if (S.flags.crossed) return { x: S.cross.x, y: S.cross.y };
     if (S.result || b.v[2] > 0) break;
@@ -380,17 +402,17 @@ function crossAt(p, speed, yaw, pitch, w, kn) {
 }
 
 // Find the kick (direction) that takes a ball with this speed and spin to target (x, y) on the goal line.
-export function solve(p, target, speed, w, kn) {
+export function solve(p, target, speed, w, kn, g) {
   const dx = target.x - p[0], dz = p[2];
   let yaw = Math.atan2(dx, dz);
   const dist = Math.hypot(dx, dz);
-  let pitch = Math.atan2(target.y - p[1], dist) + 0.5 * Math.asin(Math.min(1, G * dist / (speed * speed)));
+  let pitch = Math.atan2(target.y - p[1], dist) + 0.5 * Math.asin(Math.min(1, (g || G) * dist / (speed * speed)));
   const e = 0.003;
   for (let it = 0; it < 7; it++) {
-    const c = crossAt(p, speed, yaw, pitch, w, kn);
+    const c = crossAt(p, speed, yaw, pitch, w, kn, g);
     const fx = c.x - target.x, fy = c.y - target.y;
     if (Math.abs(fx) < 0.01 && Math.abs(fy) < 0.01) break;
-    const cy = crossAt(p, speed, yaw + e, pitch, w, kn), cp = crossAt(p, speed, yaw, pitch + e, w, kn);
+    const cy = crossAt(p, speed, yaw + e, pitch, w, kn, g), cp = crossAt(p, speed, yaw, pitch + e, w, kn, g);
     const a = (cy.x - c.x) / e, bb = (cp.x - c.x) / e, cc = (cy.y - c.y) / e, d = (cp.y - c.y) / e;
     const det = a * d - bb * cc;
     if (Math.abs(det) < 1e-6) break;

@@ -29,7 +29,13 @@ const SKIES = {
   day: { top: 0x2f7fd8, mid: 0x7cc0f2, low: 0xd3ecfb, sun: [0.55, 0.8, 0.45], sunCol: 0xfff1d2, sunI: 3.0, hemi: [0xd6ecff, 0x5f8a45, 0.75], fog: 0xbfe0f7, exposure: 1.0, lamps: 0, env: .62, crowd: .92, bloom: .12 },
   sunset: { top: 0x2a3478, mid: 0x7a559e, low: 0xffa06a, sun: [-0.75, 0.5, 0.55], sunCol: 0xffc48a, sunI: 2.9, hemi: [0xe7b0c8, 0x54485a, 0.62], fog: 0xb8647c, exposure: 1.0, lamps: 0.7, env: .6, crowd: .72, bloom: .26 },
   night: { top: 0x070b26, mid: 0x15225c, low: 0x3a4a9a, sun: [0.35, 0.85, 0.45], sunCol: 0xf2f5ff, sunI: 2.9, hemi: [0x9fb4ff, 0x2a3358, 0.62], fog: 0x1b2a62, exposure: 1.05, lamps: 1, env: .55, crowd: .50, bloom: .30 },
+  snow: { top: 0x6f9fd0, mid: 0xb4d2ec, low: 0xf0f6fc, sun: [0.5, 0.62, 0.5], sunCol: 0xfff3e0, sunI: 2.0, hemi: [0xe6f1ff, 0x9fb4c8, 0.80], fog: 0xdce9f5, exposure: .92, lamps: 0, env: .6, crowd: .92, bloom: .06, g: [[.60, .70, .80], [.74, .82, .90]], line: 0x1f5fc4, fall: 1, seat: [7, 5.5, 2.6] },
+  storm: { top: 0x1d2c40, mid: 0x43586c, low: 0x8a9ba4, sun: [-0.4, 0.8, 0.45], sunCol: 0xcfe0ee, sunI: 1.7, hemi: [0xb6c9d8, 0x3a4c44, 0.85], fog: 0x66798a, exposure: 1.0, lamps: .9, env: .7, crowd: .62, bloom: .26, g: [[.050, .165, .070], [.078, .225, .088]], fall: 2, seat: [1.5, 1.6, .85] },
+  beach: { top: 0x1390d8, mid: 0x5cc8ee, low: 0xffe9c4, sun: [0.55, 0.8, 0.35], sunCol: 0xfff0cc, sunI: 3.0, hemi: [0xdff4ff, 0xc09a58, 0.72], fog: 0xcfeef8, exposure: .95, lamps: 0, env: .6, crowd: .95, bloom: .10, g: [[.62, .44, .21], [.74, .55, .29]], line: 0x1766c8, seat: [9, 4.2, .9] },
+  neon: { top: 0x0a0420, mid: 0x2b0d57, low: 0xb02a8c, sun: [0.3, 0.85, 0.45], sunCol: 0xe6ecff, sunI: 2.6, hemi: [0xb59cff, 0x103c5a, 0.75], fog: 0x4a1766, exposure: 1.05, lamps: 1, env: .55, crowd: .55, bloom: .42, g: [[.012, .105, .165], [.020, .155, .215]], line: 0x38fff0, stars: 1, seat: [2.6, .35, 1.7] },
+  moon: { top: 0x020308, mid: 0x060812, low: 0x141a30, sun: [-0.6, 0.6, 0.5], sunCol: 0xffffff, sunI: 3.3, hemi: [0x8fa4d8, 0x3a3d48, 0.55], fog: 0x0a0d18, exposure: 1.05, lamps: .8, env: .45, crowd: .46, bloom: .30, g: [[.23, .24, .28], [.32, .33, .38]], stars: 1, earth: 1, seat: [1.7, 1.15, .62] },
 };
+const GREEN = [[.088, .245, .050], [.135, .335, .070]], ground = { a: { value: new THREE.Vector3(...GREEN[0]) }, b: { value: new THREE.Vector3(...GREEN[1]) }, w: { value: 1 } };
 
 function makeSky() {
   const mat = new THREE.ShaderMaterial({
@@ -59,14 +65,15 @@ function makeSky() {
 function grassMaterial(outer) {
   const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .92, metalness: 0, envMapIntensity: .35 });
   m.onBeforeCompile = sh => {
+    sh.uniforms.gA = ground.a; sh.uniforms.gB = ground.b; sh.uniforms.gW = ground.w;
     sh.vertexShader = "varying vec3 vG;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\nvG=(modelMatrix*vec4(position,1.)).xyz;");
-    sh.fragmentShader = `varying vec3 vG; float gh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float gn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(gh(i),gh(i+vec2(1,0)),f.x),mix(gh(i+vec2(0,1)),gh(i+vec2(1,1)),f.x),f.y);}\n` + sh.fragmentShader.replace("#include <color_fragment>",
+    sh.fragmentShader = `varying vec3 vG; uniform vec3 gA, gB; uniform float gW; float gh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float gn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(gh(i),gh(i+vec2(1,0)),f.x),mix(gh(i+vec2(0,1)),gh(i+vec2(1,1)),f.x),f.y);}\n` + sh.fragmentShader.replace("#include <color_fragment>",
       `float gd=length(vViewPosition),near=smoothstep(26.,4.,gd),mid=smoothstep(75.,14.,gd);
        float band=smoothstep(-.06,.06,sin(vG.z*3.14159/5.5)); float cross_=smoothstep(-.06,.06,sin(vG.x*3.14159/5.5));
-       vec3 g=mix(vec3(.088,.245,.050),vec3(.135,.335,.070),band*.75+cross_*.25);
-       float n=gn(vG.xz*.35)*.6+gn(vG.xz*1.3)*.4; g*=.84+.32*n; g=mix(g,g*vec3(1.28,1.08,.70),smoothstep(.55,.9,gn(vG.xz*.21+7.))*.35);
+       vec3 g=mix(gA,gB,band*.75+cross_*.25);
+       float n=gn(vG.xz*.35)*.6+gn(vG.xz*1.3)*.4; g*=.84+.32*n; g=mix(g,g*vec3(1.28,1.08,.70),smoothstep(.55,.9,gn(vG.xz*.21+7.))*.35*gW);
        float b1=gn(vG.xz*vec2(62.,20.)),b2=gn(vG.zx*vec2(88.,31.)+3.); g*=mix(1.,.74+.52*b1*b2*1.9,near*.85); g*=mix(1.,.86+.28*gn(vG.xz*9.),mid);
-       float wear=smoothstep(1.7,.2,length((vG.xz-vec2(0.,.55))*vec2(.42,1.15)))*.55+smoothstep(.55,.1,length(vG.xz-vec2(0.,11.12)))*.5; g=mix(g,vec3(.23,.19,.085)*(.8+.4*b1),wear*(.45+.55*gn(vG.xz*6.)));
+       float wear=smoothstep(1.7,.2,length((vG.xz-vec2(0.,.55))*vec2(.42,1.15)))*.55+smoothstep(.55,.1,length(vG.xz-vec2(0.,11.12)))*.5; g=mix(g,vec3(.23,.19,.085)*(.8+.4*b1),wear*gW*(.45+.55*gn(vG.xz*6.)));
        diffuseColor.rgb=g${outer ? "*.72" : ""};`);
   };
   m.customProgramCacheKey = () => "grass" + !!outer;
@@ -312,7 +319,7 @@ function stands(scene, cheer, renderer, ads) {
     const side = new THREE.Mesh(boardGeo(56), bm); side.position.set(s * (PW / 2 + 3.2), 0.48, 26); side.rotation.y = Math.PI / 2; scene.add(side);
   }
   // camera platforms and a little dugout colour
-  return { screen, crowd:[B], uni, ledTex: bt, flags };
+  return { screen, seats: seatMat, crowd:[B], uni, ledTex: bt, flags };
 }
 
 function floodlights(scene) {
@@ -386,7 +393,7 @@ export function buildWorld(renderer, quality, ads) {
   surround.rotation.x = -Math.PI / 2; surround.position.set(0, -0.01, PL / 2); surround.receiveShadow = true; scene.add(surround);
   const track = new THREE.Mesh(new THREE.PlaneGeometry(PW + 70, PL + 70), new THREE.MeshLambertMaterial({ color: 0x1c2440 }));
   track.rotation.x = -Math.PI / 2; track.position.set(0, -0.03, PL / 2); scene.add(track);
-  scene.add(lineQuads());
+  const lines = lineQuads(); scene.add(lines);
 
   const goal = makeGoal(); scene.add(goal);
   const cheer = { value: 0 };
@@ -394,11 +401,19 @@ export function buildWorld(renderer, quality, ads) {
   const lights = floodlights(scene);
   const cl = clouds(scene);
 
+  // snow or rain in the air, blown by the wind; the earth, seen from the moon
+  let fall = null, earth = null; const FU = { t: { value: 0 }, k: { value: 1 }, w: { value: 0 } };
+  function weather(k) { if (k && !fall) { const N = 1100, g = new THREE.BufferGeometry, a = new Float32Array(N * 3), r = rng(17); for (let i = 0; i < N * 3; i++) a[i] = r(); g.setAttribute("position", new THREE.BufferAttribute(a, 3));
+      fall = new THREE.Points(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: FU, vertexShader: "uniform float t,k,w;varying float a;void main(){vec3 c=cameraPosition,s=vec3(34.,15.,34.);float v=k>1.5?15.:1.5;vec3 q=position*s;q.y-=t*v*(.8+.4*position.x);q.x+=w*t*(k>1.5?1.4:.8)+(k>1.5?0.:sin(t*.8+position.z*40.)*.6);vec3 o=c+vec3(0.,1.,-12.)-s*.5;q=o+mod(q-o,s);vec4 m=viewMatrix*vec4(q,1.);a=smoothstep(.6,3.,-m.z);gl_Position=projectionMatrix*m;gl_PointSize=clamp((k>1.5?150.:62.)/-m.z,1.5,k>1.5?26.:9.);}", fragmentShader: "uniform float k;varying float a;void main(){vec2 p=gl_PointCoord*2.-1.;float d=k>1.5?(1.-smoothstep(.02,.10,abs(p.x)))*(1.-abs(p.y))*.42:(1.-smoothstep(.35,1.,length(p)))*.9;gl_FragColor=vec4(k>1.5?vec3(.78,.88,1.):vec3(1.),d*a);if(gl_FragColor.a<.01)discard;}" }));
+      fall.frustumCulled = false; scene.add(fall); } if (fall) { fall.visible = !!k; FU.k.value = k || 1; } }
+  function planet(on) { if (on && !earth) { const c = canvas(256, 256), g = c.getContext("2d"), r = rng(5); g.fillStyle = "#1c6fd0"; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 26; i++) { g.fillStyle = i % 3 ? "#3fa35a" : "#b79a5c"; g.beginPath(); g.ellipse(r() * 256, 40 + r() * 176, 8 + r() * 26, 6 + r() * 18, r() * 3, 0, 7); g.fill(); } g.fillStyle = "rgba(255,255,255,.72)"; for (let i = 0; i < 34; i++) { g.beginPath(); g.ellipse(r() * 256, r() * 256, 10 + r() * 34, 2 + r() * 5, r() * .6 - .3, 0, 7); g.fill(); }
+      earth = new THREE.Mesh(new THREE.SphereGeometry(20, 32, 24), new THREE.MeshLambertMaterial({ map: tex(c), emissive: 0x16305a, fog: false })); earth.position.set(-62, 62, -210); scene.add(earth); } if (earth) earth.visible = !!on; }
   function setSky(name) {
     const s = SKIES[name] || SKIES.day;
     const u = sky.material.uniforms;
     u.top.value.setHex(s.top); u.mid.value.setHex(s.mid); u.low.value.setHex(s.low);
-    u.sunDir.value.set(...s.sun).normalize(); u.sunCol.value.setHex(s.sunCol); u.stars.value = name === "night" ? 1 : 0;
+    u.sunDir.value.set(...s.sun).normalize(); u.sunCol.value.setHex(s.sunCol); u.stars.value = name === "night" || s.stars ? 1 : 0;
+    const g = s.g || GREEN; ground.a.value.set(...g[0]); ground.b.value.set(...g[1]); ground.w.value = s.g ? 0 : 1; lines.material.color.setHex(s.line || 0xf6f6ee); st.seats.color.setRGB(...(s.seat || [1, 1, 1])); surround.visible = true; weather(s.fall); planet(s.earth);
     scene.fog.color.setHex(s.fog);
     hemi.color.setHex(s.hemi[0]); hemi.groundColor.setHex(s.hemi[1]); hemi.intensity = s.hemi[2];
     sun.color.setHex(s.sunCol); sun.intensity = s.sunI;
@@ -407,7 +422,7 @@ export function buildWorld(renderer, quality, ads) {
     lights.glows.forEach(g => { g.visible = s.lamps > 0; g.material.opacity = s.lamps; });
     if (s.lamps) lights.lampMat.color.setRGB(3.6, 3.5, 3.2); else lights.lampMat.color.setHex(0xbfc6cf);
     st.uni.uDim.value = s.crowd; scene.environment = envs[name] || (envs[name] = lightMap(renderer, s)); scene.environmentIntensity = s.env; bloomBy = s.bloom; if (bloom) bloom.strength = s.bloom;
-    cl.forEach(c => { c.visible = name !== "night"; c.material.color.setHex(name === "sunset" ? 0xd98aa0 : 0xffffff); });
+    cl.forEach(c => { c.visible = name !== "night" && !s.stars && name !== "storm"; c.material.color.setHex(name === "sunset" ? 0xd98aa0 : 0xffffff); });
   }
 
   // the shadow box follows the action: ball, wall and goal
@@ -428,6 +443,7 @@ export function buildWorld(renderer, quality, ads) {
   }
 
   function update(t, dt) {
+    FU.t.value = t; if (earth) earth.rotation.y = t * .03;
     st.uni.uTime.value = t;
     st.ledTex.offset.x = (t * 0.02) % 1;
     // net: a damped spring
@@ -440,5 +456,5 @@ export function buildWorld(renderer, quality, ads) {
     if (!comp) { comp = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 })); pass = new RenderPass(sc, cam); bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), bloomBy, .55, .95); comp.addPass(pass); comp.addPass(bloom); comp.addPass(new OutputPass); }
     const v = renderer.getSize(new THREE.Vector2), r = renderer.getPixelRatio(), k = v.x + "/" + v.y + "/" + r; if (k !== comp.k) { comp.k = k; comp.setPixelRatio(r); comp.setSize(v.x, v.y); }
     pass.scene = sc; pass.camera = cam; bloom.strength = sc === scene ? bloomBy : .16; comp.render(); }
-  return { render, quality, goal, screen:st.screen, crowd:st.crowd, scene, setSky, aimShadow, netHit, update, cheer, sun };
+  return { render, quality, goal, screen:st.screen, crowd:st.crowd, scene, setSky, wind: v => { FU.w.value = v; }, aimShadow, netHit, update, cheer, sun };
 }

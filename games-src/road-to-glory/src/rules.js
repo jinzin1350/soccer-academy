@@ -1,5 +1,5 @@
 import * as P from './physics.js';
-import {level,groups,finals,week,weekly} from './levels.js';
+import {level,classic,men,groups,finals,week,weekly,LEVEL_COUNT} from './levels.js';
 export const catalog={
  // super shots: picked before a kick, one a round (two with Extra Charge). The number is the shot's id
  Shots:[['Classic',0,'#ffffff','Your own swipe. Always ready.'],['Banana',250,'#ffe23d','A huge bend. Goes right around the wall.'],['Rocket',900,'#ff7a1c','So fast the keeper is late.'],['Dipper',400,'#3fe0ff','Up over the wall, then it drops like a stone.'],['Ghost',600,'#c08bff','It wobbles in the air and fools the keeper.'],['Wall Breaker',750,'#ff3d5c','Blasts a hole through the wall!'],['Legend',2000,'#ffc21a','Rocket speed that breaks the wall too.']],
@@ -21,17 +21,30 @@ export const TOP=36,BEND=78;
 export const rush=[0,8,15,25,35];
 export const fresh=()=>({rush:0,walls:[],coins:0,xp:0,goals:0,unlocked:1,stars:[],owned:[],kit:{Skin:1},age:'U10',number:10,tag:'ACE',foot:1,bonus:[],cup:{},rev:0});
 export function owns(p,c,i){return catalog[c][i][1]===0||p.owned.includes(c+i)}
+// what the finger points at: the goal line, or a line through a friend (or through the goal mouth, seen from the corner flag).
+// to() and back() turn the pitch so that this line lies where the goal line normally is
+export function aimOf(L){
+ if(!L.mate&&!L.swing)return {x:0,z:0,cx:1,cz:0,to:(x,z)=>[x,z],back:v=>v};
+ const ax=L.mate?L.mate.x:0,az=L.mate?L.mate.z:0,l=Math.hypot(L.ball[0]-ax,L.ball[2]-az),zx=(L.ball[0]-ax)/l,zz=(L.ball[2]-az)/l;
+ return {x:ax,z:az,cx:zz,cz:-zx,to:(x,z)=>[(x-ax)*zz-(z-az)*zx,(x-ax)*zx+(z-az)*zz],back:v=>[v[0]*zz+v[2]*zx,v[1],-v[0]*zx+v[2]*zz]};
+}
+export const world=(L,at=0)=>({wall:men(L),sheet:L.sheet,ring:L.ring,mate:L.mate&&{...L.mate,y:1.86},at,g:L.grav,wind:L.wind});
+export function goalie(L,shot){const k=P.makeKeeper(P.keeperSpot(L.ball,L.wallSide),shot?fooled(L.keeper,shot):L.keeper);
+ if(L.shift)k.x0=k.bx=L.shift; if(L.out){k.z=L.out;k.x0=k.bx=L.ball[0]*L.out/L.ball[2]} if(L.near)k.z=.3; if(L.mate||L.swing)k.x0=k.bx=L.mate?Math.sign(L.ball[0])*.7:0; return k}
+// one kick, ready to be played: the ball on its way and everything it can meet
+export function stage(L,shot,alone){const b=P.makeBall(L.ball);b.g=L.grav;b.wind=L.wind;b.v=[...shot.v];b.w=[...shot.w];b.knuckle=shot.knuckle;b.blast=shot.blast;
+ return P.makeShot(b,{...world(L,shot.at),keeper:alone||L.empty?null:goalie(L,shot)})}
 export function intent(L,a){
- let [x,y,speed,wy,top,s=0]=a;
- if(!a.every(Number.isFinite)||a.length<5||a.length>6||!Number.isInteger(s)||s<0||s>6||Math.abs(x)>9||y<.1||y>4.4||speed<16||speed>TOP||Math.abs(wy)>BEND||top<0||top>1)throw Error('Invalid swipe');
- let spin=28*top,knuckle=null;const blast=s>4,dx=x-L.ball[0],dz=-L.ball[2],far=Math.hypot(dx,dz);
- const kick=()=>{const f=spin/far,w=[dz*f,wy,-dx*f];return {v:P.solve(L.ball,{x,y},speed,w,knuckle),w}};
+ let [x,y,speed,wy,top,s=0,at=0]=a;
+ if(!a.every(Number.isFinite)||a.length<5||a.length>7||at<0||at>60||s&&(L.mate||L.swing)||!Number.isInteger(s)||s<0||s>6||Math.abs(x)>9||y<.1||y>4.4||speed<16||speed>TOP||Math.abs(wy)>BEND||top<0||top>1)throw Error('Invalid swipe');
+ let spin=28*top,knuckle=null;const blast=s>4,A=aimOf(L),[bx,bz]=A.to(L.ball[0],L.ball[2]),dx=x-bx,dz=-bz,far=Math.hypot(dx,dz);
+ const kick=()=>{const f=spin/far,w=[dz*f,wy,-dx*f];return {v:A.back(P.solve([bx,L.ball[1],bz],{x,y},speed,w,knuckle,L.grav)),w:A.back(w)}};
  let k=null;
  if(s){
   y=Math.min(y,2.2);x=Math.max(-3.4,Math.min(3.4,x)); // a super shot is never wasted over the bar
-  const wall=P.layWall(L.ball,L.wallCount,L.wallDist,L.wallSide).players,y0=y;
+  const y0=y;
   // would it go in past this wall if nobody kept goal? Each shot tries its own ways until one does
-  const lands=()=>{k=kick();const b=P.makeBall(L.ball);b.v=[...k.v];b.w=[...k.w];b.knuckle=knuckle;b.blast=blast;const S=P.makeShot(b,{wall,keeper:null});for(let i=0;i<900&&!S.result;i++)P.step(S,1/240);return !!S.result&&S.result.kind==='goal'&&!S.flags.post&&(blast||!S.flags.wall)};
+  const lands=()=>{k=kick();const S=stage(L,{...k,knuckle,blast,s,at},true);for(let i=0;i<900&&!S.result;i++)P.step(S,1/240);return !!S.result&&S.result.kind==='goal'&&!S.flags.post&&(blast||!S.flags.wall)};
   const own=wy,bend=Math.abs(own)<8?-L.wallSide:Math.sign(own),hard=speed;
   const ways=s===1?[78,92,106,-78,-92,-106,62,-62].map(b=>[Math.max(24,Math.min(29,hard)),b*bend,0]):
    s===2?[[43,own*.4,0],[43,45*bend,0],[43,-45*bend,0],[38,0,40],[34,0,52],[31,0,50]]:
@@ -42,33 +55,33 @@ export function intent(L,a){
   find:for(const h of [y0,1,1.6])for(const [v,b,f] of ways){y=h;speed=v;wy=b;spin=f;if(lands())break find}
  }
  k=kick();
- return {...k,knuckle,blast,speed,wy,top,target:{x,y},a,s};
+ return {...k,knuckle,blast,speed,wy,top,target:{x,y},a,s,at};
 }
 // what each super shot does to the keeper: he sees it late, reads less of it, or simply has no time
 const FOOL={1:{react:.07,read:.45,quick:.85},2:{react:.09,read:1,quick:.8},3:{react:.08,read:.6,quick:.85},4:{react:.13,read:.2,quick:.9},5:{react:.13,read:1,quick:.85},6:{react:.14,read:1,quick:.75}};
 export const fooled=(k,shot)=>{const f=FOOL[shot.s];return f?{...k,react:k.react+f.react,read:k.read*f.read,track:k.track*f.read,quick:k.quick*f.quick}:k};
 export function simulate(L,a,record){
- const shot=intent(L,a),b=P.makeBall(L.ball),wall=P.layWall(L.ball,L.wallCount,L.wallDist,L.wallSide).players;
- const K=P.makeKeeper(P.keeperSpot(L.ball,L.wallSide),fooled(L.keeper,shot));
- const S=P.makeShot(b,{wall,keeper:L.empty?null:K});b.v=[...shot.v];b.w=[...shot.w];b.knuckle=shot.knuckle;b.blast=shot.blast;
- let above=false,after=0;
- for(let i=0;i<1500;i++){
+ const shot=intent(L,a),S=stage(L,shot),b=S.b,wall=S.world.wall,K=S.world.keeper||goalie(L);
+ let above=false,under=false,after=0;
+ for(let i=0;i<1900;i++){
    P.step(S,1/240);
-   if(!S.flags.wall&&b.p[1]>1.88&&wall.some(m=>Math.hypot(m.x-b.p[0],m.z-b.p[2])<.38))above=true;
+   if(!S.flags.wall)for(const m of wall){const [x,z,y]=P.manAt(m,shot.at+S.time,S.time);if(Math.hypot(x-b.p[0],z-b.p[2])<.38){if(b.p[1]>(m.h||1.85)+y)above=true;else if(y>.1)under=true}}
    if(record&&i%4===0)record(b,K);
    if(S.result&&(!record||after++>=130))break;
  }
  if(!S.result)throw Error('Incomplete shot');
- const c=S.result.cross,goal=S.result.kind==='goal';
+ const c=S.result.cross,goal=S.result.kind==='goal',F=S.flags,W=S.result.wall;
  let points=goal?20:0,label=goal?'Goal':S.result.kind;
+ const better=(p,l)=>{if(p>points){points=p;label=l}};
  if(goal){
-   if(Math.abs(c.x)>2.52&&(c.y>1.55||c.y<.6)){points=35;label='Corner'}
-   if(Math.abs(shot.wy)>27){points=40;label='Curl'}
-   if(above&&!S.result.wall){points=50;label='Over the wall'}
-   if(shot.s){points=Math.max(points,40);label=catalog.Shots[shot.s][0]}
-   if(L.n===7&&Math.hypot(c.x+2.5,c.y-1.61)<.66){points+=25;label='Bullseye'}
+   if(Math.abs(c.x)>2.52&&(c.y>1.55||c.y<.6))better(35,'Corner');
+   if(Math.abs(shot.wy)>27)better(40,'Curl');
+   if(L.sheet)better(L.sheet.length<2?50:35,'Through the hole');
+   if(L.long)better(45,'Long shot'); if(L.out&&K&&!F.keeper)better(45,'Chip'); if(F.ring)better(45,'Through the hoop'); if(F.head)better(45,'Header'); if(L.swing)better(60,'From the corner flag');
+   if(above&&!W)better(50,'Over the wall'); if(under&&!W)better(50,'Under the wall');
+   if(shot.s)better(40,catalog.Shots[shot.s][0]);
  }
- return {points,label,goal,shot};
+ return {points,label,goal,shot,kind:S.result.kind};
 }
 export function apply(p,cmd){
  const {c,i}=cmd;
@@ -84,12 +97,12 @@ export function apply(p,cmd){
   for(const k of ['age','foot','number','tag'])p[k]=cmd[k];
  }else if(cmd.type==='round'){
   const cup=cmd.mode==='cup',fast=cmd.mode==='rush',w=week();
-  if(!['cup','career','rush'].includes(cmd.mode)||!Number.isInteger(i)||i<0||(fast?(!rush.includes(i)||rush.indexOf(i)>(p.rush||0)):i>=p.unlocked)||!Array.isArray(cmd.shots)||cmd.shots.length!==3||cup&&cmd.week!==w)throw Error('Round unavailable');
+  if(!['cup','career','rush'].includes(cmd.mode)||!Number.isInteger(i)||i<0||(fast?(!rush.includes(i)||rush.indexOf(i)>(p.rush||0)):i>=Math.min(LEVEL_COUNT,p.unlocked))||!Array.isArray(cmd.shots)||cmd.shots.length!==3||cup&&cmd.week!==w)throw Error('Round unavailable');
   let score=0,goals=0,miss=0,supers=0;
   cmd.shots.forEach((a,k)=>{
    if(a[5]&&(cup||!owns(p,'Shots',a[5])||++supers>charges(p)))throw Error('No charge left');
    if(cup&&a[2]>31.51)throw Error('No boosts in the cup');
-   const L=level(cup?weekly(w,k):i,p.age,cup,miss);
+   const L=cup||fast?classic(cup?weekly(w,k):i,p.age,cup,miss):level(i,p.age,false,miss,k);
    const res=simulate(L,a);
    if(res.goal){goals++;score+=res.points;miss=0}else miss++;
   });
@@ -99,9 +112,9 @@ export function apply(p,cmd){
   }else{
    if(goals===3)score+=75;
    if(fast){const r=rush.indexOf(i);p.walls=p.walls||[];p.walls[r]=Math.max(p.walls[r]||0,goals);if(goals)p.rush=Math.max(p.rush||0,r+1)}else{
-   if(goals&&!p.stars[i]&&finals.includes(i+1))score+=i===2?500:700;
+   if(goals&&!p.stars[i]&&finals.includes(i+1))score+=500;
    p.stars[i]=Math.max(p.stars[i]||0,goals);
-   if(goals)p.unlocked=Math.min(50,Math.max(p.unlocked,i+2));
+   if(goals)p.unlocked=Math.min(LEVEL_COUNT,Math.max(p.unlocked,i+2));
    }
    p.goals+=goals;p.coins+=score;p.xp+=goals*30+10;
   }

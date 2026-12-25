@@ -1,15 +1,16 @@
 import * as THREE from "three";
 import * as P from "./physics.js";
-import { level, LEVEL_COUNT, regions,finals,bosses,groups,week,weekly, STAGES } from "./levels.js";
+import { level, classic, men, KIND, LEVEL_COUNT, regions,finals,bosses,groups,week,weekly } from "./levels.js";
+import {thing,hoop,sheet,shakeSheet,friend,free as drop} from "./things.js";
 import { buildWorld } from "../../shared/stadium.js";
-import { hero as pickedHero, powers, heroPicker, pickHero } from "../../shared/hero.js";
+import { hero as pickedHero, powers, heroPicker, pickHero, HEROES } from "../../shared/hero.js";
 import { makePlayer, wallAt, keeperPose, celebrate, kickerIdle, kickerAt, planKick, fitPlan, waitSpot, blink, smile, KICK_AT } from "../../shared/people.js";
 import { makeBallMesh, makeTrail, makeGuide, makeBurst } from "../../shared/fx.js";
 import { sfx, unlock, setSound } from "./audio.js";
 import * as V from "../../shared/sound.js";
 
 import {makeShopArt,tier,NAMES} from './shop.js';
-import {rush,catalog,fresh,owns,intent,simulate,apply,gear,charges,fooled,TOP,BEND} from './rules.js';
+import {rush,catalog,fresh,owns,intent,simulate,apply,gear,charges,aimOf,world,goalie,stage,TOP,BEND} from './rules.js';
 const linked=window.parent!==window&&window.name?.startsWith('glory/');
 const open=!linked&&window.parent!==window&&!!window.name?.startsWith('play/');   // the free games page: each player name has its own save there
 const KEY='kickademy.roadToGlory.v1.'+(linked||open?window.name:'local');
@@ -115,6 +116,10 @@ function makeKeeper(shirt){
  k.shirt=shirt;scene.add(k.root);return k;
 }
 let keeper=makeKeeper(0x26f598),kicker;
+const tall=new THREE.Group();scene.add(tall); // makes one keeper a giant
+let hoopMesh=null,sheetMesh=null,pal=null;
+// an arrow over the friend, and a ring at his feet
+const mark=new THREE.Group();{const m=new THREE.MeshBasicMaterial({color:0xffe23d,toneMapped:false}),a=new THREE.Mesh(new THREE.ConeGeometry(.26,.5,4),m),o=new THREE.Mesh(new THREE.RingGeometry(.55,.72,40),m);a.rotation.x=Math.PI;o.rotation.x=-Math.PI/2;mark.add(a,o)}mark.visible=false;scene.add(mark);
 const target=new THREE.Mesh(new THREE.TorusGeometry(.57,.055,8,48),new THREE.MeshBasicMaterial({color:0xffde36,toneMapped:false}));
 scene.add(target);
 const room=new THREE.Scene(),roomCam=new THREE.PerspectiveCamera(35,1,.1,45);
@@ -221,34 +226,37 @@ function rightOf(f) { return new THREE.Vector3(-f.z, 0, f.x); }
 
 function layout(L) {
   G.L=L;fill.intensity=.5;
-  if(G.mode!=='cup'&&skill(0))L.guide='full';
-  W.crowd.forEach(m=>{m.visible=true;m.userData.share([.14,.34,.55,.74,.92,1][L.r])});
+  if(G.mode!=='cup'&&(skill(0)||L.mate||L.swing||L.ring||L.wind&&L.main==='i'))L.guide='full';
+  W.crowd.forEach(m=>{m.visible=true;m.userData.share([.30,.42,.55,.66,.74,.82,.92,1,1,1][L.r])});
   keeper.root.visible=!L.empty;
-  target.visible=L.n===7||skill(4)&&G.mode!=='cup';
-  target.position.set(L.n===7?-2.5:2.6*L.wallSide,1.61,.1);
-  const shirt=[0x26f598,0xef6834,0xf11487,0x40e9ff,0xffea35,0xffb40c][L.boss?L.r:0];
-  if(keeper.shirt!==shirt){keeper.free();keeper=makeKeeper(shirt);}
+  target.visible=skill(4)&&G.mode!=='cup'&&!L.sheet&&!L.mate&&!L.swing;
+  target.position.set(2.6*L.wallSide,1.61,.1);
+  const shirt=[0x9a5a2c,0xef6834,0x9fe8ff,0xffea35,0x7b3ff0,0xff5a3c,0x8a5a30,0xf11487,0xffb40c,0xe8ecff][L.boss?L.r:0]&&(L.boss?[0x9a5a2c,0xef6834,0x9fe8ff,0xffea35,0x7b3ff0,0xff5a3c,0x8a5a30,0xf11487,0xffb40c,0xe8ecff][L.r]:0x26f598);
+  if(keeper.shirt!==shirt){keeper.free();tall.remove(keeper.root);keeper=makeKeeper(shirt);}
+  tall.add(keeper.root);
   keeper.root.visible=!L.empty;
   scene.add(kicker.root,ballMesh,trail.mesh);trail.mesh.visible=ballMesh.visible=kicker.root.visible=true;ballMesh.scale.setScalar(1);
-  W.setSky(STAGES[L.stage].sky);
+  W.setSky(L.place||'day');W.wind(L.wind?L.wind[0]:0);windSign(L);
   // wall
   wallMeshes.forEach(m=>m.free()); wallMeshes = [];
-  const lay = P.layWall(L.ball, L.wallCount, L.wallDist, L.wallSide);
-  G.wall = lay.players;
-  lay.players.forEach((w, i) => {
-    const pl = makePlayer({...L.kit,trim:0xffffff,style:['half','hoops','sash','stripes'][L.index%4]}, i * 3 + L.index + 7);
-    pl.P.detail(false);pl.at=[w.x,w.z,Math.atan2(L.ball[0] - w.x, L.ball[2] - w.z)];
-    wallAt(pl,...pl.at,0,i);
-    scene.add(pl.root); wallMeshes.push(pl);
+  G.wall = men(L); G.clock = 0;
+  G.wall.forEach((w, i) => {
+    const at=[w.x,w.z,Math.atan2(L.ball[0] - w.x, L.ball[2] - w.z)];let pl;
+    if(w.k){const root=thing(w.k,i);root.position.set(w.x,0,w.z);root.rotation.y=at[2];pl={root,thing:1,free(){drop(root)}}}
+    else{pl = makePlayer({...L.kit,trim:0xffffff,style:['half','hoops','sash','stripes'][L.index%4]}, i * 3 + L.index + 7);
+    pl.P.detail(false);wallAt(pl,...at,0,i)}
+    pl.at=at;scene.add(pl.root); wallMeshes.push(pl);
   });
+  if(hoopMesh){drop(hoopMesh);hoopMesh=null} if(L.ring){hoopMesh=hoop(L.ring);scene.add(hoopMesh)}
+  if(sheetMesh){drop(sheetMesh);sheetMesh=null} if(L.sheet){sheetMesh=sheet(L.sheet,P.HALF*2,P.GOAL_H);scene.add(sheetMesh)}
+  if(pal){pal.free();pal=null} if(L.mate){const me=pickedHero().id,q=PALS.filter(x=>x.id!==me)[(L.index+L.kick)%3];pal=makePlayer({...outfit(kit),...q.look,hair:q.look.hairColor,cut:q.look.hair,number:[7,9,11][L.kick],name:q.name},3);scene.add(pal.root);friend(pal,palAt(L),0,-9,null,L.ball)}
   // keeper
-  const spot = P.keeperSpot(L.ball, lay.side);
-  G.K = P.makeKeeper(spot, L.keeper);
+  G.K = goalie(L); const big=L.giant?1.2:1; tall.scale.setScalar(big); tall.position.set(G.K.x0*(1-big),0,G.K.z*(1-big));
   keeperPose(keeper, G.K, 0);
   // ball and kicker
   G.ball = P.makeBall(L.ball);
   ballMesh.position.set(...L.ball); ballMesh.quaternion.identity();
-  const f = forward(L.ball), r = rightOf(f);
+  const f = L.mate ? new THREE.Vector3(L.mate.x-L.ball[0],0,L.mate.z-L.ball[2]).normalize() : forward(L.ball), r = rightOf(f);
   const b = new THREE.Vector3(...L.ball);
   G.kickFrom = waitSpot(L.ball, f, save.foot);
   kickerIdle(kicker, G.kickFrom, L.ball, 0, save.foot);
@@ -259,14 +267,18 @@ function layout(L) {
   G.timeScale = 1; G.slow = false; W.cheer.value = 0;
 }
 
+const PALS=HEROES;
+const palAt=(L,h)=>{const s=Math.sign(L.ball[0])||1;return {x:L.mate.x-s*1.1,z:L.mate.z+.9,hx:h?h[0]:L.mate.x,hz:h?h[2]:L.mate.z}};
+function windSign(L){const e=$('#wind');e.hidden=!L.wind;if(L.wind){const v=L.wind[0];e.innerHTML='<svg viewBox="0 0 48 24" style="transform:scaleX('+(v>0?1:-1)+')"><path d="M3 8h27a5 5 0 10-5-5M3 14h36m-7-6 7 6-7 6M3 20h16"/></svg><b>'+(Math.abs(v)>3?'Strong wind':'Wind')+'</b>'}}
 function aimCamera(snap) {
+  const A = aimOf(G.L), goalC = new THREE.Vector3(G.L.mate ? A.x : 0, 1.2, G.L.mate ? A.z : 0), forward = b => new THREE.Vector3(goalC.x - b[0], 0, goalC.z - b[2]).normalize();
   const b = new THREE.Vector3(...G.L.ball), f = forward(G.L.ball), r = rightOf(f);
   const portrait = camera.aspect < 1;
-  const wide = lens > 1, back = portrait ? 6.55 : wide ? 7.6 : 5.0, up = portrait ? 2.55 : wide ? 2.45 : 2.1;
-  const p = b.clone().addScaledVector(f, -back); p.y = up;
+  const wide = lens > 1, far = G.L.swing || G.L.mate, back = (portrait ? 6.55 : wide ? 7.6 : 5.0) + (far ? 2.2 : 0), up = (portrait ? 2.55 : wide ? 2.45 : 2.1) + (G.L.swing ? 1.1 : G.L.mate ? .5 : 0);
+  const p = b.clone().addScaledVector(f, -back); p.y = up; p.x = clamp(p.x, -36.4, 36.4);
   const look = b.clone().lerp(goalC, portrait ? 0.5 : 0.55); look.y = portrait ? 0.55 : 0.35;
   if (wide) { // ball low on the screen, whatever the distance
-    const down = Math.atan2(up - 0.11, back) - 9.2 * Math.PI / 180; look.copy(p).addScaledVector(f, 10); look.y = up - 10 * Math.tan(down);
+    const down = Math.atan2(up - 0.11, back) - (far ? 12.4 : 9.2) * Math.PI / 180; look.copy(p).addScaledVector(f, 10); look.y = up - 10 * Math.tan(down);
   }
   if (snap) { camPos.copy(p); camLook.copy(look); }
   G.aimCam = { p, look };
@@ -283,8 +295,9 @@ function toScreen(v) {
 function groundX(sx, sy) {
   const ndc = new THREE.Vector3(sx / window.innerWidth * 2 - 1, -(sy / window.innerHeight * 2 - 1), 0.5).unproject(camera);
   const dir = ndc.sub(camera.position).normalize();
-  const t = -camera.position.z / dir.z;
-  return camera.position.x + dir.x * t;
+  // where the line of sight meets the line he aims at, measured along it
+  const A = aimOf(G.L), o = A.to(camera.position.x, camera.position.z), d = A.to(A.x + dir.x, A.z + dir.z), t = -o[1] / d[1];
+  return o[0] + d[0] * t;
 }
 function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) / 0.5; }
 
@@ -301,7 +314,7 @@ function shotFromSwipe(pts, final) {
   const sp = (L / H) / dur;
   let speed = 16 + 15.5 * Math.pow(clamp((sp - 0.5) / 2.3, 0, 1), 0.85);
   // left and right: where the swipe's line meets the goal on screen
-  const bs = toScreen(new THREE.Vector3(...G.L.ball)), gs = toScreen(goalC);
+  const bs = toScreen(new THREE.Vector3(...G.L.ball)), A = aimOf(G.L), gs = toScreen(new THREE.Vector3(A.x, 1.2, A.z));
   const ux = cx / L, uy = Math.min(cy / L, -0.3);
   const sx = bs.x + ux * (gs.y - bs.y) / uy;
   let tx = clamp(groundX(sx, gs.y), -9, 9);
@@ -332,10 +345,14 @@ function shotFromSwipe(pts, final) {
   }
   if(G.mode!=='cup'){
     const grown=Math.max(0,powers().shot);up=gear(save.kit);wy=clamp(wy*(1+.25*grown)*up.curve,-BEND,BEND);speed=Math.min(TOP,speed+1.6*grown+up.speed); // the player's own shot, brought on in every game
-    if(G.L.empty||G.L.aid>=2){tx=clamp(tx,-3.21,3.21);ty=clamp(ty,.22,2.09)}
+    if(G.L.mate){tx*=.7;ty=clamp(ty+(1.9-ty)*(G.L.aid?.65:.4),.6,3)}
+    else if(G.L.swing){const s=-Math.sign(G.L.ball[0]);if(wy*s>-12)wy=s*Math.max(58,Math.abs(wy));const z=clamp(tx*s*.6,-2.2,2.4);tx=s*z;ty=clamp(ty,.7,2)}
+    else if(G.L.empty&&!G.L.sheet&&!G.L.ring||G.L.aid>=2){tx=clamp(tx,-3.21,3.21);ty=clamp(ty,.22,2.09)}
     else if(G.L.aid&&(G.L.n<16||G.miss>0)){ty=clamp(ty,.17,2.23);tx=clamp(tx,-3.48,3.48)}
   }
-  return intent(G.L,G.power&&G.mode!=='cup'?[tx,ty,speed,wy,top,G.power]:[tx,ty,speed,wy,top]);
+  if(G.L.long)speed=Math.max(speed,27.5); if(G.L.swing)speed=Math.max(27,speed); if(G.L.mate)speed=Math.max(23.5,speed);
+  const at=Math.round(((G.clock||0)+KICK_AT)*1000)/1000,moving=G.wall.some(m=>m.mv);
+  return intent(G.L,[tx,ty,speed,wy,top,G.power&&G.mode!=='cup'?G.power:0,moving?at:0]);
 }
 
 function drawSwipe(fade = 1) {
@@ -383,7 +400,7 @@ function updateGuide() {
   touch.dirty = false;
   const shot = shotFromSwipe(touch.pts, false);
   if (!shot || shot.error) { guide.hide(); return; }
-  const p = P.path(G.L.ball, shot.v, shot.w, G.wall, 2.4, 1 / 60, shot);
+  const p = P.path(G.L.ball, shot.v, shot.w, world(G.L, shot.at), G.L.long||G.L.grav ? 3.4 : 2.4, 1 / 60, shot);
   const upto = G.L.guide === "full" || shot.s ? 1 : G.L.guide === "short" ? 0.45 : 0.22;
   guide.show(p.pts, upto, G.L.guide === "full" && !!p.hit);
 }
@@ -394,8 +411,8 @@ function startKick(shot) {
   G.shot = shot; G.state = "runup"; G.kickT = 0; G.rec = [];
   G.plan = fitPlan(kicker, planKick(G.L.ball, shot, save.foot, G.kickFrom), G.L.ball, shot);
   if(shot.s){G.left--;G.power=0;toast(catalog.Shots[shot.s][0]+'!','super')}else toast(STRIKE_NAME[G.plan.type], "tag");
-  drawPower();G.K=P.makeKeeper(P.keeperSpot(G.L.ball,G.L.wallSide),fooled(G.L.keeper,shot));
-  G.S = P.makeShot(G.ball, { wall: G.wall, keeper: G.L.empty?null:G.K });
+  drawPower();G.S=stage(G.L,shot);G.ball=G.S.b;G.K=G.S.world.keeper||G.K;G.meet=G.headAt=null;
+  if(G.L.mate){const q=stage(G.L,shot);for(let i=0;i<900&&!q.result&&!q.flags.head;i++)P.step(q,1/240);if(q.flags.head){G.meet=q.time;G.headAt=[...q.b.p]}}
   sfx.tension();
   hud.hint.hidden = true;
 }
@@ -437,8 +454,8 @@ function tumble(m,dt){const d=m.down;d.t+=dt;const k=Math.min(1,d.t/.75),q=1-(1-
 const free=()=>G.mode==='practice';
 function drawPower(){
  const e=$('#power'),own=catalog.Shots.map((_,i)=>i).filter(i=>i&&(free()||owns(save,'Shots',i)));
- e.hidden=G.state!=='aim'||G.mode==='cup';if(e.hidden)return;
- if(!own.length){e.innerHTML=G.L.wallCount?btn('shots','<i class="orb" style="--c:#ffe23d">✦</i><span>Get super shots</span>','get'):'';return}
+ e.hidden=G.state!=='aim'||G.mode==='cup'||!!G.L.mate||!!G.L.swing||!!G.L.sheet||!!G.L.ring;if(e.hidden)return;
+ if(!own.length){e.innerHTML=G.wall.length>1?btn('shots','<i class="orb" style="--c:#ffe23d">✦</i><span>Get super shots</span>','get'):'';return}
  e.innerHTML='<small>'+(free()?'TRY ANY':G.left>0?'SUPER SHOT · '+G.left+' LEFT':'USED THIS ROUND')+'</small><div>'+own.map(i=>btn('super'+i,'<i class="orb" style="--c:'+catalog.Shots[i][2]+'">'+orbs[i]+'</i><span>'+catalog.Shots[i][0]+'</span>',G.power===i?'on':'',(!free()&&G.left<=0?'disabled ':'')+'aria-pressed="'+(G.power===i)+'"')).join('')+'</div>';
 }
 const orb=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>',orbs=['',orb('M5 21C3 12 9 4 19 4m-5-2 5 2-3 5'),orb('M13 2L5 14h6l-1 8 9-13h-6z'),orb('M3 19C6 4 14 3 17 15m-4-2 4 4 3-5'),orb('M6 21V10a6 6 0 0112 0v11l-3-2-3 2-3-2zM10 10v1m4-1v1'),orb('M3 5h7v5H3zM14 5h7v5h-7zM3 14h5l2 3-2 3H3zM21 14h-4l-2 3 2 3h4z'),orb('M4 18L3 7l5 4 4-7 4 7 5-4-1 11z')];
@@ -454,18 +471,21 @@ function onEvent(ev) {
     case "net": sfx.net(); W.netHit(ev.p, ev.v); break;
     case "goal": sfx.goal(); W.cheer.value = 1; burst.fire(new THREE.Vector3(0, 2.5, -1), 220); break;
     case "board": sfx.board(); break;
+    case "ring": sfx.star(1); burst.fire(new THREE.Vector3(...ev.p), 60, .3); if(hoopMesh)hoopMesh.userData.hit=1; toast("Through the hoop!","super"); break;
+    case "sheet": sfx.board(); if(sheetMesh){sheetMesh.userData.amp=.55;sheetMesh.userData.p=[ev.p[0],ev.p[1]];sheetMesh.userData.t=0} break;
+    case "head": sfx.kick(.7); trail.clear(); toast(ev.q>.6?"What a header!":"Header!","super"); break;
   }
 }
 
 /* ---------------- scoring ---------------- */
 
 const STRIKE_NAME = { inside: "Inside of the foot", outside: "Outside of the foot", laces: "Laces", dip: "Dipping shot", knuckle: "Knuckleball" };
-const WORDS = { goal: "GOAL!", save: "Saved!", wall: "Hit the wall", post: "Off the post!", over: "Over the bar", wide: "Wide", short: "Too soft" };
+const WORDS = { goal: "GOAL!", save: "Saved!", wall: "Hit the wall", post: "Off the post!", over: "Over the bar", wide: "Wide", short: "Too soft", sheet: "Hit the sheet", noring: "Through the hoop first!" };
 
 function readyKick() {
-  G.state = "aim"; G.power=G.want||0; G.want=0; tint(0); touch = null; kicker.mood=null; drawSwipe();
+  G.state = "aim"; G.power=G.L.mate||G.L.swing||G.L.sheet||G.L.ring?0:G.want||0; G.want=0; tint(0); touch = null; kicker.mood=null; drawSwipe();
   G.ball = P.makeBall(G.L.ball); G.S = null;
-  G.K = P.makeKeeper(P.keeperSpot(G.L.ball, G.L.wallSide), G.L.keeper);
+  G.K = goalie(G.L);
   ballMesh.position.set(...G.L.ball); ballMesh.quaternion.identity();
   kicker.root.position.copy(G.kickFrom); kicker.root.visible = true;
   trail.clear(); guide.hide(); W.cheer.value = 0;
@@ -473,7 +493,8 @@ function readyKick() {
   hudUpdate();drawPower();
   document.body.dataset.state = "play";
   showHint();
-  if(!G.kick){sfx.whistle();sfx.intro(G.L.r)}
+  if(G.kick&&G.L.how&&G.L.kind!==G.told){G.told=G.L.kind;speak(G.L.how[1])}
+  if(!G.kick){sfx.whistle();sfx.intro(G.L.r%6)}
 }
 /* ---------------- frame loop ---------------- */
 
@@ -488,7 +509,7 @@ function frame(now) {
   if(G.state==='over'){return}
   if(G.state==='dance'){dance(dt);return}
   if(G.state==='aim'&&target.visible)target.rotation.z=time;
-  if(G.state==='aim')aimCamera(true);
+  if(G.state==='aim'){aimCamera(true);if(!G.paused)G.clock=(G.clock+dt)%(G.wall[0]&&G.wall[0].mv?G.wall[0].mv[2]*8:20)}
   autoQuality(dt);
 
   let impactFrame = false;
@@ -529,7 +550,12 @@ function frame(now) {
   }
 
   const brace=G.state==='runup'?Math.min(1,Math.max(0,(G.kickT-KICK_AT+.16)/.16)):G.state==='flight'?Math.max(0,1-G.flightT/.9):0;
-  wallMeshes.forEach((m,i)=>{blink(m,dt);wallAt(m,...m.at,time,i,m.down?1:brace);if(m.down)tumble(m,dt*(G.timeScale||1))});blink(kicker,dt);blink(keeper,dt);
+  const since=G.state==='flight'||G.state==='result'?G.S.time:-1,at=G.state==='aim'||!G.shot?G.clock||0:G.shot.at?G.shot.at+(G.state==='runup'?G.kickT-KICK_AT:G.S.time):0;
+  if(hoopMesh){const u=hoopMesh.userData;hoopMesh.visible=G.state==='aim'||G.state==='runup'||camera.position.distanceTo(hoopMesh.position)>7;u.hit=Math.max(0,u.hit-dt*1.2);u.ring.material.color.setHex(u.hit||G.S&&G.S.flags.ring?0x7dff4a:0xffb01f);u.ring.scale.setScalar(1+.12*Math.sin(u.hit*18)*u.hit+(G.state==='aim'?.025*Math.sin(time*4):0))}
+  mark.visible=!!(G.L&&G.L.mate&&(G.state==='aim'||G.state==='runup'));if(mark.visible){mark.position.set(pal.root.position.x,2.75+.12*Math.sin(time*5),pal.root.position.z);mark.rotation.y=time*2;mark.children[1].position.y=.03-mark.position.y}
+  if(sheetMesh)shakeSheet(sheetMesh,dt*(G.timeScale||1));
+  if(pal&&G.state!=='replay'){friend(pal,palAt(G.L,G.headAt),time,G.state==='runup'?G.kickT-KICK_AT:since<0?-9:since,G.meet??null,G.state==='flight'&&!G.S.flags.head?G.ball.p:G.S&&G.S.flags.head?[0,0,0]:G.L.ball);blink(pal,dt);smile(pal,G.S&&G.S.result&&G.S.result.kind==='goal'?1:.3,.05)}
+  wallMeshes.forEach((m,i)=>{if(G.state!=='replay'){const w=G.wall[i];if(w&&(w.mv||w.jump)&&!m.down){const q=P.manAt(w,at,since);m.at[0]=q[0];m.at[1]=q[1];m.up=q[2]}}if(m.thing){if(m.down)tumble(m,dt*(G.timeScale||1));return}blink(m,dt);wallAt(m,...m.at,time,i,m.down?1:brace);if(m.up)m.root.position.y=m.up;if(m.down)tumble(m,dt*(G.timeScale||1))});blink(kicker,dt);blink(keeper,dt);
   updateCamera(dt);
   updateGuide();
   if (touch) { if (touch.done) { touch.fade -= dt * 3; drawSwipe(Math.max(0, touch.fade)); if (touch.fade <= 0) { touch = null; drawSwipe(); } } else drawSwipe(); }
@@ -554,7 +580,7 @@ function updateCamera(dt) {
     camPos.lerp(tp, kk); camLook.lerp(tl, kk);
   } else if (G.state === "flight" || G.state === "result") {
     const b = ballMesh.position;
-    const f = forward(G.L.ball);
+    const f = G.L.mate && !G.S.flags.head ? new THREE.Vector3(G.L.mate.x-G.L.ball[0],0,G.L.mate.z-G.L.ball[2]).normalize() : forward(G.L.ball);
     // follow from behind, never going past the edge of the box
     const tp = new THREE.Vector3(b.x, 0, b.z).addScaledVector(f, -6.5 * lens);
     // keep to the kicking foot's side early on, so the camera doesn't pass through the kicker
@@ -647,8 +673,8 @@ function render(){
  <nav>${tabs.map(name=>btn(name,icon(name)+name,name===page?'active':'')).join('')}</nav>`;
  heroRect=$('#hero').getBoundingClientRect();
  dress(page==='Shop'&&cat!=='Skills'?{[cat]:pick}:null);
- const place=home?scene:room;place.add(kicker.root,ballMesh);(home?scene:room).add(trail.mesh);trail.clear();keeper.root.visible=false;wallMeshes.forEach(m=>m.root.visible=false);
- if(home){fill.intensity=.9;W.setSky(STAGES[L.stage].sky);W.crowd.forEach(m=>{m.visible=true;m.userData.share(1)});W.aimShadow(new THREE.Vector3(0,0,16),10)}
+ const place=home?scene:room;place.add(kicker.root,ballMesh);(home?scene:room).add(trail.mesh);trail.clear();keeper.root.visible=false;wallMeshes.forEach(m=>m.root.visible=false);for(const m of [hoopMesh,sheetMesh,pal&&pal.root,mark])if(m)m.visible=false;
+ if(home){fill.intensity=.9;W.setSky(L.place);W.wind(0);$('#wind').hidden=true;W.crowd.forEach(m=>{m.visible=true;m.userData.share(1)});W.aimShadow(new THREE.Vector3(0,0,16),10)}
  if($('#cats')){const c=$('#cats'),on=c.querySelector('.active');c.scrollLeft=left;if(on&&(on.offsetLeft<c.scrollLeft||on.offsetLeft+on.offsetWidth>c.scrollLeft+c.clientWidth))c.scrollLeft=on.offsetLeft-40}
  if($('.cards')){const c=$('.cards'),on=c.querySelector('.on');c.dataset.c=cat;c.scrollLeft=sl;if(on&&(on.offsetLeft<sl||on.offsetLeft+on.offsetWidth>sl+c.clientWidth))c.scrollLeft=on.offsetLeft-60}
  if(!home&&hub.dataset.last===page)$('#body').scrollTop=sc;hub.dataset.last=page;
@@ -659,13 +685,13 @@ window.addEventListener('resize',()=>{if(G.state==='hub'&&$('#hero'))heroRect=$(
 function journey(L,total){
  const start=region?finals[region-1]:0,end=finals[region];
  const locked=L.n>save.unlocked;
- return `<div class="between"><small>YOUR JOURNEY</small><b class="sub"><span class="lit">★</span> ${total} / 150</b></div>
- <div class="between regions">${btn('prev','‹','arrow',region?'':'disabled')}<h2>${regions[region]}</h2>${btn('next','›','arrow',region<5?'':'disabled')}</div>
+ return `<div class="between"><small>YOUR JOURNEY</small><b class="sub"><span class="lit">★</span> ${total} / ${LEVEL_COUNT*3}</b></div>
+ <div class="between regions">${btn('prev','‹','arrow',region?'':'disabled')}<h2>${regions[region]}</h2>${btn('next','›','arrow',region<regions.length-1?'':'disabled')}</div>
  <div id="road">${Array.from({length:end-start},(_,j)=>{
   const n=j+start+1;
   return btn('level'+(n-1),`<b>${n>save.unlocked?icon('lock'):n}</b><div>${stars(save.stars[n-1]||0)}</div>`,(n===L.n?'selected ':'')+(n===end?'final':''),'aria-label="Level '+n+'"')
  }).join('')}</div>
- <div class="mission"><div class="between"><small>LEVEL ${L.n} &nbsp; / &nbsp; 50</small><b class="sub">${L.boss?'VS '+L.boss:L.empty?'Open goal':L.wallCount?L.wallCount+' in the wall':'Keeper only'}</b></div><h3>${L.title}</h3><p>${L.tip}</p></div>
+ <div class="mission"><div class="between"><small>LEVEL ${L.n} &nbsp; / &nbsp; ${LEVEL_COUNT}</small><b class="sub">${L.boss?'BOSS':'3 kicks, 3 spots'}</b></div><h3>${L.title}</h3><p>${L.tip}</p></div>
  ${locked?btn('current','Back to level '+save.unlocked,'primary'):btn('play',icon('play')+(resume('career',selected)?' Continue: kick '+(resume('career',selected).length+1)+' of 3':' Play level '+L.n),'primary')}
  
  <div class="between foot">${btn('practice','Practice','text')}<span>3 kicks · 1 goal to pass</span>${btn('help','How to play','text')}</div>
@@ -697,7 +723,7 @@ function locker(total){
 function cup(){
  const run=save.cup.week===week()?save.cup:{best:0,age:save.age};
  return `<small>${run.age} &nbsp; • &nbsp; NEW ON MONDAYS</small><h2>Weekly Cup</h2><p>Three different kicks. Same conditions for everyone. Your best score counts. No boosts or coins.</p>
- <div class="stats"><b>${run.best}<small>BEST SCORE</small></b>${[0,1,2].map(i=>'<b>'+level(weekly(week(),i)).wallCount+'<small>WALL '+(i+1)+'</small></b>').join('')}</div>
+ <div class="stats"><b>${run.best}<small>BEST SCORE</small></b>${[0,1,2].map(i=>'<b>'+classic(weekly(week(),i)).wallCount+'<small>WALL '+(i+1)+'</small></b>').join('')}</div>
  ${btn('cup',icon('play')+' Play cup','primary')}
  <h3>${linked?'Academy standings':'Personal challenge'}</h3>
  ${board.map((x,i)=>'<div class="row">'+(i+1)+' · '+x.alias+(x.me?' (you)':'')+'<span>'+x.score+'</span></div>').join('')||'<p>'+(linked?'No entries in your division yet.':(open?'Beat your own best score every week.':'Link through the academy to compete using a generated player alias.'))+'</p>'}`;
@@ -713,22 +739,23 @@ function settings(){
  ${btn('sound','Sound · '+(sound?'On':'Off'),'row','id="sound"')}${btn('vox','Voices · '+(V.voiceOn()?'On':'Off'),'row')}${btn('save','Save player','primary')}${btn('close','Cancel','text')}`)
 }
 // a round left in the middle is kept on the phone, kick by kick
-function resume(mode,i){const q=read('.round');return q&&mode!=='practice'&&q.mode===mode&&q.week===week()&&(mode==='cup'||q.i===i)&&q.age===save.age&&Array.isArray(q.shots)&&q.shots.length>0&&q.shots.length<3?q.shots:null}
+function resume(mode,i){const q=read('.round');return q&&q.v===2&&mode!=='practice'&&q.mode===mode&&q.week===week()&&(mode==='cup'||q.i===i)&&q.age===save.age&&Array.isArray(q.shots)&&q.shots.length>0&&q.shots.length<3?q.shots:null}
 function begin(mode){V.tune(.15);
  if(busy||!connected)return;
  playing=true;G.mode=mode;G.levelIndex=selected;G.kick=G.goals=G.score=G.miss=0;G.shots=[];G.week=week();G.left=charges(save);
- const half=resume(mode,selected);if(half)for(const a of half){const res=simulate(level(mode==='cup'?weekly(G.week,G.kick):selected,save.age,mode==='cup',G.miss),a);G.shots.push(a);G.kick++;if(a[5])G.left--;if(res.goal){G.goals++;G.score+=res.points;G.miss=0}else G.miss++}
+ const half=resume(mode,selected);if(half)for(const a of half){const res=simulate(kickOf(mode,G.week,selected,G.kick,G.miss),a);G.shots.push(a);G.kick++;if(a[5])G.left--;if(res.goal){G.goals++;G.score+=res.points;G.miss=0}else G.miss++}
  G.paused=false;G.plan=null;hub.hidden=overlay.hidden=true;hudBar.hidden=false;dress();setup();
  if(G.kick)toast('Kick '+(G.kick+1)+' of 3. Your round was kept!');
- speak(mode==='cup'?'Weekly cup. Three kicks.':G.L.tip);
+ speak(mode==='cup'?'Weekly cup. Three kicks.':G.L.tip);G.told=G.L.kind;
 }
+// the cup and Wall Rush have their own walls; on the road every kick has its own spot
+const kickOf=(mode,w,i,k,miss)=>mode==='cup'?classic(weekly(w,k),save.age,true,miss):mode==='rush'?classic(i,save.age,false,miss):level(i,save.age,false,miss,k);
 function setup(){
- const ranked=G.mode==='cup';
- layout(level(ranked?weekly(G.week,G.kick):G.levelIndex,save.age,ranked,G.miss));
+ hideBig();G.shot=null;G.S=null;layout(kickOf(G.mode,G.week,G.levelIndex,G.kick,G.miss));
  readyKick();updateCamera(0);camera.updateMatrixWorld();
 }
 function showHint(){
- hud.hint.hidden=false;hud.hint.innerHTML='<b>'+ (G.kick?G.miss?'Try a different angle':'Keep it going!':G.L.tip)+'</b><div>Swipe up to shoot · Curve to bend</div>';
+ hud.hint.hidden=false;hud.hint.innerHTML='<b>'+ (G.L.boss&&!G.kick?G.L.tip:G.L.how?G.L.how[1]:G.kick?G.miss?'Try a different angle':'Keep it going!':G.L.tip)+'</b><div>Swipe up to shoot · Curve to bend</div>';
 }
 function hideHint(){hud.hint.hidden=true}
 function hudUpdate(){
@@ -740,7 +767,7 @@ function hideBig(){hud.big.hidden=true}
 function finish(res){
  G.state='result';G.resultT=0;
  const r=simulate(G.L,G.shot.a),goal=r.goal;
- G.shots.push(G.shot.a);G.kick++;if(G.mode!=='practice')write('.round',G.kick<3?{mode:G.mode,i:G.levelIndex,week:G.week,age:save.age,shots:G.shots}:null);G.didScore=goal;kicker.mood=goal?'jump':'sad';smile(keeper,goal?0:.9,goal?-.25:.1);
+ G.shots.push(G.shot.a);G.kick++;if(G.mode!=='practice')write('.round',G.kick<3?{v:2,mode:G.mode,i:G.levelIndex,week:G.week,age:save.age,shots:G.shots}:null);G.didScore=goal;kicker.mood=goal?'jump':'sad';smile(keeper,goal?0:.9,goal?-.25:.1);
  if(goal){
   G.goals++;G.score+=r.points;G.miss=0;
   const clip={L:G.L,a:G.shot.a,foot:save.foot,label:r.label,points:r.points};
@@ -782,11 +809,11 @@ async function advance(){
  }
  if(G.goals)sfx.fanfare();
  const passed=G.mode==='career'&&G.goals>0;
- const title=G.mode==='rush'?(!G.goals?'Try again':G.levelIndex===35?'Wall champion!':'Wall cleared!'):G.mode==='cup'?'Cup complete':G.mode==='practice'?'Practice complete':!passed?'Try again':G.L.n===50?'Football legend!':G.L.boss?'Boss beaten!':'Level clear!';
+ const title=G.mode==='rush'?(!G.goals?'Try again':G.levelIndex===35?'Wall champion!':'Wall cleared!'):G.mode==='cup'?'Cup complete':G.mode==='practice'?'Practice complete':!passed?'Try again':G.L.n===LEVEL_COUNT?'Football legend!':G.L.boss?'Boss beaten!':'Level clear!';
  modal(`<small>${G.L.title}</small><h2>${title}</h2><div class="won">${stars(G.goals)}</div>
  <p>${extra}</p><h3>${['career','rush'].includes(G.mode)?amount(prize)+' earned · '+(G.goals*30+10)+' XP':G.score+' points'}</h3>
  ${G.mode==='rush'&&G.goals&&G.levelIndex!==35?btn('moreRush','Next wall','primary'):''}
- ${!G.goals&&G.L.wallCount&&!catalog.Shots.some((_,i)=>i&&owns(save,'Shots',i))?btn('shots','Get a super shot to beat the wall','row'):''}${passed&&G.L.n<50?btn('continue','Next level','primary'):''}${btn('again','Play again',(passed&&G.L.n<50||G.mode==='rush'&&G.goals)?'row':'primary')}
+ ${!G.goals&&G.wall.length>1&&!catalog.Shots.some((_,i)=>i&&owns(save,'Shots',i))?btn('shots','Get a super shot to beat the wall','row'):''}${passed&&G.L.n<LEVEL_COUNT?btn('continue','Next level','primary'):''}${btn('again','Play again',(passed&&G.L.n<LEVEL_COUNT||G.mode==='rush'&&G.goals)?'row':'primary')}
  ${btn('return','Back to '+(G.mode==='cup'?'Cup':'journey'),'text')} ${btn('Shop','Shop','text')} ${btn('Locker','Locker','text')}`);
 }
 let replay;
@@ -795,7 +822,8 @@ function watch(i,angle=0){
  const shot=simulate(L,clip.a,(b,k)=>frames.push({p:[...b.p],k:{...k},t:b.t})).shot;
  const from=waitSpot(L.ball,forward(L.ball),clip.foot);
  const plan=fitPlan(kicker,planKick(L.ball,shot,clip.foot,from),L.ball,shot);
- replay={i,frames,plan,angle,t:-KICK_AT,blast:shot.blast,v:shot.v};tint(shot.s);
+ let meet=null,head=null;if(L.mate){const q=stage(L,shot);for(let i=0;i<900&&!q.result&&!q.flags.head;i++)P.step(q,1/240);if(q.flags.head){meet=q.time;head=[...q.b.p]}}
+ replay={i,frames,plan,angle,meet,head,at:shot.at,t:-KICK_AT,blast:shot.blast,v:shot.v};tint(shot.s);
  G.state='replay';hub.hidden=true;hudBar.hidden=false;$('#pauseBtn').hidden=true;
  hud.level.textContent='Replay';hud.balls.innerHTML=btn('view',['Behind','Side','Net'][angle]+' ↻');hud.score.innerHTML=btn('Locker','Done');
  speak(clip.label+'! What a finish!');
@@ -805,6 +833,8 @@ function replayStep(dt){
  const idx=Math.min(R.frames.length-1,Math.max(0,Math.floor(R.t*60))),fr=R.frames[idx];
  kickerAt(kicker,R.plan,KICK_AT+R.t,time);keeperPose(keeper,fr.k,time,R.t,{p:fr.p},R.t>R.frames.length/60-.2);
  const b=ballMesh.position;b.set(...fr.p);ballMesh.rotation.x=-R.t*20;trail.push(b);
+ wallMeshes.forEach((m,i)=>{const w=G.wall[i];if(w&&(w.mv||w.jump)&&!m.down){const q=P.manAt(w,(R.at||0)+Math.max(0,R.t),R.t);m.at[0]=q[0];m.at[1]=q[1];m.up=q[2]}});
+ if(pal)friend(pal,palAt(G.L,R.head),time,R.t,R.meet,R.t<(R.meet??0)?fr.p:[0,0,0]);
  if(R.blast)wallMeshes.forEach((m,i)=>{if(!m.down&&Math.hypot(m.at[0]-b.x,m.at[1]-b.z)<.5)knock(i,R.v)});
  if(R.angle===0)camPos.set(b.x+1,2.2,b.z+6*lens);
  if(R.angle===1)camPos.set(b.x+6*lens,1.7,b.z+1);
@@ -828,7 +858,7 @@ document.addEventListener('click',async e=>{
   if(!tag||!Number.isInteger(number)||number<1||number>99){toast('Use A–Z and a number from 1 to 99');return}
   await commit({type:'profile',age:$('#age').value,foot:+$('#foot').value,tag,number});overlay.hidden=true;render();return
  }
- if(id==='help'){modal('<h2>How to play</h2><p>Swipe up from the ball. A longer swipe goes higher. Swipe faster for power. Draw a curve to bend the ball.</p><p>Finish all three kicks to bank coins. One goal opens the next level. Three goals earn a 75-coin bonus.</p><div class="row">Goal 20 · Corner 35 · Curl 40 · Over the wall 50</div><p>Practice any level for free. Practice scores stay out of your wallet.</p>'+btn('close','Got it','primary'));return}
+ if(id==='help'){modal('<h2>How to play</h2><p>Swipe up from the ball. A longer swipe goes higher. Swipe faster for power. Draw a curve to bend the ball.</p><p>Finish all three kicks to bank coins. Every kick is from a new place. One goal opens the next level. Three goals earn a 75-coin bonus.</p><div class="row">Goal 20 · Corner 35 · Curl 40 · Over the wall 50</div><p>Practice any level for free. Practice scores stay out of your wallet.</p>'+btn('close','Got it','primary'));return}
  if(id==='pause'){G.paused=true;touch=null;guide.hide();drawSwipe();modal('<h2>Time out</h2><p>Your kicks are kept. You can finish this round later.</p>'+btn('close','Resume','primary')+btn('return','Leave round','text'));return}
  if(id==='close'){overlay.hidden=true;G.paused=false;return}
  if(id==='return'){home(G.mode==='cup'?'Cup':'Journey');return}
@@ -844,7 +874,7 @@ document.addEventListener('click',async e=>{
  }
  if(id.startsWith('super')){const n=+id.slice(5);if(G.state!=='aim')return;G.power=G.power===n?0:n;tint(G.power);drawPower();if(G.power)toast(catalog.Shots[n][3]);return}
  if(id==='shots'){cat='Shots';pick=1;home('Shop');return}
- if(id==='try'){G.want=pick;selected=Math.max(25,Math.min(49,save.unlocked-1));begin('practice');return}
+ if(id==='try'){G.want=pick;selected=30;begin('practice');return}
  if(id==='play'||id==='practice'||id==='cup'){begin(id==='play'?'career':id);return}
  if(id==='flip'){turn=turn?0:Math.PI;return}
  if(id==='current'){home();return}
@@ -860,4 +890,4 @@ document.addEventListener('click',async e=>{
 resize();home(page);requestAnimationFrame(frame);
 
 
-if(location.hash==='#test')window.__glory={G,W,ball:ballMesh,camera,scene,renderer,home,frame:dt=>{last=performance.now()-dt*1000;frame(performance.now())},get kicker(){return kicker},get keeper(){return keeper},keeperPose,time:()=>time,get wall(){return wallMeshes},P,intent,startKick,planKick,pose:(k,q)=>kickerAt(kicker,k,KICK_AT+q),from:()=>G.kickFrom,get plan(){return G.plan}};
+if(location.hash==='#test')window.__glory={simulate,begin,setup,shotFromSwipe,resize,set selected(v){selected=v;region=level(Math.min(99,v)).r},still(v){quality.still=v},G,W,ball:ballMesh,camera,scene,renderer,home,frame:dt=>{last=performance.now()-dt*1000;frame(performance.now())},get kicker(){return kicker},get keeper(){return keeper},keeperPose,time:()=>time,get wall(){return wallMeshes},P,intent,startKick,planKick,pose:(k,q)=>kickerAt(kicker,k,KICK_AT+q),from:()=>G.kickFrom,get plan(){return G.plan}};
