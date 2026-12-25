@@ -1,0 +1,8 @@
+// The four training scenes and what is said at each kind of scene: words on the screen, the recorded line, the help the first times.
+export const ASK={space:'So much space!',crowd:'So many players!',giant:'He is HUGE!',far:'The goal is open!',wing:'Get past him!',cross:'Who gets the cross?',corner:'Corner! Who jumps?',steal:'They have the ball!',decoy:'I have two shadows!',trap:'Look behind them!',
+ 'd-run':'Stop the runner!','d-tank':'Here comes Tank!','d-cross':'High ball!','d-pass':'He wants to pass!','d-dance':'He is dancing!'};
+export const HOW={shoot:'Swipe to shoot!',chip:'Over the keeper! Swipe!',free:'Swipe around the wall!',rush:'Swipe past the keeper!',save:'Swipe to the ring!',meet:'Tap when the rings meet!'};
+export const SAY={space:'Look, so much space!',crowd:'So many players in the way!',giant:'Whoa, he is huge!',far:'The goal is open!',wing:'Get past him, down the wing!',cross:'Here comes the cross! Who gets it?',corner:'Corner kick! Who jumps?',steal:'They have the ball. Go and get it!',decoy:'I have two shadows! Who can help me?',trap:'Careful! Look behind them.',
+ 'd-run':'He is so fast! Stop him!','d-tank':'Here comes Tank! Who can stop him?','d-cross':'High ball into our box!','d-pass':'He wants to pass. Where?','d-dance':'He is dancing with the ball! Who stops him?',
+ shoot:'Your turn! Swipe to shoot!',chip:'The keeper is out! Chip him!',free:'Free kick! Bend it around the wall!',rush:'The keeper is coming! Go past him!',save:'You are the keeper now! Swipe to the ring!',meet:'Tap when the rings meet!',
+ oops:'Oops! Try another one.',great:'Great goal!',wow:'Wow! What a goal!',saved:'What a save!',boss:'Three goals to beat this keeper!',gift:'A gift for you!',back:'Come back tomorrow for another one!'};

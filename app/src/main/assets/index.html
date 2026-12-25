@@ -3315,8 +3315,8 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
       src: "/game/street-3v3/index.html?v=14", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
     { id: "draw-the-play", title: "Draw the Play", sub: "The attack stops. Draw what happens next: a pass, a cross or a shot. 20 levels, from the school team to the national team. Each new level you win puts 20 points on the board, up to 5 a day.",
       src: "/game/draw-the-play/index.html?v=1", img: "/game/draw-the-play/cover.webp", pitch: "Draw the attack in 3D", tryIt: "Try a level. Coach games are practice and don't go on the board." },
-    { id: "dream-draft", title: "Dream Draft", sub: "Time stops. Look at the pitch: who should get the ball, the fast one, the passer, the strong one or the shooter? Build the attack, then shoot yourself. Your first goal of the day puts 20 points on the board.",
-      src: "/game/dream-draft/index.html?v=3", img: "/game/dream-draft/cover.webp?v=2", pitch: "Build the goal", tryIt: "Try an attack. Coach games are practice and don't go on the board." },
+    { id: "dream-draft", title: "Dream Draft", sub: "100 levels against ten teams. Time stops and you choose who gets the ball. Attack, defend, dive in goal, beat the giant keepers and collect 52 cards. Your first win of the day puts 20 points on the board.",
+      src: "/game/dream-draft/index.html?v=4", img: "/game/dream-draft/cover.webp?v=2", pitch: "100 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." },
     { id: "skill-runner", title: "Skill Runner", sub: "Run through Toronto with the ball at your feet. Jump, nutmeg, dribble past defenders, pass to a friend and shoot at goal. Run 500 metres for 20 points on the board, up to 3 a day.",
       src: "/game/skill-runner/index.html?v=3", img: "/game/skill-runner/cover.webp", pitch: "3D street run", tryIt: "Try a run. Coach games are practice and don't go on the board." },
     { id: "pitch-crew", title: "Pitch Crew", sub: "Explore twelve Toronto neighbourhoods with the ball. Each one has its own pitch, three different missions and a captain to beat. Missions make your player stronger, captains join your team, and your five play for the City Cup in three stadiums. Each win puts 20 points on the board, up to 8 a day. Your coach’s grades add training XP.",
@@ -4607,7 +4607,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     if (m) return (m[1] === "level" ? "Level " : "Mission ") + m[2];
     if (r.game === "penalty-duel") return "Shootout vs CPU";
     if (r.game === "street-3v3" || r.game === "stadium-league") return "Match won";
-    if (r.game === "dream-draft") return "First goal of the day";
+    if (r.game === "dream-draft") return "First win of the day";
     if (r.game === "skill-runner") return "Ran 500 metres";
     if (r.game === "daily-quest") return "All of today’s quests";
     if (isAward(r.game)) return r.set_name || "Win";
