@@ -1205,6 +1205,9 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
 .nw-box button:focus-visible { outline: 4px solid #ffd23f; outline-offset: 3px; }
 @media (min-width: 760px) { .news { grid-template-columns: 1fr 1fr; } .news > .nw-box, .news > .nb-head { grid-column: 1 / -1; } .nw-box { grid-template-columns: 1fr 1fr; } .nw-box > .nw-h, .nw-box > .nw-grid, .nw-box > .nw-soon, .nw-box > .nw-first, .nw-box > p { grid-column: 1 / -1; } .nw-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .nb-bg::before, .nb-art { animation: none !important; transition: none !important; } }
+
+.nw-now .nw-day { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; grid-column: 1 / -1; } .nw-day h2 { font: 400 32px/1 "Lilita One", sans-serif; color: inherit; margin: 0; } .nw-day span { font-weight: 800; opacity: .8; }
+.nw-all { grid-column: 1 / -1; min-height: 52px; border: 0; border-radius: 18px; background: #ffd23f; color: #3b2500; font: 400 20px/1 "Lilita One", sans-serif; cursor: pointer; box-shadow: 0 5px 0 #c98f00; margin-bottom: 8px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -4143,13 +4146,27 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     return rpc("pr_news_list", { p_limit: 30 }).then(function (l) { NEWS.at = Date.now(); NEWS.list = l || []; return NEWS.list; });
   }
   function renderNews(R) {
-    view.appendChild(header({ title: "News", sub: "Football stories to read or listen to", role: S.kid ? "" : isCoach() ? "Coach" : "Parent" }));
+    view.appendChild(header({ title: "News", sub: "Real football news, to read or listen to", role: S.kid ? "" : isCoach() ? "Coach" : "Parent" }));
     const body = el("div", { class: "pad news" });
     view.appendChild(body);
     const open = function (sec) { return function () { NEWS.sec = sec; render(); window.scrollTo(0, 0); }; };
     if (!NEWS.sec) {
-      Object.keys(NEWS_PARTS).forEach(function (id) { body.appendChild(newsBanner(id, NEWS_PARTS[id], open(id))); });
-      newsList().then(function (l) { const t = alive(R) && l.length && body.querySelector(".nb-today .nb-tx span"); if (t) t.textContent = l[0].title; }).catch(function () { /* the banner's own line stays */ });
+      // the news itself comes first: the newest day's stories, then the other parts as pictures
+      const top0 = el("div", { class: "nw-box nw-now" }, [el("p", { class: "loading", text: "Loading today’s news…" })]);
+      body.appendChild(top0);
+      const parts = Object.keys(NEWS_PARTS).filter(function (id) { return id !== "today"; }).map(function (id) { return newsBanner(id, NEWS_PARTS[id], open(id)); });
+      parts.forEach(function (b) { body.appendChild(b); });
+      const none = function () { if (alive(R)) { top0.replaceWith(newsBanner("today", NEWS_PARTS.today, open("today"))); } };
+      newsList().then(function (l) {
+        if (!l.length) return none();
+        const now = l.filter(function (s) { return s.published_on === l[0].published_on; }).slice(0, 8);
+        return loadNewsIndex().catch(function () { return []; }).then(function (idx) {
+          if (!alive(R)) return;
+          const d = new Date(l[0].published_on + "T12:00:00");
+          top0.replaceChildren.apply(top0, [el("div", { class: "nw-day" }, [el("h2", { text: "Today’s news" }), el("span", { text: d.toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric" }) })])]
+            .concat(now.map(function (s, i) { return newsStory(s, idx, i); }), l.length > now.length ? [el("button", { type: "button", class: "nw-all", onclick: open("today"), text: "All the news" })] : []));
+        });
+      }).catch(none);
       return;
     }
     const top = newsBanner(NEWS.sec, NEWS_PARTS[NEWS.sec]);
@@ -4207,7 +4224,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     const who = (s.players || []).map(function (x) { return idx.find(function (i) { return i.kind === "player" && i.slug === x; }); }).find(Boolean);
     const lg = s.league || "Football";
     return el("button", { type: "button", class: "nw-story nw-s" + n % 4 + (n ? "" : " nw-first"), onclick: function () { openStory(s.title, "/news/" + s.slug); } }, [
-      el("span", { class: "nw-pic" }, [who ? newsPhoto(who.img, who.title) : el("img", { class: "nw-ball", src: (location.protocol === "file:" ? "" : "/") + "media/newsart/ballon.webp", alt: "" })]),
+      el("span", { class: "nw-pic" }, [who ? newsPhoto(who.img, who.title) : el("img", { class: "nw-ball", src: (location.protocol === "file:" ? "" : "/") + "media/newsart/today.webp", alt: "" })]),
       el("span", { class: "nw-stx" }, [el("small", { text: lg + (s.audio_seconds ? ", " + newsMins(s.audio_seconds) + " to listen" : "") }), el("b", { text: s.title })])]);
   }
   function openStory(title, path) {

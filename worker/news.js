@@ -66,7 +66,7 @@ function frame(path, title, desc, body, section, image, ld, type) {
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b102e">
 <link rel="icon" type="image/png" href="/favicon-64.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="/game/street-3v3/lilita.woff2" crossorigin>
-<link rel="stylesheet" href="/site/news.css?v=5">
+<link rel="stylesheet" href="/site/news.css?v=6">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
 </head>
 <body>
@@ -92,18 +92,18 @@ function pic(s, cards) {
 function hub(list, cards) {
   const items = list.map((s) => {
     const img = pic(s, cards);
-    return `<a class="ncard" href="/news/${esc(s.slug)}"><div class="pic">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : '<span class="big" style="font:400 40px/1 var(--head);color:var(--gold)">K</span>'}</div>
+    return `<a class="ncard" href="/news/${esc(s.slug)}"><div class="pic">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : '<img class="nopic" src="/media/newsart/today.webp" alt="" loading="lazy">'}</div>
 <div class="tx"><small>${esc(s.league || "Football")} · ${esc(day(s.published_on))}${s.audio_seconds ? " · Listen" : ""}</small><b>${esc(s.title)}</b><p>${esc(s.summary)}</p></div></a>`;
   }).join("");
   const body = `<section class="hub"><div class="w"><span class="kick">Football news for kids</span><h1>Today in football</h1>
-<p class="lede">Fresh stories every morning from England, Spain, Italy, Germany and France, written for young fans and read aloud. Plus the great players, the World Cup and the big awards.</p><img class="hub-art" src="/media/newsart/today.webp" alt="" width="760" height="760"></div></section>
-<div class="w section"><div class="bans">
+<p class="lede">Results, transfers and the big stories from around the world and from Toronto, every morning. Written for young fans, and read aloud.</p><img class="hub-art" src="/media/newsart/today.webp" alt="" width="760" height="760"></div></section>
+<div class="w section"><h2 class="today-h">Latest news</h2><div class="newslist lead">${items || '<p class="empty">The first stories arrive tomorrow morning. Meanwhile, meet the players above.</p>'}</div></div>
+<div class="w section"><h2>More football</h2><div class="bans">
 <a class="ban ban-players" href="/players"><i class="bg"></i><em aria-hidden="true">LEGENDS</em><img src="/media/newsart/players.webp" alt="" width="1080" height="673"><span><b>100+ players</b>The legends and the stars of today</span></a>
 <a class="ban ban-planet" href="/world-cup"><i class="bg"></i><img src="/media/newsart/planet.webp" alt="" width="820" height="742"><span><b>World Cup</b>Every champion from 1930 to 2026</span></a>
 <a class="ban ban-ballon" href="/awards/ballon-dor"><i class="bg"></i><img src="/media/newsart/ballon.webp" alt="" width="560" height="565"><span><b>Ballon d'Or</b>The golden ball and everyone who won it</span></a>
 <a class="ban ban-boot" href="/awards/golden-boot"><i class="bg"></i><img src="/media/newsart/boot.webp" alt="" width="480" height="546"><span><b>Golden Boot</b>The top scorers, year by year</span></a>
-</div></div>
-<div class="w section"><h2>Latest stories</h2><div class="newslist">${items || '<p class="empty">The first stories arrive tomorrow morning. Meanwhile, meet the players above.</p>'}</div></div>`;
+</div></div>`;
   const ld = { "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", url: SITE + "/news", name: "Football news for kids", publisher: ORG,
     mainEntity: { "@type": "ItemList", itemListElement: list.slice(0, 20).map((s, i) => ({ "@type": "ListItem", position: i + 1, url: SITE + "/news/" + s.slug, name: s.title })) } }] };
   return frame("/news", "Football news for kids: today's stories, read aloud", "Daily football news for kids aged 8 to 14, from the Premier League, La Liga, Serie A, Bundesliga and Ligue 1, written simply and read aloud.",

@@ -198,3 +198,8 @@ img.lost{visibility:hidden}
 
 .pstrip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -20px;padding:0 20px 10px}.pstrip figure{flex:none;width:min-content;margin:0;scroll-snap-align:center}.pstrip img{display:block;height:290px;width:auto;max-width:none;border-radius:20px}.pstrip figcaption{font-weight:800;font-size:16px;line-height:1.3;margin-top:8px;color:var(--ink)}.pstrip small{display:block;font-weight:600;font-size:13px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
 @media(max-width:420px){.pstrip img{height:auto;max-height:290px;max-width:78vw;object-fit:cover}}
+
+/* the news page: the news first */
+.hub+.section{padding-top:22px}.ncard .pic .nopic{object-fit:contain;padding:12px;background:radial-gradient(circle at 50% 45%,#35b4ff,#1449b8 78%)}
+@media(max-width:760px){.lead .ncard:first-child{display:block}.lead .ncard:first-child .pic{width:100%;height:auto;aspect-ratio:16/10}.lead .ncard:first-child .pic img{height:100%;width:100%;object-fit:cover;object-position:50% 18%}.lead .ncard:first-child b{font-size:26px}.lead .ncard:first-child .tx{padding:14px 16px 16px}}
+@media(max-width:899px){.hub-art[src*=today]{display:none}.hub:has([src*=today]){padding:34px 0 20px}}

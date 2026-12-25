@@ -19,7 +19,7 @@ CONTENT = os.path.join(ROOT, "news", "content")
 ASSETS = os.path.join(ROOT, "app", "src", "main", "assets")
 SITE = "https://kickademy.ca"
 TODAY = os.environ.get("NEWS_BUILD_DATE") or datetime.date.today().isoformat()
-CSS_V, JS_V = "5", "2"
+CSS_V, JS_V = "6", "2"
 
 def load(p): return json.load(open(p, encoding="utf-8"))
 def e(s): return html.escape(str(s if s is not None else ""), quote=True)

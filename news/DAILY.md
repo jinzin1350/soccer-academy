@@ -1,6 +1,6 @@
 # The daily football news run
 
-Once a day (morning, Toronto time) a writing run adds 3 to 5 new stories to kickademy.ca/news and the app's
+Once a day (morning, Toronto time) a writing run adds 4 to 6 new stories to kickademy.ca/news and the app's
 News tab. Everything it needs is free: web pages to read, the Supabase project it writes to, and the Kokoro
 voice it runs itself.
 
@@ -15,7 +15,7 @@ voice it runs itself.
 
 1. **Today:** take today's date in Toronto. Read what is already there:
    `select slug, title from news_story where published_on = current_date order by published_at;`
-   Stop if there are 5 already. Also read the last 3 days' titles, so no story is told twice.
+   Stop if there are 6 already. Also read the last 3 days' titles, so no story is told twice.
 
 2. **Find the news of the last 24 hours** in the Premier League, La Liga, Serie A, Bundesliga, Ligue 1, the
    Champions League and national teams, and about the 50 current stars on the site
@@ -23,16 +23,19 @@ voice it runs itself.
    reliable outlets (BBC Sport, ESPN, Sky Sports, The Guardian, the leagues' and clubs' own sites).
    Check every number and name against a second source where you can.
 
-3. **Pick 3 to 5 stories children enjoy:** results, goals, records, young players, milestones, comebacks,
-   a kind gesture. Leave out betting and gambling, violence and crime, scandals, racism or abuse incidents,
-   politics, money talk (fees, wages), sackings told as drama, and injuries described in detail. If a big
-   story has a sad side (for example an injury), tell it gently, in one sentence, with no details.
+3. **Pick 4 to 6 stories. This is a news page: real, hard news first.** In this order: results of big matches
+   (with the score in the title), confirmed transfers and new contracts, the race in the tables, records and
+   cups, national teams, and one story from Toronto or Canada when there is one (Toronto FC, AFC Toronto, the
+   national teams, Canadians abroad). At most one softer story (a birthday, a kind visit) and only on a day with
+   other news. Only confirmed news: no rumours, no "could join". Leave out betting, violence and crime, scandals,
+   racism or abuse incidents, politics, fees and wages, and injuries in detail. Say plainly in the first two
+   sentences what happened, who, where and when.
 
 4. **Write each story** in your own words for ages 8 to 14 (the rules in `news/WRITING.md`): a story shape,
    short sentences, 150 to 250 words in 3 to 5 paragraphs, no lists, no links in the text, no copying.
    Fields:
    - `slug`: `yyyy-mm-dd-` plus a few words, lowercase with hyphens (for example `2026-12-26-kane-scores-twice`)
-   - `league`: one of Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Champions League, International, Other
+   - `league`: one of Premier League, La Liga, Serie A, Bundesliga, Ligue 1, Champions League, MLS, Canada, International, Other
    - `title` (10-110 characters), `summary` (40-220 characters, it is also the search result text)
    - `story` (array of paragraphs), `fun_fact` (one true sentence), `quiz` (3 questions, 3 options, `answer` 0-2, answers in the story)
    - `players`: slugs from `news/content/players/` only, `teams`, `tags` (3-6)
