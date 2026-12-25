@@ -1,6 +1,6 @@
 # Kickademy
 
-> Kickademy (kickademy.ca) makes free 3D soccer games for kids that run in the browser, and a club app for small and medium youth sports clubs in Ontario, Canada. Made by InfraAI in Holland Landing, Ontario.
+> Kickademy (kickademy.ca) teaches soccer to kids by playing: free lessons with match moments to decide, free 3D soccer games that run in the browser, and a club app for small and medium youth sports clubs in Ontario, Canada. Made by InfraAI in Holland Landing, Ontario.
 
 The games are free, with no ads, no purchases, no download, no sign-up, no chat and no contact with strangers. They work on iPad, Android tablets, phones, Chromebooks and computers, and suit ages 6 to 14. A child can choose a made-up player name (no email, real name or age) to keep points and appear on a public leaderboard.
 
@@ -13,6 +13,19 @@ The games are free, with no ads, no purchases, no download, no sign-up, no chat 
 - [Road to Glory](https://kickademy.ca/play/road-to-glory): Road to Glory is a free 3D free kick game for kids that runs in the browser. You swipe to shoot and curve your finger to bend the ball around a wall of defenders. There are 100 levels in ten places, with hoops, jumping walls, wind and friends who head the ball in, a Wall Rush with up to four defenders in the wall, and a new cup every week. A level takes less than a minute.
 - [Keep Ball](https://kickademy.ca/play/keep-ball): Keep Ball is a free soccer IQ game for kids that runs in the browser. It freezes a moment in a match and asks what you would do. You choose one of four moves and watch it happen on the pitch, so you see why one choice keeps the ball and another loses it. There are 54 moments in 12 sets. A set takes about three minutes.
 - [Safety and privacy](https://kickademy.ca/play/safety): what is kept about a child and how to delete it
+
+## Learn soccer by playing
+- [Learn soccer](https://kickademy.ca/learn): ten free lessons for kids aged 6 to 14, each with match moments to decide, steps, common mistakes, a home exercise and a game
+- [Soccer rules for kids](https://kickademy.ca/learn/rules): Two teams try to put the ball in the other goal without using their hands or arms. Only the goalkeeper may use hands, and only inside the penalty area. The team with more goals wins. Almost every other rule answers one question: who gets the ball now?
+- [Offside, explained](https://kickademy.ca/learn/offside): You are offside if you are in the other team's half and closer to their goal than both the ball and the second-last defender at the moment your friend passes to you. The goalkeeper usually counts as the last one. Level is fine.
+- [Soccer positions](https://kickademy.ca/learn/positions): There are four kinds of players. The goalkeeper stops shots. Defenders keep attackers away from the goal. Midfielders link defence and attack. Forwards score. A position is a job to do, not a spot to stand on.
+- [How to pass](https://kickademy.ca/learn/passing): Put your standing foot next to the ball with the toes pointing at your friend. Turn the kicking foot out, lock the ankle, and push through the middle of the ball with the inside of your foot. Then move, so you can get it back.
+- [How to dribble](https://kickademy.ca/learn/dribbling): Keep the ball close with many small touches, look up between them, and change speed when you go past a defender. The change of speed beats people, the trick only helps.
+- [How to shoot](https://kickademy.ca/learn/shooting): Plant your standing foot beside the ball, lock your ankle with the toes down, keep your chest over the ball and hit its middle with your laces. Aim low and into a corner. Placement beats power.
+- [How to bend a free kick](https://kickademy.ca/learn/free-kicks): Hit the ball low and a little to one side of its middle with the inside of your foot, and swing your leg across it. That makes it spin, and a spinning ball bends. A right-footed curl bends to the left.
+- [How to be a goalkeeper](https://kickademy.ca/learn/goalkeeping): Stand with your feet as wide as your shoulders, weight on your toes, hands in front. Stay on the line between the ball and the middle of your goal, come out a step to make the goal smaller, and get your body behind the ball.
+- [Soccer IQ: see it before it happens](https://kickademy.ca/learn/soccer-iq): Soccer IQ means seeing what is around you and choosing well, quickly. It can be trained. Look over your shoulder before the ball comes, know your next move, and after every pass find a new place where you are free.
+- [Soccer practice at home](https://kickademy.ca/learn/practice-at-home): Fifteen minutes, three or four days a week, is plenty. Do two minutes of ball touches, four of dribbling, four of passing against a wall, three of shooting at a target and two of something silly. Stop while it is still fun.
 
 ## Football stories for kids
 - [Football scores for kids](https://kickademy.ca/news): results, next games, tables and top scorers from England and Spain, made simple for children

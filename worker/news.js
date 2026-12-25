@@ -47,7 +47,7 @@ function frame(path, title, desc, body, section, image, ld, type, script) {
 <main id="main">
 ${body}
 </main>
-<footer><div class="w"><a href="/news">Football scores for kids</a><a href="/players">100+ football players</a><a href="/world-cup">World Cup history</a><a href="/awards/ballon-dor">Ballon d'Or</a><a href="/awards/golden-boot">Golden Boot</a><a href="/play">Free soccer games</a><a href="/play/safety">For parents</a><a href="/">Kickademy for clubs</a>
+<footer><div class="w"><a href="/learn">Learn soccer</a><a href="/news">Football scores for kids</a><a href="/players">100+ football players</a><a href="/world-cup">World Cup history</a><a href="/awards/ballon-dor">Ballon d'Or</a><a href="/awards/golden-boot">Golden Boot</a><a href="/play">Free soccer games</a><a href="/play/safety">For parents</a><a href="/">Kickademy for clubs</a>
 <p>Football scores and stories for young fans. Made by Kickademy (InfraAI) in Holland Landing, Ontario, Canada.</p></div></footer>
 ${script}
 </body></html>`;

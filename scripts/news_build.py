@@ -83,7 +83,7 @@ def page(path, title, desc, body, section, og_image, ld, og_type="article", prel
 <main id="main">
 {body}
 </main>
-<footer><div class="w"><a href="/news">Football scores for kids</a><a href="/players">100+ football players</a><a href="/world-cup">World Cup history</a><a href="/awards/ballon-dor">Ballon d'Or</a><a href="/awards/golden-boot">Golden Boot</a><a href="/play">Free soccer games</a><a href="/play/safety">For parents</a><a href="/">Kickademy for clubs</a>
+<footer><div class="w"><a href="/learn">Learn soccer</a><a href="/news">Football scores for kids</a><a href="/players">100+ football players</a><a href="/world-cup">World Cup history</a><a href="/awards/ballon-dor">Ballon d'Or</a><a href="/awards/golden-boot">Golden Boot</a><a href="/play">Free soccer games</a><a href="/play/safety">For parents</a><a href="/">Kickademy for clubs</a>
 <p>Football stories for young fans, to read or to listen to. Made by Kickademy (InfraAI) in Holland Landing, Ontario, Canada. Player photos come from Wikimedia Commons under the licence shown with each photo.</p></div></footer>
 <script src="/site/js/news.js?v={JS_V}" defer></script>
 </body></html>
