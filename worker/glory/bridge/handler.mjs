@@ -1,5 +1,5 @@
 import {fresh,coach,apply} from '../source/src/rules.js';
-import {week} from '../source/src/levels.js';
+import {week,PASS} from '../source/src/levels.js';
 const response=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store'}});
 export async function glory(request,env){
  if(request.method!=='POST'||request.headers.get('Origin')!==new URL(request.url).origin||
@@ -36,10 +36,10 @@ export async function glory(request,env){
     if(cmd.rev!==r.revision||typeof cmd.key!=='string'||!/^[a-f0-9-]{36}$/.test(cmd.key))conflict=true;
     else{
      try{
-      const before=cmd.type==='round'&&cmd.mode==='career'&&Number.isInteger(cmd.i)?(p.stars[cmd.i]||0):1;
+      const fresh_=cmd.type==='round'&&cmd.mode==='career'&&Number.isInteger(cmd.i)&&(p.stars[cmd.i]||0)<PASS&&p.unlocked<=cmd.i+1;
       apply(p,cmd);action=cmd.key;
-      // a level cleared for the first time: points on the Kickademy board (the shots were re-simulated above)
-      if(!before&&p.stars[cmd.i]>0)cleared=cmd.i+1;
+      // a level passed (two goals) for the first time: points on the Kickademy board (the shots were re-simulated above)
+      if(fresh_&&p.stars[cmd.i]>=PASS)cleared=cmd.i+1;
      }catch{conflict=true}
     }
    }

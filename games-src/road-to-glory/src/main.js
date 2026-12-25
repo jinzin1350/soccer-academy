@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import * as P from "./physics.js";
-import { level, classic, men, KIND, LEVEL_COUNT, regions,finals,bosses,groups,week,weekly } from "./levels.js";
+import { level, classic, PASS, easeOf, men, KIND, LEVEL_COUNT, regions,finals,bosses,groups,week,weekly } from "./levels.js";
 import {thing,hoop,sheet,shakeSheet,friend,free as drop} from "./things.js";
 import { buildWorld } from "../../shared/stadium.js";
 import { hero as pickedHero, powers, heroPicker, pickHero, HEROES } from "../../shared/hero.js";
@@ -660,7 +660,7 @@ function home(where='Journey',reset=true){V.tune(.45);
 }
 function render(){
  const sc=$('#body')?.scrollTop||0,left=$('#cats')?.scrollLeft||0,strip=$('.cards'),sl=strip&&strip.dataset.c===cat?strip.scrollLeft:0;
- const L=level(selected),xp=save.xp,rank=1+Math.floor(xp/250);
+ const ease=easeOf(save,selected),L=level(selected,save.age,false,0,0,ease),xp=save.xp,rank=1+Math.floor(xp/250);
  const total=save.stars.reduce((a,b)=>a+(b||0),0);
  const home=page==='Journey';
  const banner=home?`<div class="brand"><small>★ &nbsp; FREE KICK &nbsp; ★</small><h1>ROAD TO<br><em>GLORY</em></h1><div class="subtitle">From rookie to football legend</div></div>`:`<div class="side"><small>${page==='Shop'?'TRY ON':page==='Locker'?'MY PLAYER':'WEEKLY'}</small><h2>${page}</h2><b>${page==='Shop'?cat:save.tag+' #'+save.number}</b></div>${ico('flip','flip')}`;
@@ -691,10 +691,10 @@ function journey(L,total){
   const n=j+start+1;
   return btn('level'+(n-1),`<b>${n>save.unlocked?icon('lock'):n}</b><div>${stars(save.stars[n-1]||0)}</div>`,(n===L.n?'selected ':'')+(n===end?'final':''),'aria-label="Level '+n+'"')
  }).join('')}</div>
- <div class="mission"><div class="between"><small>LEVEL ${L.n} &nbsp; / &nbsp; ${LEVEL_COUNT}</small><b class="sub">${L.boss?'BOSS':'3 kicks, 3 spots'}</b></div><h3>${L.title}</h3><p>${L.tip}</p></div>
+ <div class="mission"><div class="between"><small>LEVEL ${L.n} &nbsp; / &nbsp; ${LEVEL_COUNT}</small><b class="sub">${L.ease?'EASIER NOW':L.boss?'BOSS':'3 kicks, 3 spots'}</b></div><h3>${L.title}</h3><p>${L.tip}</p></div>
  ${locked?btn('current','Back to level '+save.unlocked,'primary'):btn('play',icon('play')+(resume('career',selected)?' Continue: kick '+(resume('career',selected).length+1)+' of 3':' Play level '+L.n),'primary')}
  
- <div class="between foot">${btn('practice','Practice','text')}<span>3 kicks · 1 goal to pass</span>${btn('help','How to play','text')}</div>
+ <div class="between foot">${btn('practice','Practice','text')}<span>3 kicks · 2 goals to pass</span>${btn('help','How to play','text')}</div>
  ${btn('rush','<b>⚡ Wall Rush</b><span>0 → 4 defenders &nbsp; ›</span>','rush')}`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hero]');if(!b)return;pickHero(b.dataset.hero);unlock();sfx.click();render()});
@@ -749,7 +749,7 @@ function begin(mode){V.tune(.15);
  speak(mode==='cup'?'Weekly cup. Three kicks.':G.L.tip);G.told=G.L.kind;
 }
 // the cup and Wall Rush have their own walls; on the road every kick has its own spot
-const kickOf=(mode,w,i,k,miss)=>mode==='cup'?classic(weekly(w,k),save.age,true,miss):mode==='rush'?classic(i,save.age,false,miss):level(i,save.age,false,miss,k);
+const kickOf=(mode,w,i,k,miss)=>mode==='cup'?classic(weekly(w,k),save.age,true,miss):mode==='rush'?classic(i,save.age,false,miss):level(i,save.age,false,miss,k,easeOf(save,i));
 function setup(){
  hideBig();G.shot=null;G.S=null;layout(kickOf(G.mode,G.week,G.levelIndex,G.kick,G.miss));
  readyKick();updateCamera(0);camera.updateMatrixWorld();
@@ -803,17 +803,18 @@ async function advance(){
    if(prize-G.score>=500)extra+=(G.L.boss?'Boss +200 · ':'')+'Trophy +500';
   }
   modal('<h2>Saving round…</h2>');
-  const before=save.stars[G.levelIndex]||0;
+  const before=(save.stars[G.levelIndex]||0)>=PASS||save.unlocked>G.levelIndex+1,easeWas=easeOf(save,G.levelIndex);G.easeWas=easeWas;
   if(!await commit(cmd)){home();return}
-  if(open&&G.mode==='career'&&!before&&save.stars[G.levelIndex]>0)window.parent.postMessage({type:'glory-clear',n:G.levelIndex+1},location.origin);
+  if(open&&G.mode==='career'&&!before&&save.stars[G.levelIndex]>=PASS)window.parent.postMessage({type:'glory-clear',n:G.levelIndex+1},location.origin);
  }
- if(G.goals)sfx.fanfare();
- const passed=G.mode==='career'&&G.goals>0;
- const title=G.mode==='rush'?(!G.goals?'Try again':G.levelIndex===35?'Wall champion!':'Wall cleared!'):G.mode==='cup'?'Cup complete':G.mode==='practice'?'Practice complete':!passed?'Try again':G.L.n===LEVEL_COUNT?'Football legend!':G.L.boss?'Boss beaten!':'Level clear!';
+ if(G.mode==="career"?G.goals>=PASS:G.goals)sfx.fanfare();
+ const passed=G.mode==='career'&&G.goals>=PASS,failed=G.mode==='career'&&!passed,open_=save.unlocked>G.levelIndex+1&&!passed&&G.mode==='career';
+ const left=3-((save.tries||{})[G.levelIndex]||0),note=failed&&(save.stars[G.levelIndex]||0)<PASS?(easeOf(save,G.levelIndex)>(G.easeWas||0)?'We made this level a little easier. You can do it!':(G.goals?'So close! One more goal opens the next level.':'Two goals open the next level.')+(left>0?'':' Keep going!')):'';if(note)speak(note);
+ const title=G.mode==='rush'?(!G.goals?'Try again':G.levelIndex===35?'Wall champion!':'Wall cleared!'):G.mode==='cup'?'Cup complete':G.mode==='practice'?'Practice complete':!passed?(G.goals?'So close!':'Try again'):G.L.n===LEVEL_COUNT?'Football legend!':G.L.boss?'Boss beaten!':'Level clear!';
  modal(`<small>${G.L.title}</small><h2>${title}</h2><div class="won">${stars(G.goals)}</div>
- <p>${extra}</p><h3>${['career','rush'].includes(G.mode)?amount(prize)+' earned · '+(G.goals*30+10)+' XP':G.score+' points'}</h3>
+ <p>${extra}</p>${note?'<p class="note"><b>'+note+'</b></p>':''}<h3>${['career','rush'].includes(G.mode)?amount(prize)+' earned · '+(G.goals*30+10)+' XP':G.score+' points'}</h3>
  ${G.mode==='rush'&&G.goals&&G.levelIndex!==35?btn('moreRush','Next wall','primary'):''}
- ${!G.goals&&G.wall.length>1&&!catalog.Shots.some((_,i)=>i&&owns(save,'Shots',i))?btn('shots','Get a super shot to beat the wall','row'):''}${passed&&G.L.n<LEVEL_COUNT?btn('continue','Next level','primary'):''}${btn('again','Play again',(passed&&G.L.n<LEVEL_COUNT||G.mode==='rush'&&G.goals)?'row':'primary')}
+ ${(failed||!G.goals)&&G.wall.length>1&&!catalog.Shots.some((_,i)=>i&&owns(save,'Shots',i))?btn('shots','Get a super shot to beat the wall','row'):''}${(passed||open_)&&G.L.n<LEVEL_COUNT?btn('continue','Next level',passed?'primary':'row'):''}${btn('again','Play again',(passed&&G.L.n<LEVEL_COUNT||G.mode==='rush'&&G.goals)?'row':'primary')}
  ${btn('return','Back to '+(G.mode==='cup'?'Cup':'journey'),'text')} ${btn('Shop','Shop','text')} ${btn('Locker','Locker','text')}`);
 }
 let replay;
@@ -858,7 +859,7 @@ document.addEventListener('click',async e=>{
   if(!tag||!Number.isInteger(number)||number<1||number>99){toast('Use A–Z and a number from 1 to 99');return}
   await commit({type:'profile',age:$('#age').value,foot:+$('#foot').value,tag,number});overlay.hidden=true;render();return
  }
- if(id==='help'){modal('<h2>How to play</h2><p>Swipe up from the ball. A longer swipe goes higher. Swipe faster for power. Draw a curve to bend the ball.</p><p>Finish all three kicks to bank coins. Every kick is from a new place. One goal opens the next level. Three goals earn a 75-coin bonus.</p><div class="row">Goal 20 · Corner 35 · Curl 40 · Over the wall 50</div><p>Practice any level for free. Practice scores stay out of your wallet.</p>'+btn('close','Got it','primary'));return}
+ if(id==='help'){modal('<h2>How to play</h2><p>Swipe up from the ball. A longer swipe goes higher. Swipe faster for power. Draw a curve to bend the ball.</p><p>Finish all three kicks to bank coins. Every kick is from a new place. Two goals open the next level. If it does not work after three tries, the level gets easier. Three goals earn a 75-coin bonus.</p><div class="row">Goal 20 · Corner 35 · Curl 40 · Over the wall 50</div><p>Practice any level for free. Practice scores stay out of your wallet.</p>'+btn('close','Got it','primary'));return}
  if(id==='pause'){G.paused=true;touch=null;guide.hide();drawSwipe();modal('<h2>Time out</h2><p>Your kicks are kept. You can finish this round later.</p>'+btn('close','Resume','primary')+btn('return','Leave round','text'));return}
  if(id==='close'){overlay.hidden=true;G.paused=false;return}
  if(id==='return'){home(G.mode==='cup'?'Cup':'Journey');return}

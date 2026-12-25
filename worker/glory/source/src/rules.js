@@ -1,5 +1,5 @@
 import * as P from './physics.js';
-import {level,classic,men,groups,finals,week,weekly,LEVEL_COUNT} from './levels.js';
+import {level,classic,men,groups,finals,week,weekly,LEVEL_COUNT,PASS,easeOf} from './levels.js';
 export const catalog={
  // super shots: picked before a kick, one a round (two with Extra Charge). The number is the shot's id
  Shots:[['Classic',0,'#ffffff','Your own swipe. Always ready.'],['Banana',250,'#ffe23d','A huge bend. Goes right around the wall.'],['Rocket',900,'#ff7a1c','So fast the keeper is late.'],['Dipper',400,'#3fe0ff','Up over the wall, then it drops like a stone.'],['Ghost',600,'#c08bff','It wobbles in the air and fools the keeper.'],['Wall Breaker',750,'#ff3d5c','Blasts a hole through the wall!'],['Legend',2000,'#ffc21a','Rocket speed that breaks the wall too.']],
@@ -98,11 +98,11 @@ export function apply(p,cmd){
  }else if(cmd.type==='round'){
   const cup=cmd.mode==='cup',fast=cmd.mode==='rush',w=week();
   if(!['cup','career','rush'].includes(cmd.mode)||!Number.isInteger(i)||i<0||(fast?(!rush.includes(i)||rush.indexOf(i)>(p.rush||0)):i>=Math.min(LEVEL_COUNT,p.unlocked))||!Array.isArray(cmd.shots)||cmd.shots.length!==3||cup&&cmd.week!==w)throw Error('Round unavailable');
-  let score=0,goals=0,miss=0,supers=0;
+  let score=0,goals=0,miss=0,supers=0;const ease=easeOf(p,i);
   cmd.shots.forEach((a,k)=>{
    if(a[5]&&(cup||!owns(p,'Shots',a[5])||++supers>charges(p)))throw Error('No charge left');
    if(cup&&a[2]>31.51)throw Error('No boosts in the cup');
-   const L=cup||fast?classic(cup?weekly(w,k):i,p.age,cup,miss):level(i,p.age,false,miss,k);
+   const L=cup||fast?classic(cup?weekly(w,k):i,p.age,cup,miss):level(i,p.age,false,miss,k,ease);
    const res=simulate(L,a);
    if(res.goal){goals++;score+=res.points;miss=0}else miss++;
   });
@@ -112,9 +112,11 @@ export function apply(p,cmd){
   }else{
    if(goals===3)score+=75;
    if(fast){const r=rush.indexOf(i);p.walls=p.walls||[];p.walls[r]=Math.max(p.walls[r]||0,goals);if(goals)p.rush=Math.max(p.rush||0,r+1)}else{
-   if(goals&&!p.stars[i]&&finals.includes(i+1))score+=500;
+   const before=p.stars[i]||0,open=p.unlocked>i+1;if(goals>=PASS&&before<PASS&&!open&&finals.includes(i+1))score+=500;
    p.stars[i]=Math.max(p.stars[i]||0,goals);
-   if(goals)p.unlocked=Math.min(LEVEL_COUNT,Math.max(p.unlocked,i+2));
+   if(goals>=PASS)p.unlocked=Math.min(LEVEL_COUNT,Math.max(p.unlocked,i+2));
+   // rounds that did not pass, so the level can help; forgotten once it is passed
+   p.tries=p.tries||{};if(p.stars[i]>=PASS)delete p.tries[i];else p.tries[i]=Math.min(9,(p.tries[i]||0)+1);
    }
    p.goals+=goals;p.coins+=score;p.xp+=goals*30+10;
   }

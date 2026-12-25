@@ -66,23 +66,32 @@ const MAKE={
 const X=[[],[],'gjt','',[],'dqr','','mhc','','ktr'],BOSS=['swv','wks','wgf','wjv','iwf','kdm','wav','mjw','wgn','kjg'];
 const seen={},USE=ROAD.join('').split('').map(c=>{const u=seen[c]||0;seen[c]=u+1;return u});
 export const kindOf=i=>ROAD[Math.floor(i/10)][i%10];
-export function level(i,age='U12',ranked=false,miss=0,kick=0){
+// two goals open the next level. After three rounds without them the level gets easier, and easier again after each more
+export const PASS=2,easeOf=(p,i)=>{const n=p.tries&&p.tries[i]||0;return n<3?0:Math.min(3,n-2)};
+export function level(i,age='U12',ranked=false,miss=0,kick=0,ease=0){
  if(ranked)return classic(i,age,ranked,miss);
  const n=i+1,r=Math.floor(i/10),c=ROAD[r][i%10],u=USE[i],boss=bosses[n],aid=Math.max(0,2-groups.indexOf(age))+Math.min(2,miss),place=PLACE[r];
- const t=Math.min(1,i/99),kind=boss?BOSS[r][kick]:c==='x'?X[r][kick]:c,s=(i%2?-1:1)*(kick===1?-1:1);
+ const t=Math.min(1,i/99)*[1,.5,.25,0][ease],kind=boss?BOSS[r][kick]:c==='x'?X[r][kick]:c,s=(i%2?-1:1)*(kick===1?-1:1);
  const man=place==='snow'?{k:'snow',r:.34,h:1.7}:place==='beach'?{k:'beach',r:.4,h:1.5}:{k:'dummy',r:.2,h:1.8};
- const m=MAKE[kind](t,s,kick,c==='x'||boss?2:u,man),e=Math.max(0,Math.min(1,.08+.62*t+(boss?.12:0)-aid*.085));
+ const m=MAKE[kind](t,s,kick,c==='x'||boss?2:u,man),e=Math.max(0,Math.min(1,.08+.62*t+(boss&&!ease?.12:0)-aid*.085));
  const keeper={react:.36-.12*e,reach:.45+.31*e,read:.30+.48*e,track:.4+.38*e,quick:.58+.24*e,early:.24+.11*e};
  if(m.slow){keeper.react+=.10;keeper.reach-=.10;keeper.quick*=.82}
  if(m.giant){keeper.reach+=.12;keeper.react+=.10;keeper.quick*=.80;}
+ if(ease){ // he reacts later, reaches less far and moves more slowly; the wall loses players, and hoops, holes and friends are easier to hit
+  keeper.react+=.06*ease;keeper.reach-=.07*ease;keeper.quick*=1-.12*ease;keeper.read*=1-.12*ease;
+  if(m.wall)m.wall=[Math.max(1,m.wall[0]-ease),m.wall[1],m.wall[2]];
+  if(m.men&&kind!=='g'){const n=Math.max(1,m.men.length-ease);if(kind==='b')m.men=m.men.filter((_,q)=>q%2===0||ease<2);else m.men=m.men.slice(0,n)}
+  if(m.sheet&&ease>1&&m.sheet.length<2)m.sheet=[...m.sheet,{...m.sheet[0],x:-m.sheet[0].x}];
+  if(m.sheet)m.sheet=m.sheet.map(h=>({...h,r:Math.min(1.15,h.r+.17*ease)})); if(m.ring){m.ring.r+=.1*ease;m.empty=1} if(m.mate)m.mate.r+=.1*ease;
+  if(m.wind)m.wind=[m.wind[0]*(1-.25*ease),0]; if(m.swing&&ease>1)m.empty=1; if(m.long){keeper.react+=.05*ease;keeper.reach-=.04*ease;if(ease>1)m.wall=0} }
  if(boss){ // each one has a weak spot
   if(r===1){keeper.read=.12;keeper.track=.1;keeper.early+=.12} if(r===2)keeper.react+=.09; if(r===4){keeper.reach+=.05;keeper.quick*=.85}
   if(r===7){keeper.read=.05;keeper.track=.12;keeper.react-=.03} }
  const colors=[0xef3754,0x8e44f8,0xff7426,0xe62641,0x00a28e,0x322784];
- return {index:i,n,r,kind,main:c,kick,boss,aid,title:boss||NAMES[c][u%NAMES[c].length],tip:boss?BOSS_TIP[r]:KIND[c][1],how:KIND[kind],place,ball:m.ball,empty:!!m.empty,
+ return {index:i,n,r,kind,main:c,kick,boss,aid:aid+ease,ease,title:boss||NAMES[c][u%NAMES[c].length],tip:boss?BOSS_TIP[r]:KIND[c][1],how:KIND[kind],place,ball:m.ball,empty:!!m.empty,
   wallCount:m.wall?m.wall[0]:0,wallDist:m.wall?m.wall[1]:9.15,wallSide:m.wall?m.wall[2]:Math.sign(m.ball[0])||1,men:m.men||null,
-  wind:m.wind||(place==='storm'?[(i%2?-1:1)*2.2,0]:null),grav:place==='moon'?4.2:0,sheet:m.sheet||null,ring:m.ring||null,mate:m.mate||null,out:m.out||(boss&&r===5?3.2:0),home:m.home,swing:m.swing||0,long:m.long||0,low:m.low||0,giant:m.giant||0,near:m.near||0,
-  shift:boss&&r===6?1.25*s:0,keeper,kit:{shirt:colors[i%6],socks:colors[i%6],shorts:0xffffff},kicks:3,guide:i<10||aid>0?'full':i<40?'short':'none'};
+  wind:m.wind||(place==='storm'?[(i%2?-1:1)*2.2*(1-.3*ease),0]:null),grav:place==='moon'?4.2:0,sheet:m.sheet||null,ring:m.ring||null,mate:m.mate||null,out:m.out||(boss&&r===5?3.2:0),home:m.home,swing:m.swing||0,long:m.long||0,low:m.low||0,giant:m.giant||0,near:m.near||0,
+  shift:boss&&r===6?1.25*s:0,keeper,kit:{shirt:colors[i%6],socks:colors[i%6],shorts:0xffffff},kicks:3,guide:i<10||aid>0||ease?'full':i<40?'short':'none'};
 }
 // ---- Wall Rush and the Weekly Cup keep their own fifty walls
 const F=[3,8,15,25,35,50];
