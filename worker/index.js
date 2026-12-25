@@ -17,7 +17,8 @@ import { sendCode } from "./email.js";
 import { ask } from "./ask.js";
 import { play, tidyPlay } from "./play.js";
 import { duelRoute, DuelLobby } from "./duel.js";
-import { newsRoute, newsUpload } from "./news.js";
+import { newsRoute } from "./news.js";
+import { scoresRoute, scoresTick } from "./scores.js";
 export { DuelLobby };   // Penalty Duel online: one lobby per academy
 
 const SUPABASE_URL = "https://pklgynkyabqfyazmzuvu.supabase.co";
@@ -69,13 +70,9 @@ export default {
       try { return await academyPage(request, env, url); }
       catch (e) { console.log("academy page error", e && e.stack || e); return env.ASSETS.fetch(request); }
     }
-    // football news for kids: the daily stories and their audio (worker/news.js)
-    if (url.pathname.startsWith("/api/news/audio/")) {
-      try { return await newsUpload(request, env, url, { rpcPublic: rpc }); }
-      catch (e) { console.log("news upload error", e && e.stack || e); return new Response(JSON.stringify({ error: "server_error" }), { status: 500 }); }
-    }
-    if (url.pathname === "/news" || url.pathname.startsWith("/news/") || url.pathname.startsWith("/audio/daily/") || url.pathname === "/news-sitemap.xml") {
-      try { return await newsRoute(request, env, url, { rpcPublic: rpc }); }
+    // football scores for kids (worker/news.js, worker/scores.js)
+    if (url.pathname === "/news" || url.pathname.startsWith("/news/")) {
+      try { return await newsRoute(request, env, url); }
       catch (e) { console.log("news error", e && e.stack || e); return new Response("Something went wrong. Please try again.", { status: 503 }); }
     }
     // the free games: names, points, the public board and saves (their own D1 database, PLAY)
@@ -119,6 +116,7 @@ export default {
   // every minute: the reminders and coach news that are due go out as push notifications
   async scheduled(event, env, ctx) {
     if (new Date(event.scheduledTime).toISOString().slice(11, 16) === "08:07") ctx.waitUntil(tidyPlay(env).catch((e) => console.log("tidy failed", e && e.message)));
+    ctx.waitUntil(scoresTick(env, new Date(event.scheduledTime)).catch((e) => console.log("scores failed", e && e.message)));
     ctx.waitUntil(runPush(env, rpc).then(
       (r) => { if (r && (r.sent || r.gone || r.failed)) console.log("push", JSON.stringify(r)); },
       (e) => console.log("push run failed", e && e.message)));
@@ -144,6 +142,10 @@ async function route(request, env, ctx, url) {
     try { await rpc(env, "pr_push_result", { p_key: await dbKey(env.VAPID_PRIVATE_KEY), p_gone: [], p_failed: [], p_ok: [] }); }
     catch (e) { database = false; }
     return json({ key: true, database, publicKey: VAPID_PUBLIC_KEY });
+  }
+  // the football scores the News tab draws
+  if (p[0] === "api" && p[1] === "scores" && p.length === 2 && m === "GET") {
+    const r = json(await scoresRoute(env, url)); r.headers.set("cache-control", "public, max-age=300"); return r;
   }
   if (p[0] === "api" && p[1] === "duel" && p.length === 2) return duelRoute(request, env, url, { rpc, body, json, fail });
   // a sign-in code by email

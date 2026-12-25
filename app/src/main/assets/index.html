@@ -1206,8 +1206,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
 @media (min-width: 760px) { .news { grid-template-columns: 1fr 1fr; } .news > .nw-box, .news > .nb-head { grid-column: 1 / -1; } .nw-box { grid-template-columns: 1fr 1fr; } .nw-box > .nw-h, .nw-box > .nw-grid, .nw-box > .nw-soon, .nw-box > .nw-first, .nw-box > p { grid-column: 1 / -1; } .nw-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .nb-bg::before, .nb-art { animation: none !important; transition: none !important; } }
 
-.nw-now .nw-day { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; grid-column: 1 / -1; } .nw-day h2 { font: 400 32px/1 "Lilita One", sans-serif; color: inherit; margin: 0; } .nw-day span { font-weight: 800; opacity: .8; }
-.nw-all { grid-column: 1 / -1; min-height: 52px; border: 0; border-radius: 18px; background: #ffd23f; color: #3b2500; font: 400 20px/1 "Lilita One", sans-serif; cursor: pointer; box-shadow: 0 5px 0 #c98f00; margin-bottom: 8px; }
+.news > .nw-scores { display: block; background: #0b102e; border-radius: 28px; padding: 14px; margin-bottom: 4px; } .nw-scores .loading { color: #fff; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -4117,7 +4116,8 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
 
   /* ================= News: football stories for kids, to read and to hear =================
      Football academies only, for families and the child's tablet (not the coach's bar, which is full).
-     The daily stories come from the database (pr_news_list); the players, the World Cup and the awards
+     It opens with the scores: results, next games, tables and scorers in pictures (site/js/scores.js,
+     numbers from /api/scores). Below them, the players, the World Cup and the awards
      from the site's list (kickademy.ca/news-data/index.json). A story opens over the app, as the site's
      own page without its menus (?embed=1), so the audio and the quiz work the same in both places. */
   function withNews(list) {
@@ -4126,10 +4126,9 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     const out = list.slice(); out.splice(i < 0 ? out.length : i + 1, 0, ["news", "News", "i-news"]);
     return out;
   }
-  const NEWS = { sec: "", data: null, list: null, at: 0 };
+  const NEWS = { sec: "", data: null, scores: null, at: 0 };
   // each part of the News tab is a big picture to tap: art (media/newsart), title, one line
   const NEWS_PARTS = {
-    today: ["today", "Today’s news", "Fresh football stories every morning"],
     players: ["players", "100+ players", "The legends and the stars of today"],
     "world-cup": ["planet", "World Cup", "Every champion from 1930 to 2026"],
     awards: ["awards", "Golden awards", "The best players and the top scorers"] };
@@ -4141,32 +4140,27 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
       el("span", { class: "nb-tx" }, [el(open ? "b" : "h2", { text: part[1] }), el("span", { text: line || part[2] })])].filter(Boolean);
     return open ? el("button", { type: "button", class: "nb nb-" + part[0], "data-news": id, onclick: open }, kids) : el("div", { class: "nb nb-" + part[0] + " nb-head" }, kids);
   }
-  function newsList() {
-    if (NEWS.list && Date.now() - NEWS.at < 600000) return Promise.resolve(NEWS.list);
-    return rpc("pr_news_list", { p_limit: 30 }).then(function (l) { NEWS.at = Date.now(); NEWS.list = l || []; return NEWS.list; });
+  // the scores: the drawing code and its style come once from the site, the numbers every five minutes
+  function loadScores() {
+    const at = siteBase() + "/site/", need = function (tag, attrs) { return new Promise(function (ok, no) { const x = el(tag, attrs); x.onload = ok; x.onerror = function () { x.remove(); no(new Error("scores")); }; document.head.appendChild(x); }); };
+    const draw = window.KickScores ? Promise.resolve() : Promise.all([need("link", { rel: "stylesheet", href: at + "scores.css?v=1" }), need("script", { src: at + "js/scores.js?v=1" })]);
+    const nums = NEWS.scores && Date.now() - NEWS.at < 300000 ? Promise.resolve(NEWS.scores) : fetch(siteBase() + "/api/scores").then(function (r) { if (!r.ok) throw new Error("scores"); return r.json(); })
+      .then(function (d) { NEWS.scores = d; NEWS.at = Date.now(); return d; });
+    return Promise.all([nums, draw]).then(function (x) { return x[0]; });
   }
   function renderNews(R) {
-    view.appendChild(header({ title: "News", sub: "Real football news, to read or listen to", role: S.kid ? "" : isCoach() ? "Coach" : "Parent" }));
+    view.appendChild(header({ title: "News", sub: "Football scores and stars", role: S.kid ? "" : isCoach() ? "Coach" : "Parent" }));
     const body = el("div", { class: "pad news" });
     view.appendChild(body);
     const open = function (sec) { return function () { NEWS.sec = sec; render(); window.scrollTo(0, 0); }; };
     if (!NEWS.sec) {
-      // the news itself comes first: the newest day's stories, then the other parts as pictures
-      const top0 = el("div", { class: "nw-box nw-now" }, [el("p", { class: "loading", text: "Loading today’s news…" })]);
+      // the scores come first, then the other parts as pictures
+      const top0 = el("div", { class: "nw-box nw-scores" }, [el("p", { class: "loading", text: "Loading the scores…" })]);
       body.appendChild(top0);
-      const parts = Object.keys(NEWS_PARTS).filter(function (id) { return id !== "today"; }).map(function (id) { return newsBanner(id, NEWS_PARTS[id], open(id)); });
-      parts.forEach(function (b) { body.appendChild(b); });
-      const none = function () { if (alive(R)) { top0.replaceWith(newsBanner("today", NEWS_PARTS.today, open("today"))); } };
-      newsList().then(function (l) {
-        if (!l.length) return none();
-        const now = l.filter(function (s) { return s.published_on === l[0].published_on; }).slice(0, 8);
-        return loadNewsIndex().catch(function () { return []; }).then(function (idx) {
-          if (!alive(R)) return;
-          const d = new Date(l[0].published_on + "T12:00:00");
-          top0.replaceChildren.apply(top0, [el("div", { class: "nw-day" }, [el("h2", { text: "Today’s news" }), el("span", { text: d.toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric" }) })])]
-            .concat(now.map(function (s, i) { return newsStory(s, idx, i); }), l.length > now.length ? [el("button", { type: "button", class: "nw-all", onclick: open("today"), text: "All the news" })] : []));
-        });
-      }).catch(none);
+      Object.keys(NEWS_PARTS).forEach(function (id) { body.appendChild(newsBanner(id, NEWS_PARTS[id], open(id))); });
+      loadScores().then(function (d) {
+        if (alive(R)) window.KickScores(top0, d, { audio: siteBase() + "/audio/teams/", img: siteBase(), open: function (slug, name) { openStory(name, "/players/" + slug); } });
+      }).catch(function () { if (alive(R)) top0.replaceChildren(msgBox("warn", "Couldn't load the scores. Check the connection and try again.")); });
       return;
     }
     const top = newsBanner(NEWS.sec, NEWS_PARTS[NEWS.sec]);
@@ -4176,15 +4170,6 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     body.appendChild(box);
     const done = function (kids) { if (alive(R)) box.replaceChildren.apply(box, kids); };
     const fail = function () { done([msgBox("warn", "Couldn't load the stories. Check the connection and try again.")]); };
-    const soon = function () { done([el("div", { class: "nw-soon" }, [el("b", { text: "The first stories come in the morning" }), el("span", { text: "Until then, meet the players or travel through the World Cups." })]),
-      newsBanner("players", NEWS_PARTS.players, open("players")), newsBanner("world-cup", NEWS_PARTS["world-cup"], open("world-cup"))]); };
-    if (NEWS.sec === "today") {
-      newsList().then(function (list) {
-        if (!list.length) return soon();
-        loadNewsIndex().catch(function () { return []; }).then(function (idx) { done(list.map(function (s, i) { return newsStory(s, idx, i); })); });
-      }, function (err) { if (err && err.message === "offline") fail(); else soon(); });
-      return;
-    }
     loadNewsIndex().then(function (idx) {
       if (NEWS.sec === "players") return done([["current", "Stars of today"], ["legend", "Legends"]].reduce(function (out, g) {
         return out.concat([el("h3", { class: "nw-h", text: g[1] }), el("div", { class: "nw-grid nw-" + g[0] }, idx.filter(function (i) { return i.kind === "player" && i.status === g[0]; }).map(newsPlayer))]);
@@ -4219,13 +4204,6 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     const year = /^\d{4}$/.test(i.slug) ? i.slug : "", won = year ? i.sub.replace("Winner: ", "") : "";
     return el("button", { type: "button", class: "nw-ticket nw-" + (CUP_SHIRT[won] || "all"), onclick: function () { openStory(i.title, i.path); } }, [
       el("span", { class: "nw-year", text: year || "Start here" }), year ? el("img", { class: "nw-cup", src: siteBase() + "/media/cups/" + year + "-1.webp", alt: "", loading: "lazy" }) : null, el("span", { class: "nw-win" }, [el("b", { text: won || i.title }), el("span", { text: year ? i.title.split(" · ")[1] : i.sub })])].filter(Boolean));
-  }
-  function newsStory(s, idx, n) {
-    const who = (s.players || []).map(function (x) { return idx.find(function (i) { return i.kind === "player" && i.slug === x; }); }).find(Boolean);
-    const lg = s.league || "Football";
-    return el("button", { type: "button", class: "nw-story nw-s" + n % 4 + (n ? "" : " nw-first"), onclick: function () { openStory(s.title, "/news/" + s.slug); } }, [
-      el("span", { class: "nw-pic" }, [who ? newsPhoto(who.img, who.title) : el("img", { class: "nw-ball", src: (location.protocol === "file:" ? "" : "/") + "media/newsart/today.webp", alt: "" })]),
-      el("span", { class: "nw-stx" }, [el("small", { text: lg + (s.audio_seconds ? ", " + newsMins(s.audio_seconds) + " to listen" : "") }), el("b", { text: s.title })])]);
   }
   function openStory(title, path) {
     const frame = el("iframe", { src: siteBase() + path + "?embed=1" + (S.kid ? "&kid=1" : ""), title: title, allow: "autoplay", class: "game-frame" });
