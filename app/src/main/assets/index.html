@@ -1137,7 +1137,7 @@
   .kid-door a { color: var(--accent, #d4ff3a); }
 
 /* the News tab: every part is a picture that breaks out of its frame */
-.news { display: grid; gap: 34px; padding-top: 30px; }
+.news { display: grid; gap: 26px; padding-top: 4px; } .news > * { min-width: 0; }
 .nb { --h: 214px; position: relative; display: block; width: 100%; height: var(--h); padding: 0; border: 0; background: none; color: #fff; text-align: left; cursor: pointer; border-radius: 28px; font-family: "Nunito", system-ui, sans-serif; touch-action: manipulation; }
 .nb:focus-visible { outline: 4px solid #ffd23f; outline-offset: 4px; }
 .nb-bg { position: absolute; inset: 0; border-radius: 28px; overflow: hidden; box-shadow: 0 8px 0 rgba(0, 0, 0, .35); }
@@ -1147,38 +1147,12 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
 .nb-tx { position: absolute; left: 20px; bottom: 18px; width: 46%; display: grid; gap: 6px; }
 .nb-tx b, .nb-tx h2 { margin: 0; font: 400 34px/.98 "Lilita One", system-ui, sans-serif; letter-spacing: .2px; text-shadow: 0 3px 0 rgba(0, 0, 0, .28); text-transform: none; color: #fff; }
 .nb-tx span { font-weight: 800; font-size: 15px; line-height: 1.25; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
-.nb-today { --h: 268px; }
-.nb-today .nb-bg { background: linear-gradient(150deg, #ff5a36, #d81f4a 70%); }
-.nb-today .nb-bg::before { inset: -60%; background: repeating-conic-gradient(from 0deg at 62% 48%, rgba(255, 214, 80, .34) 0 9deg, transparent 9deg 20deg); animation: nbTurn 90s linear infinite; }
-.nb-today .nb-art { right: -16px; top: -26px; width: min(69%, 322px); }
-.nb-today .nb-tx { width: 40%; } .nb-today .nb-tx b { font-size: 39px; }
-.nb-today .nb-bg::after { background: linear-gradient(75deg, rgba(150, 10, 40, .75) 12%, transparent 52%); }
-.nb-players { --h: 252px; }
-.nb-players .nb-bg { background: radial-gradient(120% 90% at 50% 0, #6fe3ff 0, #2b7cf0 32%, #12267c 72%, #0b1552); }
-.nb-players .nb-bg::before { background: conic-gradient(from 180deg at 50% -12%, transparent 0 22deg, rgba(255, 255, 255, .0) 0), repeating-conic-gradient(from 140deg at 50% -20%, rgba(255, 255, 255, .20) 0 7deg, transparent 7deg 16deg); }
-.nb-players .nb-bg::after { top: auto; height: 46%; background: linear-gradient(transparent, #0a1248 78%); }
-.nb-word { position: absolute; left: 0; right: 0; top: 12px; text-align: center; font: 400 min(23.5vw, 104px)/1 "Lilita One", system-ui, sans-serif; letter-spacing: -1px; color: #fff; opacity: .95; overflow: hidden; }
-.nb-players .nb-art { left: 50%; margin-left: max(-49%, -215px); width: min(98%, 430px); bottom: 30px; -webkit-mask: linear-gradient(#000 74%, transparent 92%); mask: linear-gradient(#000 74%, transparent 92%); }
-.nb-players .nb-tx { left: 20px; right: 20px; bottom: 15px; width: auto; gap: 1px; } .nb-players .nb-tx b, .nb-players .nb-tx h2 { font-size: 32px; }
-.nb-planet { --h: 246px; }
-.nb-planet .nb-bg { background: radial-gradient(90% 120% at 78% 45%, #6a3df0 0, #2b1a86 45%, #120b45); }
-.nb-planet .nb-bg::before { background-image: radial-gradient(circle, #fff 0 1.3px, transparent 1.8px), radial-gradient(circle, #ffe08a 0 1.8px, transparent 2.4px), radial-gradient(circle, #9fdcff 0 1px, transparent 1.5px); background-size: 83px 71px, 137px 119px, 59px 47px; background-position: 12px 18px, 50px 70px, 30px 8px; }
-.nb-planet .nb-art { right: -12px; top: -30px; width: min(76%, 345px); animation: nbRock 9s ease-in-out infinite alternate; transform-origin: 50% 70%; }
-.nb-planet .nb-tx { width: 33%; bottom: 15px; }
-.nb-awards { --h: 236px; }
-.nb-awards .nb-bg { background: linear-gradient(120deg, #ffb52e, #ff7a1a 60%, #e2401a); }
-.nb-awards .nb-bg::before { background: conic-gradient(from 146deg at 26% -30%, transparent 0 12deg, rgba(255, 255, 255, .38) 12deg 34deg, transparent 34deg), conic-gradient(from 176deg at 4% -30%, transparent 0 0deg, rgba(255, 255, 255, .0) 0), conic-gradient(from 176deg at 40% -40%, rgba(255, 255, 255, .22) 0 18deg, transparent 18deg); }
-.nb-awards .nb-art { left: -4px; bottom: 0; width: min(62%, 262px); border-radius: 0 0 0 28px; }
-.nb-awards .nb-tx { left: auto; right: 16px; bottom: 26px; width: 43%; }
 .nb-ballon { --h: 206px; } .nb-ballon .nb-bg { background: radial-gradient(80% 130% at 76% 40%, #ffe9a8 0, #e0246f 42%, #5b1170); }
 .nb-ballon .nb-art { right: 2px; top: -26px; width: min(58%, 248px); }
 .nb-ballon .nb-tx, .nb-boot .nb-tx { width: 39%; }
 .nb-boot { --h: 206px; } .nb-boot .nb-bg { background: radial-gradient(80% 130% at 76% 50%, #baffdf 0, #12a37a 46%, #06493f); }
 .nb-boot .nb-bg::before { background: repeating-linear-gradient(-58deg, rgba(255, 255, 255, .12) 0 14px, transparent 14px 40px); }
 .nb-boot .nb-art { right: 8px; top: -14px; width: min(50%, 214px); rotate: -9deg; }
-.nb-head { cursor: default; margin-top: 4px; }
-.nb-back { position: absolute; left: 12px; top: 12px; width: 46px; height: 46px; border: 0; border-radius: 50%; background: rgba(8, 10, 40, .62); color: #fff; display: grid; place-items: center; cursor: pointer; }
-.nb-back svg { width: 22px; height: 22px; transform: rotate(180deg); }
 @keyframes nbTurn { to { transform: rotate(360deg); } } @keyframes nbRock { from { rotate: -3deg; } to { rotate: 3deg; } }
 .nw-box { display: grid; gap: 14px; } .nw-box .nb { margin-top: 24px; }
 .nw-soon { display: grid; gap: 4px; font: 800 16px/1.35 "Nunito", system-ui, sans-serif; } .nw-soon b, .nw-h { font: 400 26px/1.05 "Lilita One", system-ui, sans-serif; } .nw-h { margin: 12px 2px 0; text-transform: none; letter-spacing: .2px; }
@@ -1203,10 +1177,39 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
 .nw-stx { display: grid; align-content: center; gap: 6px; padding: 16px 15px; } .nw-stx small { font-size: 14px; font-weight: 900; } .nw-stx b { font: 400 22px/1.08 "Lilita One", system-ui, sans-serif; text-wrap: balance; }
 .nw-first { grid-template-columns: 1fr; } .nw-first .nw-pic { height: 210px; } .nw-first .nw-stx b { font-size: 29px; }
 .nw-box button:focus-visible { outline: 4px solid #ffd23f; outline-offset: 3px; }
-@media (min-width: 760px) { .news { grid-template-columns: 1fr 1fr; } .news > .nw-box, .news > .nb-head { grid-column: 1 / -1; } .nw-box { grid-template-columns: 1fr 1fr; } .nw-box > .nw-h, .nw-box > .nw-grid, .nw-box > .nw-soon, .nw-box > .nw-first, .nw-box > p { grid-column: 1 / -1; } .nw-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); } }
+@media (min-width: 760px) { .nw-box { grid-template-columns: 1fr 1fr; } .nw-box > .nw-h, .nw-box > .nw-grid, .nw-box > .nw-soon, .nw-box > .nw-first, .nw-box > p { grid-column: 1 / -1; } .nw-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .nb-bg::before, .nb-art { animation: none !important; transition: none !important; } }
 
 .news > .nw-scores { display: block; background: #0b102e; border-radius: 28px; padding: 14px; margin-bottom: 4px; } .nw-scores .loading { color: #fff; }
+/* the News front page: four picture doors that are always there, then a taste of each part */
+.kh-doors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.kh-door { position: relative; display: block; height: 116px; padding: 0; border: 0; border-radius: 22px; overflow: hidden; color: #fff; text-decoration: none; cursor: pointer; box-shadow: 0 6px 0 rgba(0, 0, 0, .35); touch-action: manipulation; background: var(--d); }
+.kh-door img { position: absolute; left: 50%; top: 5px; height: 78px; width: auto; max-width: none; transform: translateX(-50%); }
+.kh-door b { position: absolute; inset: auto 0 0; padding: 22px 2px 10px; text-align: center; font: 400 17px/1 "Lilita One", system-ui, sans-serif; background: linear-gradient(transparent, rgba(5, 8, 36, .82) 55%); white-space: nowrap; }
+.kh-door:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0, 0, 0, .35); }
+.kh-scores { --d: linear-gradient(160deg, #ff7a3d, #cf1c48); } .kh-players { --d: linear-gradient(160deg, #57cbff, #1d46b8); } .kh-world-cup { --d: linear-gradient(160deg, #7a4cff, #251376); } .kh-awards { --d: linear-gradient(160deg, #ffc23a, #e0591a); }
+.kh-players img { height: 96px; top: 8px; }
+.kh-part { display: grid; gap: 13px; min-width: 0; }
+.kh-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .kh-head h2 { margin: 0; font: 400 26px/1.05 "Lilita One", system-ui, sans-serif; color: #fff; text-transform: none; letter-spacing: .2px; }
+.kh-all { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border: 0; border-radius: 999px; background: #ffd23f; color: #3b2500; font: 400 18px/1 "Lilita One", system-ui, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.kh-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin-inline: -16px; padding: 2px 16px 8px; scroll-padding: 16px; } .kh-row::-webkit-scrollbar { display: none; } .kh-row > * { flex: none; scroll-snap-align: start; }
+.kh-star { position: relative; display: block; width: 100%; height: 250px; padding: 0; border: 0; border-radius: 28px; overflow: hidden; background: radial-gradient(circle at 74% 30%, #6fe3ff, #2468e0 45%, #101f6b); color: #fff; text-align: left; text-decoration: none; cursor: pointer; box-shadow: 0 7px 0 rgba(0, 0, 0, .35); }
+.kh-star img { position: absolute; right: 0; top: 0; width: 60%; height: 100%; object-fit: cover; object-position: 50% 12%; -webkit-mask: linear-gradient(90deg, transparent, #000 34%); mask: linear-gradient(90deg, transparent, #000 34%); }
+.kh-star span { position: absolute; left: 20px; bottom: 20px; width: 50%; display: grid; gap: 7px; font: 800 16px/1.25 "Nunito", system-ui, sans-serif; text-shadow: 0 2px 6px rgba(6, 10, 50, .75); } .kh-star b { font: 400 34px/.98 "Lilita One", system-ui, sans-serif; }
+.kh-cup { position: relative; display: block; width: 196px; height: 150px; padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: #251376; color: #fff; text-align: left; text-decoration: none; cursor: pointer; }
+.kh-cup img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .kh-cup span { position: absolute; inset: auto 0 0; padding: 40px 13px 11px; display: flex; align-items: baseline; gap: 8px; background: linear-gradient(transparent, rgba(8, 5, 45, .93) 65%); font: 800 16px/1 "Nunito", system-ui, sans-serif; } .kh-cup b { font: 400 27px/1 "Lilita One", system-ui, sans-serif; color: #ffd23f; }
+.kh-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .kh-prize { position: relative; display: block; height: 172px; padding: 0; border: 0; border-radius: 24px; overflow: hidden; color: #fff; text-decoration: none; cursor: pointer; box-shadow: 0 6px 0 rgba(0, 0, 0, .35); background: linear-gradient(160deg, #e0246f, #5b1170); } .kh-prize + .kh-prize { background: linear-gradient(160deg, #12a37a, #06493f); }
+.kh-prize img { position: absolute; left: 50%; top: 10px; height: 118px; width: auto; max-width: none; transform: translateX(-50%); } .kh-prize b { position: absolute; inset: auto 0 13px; text-align: center; font: 400 22px/1 "Lilita One", system-ui, sans-serif; }
+.kh button:focus-visible, .kh a:focus-visible { outline: 4px solid #ffd23f; outline-offset: -4px; }
+.kh-board { position: absolute; inset: 20px 8px auto; display: flex; gap: 5px; font: 400 36px/50px "Lilita One", system-ui, sans-serif; text-align: center; } .kh-board i { flex: 1; font-style: normal; border-radius: 12px; background: #0b102e; color: #fff; } .kh-board i:first-child { background: #b6ff2e; color: #12330a; }
+@media (min-width: 760px) { .kh-board { inset: 26px 50% auto; width: 168px; margin-left: -84px; right: auto; font-size: 62px; line-height: 88px; gap: 10px; } }
+/* inside a part the doors shrink to a bar that stays at the top */
+.kh-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 7px; margin: 0 -16px; padding: 10px 16px; background: rgba(7, 11, 40, .96); }
+.kh-bar button { flex: 1 1 auto; min-width: 0; min-height: 50px; padding: 0 9px; border: 0; border-radius: 16px; background: #1a2358; color: #d5ddff; font: 400 16px/1 "Lilita One", system-ui, sans-serif; white-space: nowrap; cursor: pointer; touch-action: manipulation; } .kh-bar [aria-current] { background: #ffd23f; color: #3b2500; }
+.kh-bar .kh-back { flex: 0 0 46px; padding: 0; display: grid; place-items: center; } .kh-back svg { width: 22px; height: 22px; transform: rotate(180deg); }
+@media (min-width: 760px) { .kh-door { height: 178px; } .kh-door img { height: 130px; } .kh-players img { height: 150px; } .kh-door b { font-size: 26px; padding-bottom: 16px; } .kh-star { height: 320px; } .kh-star img { width: 46%; } .kh-star b { font-size: 50px; } .kh-cup { width: 250px; height: 180px; } .kh-prize { height: 220px; } .kh-prize img { height: 160px; } .kh-bar button { font-size: 20px; } }
+@media (max-width: 359px) { .kh-door b, .kh-bar button { font-size: 14px; } }
+.nw-who { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; grid-column: 1 / -1; } .nw-who button { min-height: 50px; border: 0; border-radius: 18px; background: #1a2358; color: #fff; font: 400 19px/1 "Lilita One", system-ui, sans-serif; cursor: pointer; } .nw-who [aria-pressed=true] { background: #2f6bff; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2249,7 +2252,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     if (tab === "players") S.open = "";
     // tapping Sessions again goes back to the list; coming back from a player keeps the session open
     if (tab === "sessions" && S.tab === "sessions") { setSession(""); S.sessionView = ""; }
-    S.tab = tab; S.sub = "month"; S.academyView = "";
+    S.tab = tab; S.sub = "month"; S.academyView = ""; NEWS.sec = "";
     forget();   // a tab is always opened with fresh data: the coach or a family may have changed something
     render(); window.scrollTo(0, 0);
     recheck(tab);
@@ -4126,60 +4129,79 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     const out = list.slice(); out.splice(i < 0 ? out.length : i + 1, 0, ["news", "News", "i-news"]);
     return out;
   }
-  const NEWS = { sec: "", data: null, scores: null, at: 0 };
-  // each part of the News tab is a big picture to tap: art (media/newsart), title, one line
-  const NEWS_PARTS = {
-    players: ["players", "100+ players", "The legends and the stars of today"],
-    "world-cup": ["planet", "World Cup", "Every champion from 1930 to 2026"],
-    awards: ["awards", "Golden awards", "The best players and the top scorers"] };
+  const NEWS = { sec: "", who: "current", lg: "", view: "", data: null, scores: null, at: 0 };
+  // the parts of the News tab: name, picture (media/newsart)
+  const NEWS_PARTS = { scores: ["Scores", "today"], players: ["Players", "players"], "world-cup": ["World Cup", "planet"], awards: ["Awards", "awards"] };
   const NEWS_SMALL = { "ballon-dor": ["ballon", "Ballon d’Or", "The golden ball and everyone who won it"], "golden-boot": ["boot", "Golden Boot", "The top scorers, year by year"] };
   function newsMins(sec) { return sec ? Math.max(1, Math.round(sec / 60)) + " min" : ""; }
   function newsBanner(id, part, open, line) {
-    const kids = [el("span", { class: "nb-bg", "aria-hidden": "true" }), id === "players" ? el("span", { class: "nb-word", "aria-hidden": "true", text: "LEGENDS" }) : null,
-      el("img", { class: "nb-art", src: (location.protocol === "file:" ? "" : "/") + "media/newsart/" + part[0] + ".webp", alt: "" }),
-      el("span", { class: "nb-tx" }, [el(open ? "b" : "h2", { text: part[1] }), el("span", { text: line || part[2] })])].filter(Boolean);
-    return open ? el("button", { type: "button", class: "nb nb-" + part[0], "data-news": id, onclick: open }, kids) : el("div", { class: "nb nb-" + part[0] + " nb-head" }, kids);
+    return el("button", { type: "button", class: "nb nb-" + part[0], "data-news": id, onclick: open }, [el("span", { class: "nb-bg", "aria-hidden": "true" }),
+      el("img", { class: "nb-art", src: (location.protocol === "file:" ? "" : "/") + "media/newsart/" + part[0] + ".webp", alt: "" }), el("span", { class: "nb-tx" }, [el("b", { text: part[1] }), el("span", { text: line })])]);
   }
   // the scores: the drawing code and its style come once from the site, the numbers every five minutes
   function loadScores() {
     const at = siteBase() + "/site/", need = function (tag, attrs) { return new Promise(function (ok, no) { const x = el(tag, attrs); x.onload = ok; x.onerror = function () { x.remove(); no(new Error("scores")); }; document.head.appendChild(x); }); };
-    const draw = window.KickScores ? Promise.resolve() : Promise.all([need("link", { rel: "stylesheet", href: at + "scores.css?v=1" }), need("script", { src: at + "js/scores.js?v=1" })]);
+    const draw = window.KickScores ? Promise.resolve() : Promise.all([need("link", { rel: "stylesheet", href: at + "scores.css?v=2" }), need("script", { src: at + "js/scores.js?v=2" })]);
     const nums = NEWS.scores && Date.now() - NEWS.at < 300000 ? Promise.resolve(NEWS.scores) : fetch(siteBase() + "/api/scores").then(function (r) { if (!r.ok) throw new Error("scores"); return r.json(); })
       .then(function (d) { NEWS.scores = d; NEWS.at = Date.now(); return d; });
     return Promise.all([nums, draw]).then(function (x) { return x[0]; });
   }
+  // the front page shows all four parts at once and a taste of each; inside a part, a bar stays on top to
+  // move to another part or back, so nothing is further than one tap away
   function renderNews(R) {
-    view.appendChild(header({ title: "News", sub: "Football scores and stars", role: S.kid ? "" : isCoach() ? "Coach" : "Parent" }));
-    const body = el("div", { class: "pad news" });
+    view.appendChild(header({ title: "News", sub: S.kid ? "" : "Scores, players and the World Cup", role: S.kid ? "" : isCoach() ? "Coach" : "Parent" }));
+    const body = el("div", { class: "pad news kh" });
     view.appendChild(body);
-    const open = function (sec) { return function () { NEWS.sec = sec; render(); window.scrollTo(0, 0); }; };
+    const go = function (sec, lg, v) { return function () { NEWS.sec = sec; NEWS.lg = lg || ""; NEWS.view = v || ""; render(); window.scrollTo(0, 0); }; };
+    const art = function (n) { return el("img", { src: (location.protocol === "file:" ? "" : "/") + "media/newsart/" + n + ".webp", alt: "" }); };
+    const drawScores = function (box, then) {
+      loadScores().then(function (d) { if (alive(R)) then(d); })
+        .catch(function () { if (alive(R)) box.replaceChildren(msgBox("warn", "Couldn't load the scores. Check the connection and try again.")); });
+    };
     if (!NEWS.sec) {
-      // the scores come first, then the other parts as pictures
-      const top0 = el("div", { class: "nw-box nw-scores" }, [el("p", { class: "loading", text: "Loading the scores…" })]);
-      body.appendChild(top0);
-      Object.keys(NEWS_PARTS).forEach(function (id) { body.appendChild(newsBanner(id, NEWS_PARTS[id], open(id))); });
-      loadScores().then(function (d) {
-        if (alive(R)) window.KickScores(top0, d, { audio: siteBase() + "/audio/teams/", img: siteBase(), open: function (slug, name) { openStory(name, "/players/" + slug); } });
-      }).catch(function () { if (alive(R)) top0.replaceChildren(msgBox("warn", "Couldn't load the scores. Check the connection and try again.")); });
+      const part = function (name, sec, kid) { return el("section", { class: "kh-part", "data-part": sec }, [el("div", { class: "kh-head" }, [el("h2", { text: name }), el("button", { type: "button", class: "kh-all", "aria-label": "See all: " + name, onclick: go(sec), text: "See all" })]), kid]); };
+      const peek = el("div", { class: "kh-row kh-peek" }, [el("p", { class: "loading", text: "Loading the scores…" })]);
+      const star = el("div"), cups = el("div", { class: "kh-row" });
+      const add = [el("nav", { class: "kh-doors", "aria-label": "Parts of the news" }, Object.keys(NEWS_PARTS).map(function (id) {
+        return el("button", { type: "button", class: "kh-door kh-" + id, "data-news": id, onclick: go(id) }, [id === "scores" ? el("span", { class: "kh-board", "aria-hidden": "true" }, [el("i", { text: "2" }), el("i", { text: "1" })]) : art(NEWS_PARTS[id][1]), el("b", { text: NEWS_PARTS[id][0] })]); })),
+        part("Scores", "scores", peek), part("Player of the day", "players", star), part("World Cup", "world-cup", cups),
+        part("Awards", "awards", el("div", { class: "kh-two" }, ["ballon-dor", "golden-boot"].map(function (x) {
+          return el("button", { type: "button", class: "kh-prize", onclick: function () { openStory(NEWS_SMALL[x][1], "/awards/" + x); } }, [art(NEWS_SMALL[x][0]), el("b", { text: NEWS_SMALL[x][1] })]); })))];
+      add.forEach(function (x) { body.appendChild(x); });
+      drawScores(peek, function (d) { window.KickScores.peek(peek, d, function (lg, v) { go("scores", lg, v)(); }); });
+      loadNewsIndex().then(function (idx) {
+        if (!alive(R)) return;
+        // a new player every day, the same one for everybody
+        const stars = idx.filter(function (i) { return i.kind === "player" && i.pic; }), who = stars[(Math.floor((Date.now() - 5 * 36e5) / 864e5) * 7) % stars.length];
+        if (who) star.appendChild(el("button", { type: "button", class: "kh-star", onclick: function () { openStory(who.title, who.path); } }, [el("img", { src: siteBase() + who.pic, alt: "" }), el("span", {}, [el("b", { text: who.title }), document.createTextNode(who.sub.split(" · ")[0])])]));
+        idx.filter(function (i) { return i.kind === "world-cup" && /^\d{4}$/.test(i.slug); }).slice(0, 10).forEach(function (i) {
+          cups.appendChild(el("button", { type: "button", class: "kh-cup", onclick: function () { openStory(i.title, i.path); } }, [el("img", { src: siteBase() + "/media/cups/" + i.slug + "-1.webp", alt: "", loading: "lazy" }), el("span", {}, [el("b", { text: i.slug }), document.createTextNode(i.sub.replace("Winner: ", ""))])])); });
+      }).catch(function () { if (alive(R)) ["players", "world-cup"].forEach(function (x) { const p = body.querySelector('[data-part="' + x + '"]'); if (p) p.remove(); }); });
       return;
     }
-    const top = newsBanner(NEWS.sec, NEWS_PARTS[NEWS.sec]);
-    top.appendChild(el("button", { type: "button", class: "nb-back", "aria-label": "Back to all news", onclick: open("") }, [icon("i-chev")]));
-    body.appendChild(top);
-    const box = el("div", { class: "nw-box" }, [el("p", { class: "loading", text: "Loading stories…" })]);
+    body.appendChild(el("nav", { class: "kh-bar", "aria-label": "Parts of the news" }, [el("button", { type: "button", class: "kh-back", "aria-label": "Back to News", onclick: go("") }, [icon("i-chev")])]
+      .concat(Object.keys(NEWS_PARTS).map(function (id) { const b = el("button", { type: "button", "data-news": id, onclick: go(id), text: NEWS_PARTS[id][0] }); if (id === NEWS.sec) b.setAttribute("aria-current", "page"); return b; }))));
+    const box = el("div", { class: "nw-box" + (NEWS.sec === "scores" ? " nw-scores" : "") }, [el("p", { class: "loading", text: "Loading…" })]);
     body.appendChild(box);
+    if (NEWS.sec === "scores") return drawScores(box, function (d) {
+      window.KickScores(box, d, { lg: NEWS.lg, view: NEWS.view, audio: siteBase() + "/audio/teams/", img: siteBase(), open: function (slug, name) { openStory(name, "/players/" + slug); } }); });
     const done = function (kids) { if (alive(R)) box.replaceChildren.apply(box, kids); };
-    const fail = function () { done([msgBox("warn", "Couldn't load the stories. Check the connection and try again.")]); };
     loadNewsIndex().then(function (idx) {
-      if (NEWS.sec === "players") return done([["current", "Stars of today"], ["legend", "Legends"]].reduce(function (out, g) {
-        return out.concat([el("h3", { class: "nw-h", text: g[1] }), el("div", { class: "nw-grid nw-" + g[0] }, idx.filter(function (i) { return i.kind === "player" && i.status === g[0]; }).map(newsPlayer))]);
-      }, []));
+      if (NEWS.sec === "players") {
+        // the stars and the legends side by side, so the legends aren't buried under the stars
+        const show = function () {
+          done([el("div", { class: "nw-who", role: "group", "aria-label": "Which players" }, [["current", "Stars of today"], ["legend", "Legends"]].map(function (g) {
+            return el("button", { type: "button", "aria-pressed": String(NEWS.who === g[0]), onclick: function () { NEWS.who = g[0]; show(); }, text: g[1] }); })),
+          el("div", { class: "nw-grid nw-" + NEWS.who }, idx.filter(function (i) { return i.kind === "player" && i.status === NEWS.who; }).map(newsPlayer))]);
+        };
+        return show();
+      }
       const items = idx.filter(function (i) { return i.kind === NEWS.sec; });
       if (NEWS.sec === "world-cup") return done(items.map(newsTicket));
       done(["index", "ballon-dor", "golden-boot"].map(function (x) { return items.find(function (i) { return i.slug === x; }); }).filter(Boolean).map(function (i) {
         if (i.slug === "index") return newsTicket(i);
         return newsBanner(i.slug, NEWS_SMALL[i.slug], function () { openStory(i.title, i.path); }, NEWS_SMALL[i.slug][2] + (i.audio ? ", " + newsMins(i.audio) + " to listen" : "")); }));
-    }, fail);
+    }, function () { done([msgBox("warn", "Couldn't load the stories. Check the connection and try again.")]); });
   }
   function loadNewsIndex() {
     if (NEWS.data) return Promise.resolve(NEWS.data);

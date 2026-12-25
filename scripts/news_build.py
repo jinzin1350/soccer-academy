@@ -53,7 +53,7 @@ def age(iso):
     except Exception: return None
 
 # ---------------------------------------------------------------- page frame
-NAV = [("/news", "Scores"), ("/players", "Players"), ("/world-cup", "World Cup"), ("/awards", "Awards"), ("/play", "Games")]
+NAV = [("/news", "News"), ("/news/scores", "Scores"), ("/players", "Players"), ("/world-cup", "World Cup"), ("/awards", "Awards"), ("/play", "Games")]
 def page(path, title, desc, body, section, og_image, ld, og_type="article", preload=""):
     nav = "".join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == section else "", t) for h, t in NAV)
     url = SITE + path
@@ -382,7 +382,7 @@ def app_index():
     for p in sorted(players.values(), key=lambda p: (p["status"] != "current", p["name"])):
         ph = PHOTOS.get(p["slug"])
         items.append({"kind": "player", "status": p["status"], "slug": p["slug"], "title": p["name"], "sub": "%s · %s" % (p["country"], p.get("current_club") or "Legend"),
-                      "path": "/players/" + p["slug"], "img": full(ph["thumb"]) if ph else None, "audio": DUR.get("players/" + p["slug"])})
+                      "path": "/players/" + p["slug"], "img": full(ph["thumb"]) if ph else None, "pic": next((m["src"] for m in (ph or {}).get("more", []) if m["h"] > m["w"] * 1.1), None), "audio": DUR.get("players/" + p["slug"])})
     for y in reversed(YEARS):
         c = cups[str(y)]
         items.append({"kind": "world-cup", "slug": str(y), "title": "%d · %s" % (y, c["host"]), "sub": "Winner: " + c["winner"], "path": "/world-cup/%d" % y, "img": None, "audio": DUR.get("world-cup/%d" % y)})

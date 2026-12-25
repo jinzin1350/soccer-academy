@@ -12,9 +12,20 @@
   const BALL = '<svg class="ks-ball" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="#fff" stroke="#0b102e" stroke-width="1.6"/><path d="M12 7.4l4.4 3.2-1.7 5.1H9.3l-1.7-5.1z" fill="#0b102e"/><path d="M12 7.4V2M16.4 10.600l5-1.700M14.7 15.700l3.2 4.300M9.3 15.700l-3.2 4.300M7.6 10.600l-5-1.7" stroke="#0b102e" stroke-width="1.5"/></svg>';
   const CUP = (c) => `<svg class="ks-cup" viewBox="0 0 64 70" aria-hidden="true"><g fill="${c}"><path d="M14 5h36v17c0 13-7 21-18 21S14 35 14 22zM28 42h8v12h-8zM18 54h28v11H18z"/></g><path d="M14 10H5c0 12 4 18 12 20M50 10h9c0 12-4 18-12 20" fill="none" stroke="${c}" stroke-width="5"/></svg>`;
   const ICON = { games: BALL, next: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 6.500V12l4 2.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>', table: CUP("currentColor"), goals: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21.100l1.4-7L2 9.300l7-.8z" fill="currentColor"/></svg>' };
+  // the News front page: the newest results and the next games in one row; a tap opens the scores
+  function peek(root, D, open) {
+    const G = [];
+    Object.keys(D.leagues).forEach((k) => D.leagues[k].g.forEach((g) => G.push(Object.assign({ k }, g))));
+    const by = (n) => (a, b) => (a.at < b.at ? -n : a.at > b.at ? n : 0), now = Date.now();
+    const list = G.filter((g) => g.hs != null).sort(by(-1)).slice(0, 6).concat(G.filter((g) => g.hs == null && new Date(g.at) > now).sort(by(1)).slice(0, 6));
+    const T = (a) => D.teams[a] || { n: a, a: "#2b3676", b: "#fff", p: "" }, day = (g) => new Date(g.at).toLocaleDateString("en-CA", { weekday: "short", month: "short", day: "numeric", timeZone: "America/Toronto" });
+    root.innerHTML = list.map((g) => { const o = g.hs != null, s = (a, w) => `<span class="ks-ps${w ? " win" : ""}">${shirt(T(a))}<b>${esc(T(a).n)}</b></span>`;
+      return `<button type="button" class="ks-peek" data-lg="${g.k}" data-view="${o ? "games" : "next"}"><small>${esc(day(g))}</small>${s(g.h, o && g.hs > g.as)}<span class="ks-pn">${o ? `${g.hs} : ${g.as}` : new Date(g.at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" })}</span>${s(g.a, o && g.as > g.hs)}</button>`; }).join("");
+    root.addEventListener("click", (e) => { const b = e.target.closest(".ks-peek"); if (b) open(b.dataset.lg, b.dataset.view); });
+  }
   window.KickScores = function (root, D, opt) {
     const O = Object.assign({ audio: "/audio/teams/", img: "", open: null }, opt), KEY = "ks.guess";
-    let lg = Object.keys(D.leagues)[0], tab = "games", snd = null, guess = {};
+    let lg = D.leagues[O.lg] ? O.lg : Object.keys(D.leagues)[0], tab = O.view || "games", snd = null, guess = {};
     try { guess = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* no storage: guesses last until the page closes */ }
     const T = (a) => D.teams[a] || { n: a, a: "#2b3676", b: "#ffc23a", p: "" };
     const when = (at) => new Date(at), day = (d) => d.toLocaleDateString("en-CA", { weekday: "long", timeZone: "America/Toronto" }), date = (d) => d.toLocaleDateString("en-CA", { month: "short", day: "numeric", timeZone: "America/Toronto" }), hour = (d) => d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Toronto" });
@@ -43,4 +54,5 @@ ${last ? `<div class="ks-mini"><small>Last game</small>${shirt(T(last.h))}<b>${l
       if ((b = q("[data-team]"))) { const p = q(".pick"); if (!p) return card(b.dataset.team); guess[p.dataset.id] = b.dataset.team; try { localStorage.setItem(KEY, JSON.stringify(guess)); } catch (x) { /* fine */ } p.querySelectorAll(".ks-side").forEach((s) => s.classList.toggle("mine", s === b)); say(b.dataset.team); } });
     draw();
   };
+  window.KickScores.peek = peek;
 })();
