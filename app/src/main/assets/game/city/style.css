@@ -16,3 +16,5 @@ nav{position:absolute;right:max(14px,env(safe-area-inset-right));display:flex;ga
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 html.side body{position:fixed;left:var(--w);top:0;width:var(--h);height:var(--w);transform-origin:0 0;transform:rotate(90deg)}html.side #ui{padding-left:max(14px,env(safe-area-inset-top));padding-right:max(14px,env(safe-area-inset-bottom))}html.side nav{right:max(14px,env(safe-area-inset-bottom))}html.side #jump{right:max(26px,calc(env(safe-area-inset-bottom) + 8px))}
 #act.kick{background:#ffb800;color:#10223a;box-shadow:0 4px 0 #b87f00}.side #act.kick,.kick{min-width:104px}
+#shot{position:absolute;left:50%;bottom:max(30px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(300px,36vw);height:26px;border-radius:13px;background:#10223acc;border:3px solid #fff;overflow:hidden;pointer-events:none!important}#shot i{position:absolute;top:0;bottom:0;background:#35c46a}#shot b{position:absolute;top:-2px;bottom:-2px;width:7px;margin-left:-3px;border-radius:3px;background:#ffd23f;box-shadow:0 0 0 2px #10223a}
+.pc #shot{bottom:max(128px,24vh);width:min(340px,56vw)}

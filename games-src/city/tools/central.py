@@ -246,14 +246,14 @@ def tower(X,Z,y,w=5.6):
     marks['tower']=[X,y,Z]
 tower(float(cx(-110)),-110,float(H(-110)))
 # ================= the ends: gates to the next parts of the city
-gate(float(cx(-126)) if 0 else 0,-126,7,34,0,1); gate(-4,ZS-1,0,27,pi,2); marks['gates']=[[0,7,-124.6,'Stadium Heights'],[-4,0,ZS-2.6,'Blue Bay'],[-66,YB-.6,-95.2,'Dojo Hill']]
+gate(float(cx(-126)) if 0 else 0,-126,7,34,0,1); gate(-4,ZS-1,0,27,pi,2); marks['gates']=[[0,7,-124.6,'Stadium Heights'],[-4,0,ZS-2.6,'Blue Bay'],[-66,YB-.6,-95.2,'Dojo Hill'],[-66,YB-.6,28.2,'Hoop Town']]
 B(-22,-124,6,3);B(21,-122,6,5)
 for x,z in((-18,-122),(17,-121),(-13,-104),(14,-119)): tree(x,7*1.0 if z<-111 else float(H(z)),z,7.2,2.7,[0,1],130)
 # ================= the other bank
 g.quad('cobble',(-74,YB,30),(WB,YB,30),(WB,YB,-96),(-74,YB,-96),'#f3e6d4',sub=1.0); floor('flat',[(-74,30),(WB,30),(WB,-96),(-74,-96)],YB); g.quad('rough',(WB,-6,30),(WB,-6,-40.2),(WB,YB,-40.2),(WB,YB,30),'#ecdcb8',sub=1.2);g.quad('rough',(WB,-6,-47.8),(WB,-6,-96),(WB,YB,-96),(WB,YB,-47.8),'#ecdcb8',sub=1.2)
 parapet([(WB,z) for z in np.linspace(30,-39.9,10)],y=YB,deep=-.2,h=.95,w=.4);parapet([(WB,z) for z in np.linspace(-48.1,-96,7)],y=YB,deep=-.2,h=.95,w=.4)
 for it in row(lambda z:0*z-71.5,34,-100,-1,[7.4,8.4,6.8,9.0],[2,2,3,2,2],3,[1,0,1,0,0]): put((*it[:4],YB,*it[5:]),8,13)
-B(-66,30.5,9,.6);B(-66,-96.5,9,.6); g.box('rough',-66,-1,30.4,13,3.4,.6,'#ecdcb8',sub=1.2);gate(-66,-96.6,YB,14,0,3,6.4)
+B(-66,30.5,9,.6);B(-66,-96.5,9,.6); gate(-66,30.6,YB,14,pi,5,6.4);gate(-66,-96.6,YB,14,0,3,6.4)
 for i,z in enumerate((22,9,-6,-21,-34,-54,-68,-84)):
     if i%2: C(lantern(g,-62,YB,z,1.02)); marks['lamps'].append([-62,YB+3.1,z]);bench(g,-61.4,YB,z+3,pi/2);B(-61.4,z+3,.35,.9,0,-1,2)
     else: tree(-62.8,YB,z,6.8,2.5,[0,1,10],120);bed(-62.8,z,1.9,1.9,YB)
