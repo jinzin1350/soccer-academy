@@ -8,7 +8,7 @@ export function loadPlayer(buf){
   g.setAttribute('position',new T.BufferAttribute(f,3));g.setAttribute('normal',new T.InterleavedBufferAttribute(new T.InterleavedBuffer(new Int8Array(buf,m.nrm,m.n*4),4),3,0,true));g.setAttribute('za',new T.BufferAttribute(new Uint8Array(buf,m.za,m.n*2),2));
   g.setAttribute('skinIndex',new T.BufferAttribute(new Uint8Array(buf,m.si,m.n*4),4));g.setAttribute('skinWeight',new T.BufferAttribute(new Uint8Array(buf,m.sw,m.n*4),4,true)); if(m.uv!==undefined)g.setAttribute('uv',new T.BufferAttribute(new Uint16Array(buf,m.uv,m.n*2),2,true));
   g.setIndex(new T.BufferAttribute(new Uint16Array(buf,m.idx,m.t*3),1));g.boundingSphere=new T.Sphere(new T.Vector3(0,.8,0),2.2);geo[n]=g }
- ready=Promise.all(Object.entries(meta.tex).map(([n,[o,l]])=>{const t=tx[n]=new T.Texture,im=new Image;t.flipY=false;t.anisotropy=4;t.wrapS=t.wrapT=T.RepeatWrapping;if(!/^(nrm|hn)/.test(n))t.colorSpace=T.SRGBColorSpace;t.minFilter=T.LinearMipmapLinearFilter;im.src=URL.createObjectURL(new Blob([new Uint8Array(buf,o,l)],{type:'image/webp'}));return im.decode().then(()=>{t.image=im;t.needsUpdate=true}).catch(()=>{})}));
+ ready=Promise.all(Object.entries(meta.tex).map(([n,[o,l]])=>{const t=tx[n]=new T.Texture,im=new Image;t.flipY=false;t.anisotropy=4;t.wrapS=t.wrapT=T.RepeatWrapping;if(!/^(nrm|hn)/.test(n))t.colorSpace=T.SRGBColorSpace;t.minFilter=T.LinearMipmapLinearFilter;return new Promise(ok=>{im.onload=()=>{t.image=im;t.needsUpdate=true;ok()};im.onerror=()=>ok();im.src=URL.createObjectURL(new Blob([new Uint8Array(buf,o,l)],{type:'image/webp'}));})}));
 }
 export const facesReady=()=>ready,playerGeometry=n=>geo[n];
 // ---- faces: the same two heads, made into many people. eye: size, jaw: width of the jaw, nose, chin, lips, cheek, brow: -1..1

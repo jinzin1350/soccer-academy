@@ -66,7 +66,7 @@ def people(kind,sport):
         return np.maximum(np.maximum(d,y-top),.055-y)
     sk=iso(f32(sock),(.0,.04,-.12),(.19,.40,.14),.0072); sk=simp(*sk,1500)
     bo=iso(f32(NS['boot']),(.02,.0,-.11),(.16,.15,.18),.0052); bo=simp(*bo,2000); so=iso(f32(NS['sole']),(.02,-.01,-.11),(.16,.04,.18),.0056); so=simp(*so,600); la=iso(f32(NS['laces']),(.05,.02,.0),(.13,.10,.09),.0036); la=simp(*la,420)
-    rib=edgeband(J,lambda c,l:c[1]>1.12 and abs(c[0])<.03,.0085)
+    rib=edgeband(J,(lambda c,l:c[1]>1.12 and abs(c[0])<.03) if not hoop else (lambda c,l:c[1]>.98),.0085)
     parts=[(two(*J),1,J),(two(*S),2,S),(rib,9,None),(sk,3,0),(mm(sk),3,0),(bo,4,0),(mm(bo),4,0),(so,5,0),(mm(so),5,0),(la,6,0),(mm(la),6,0)]
     sh=Shade([(P,T)]+[p for p,_,_ in parts]+[(b.hat('Hair_Buzzed')['P'],b.hat('Hair_Buzzed')['t'])]); vs,ts=merge(*[p for p,_,_ in parts]); off=np.cumsum([0]+[len(p[0]) for p,_,_ in parts]); TL=np.vstack([(p[1][:len(s[1])] if q in(1,2) else p[1])+off[i] for i,(p,q,s) in enumerate(parts) if q!=6]); z=np.concatenate([np.full(len(p[0]),q) for p,q,_ in parts]); Ws=[]
     WJ=None
@@ -83,7 +83,8 @@ def people(kind,sport):
         else: Ws.append(shoew(b,p[0]))
     n=np.concatenate([vn(*p) for p,_,_ in parts]); a=sh(vs,n); msave('kit'+kind,vs,ts,n,np.vstack(Ws),.20+.80*a,z,None,(('mid',6200),('far',1600)),TL)
     ct=tree(*merge(J,S,sk,mm(sk),bo,mm(bo))); BO=np.vstack([bpts(*J),bpts(*S)]); BO=np.vstack([BO[(BO[:,1]>1.0)|(BO[:,1]<.60)],[[s*.088+.05*np.sin(x),top,.05*np.cos(x)] for s in(1,-1) for x in np.linspace(0,6,12)]]); near=cKDTree(BO).query(P)[0]; cov=np.zeros(len(P),bool); aw=sum(W[:,I[k+s]] for s in 'LR' for k in ('fore','fore2','hand'))
-    for i in np.where((P[:,1]<1.26)&(aw<.4))[0]:
+    fw=sum(W[:,I[k+sd]] for sd in 'LR' for k in (['arm'] if hoop else [])+['fore','fore2','hand']+[f'{f}{q}' for f in FG for q in (1,2,3)]); aw=np.maximum(aw,fw*4)   # a hanging hand is next to the shorts, not under them
+    for i in np.where((P[:,1]<1.26)&(aw<(.12 if hoop else .4)))[0]:
         if P[i,1]<.20: cov[i]=True; continue
         h=ct.ray_cast(tuple(P[i]-N[i]*.004),tuple(N[i]),.12); cov[i]=h[0] is not None and near[i]>.034
     KT=T[~cov[T].all(1)]; u=np.unique(KT); mp=np.full(len(P),-1); mp[u]=np.arange(len(u)); KT=mp[KT]; a=sh(P[u],N[u]); a=np.where(P[u][:,1]>1.27,.35+.65*a,.25+.75*a); msave('skin'+kind,P[u],KT,N[u],pad(W[u]),a,None,b.body['uv'][u],(('mid',5200),('far',1300)))

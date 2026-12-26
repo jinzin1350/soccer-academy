@@ -9,20 +9,21 @@ export const F={px:0,py:1,pz:2,pyaw:3,ppitch:4,proll:5,cyaw:6,cpitch:7,croll:8,h
 // leg block: 0 x,1 y,2 z (ankle, root space),3 toe-down,4 foot yaw (outward +),5 foot roll,6 knee yaw (outward +)
 // arm block: 0 swing forward,1 out to the side,2 twist,3 elbow
 export const ANK=.085;
-const B=meta.names,rest=B.map(n=>new V(...meta.bones[n]));
+const B=meta.names; const FN=['index','middle','ring','pinky'];
 const id=n=>B.indexOf(n);
 const X=new V(1,0,0),Y=new V(0,1,0),Zax=new V(0,0,1);
 const A35=35*Math.PI/180;
-const LEN={th:rest[id('thighL')].distanceTo(rest[id('shinL')]),sh:rest[id('shinL')].distanceTo(rest[id('footL')]),
- ua:rest[id('armL')].distanceTo(rest[id('foreL')]),fa:rest[id('foreL')].distanceTo(rest[id('handL')])};
+// every kind of body has its own rest pose
+const RIG={}; for(const k in meta.kinds){const rest=B.map(n=>new V(...meta.kinds[k].bones[n]));RIG[k]={rest,LEN:{th:rest[id('thighL')].distanceTo(rest[id('shinL')]),sh:rest[id('shinL')].distanceTo(rest[id('footL')]),ua:rest[id('armL')].distanceTo(rest[id('foreL')]),fa:rest[id('foreL')].distanceTo(rest[id('handL')])}}}
+export const rigOf=k=>RIG[k];
 const t1=new V,t2=new V,t3=new V,t4=new V,t5=new V,q1=new Q,q2=new Q,q3=new Q,e1=new E,m1=new T.Matrix4;
 function basis(out,down,fwd){ // down is the bone's direction, fwd roughly where its front faces
  t4.copy(down).negate(); t5.crossVectors(t4,fwd).normalize(); const f=t3.crossVectors(t5,t4).normalize(); m1.makeBasis(t5,t4,f); return out.setFromRotationMatrix(m1)}
 export const defaultPose=()=>{const p=new Float32Array(F.N);p[F.L]=.095;p[F.R]=-.095;p[F.L+1]=p[F.R+1]=ANK;for(const h of [F.HL,F.HR]){p[h+11]=.35;p[h+12]=.35;p[h+13]=.25;p[h+8]=-1;p[h+4]=h===F.HL?-1:1}return p};
-export function makeBones(){return B.map((n,i)=>{const b=new T.Bone;b.name=n;b.position.copy(rest[i]);return b})}
-export const boneInverses=()=>rest.map(r=>new T.Matrix4().makeTranslation(-r.x,-r.y,-r.z));
+export function makeBones(k){return B.map((n,i)=>{const b=new T.Bone;b.name=n;b.position.copy(RIG[k].rest[i]);return b})}
+export const boneInverses=k=>RIG[k].rest.map(r=>new T.Matrix4().makeTranslation(-r.x,-r.y,-r.z));
 const pelvisQ=new Q,chestQ=new Q,spineQ=new Q,headQ=new Q,hip=new V,knee=new V,ank=new V,foot=new Q,dir=new V,pole=new V;
-export function applyPose(b,p){
+export function applyPose(b,p,k_='M'){ const {rest,LEN}=RIG[k_];
  pelvisQ.setFromEuler(e1.set(p[F.ppitch],p[F.pyaw],p[F.proll],'YXZ')); chestQ.setFromEuler(e1.set(p[F.cpitch],p[F.cyaw],p[F.croll],'YXZ'));
  spineQ.slerpQuaternions(pelvisQ,chestQ,.5);
  const H=b[0]; H.position.copy(rest[0]).add(t1.set(p[F.px],p[F.py],p[F.pz])); H.quaternion.copy(pelvisQ);
@@ -63,12 +64,14 @@ export function applyPose(b,p){
   // the forearm turns with the hand, more and more towards the wrist
   q1.copy(Fa.quaternion).invert().multiply(Hd.quaternion); const ax=ADIR[n],dt=q1.x*ax.x+q1.y*ax.y+q1.z*ax.z; q2.set(ax.x*dt,ax.y*dt,ax.z*dt,q1.w); if(q2.lengthSq()<1e-6)q2.identity();else q2.normalize(); if(q2.w<0)q2.set(-q2.x,-q2.y,-q2.z,-q2.w); q3.identity().slerp(q2,.62);
   b[J.fore2].position.copy(rest[J.fore2]).sub(rest[iA+1]).applyQuaternion(Fa.quaternion).add(Fa.position); b[J.fore2].quaternion.copy(Fa.quaternion).multiply(q3);
-  const A2=b[J.fing],B2=b[J.tip],T2=b[J.thumb]; A2.position.copy(rest[J.fing]).sub(rest[iA+2]).applyQuaternion(Hd.quaternion).add(Hd.position); A2.quaternion.copy(Hd.quaternion).multiply(q1.setFromAxisAngle(Zax,-s*p[h+11]));
-  B2.position.copy(rest[J.tip]).sub(rest[J.fing]).applyQuaternion(A2.quaternion).add(A2.position); B2.quaternion.copy(A2.quaternion).multiply(q1.setFromAxisAngle(Zax,-s*p[h+12]));
-  T2.position.copy(rest[J.thumb]).sub(rest[iA+2]).applyQuaternion(Hd.quaternion).add(Hd.position); T2.quaternion.copy(Hd.quaternion).multiply(q1.setFromAxisAngle(ADIR[n],s*p[h+13]));
+  // the fingers: every joint bends; the thumb comes across them when they close
+  const c1=p[h+11],c2=p[h+12],th0=p[h+13],fist=Math.min(1,Math.max(0,(c1+c2-.5)/2.4)),pt=(b0,i0,par,ip)=>{b0.position.copy(rest[i0]).sub(rest[ip]).applyQuaternion(par.quaternion).add(par.position)};
+  for(let f=0;f<4;f++){const n1=J.f[f],a1=b[n1],a2=b[n1+1],a3=b[n1+2]; pt(a1,n1,Hd,iA+2);a1.quaternion.copy(Hd.quaternion).multiply(q1.setFromAxisAngle(Zax,-s*(c1*(1+.05*f)))).multiply(q1.setFromAxisAngle(X,(f-1.5)*.03*fist));
+   pt(a2,n1+1,a1,n1);a2.quaternion.copy(a1.quaternion).multiply(q1.setFromAxisAngle(Zax,-s*c2*1.08));pt(a3,n1+2,a2,n1+1);a3.quaternion.copy(a2.quaternion).multiply(q1.setFromAxisAngle(Zax,-s*c2*.78)) }
+  {const n1=J.thumb,a1=b[n1],a2=b[n1+1],a3=b[n1+2],k0=Math.max(0,th0-.25); pt(a1,n1,Hd,iA+2); a1.quaternion.copy(Hd.quaternion).multiply(q1.setFromAxisAngle(ADIR[n],s*TH.a*k0)).multiply(q1.setFromAxisAngle(Zax,s*(TH.b+(TH.f-TH.b)*fist))); pt(a2,n1+1,a1,n1);a2.quaternion.copy(a1.quaternion).multiply(q1.setFromAxisAngle(SDX[n],s*(TH.c*k0+.62*fist)));pt(a3,n1+2,a2,n1+1);a3.quaternion.copy(a2.quaternion).multiply(q1.setFromAxisAngle(SDX[n],s*(TH.e*k0*.5+.55*fist)))}
  }
 }
-const u=new V,pl=new V,el=new V,wr=new V,fw=new V,fg=new V,pm=new V,th=new V,qa=new Q,qf=new Q,X2={},R35={},ADIR={}; for(const n of 'LR'){const s=n==='L'?1:-1;X2[n]={};for(const k of ['clav','fore2','fing','tip','thumb'])X2[n][k]=id(k+n);R35[n]=new Q().setFromAxisAngle(Zax,-s*A35);ADIR[n]=new V(s*Math.sin(A35),-Math.cos(A35),0)}
-export const ARM=LEN;
+const u=new V,pl=new V,el=new V,wr=new V,fw=new V,fg=new V,pm=new V,th=new V,qa=new Q,qf=new Q,X2={},R35={},ADIR={},SDX={}; for(const n of 'LR'){const s=n==='L'?1:-1;X2[n]={clav:id('clav'+n),fore2:id('fore2'+n),f:FN.map(f=>id(f+'1'+n)),thumb:id('thumb1'+n)};R35[n]=new Q().setFromAxisAngle(Zax,-s*A35);SDX[n]=new V(s*Math.cos(A35),Math.sin(A35),0);ADIR[n]=new V(s*Math.sin(A35),-Math.cos(A35),0)}
+export const TH={a:.8,b:.55,f:.34,c:.55,d:.2,e:.9};
 const LG={L:id('thighL'),R:id('thighR'),AL:id('armL'),AR:id('armR')};
 export const HEAD=id('head'),HANDL=id('handL'),HANDR=id('handR'),HIPS=0;
