@@ -1,0 +1,75 @@
+{
+ "kind": "current",
+ "slug": "victor-wembanyama",
+ "name": "Victor Wembanyama",
+ "number": 1,
+ "sub": "The tallest dreamer from France",
+ "facts": {
+  "Country": "France",
+  "Born": "January 4, 2004, near Paris",
+  "Team": "San Antonio Spurs",
+  "Position": "Centre",
+  "Prizes": "Rookie of the Year 2024, Defensive Player of the Year 2026"
+ },
+ "story": [
+  "Imagine that you can almost touch the ring without jumping. That is life for Victor Wembanyama, who is about 2.24 metres tall. His mother was a basketball coach and his father was a triple jumper, so perhaps his long legs are no surprise.",
+  "Very tall players used to stay close to the basket. Victor did not want that. As a boy in France he practised dribbling like a small guard and shooting from far away. He reads books, plays chess and asks a lot of questions.",
+  "In 2023 he was the first choice of all the new players in the world. Every voter named him Rookie of the Year. Then, in 2026, came something that had never happened: every voter named him the best defender in the league. He was twenty-two, and the youngest ever to win that prize.",
+  "He took San Antonio to the 2026 Finals. They lost to New York. He cannot wait to try again."
+ ],
+ "try_it": "Defend with your hands up and your feet on the floor. A tall, still wall is harder to pass than a jumping one.",
+ "fun_facts": [
+  "He is about 2.24 metres tall.",
+  "He was the first player chosen by every voter as best defender.",
+  "He likes chess and books."
+ ],
+ "quiz": [
+  {
+   "q": "What did Victor practise as a boy?",
+   "options": [
+    "Only dunks",
+    "Dribbling and shooting from far",
+    "Swimming"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which prize did every voter give him in 2026?",
+   "options": [
+    "Best defender",
+    "Best dancer",
+    "Best coach"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which country is he from?",
+   "options": [
+    "Spain",
+    "Canada",
+    "France"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "NBA.com"
+  },
+  {
+   "name": "Texas Public Radio"
+  },
+  {
+   "name": "theScore"
+  }
+ ],
+ "pic": {
+  "who": "Tia",
+  "move": "contest",
+  "place": "arena",
+  "team": "Owls"
+ },
+ "title": "Victor Wembanyama: The tallest dreamer from France",
+ "description": "Imagine that you can almost touch the ring without jumping. That is life for Victor Wembanyama, who is about 2.24 metres tall. His mother was a…",
+ "order": 7
+}

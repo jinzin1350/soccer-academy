@@ -1,0 +1,75 @@
+{
+ "kind": "current",
+ "slug": "giannis-antetokounmpo",
+ "name": "Giannis Antetokounmpo",
+ "number": 34,
+ "sub": "From the streets of Athens to the top",
+ "facts": {
+  "Country": "Greece",
+  "Born": "December 6, 1994, in Athens",
+  "Team": "Miami Heat",
+  "Position": "Forward",
+  "Prizes": "MVP 2019 and 2020, NBA champion 2021"
+ },
+ "story": [
+  "In Athens, the capital of Greece, a tall thin boy walked along the streets with his brothers, selling watches, bags and sunglasses to help the family. His parents had come from Nigeria. Some days there was not much to eat.",
+  "A coach saw the brothers playing in the street and invited them to try basketball. Giannis and his older brother had to share one pair of basketball shoes. When one came off the court, he took off his shoes, and the other put them on.",
+  "At eighteen he was chosen by Milwaukee, a team in a cold American city he had never seen. He was so thin that people wondered if he would last. He worked. He grew. He became the MVP twice. And in 2021, in the last game of the Finals, he scored 50 points and Milwaukee were champions for the first time in fifty years.",
+  "In the summer of 2026 he moved to a new team, the Miami Heat. He has shoes of his own now, with his own name on them."
+ ],
+ "try_it": "Use long steps, like Giannis. From the free throw line, how few steps do you need to reach the ring? Try right, left, up!",
+ "fun_facts": [
+  "He and his brother shared one pair of shoes.",
+  "He scored 50 points in the game that won the 2021 title.",
+  "He plays for Greece, and three of his brothers became professional players too."
+ ],
+ "quiz": [
+  {
+   "q": "What did Giannis share with his brother?",
+   "options": [
+    "A bicycle",
+    "One pair of shoes",
+    "A bed"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where was he born?",
+   "options": [
+    "Athens",
+    "Lagos",
+    "Miami"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many points did he score in the last game of the 2021 Finals?",
+   "options": [
+    "15",
+    "30",
+    "50"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "NBA.com"
+  },
+  {
+   "name": "ESPN"
+  },
+  {
+   "name": "Eurohoops"
+  }
+ ],
+ "pic": {
+  "who": "Kai",
+  "move": "layup",
+  "place": "street",
+  "team": "Ravens"
+ },
+ "title": "Giannis Antetokounmpo: From the streets of Athens to the top",
+ "description": "In Athens, the capital of Greece, a tall thin boy walked along the streets with his brothers, selling watches, bags and sunglasses to help the…",
+ "order": 4
+}

@@ -1,0 +1,75 @@
+{
+ "kind": "legend",
+ "slug": "michael-jordan",
+ "name": "Michael Jordan",
+ "number": 23,
+ "sub": "The boy who did not make the team",
+ "facts": {
+  "Country": "United States",
+  "Born": "February 17, 1963, in Brooklyn, New York",
+  "Teams": "Chicago Bulls, Washington Wizards",
+  "Position": "Guard",
+  "Prizes": "6 NBA titles, 5 MVP awards, 10 times top scorer"
+ },
+ "story": [
+  "When Michael Jordan was fifteen, he looked for his name on the list of the school’s first team. It was not there. He had to play for the second team. He went home, closed the door and cried.",
+  "Then he went to work. He was in the gym before school, early in the morning. The next summer he grew ten centimetres. When he was tired he thought of that list, and he kept going.",
+  "You know the rest, or your parents do. With the Chicago Bulls he won six championships. He was the top scorer of the league ten times. He jumped so high and stayed up so long that people called him Air Jordan. He was also one of the best defenders, which many people forget.",
+  "In 1993 he stopped, and tried to be a baseball player. It was much harder than he thought. Then he sent out a message with two words: I’m back. And he won three more titles."
+ ],
+ "try_it": "Write one thing you cannot do yet on a piece of paper. Practise it every day for two weeks. Then read the paper again.",
+ "fun_facts": [
+  "He was named best player of the Finals six times out of six.",
+  "He once wore number 45 instead of 23.",
+  "He tried professional baseball for a while."
+ ],
+ "quiz": [
+  {
+   "q": "What was missing from the list?",
+   "options": [
+    "The date",
+    "His name",
+    "The coach’s name"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How many titles did he win?",
+   "options": [
+    "Six",
+    "Two",
+    "Eleven"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which other sport did he try?",
+   "options": [
+    "Golf only",
+    "Tennis",
+    "Baseball"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "Biography"
+  },
+  {
+   "name": "CNN"
+  },
+  {
+   "name": "NBA.com"
+  }
+ ],
+ "pic": {
+  "who": "Kai",
+  "move": "layup",
+  "place": "sunset",
+  "team": "Bulls"
+ },
+ "title": "Michael Jordan: The boy who did not make the team",
+ "description": "When Michael Jordan was fifteen, he looked for his name on the list of the school’s first team. It was not there. He had to play for the second team.…",
+ "order": 11
+}

@@ -1,0 +1,75 @@
+{
+ "kind": "current",
+ "slug": "aja-wilson",
+ "name": "A’ja Wilson",
+ "number": 22,
+ "sub": "Five times the best",
+ "facts": {
+  "Country": "United States",
+  "Born": "August 8, 1996, in South Carolina",
+  "Team": "Las Vegas Aces",
+  "Position": "Centre and forward",
+  "Prizes": "5 MVP awards, 3 WNBA titles, 2 Olympic golds"
+ },
+ "story": [
+  "Here is something funny. When A’ja Wilson was little, she did not like basketball very much. Her father had to talk her into it. She was tall, a bit clumsy, and often sat on the bench.",
+  "She decided to get better one small thing at a time. At college in her home state she won the championship, and in 2018 she was the first player chosen for the WNBA.",
+  "In Las Vegas she became a giant of the game. She has won three titles with the Aces. She has two Olympic gold medals. And in October 2026 she was named MVP for the fifth time. Nobody in the history of the WNBA has done that, and nobody else has won it three years in a row.",
+  "After every practice, when the others go to the changing room, she stays for a few more shots. Not a hundred. Just enough to finish with a good one."
+ ],
+ "try_it": "Stay five minutes longer. After practice, take ten calm shots and stop after a good one.",
+ "fun_facts": [
+  "She has five MVP awards, the most in WNBA history.",
+  "She did not like basketball at first.",
+  "There is a statue of her at her old university."
+ ],
+ "quiz": [
+  {
+   "q": "Did A’ja love basketball right away?",
+   "options": [
+    "Yes, at once",
+    "No, not at first",
+    "She played hockey"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How many MVP awards had she won by 2026?",
+   "options": [
+    "Five",
+    "One",
+    "Two"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does she do after practice?",
+   "options": [
+    "Goes home fast",
+    "Sleeps",
+    "Takes a few more shots"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "WNBA.com"
+  },
+  {
+   "name": "TSN"
+  },
+  {
+   "name": "Boston Globe"
+  }
+ ],
+ "pic": {
+  "who": "Aisha",
+  "move": "shot",
+  "place": "gym",
+  "team": "Owls"
+ },
+ "title": "A’ja Wilson: Five times the best",
+ "description": "Here is something funny. When A’ja Wilson was little, she did not like basketball very much. Her father had to talk her into it. She was tall, a bit…",
+ "order": 9
+}

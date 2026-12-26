@@ -1,0 +1,71 @@
+{
+ "kind": "history",
+ "slug": "raptors-champions-2019",
+ "name": "The year Canada won",
+ "number": 2019,
+ "sub": "One shot, four bounces, one country",
+ "facts": {
+  "When": "June 13, 2019",
+  "Winner": "Toronto Raptors",
+  "Score": "4 games to 2 against Golden State",
+  "Star": "Kawhi Leonard"
+ },
+ "story": [
+  "The clock was almost at zero. The score was the same. Kawhi Leonard ran to the corner and threw the ball very high over a giant defender. It hit the ring. It bounced. It bounced again. And again. And again. Then it fell in.",
+  "No seventh game had ever been won by a shot at the last second before. All over Canada people who had never watched basketball were jumping on their sofas.",
+  "The Raptors went on to the Finals against Golden State, the champions. It was the first time the Finals were played outside the United States. In the streets outside the arena thousands of fans watched on a big screen, in the rain and in the sun.",
+  "On the thirteenth of June 2019 Toronto won. A few days later the city held a parade, and so many people came that the buses could hardly move. Among them were children on their parents’ shoulders. Some of them are on a court right now. Maybe you are one of them."
+ ],
+ "try_it": "Practise the corner shot from both sides. There is no board to help you there, so shoot it high and soft.",
+ "fun_facts": [
+  "Kawhi’s shot bounced four times on the ring.",
+  "The Finals had never been outside the United States before.",
+  "The Raptors were the first champions from Canada."
+ ],
+ "quiz": [
+  {
+   "q": "How many times did the ball bounce on the ring?",
+   "options": [
+    "Never",
+    "Four times",
+    "Twenty times"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which team won in 2019?",
+   "options": [
+    "Toronto Raptors",
+    "Chicago Bulls",
+    "Miami Heat"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where had the Finals never been before?",
+   "options": [
+    "In a gym",
+    "On TV",
+    "Outside the United States"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "NBA.com"
+  },
+  {
+   "name": "CBC Sports"
+  }
+ ],
+ "pic": {
+  "who": "Aisha",
+  "move": "shot",
+  "place": "arena",
+  "team": "Bulls"
+ },
+ "title": "The year Canada won: One shot, four bounces, one country",
+ "description": "The clock was almost at zero. The score was the same. Kawhi Leonard ran to the corner and threw the ball very high over a giant defender. It hit the…",
+ "order": 24
+}

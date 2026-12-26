@@ -1,0 +1,72 @@
+{
+ "kind": "legend",
+ "slug": "magic-johnson",
+ "name": "Magic Johnson",
+ "number": 32,
+ "sub": "The smile that passed",
+ "facts": {
+  "Country": "United States",
+  "Born": "August 14, 1959, in Michigan",
+  "Team": "Los Angeles Lakers",
+  "Position": "Guard",
+  "Prizes": "5 NBA titles, 3 MVP awards, Olympic gold 1992"
+ },
+ "story": [
+  "Earvin Johnson dribbled on his way to school with his right hand and on the way back with his left. When he was fifteen, he played such a game that a newspaper writer gave him a new name: Magic.",
+  "He was 2.06 metres tall. Players that tall played near the ring. Magic wanted to bring the ball up and give it away. He looked to the left and passed to the right. He was always smiling, and so was everyone who played with him.",
+  "In 1980 he was a rookie in the Finals and the team’s star centre was injured. Who would take his place? Magic, a guard, said: I will. He played in almost every position that night, scored 42 points, and the Lakers were champions.",
+  "He won five titles. But ask people what they remember, and they will talk about the passes, and the smile."
+ ],
+ "try_it": "Dribble to school with one hand, and home with the other. Keep your eyes up and watch for cars. Better: do it in the park!",
+ "fun_facts": [
+  "He was 2.06 metres tall and played as a guard.",
+  "He scored 42 points in the last game of the 1980 Finals as a rookie.",
+  "He was part of the famous Dream Team in 1992."
+ ],
+ "quiz": [
+  {
+   "q": "Who gave him the name Magic?",
+   "options": [
+    "His mother",
+    "A newspaper writer",
+    "His dog"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did he like best?",
+   "options": [
+    "Giving passes",
+    "Sitting",
+    "Dunking alone"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What happened in the 1980 Finals?",
+   "options": [
+    "He was ill",
+    "He stopped",
+    "He played a new position and won"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "NBA.com"
+  },
+  {
+   "name": "Naismith Hall of Fame"
+  }
+ ],
+ "pic": {
+  "who": "You",
+  "move": "pass",
+  "place": "gym",
+  "team": "Sharks"
+ },
+ "title": "Magic Johnson: The smile that passed",
+ "description": "Earvin Johnson dribbled on his way to school with his right hand and on the way back with his left. When he was fifteen, he played such a game that a…",
+ "order": 18
+}

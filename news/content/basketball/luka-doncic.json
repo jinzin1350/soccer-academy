@@ -1,0 +1,75 @@
+{
+ "kind": "current",
+ "slug": "luka-doncic",
+ "name": "Luka Dončić",
+ "number": 77,
+ "sub": "The boy who played with the big kids",
+ "facts": {
+  "Country": "Slovenia",
+  "Born": "February 28, 1999, in Ljubljana",
+  "Team": "Los Angeles Lakers",
+  "Position": "Guard",
+  "Prizes": "EuroLeague champion 2018, top scorer 2024 and 2026"
+ },
+ "story": [
+  "Luka Dončić came to his first basketball training in Ljubljana when he was eight. After sixteen minutes the coaches moved him. He was too good for his own age, so they put him with the eleven-year-olds.",
+  "That was how it went for years. He was always the youngest one. Bigger boys were faster and stronger, so he had to be cleverer. He learned to stop when they expected him to go, and to wait until they jumped.",
+  "At thirteen he moved to Spain, alone, to join Real Madrid. He missed his mother and did not speak the language. At sixteen he played for the men’s team. At nineteen he won the biggest cup in Europe and was named its best player. With Slovenia he became champion of Europe in 2017.",
+  "In the NBA he has been the top scorer twice, in 2024 and 2026. He still plays the way he did as a child: he smiles, he waits, and then he does what nobody expects."
+ ],
+ "try_it": "Practise the stop. Drive hard for three dribbles, then stop on two feet. If your friend slides past you, it worked!",
+ "fun_facts": [
+  "At his first training he was moved up after only sixteen minutes.",
+  "He joined Real Madrid when he was thirteen.",
+  "He was champion of Europe with Slovenia in 2017."
+ ],
+ "quiz": [
+  {
+   "q": "Who did little Luka train with?",
+   "options": [
+    "Younger kids",
+    "Older kids",
+    "Only adults"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How old was he when he moved to Spain?",
+   "options": [
+    "Thirteen",
+    "Eighteen",
+    "Twenty-one"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does he do when others expect him to go?",
+   "options": [
+    "He falls",
+    "He sings",
+    "He stops and waits"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "NBA.com"
+  },
+  {
+   "name": "Real Madrid"
+  },
+  {
+   "name": "EuroLeague"
+  }
+ ],
+ "pic": {
+  "who": "Sam",
+  "move": "hold",
+  "place": "arena",
+  "team": "Wolves"
+ },
+ "title": "Luka Dončić: The boy who played with the big kids",
+ "description": "Luka Dončić came to his first basketball training in Ljubljana when he was eight. After sixteen minutes the coaches moved him. He was too good for…",
+ "order": 6
+}

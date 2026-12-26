@@ -1,0 +1,72 @@
+{
+ "kind": "legend",
+ "slug": "bill-russell",
+ "name": "Bill Russell",
+ "number": 6,
+ "sub": "The greatest winner",
+ "facts": {
+  "Country": "United States",
+  "Born": "February 12, 1934",
+  "Team": "Boston Celtics",
+  "Position": "Centre",
+  "Prizes": "11 NBA titles, 5 MVP awards, Olympic gold 1956"
+ },
+ "story": [
+  "If you had a ring for every championship, how many fingers would you need? Bill Russell needed eleven. He played thirteen seasons for Boston and was champion in eleven of them. Nobody has ever won more.",
+  "He was not the best shooter. He thought about something else: how to stop the others. When he blocked a shot he did not smack the ball into the crowd. He tapped it softly to a team-mate, and Boston ran the other way to score.",
+  "Those were years when Black players were often treated badly, even by people who came to cheer. Bill spoke up for what was fair and never pretended it was all right. In 1966 he became the first Black head coach in the NBA, while he was still playing.",
+  "Today the prize for the best player of the Finals has his name. And no player in the NBA will ever be given his number 6 again."
+ ],
+ "try_it": "When you block or tip a ball, try to keep it on the court. A soft touch to a friend is worth more than a loud one.",
+ "fun_facts": [
+  "He won 11 titles in 13 seasons.",
+  "The Finals MVP trophy is named after him.",
+  "He was player and coach at the same time."
+ ],
+ "quiz": [
+  {
+   "q": "How many championships did he win?",
+   "options": [
+    "Three",
+    "Six",
+    "Eleven"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What did he do with blocked shots?",
+   "options": [
+    "Tapped them to a team-mate",
+    "Hit them away",
+    "Caught them with one hand"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What has his name today?",
+   "options": [
+    "A shoe",
+    "The Finals MVP prize",
+    "A city"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "NBA.com"
+  },
+  {
+   "name": "Naismith Hall of Fame"
+  }
+ ],
+ "pic": {
+  "who": "Kai",
+  "move": "contest",
+  "place": "gym",
+  "team": "Lynx"
+ },
+ "title": "Bill Russell: The greatest winner",
+ "description": "If you had a ring for every championship, how many fingers would you need? Bill Russell needed eleven. He played thirteen seasons for Boston and was…",
+ "order": 15
+}

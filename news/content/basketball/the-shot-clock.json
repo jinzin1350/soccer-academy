@@ -1,0 +1,74 @@
+{
+ "kind": "history",
+ "slug": "the-shot-clock",
+ "name": "The clock that saved basketball",
+ "number": 24,
+ "sub": "Why there are exactly 24 seconds",
+ "facts": {
+  "When": "1954",
+  "Where": "Syracuse, New York",
+  "Who": "Danny Biasone and Leo Ferris",
+  "Lowest": "19 to 18, in 1950"
+ },
+ "story": [
+  "Imagine a game where one team simply holds the ball. They are one point ahead, so they stand there. And stand there. People in the crowd read the newspaper. That really happened. In 1950 a professional game ended 19 to 18, the lowest score ever.",
+  "Danny Biasone had a bowling alley in Syracuse and a basketball team. He hated those games. Together with Leo Ferris, who worked for the team, he did some maths. In a good, exciting game the teams took about 120 shots. A game had 2,880 seconds. Divide the seconds by the shots, and you get 24.",
+  "So they built a clock. If you do not shoot in 24 seconds, the other team gets the ball. In 1954 everybody in the league said yes.",
+  "At once there were more points, more running and more fun. Sometimes a whole sport can be saved by one question in maths class."
+ ],
+ "try_it": "Play with a shot clock at home: a friend counts down from ten. Shoot before zero!",
+ "fun_facts": [
+  "24 comes from 2,880 seconds divided by 120 shots.",
+  "The lowest score in the NBA was 19 to 18.",
+  "In 3x3 you only get 12 seconds."
+ ],
+ "quiz": [
+  {
+   "q": "What did teams do before the clock?",
+   "options": [
+    "They held the ball",
+    "They sang",
+    "They changed shoes"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How long is the shot clock?",
+   "options": [
+    "10 seconds",
+    "60 seconds",
+    "24 seconds"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What did they use to find the number?",
+   "options": [
+    "A dice",
+    "Maths",
+    "A dream"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "NBA.com"
+  },
+  {
+   "name": "Deseret News"
+  },
+  {
+   "name": "Sports Illustrated"
+  }
+ ],
+ "pic": {
+  "who": "Noah",
+  "move": "shot",
+  "place": "gym",
+  "team": "Ravens"
+ },
+ "title": "The clock that saved basketball: Why there are exactly 24 seconds",
+ "description": "Imagine a game where one team simply holds the ball. They are one point ahead, so they stand there. And stand there. People in the crowd read the…",
+ "order": 22
+}

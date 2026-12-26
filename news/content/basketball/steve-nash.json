@@ -1,0 +1,76 @@
+{
+ "kind": "legend",
+ "slug": "steve-nash",
+ "name": "Steve Nash",
+ "number": 13,
+ "sub": "The passer from Victoria",
+ "facts": {
+  "Country": "Canada",
+  "Born": "February 7, 1974",
+  "Home": "Victoria, British Columbia",
+  "Teams": "Phoenix, Dallas, Los Angeles Lakers",
+  "Position": "Guard",
+  "Prizes": "MVP 2005 and 2006, Hall of Fame"
+ },
+ "story": [
+  "Steve Nash was given a soccer ball for his first birthday. In the garden in Victoria he played with his dad and his little brother Martin. Their dad had one rule: look for your brother. If one of them was selfish, dad took the ball away.",
+  "Steve only started basketball when he was twelve or thirteen. He told his mother that one day he would play in the NBA. He wrote to many American universities. Only one said yes.",
+  "He was not tall and not fast. But he dribbled with his head up, like a soccer player, and found team-mates nobody else could see. He gave more than ten thousand assists. And he almost never missed a free throw: about nine out of every ten went in, year after year.",
+  "In 2005 he became the first Canadian to be named MVP. The next year he won it again. His brother Martin? He played soccer for Canada."
+ ],
+ "try_it": "Play ‘look for your brother’. In your next game nobody may score before everyone has touched the ball.",
+ "fun_facts": [
+  "His first ball was a soccer ball.",
+  "Only one American university wanted him.",
+  "He was the first Canadian MVP."
+ ],
+ "quiz": [
+  {
+   "q": "What was the rule in the garden?",
+   "options": [
+    "Look for your brother",
+    "No running",
+    "Shoot every time"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many free throws out of ten did he make?",
+   "options": [
+    "About five",
+    "About nine",
+    "About two"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which sport did he play first?",
+   "options": [
+    "Hockey",
+    "Baseball",
+    "Soccer"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "BC Sports Hall of Fame"
+  },
+  {
+   "name": "NBA.com"
+  }
+ ],
+ "pic": {
+  "who": "Max",
+  "move": "pass",
+  "place": "sunset",
+  "team": "Lynx"
+ },
+ "title": "Steve Nash: The passer from Victoria",
+ "description": "Steve Nash was given a soccer ball for his first birthday. In the garden in Victoria he played with his dad and his little brother Martin. Their dad…",
+ "order": 12
+}

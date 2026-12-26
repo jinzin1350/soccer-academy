@@ -1,0 +1,75 @@
+{
+ "kind": "current",
+ "slug": "stephen-curry",
+ "name": "Stephen Curry",
+ "number": 30,
+ "sub": "The shooter who changed the game",
+ "facts": {
+  "Country": "United States",
+  "Born": "March 14, 1988",
+  "Team": "Golden State Warriors",
+  "Position": "Guard",
+  "Prizes": "4 NBA titles, 2 MVP awards, Olympic gold 2024"
+ },
+ "story": [
+  "Many people looked at young Stephen Curry and saw a skinny boy who was too small. His shot started low, near his waist, and taller players could block it. So one summer his father, who was an NBA player too, helped him build a new one, higher and quicker. It was so hard that for weeks he could hardly make a basket.",
+  "He did not go back to the old shot. He kept going until the new one was better than anybody’s.",
+  "Then he did something new. He shot from places where other players only dribbled, and the ball kept going in. Soon children everywhere were trying shots from far, far away. In 2015-16 he made 402 three-pointers in one season. In March 2025 he became the first player ever to make 4,000.",
+  "He has won four championships with Golden State. And here is a secret for kids in Toronto: when his dad played for the Raptors, Stephen lived and went to school there for a while."
+ ],
+ "try_it": "Start close to the ring, one big step away. When you make five in a row, take one step back. Good shooters start close.",
+ "fun_facts": [
+  "He was the first player to be voted MVP by every single voter, in 2016.",
+  "He was the first to make 4,000 three-pointers.",
+  "As a boy he lived in Toronto while his father played for the Raptors."
+ ],
+ "quiz": [
+  {
+   "q": "Why did Stephen change his shot?",
+   "options": [
+    "He was bored",
+    "It started low and was easy to block",
+    "A new rule"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How many three-pointers was he the first to reach?",
+   "options": [
+    "400",
+    "1,000",
+    "4,000"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Where did he live for a while as a boy?",
+   "options": [
+    "Toronto",
+    "Paris",
+    "Tokyo"
+   ],
+   "answer": 0
+  }
+ ],
+ "sources": [
+  {
+   "name": "NBA.com"
+  },
+  {
+   "name": "NBC News"
+  },
+  {
+   "name": "CBS Sports"
+  }
+ ],
+ "pic": {
+  "who": "Leo",
+  "move": "far",
+  "place": "gym",
+  "team": "Sharks"
+ },
+ "title": "Stephen Curry: The shooter who changed the game",
+ "description": "Many people looked at young Stephen Curry and saw a skinny boy who was too small. His shot started low, near his waist, and taller players could…",
+ "order": 2
+}

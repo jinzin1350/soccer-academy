@@ -1,0 +1,74 @@
+{
+ "kind": "history",
+ "slug": "first-nba-game",
+ "name": "The first NBA game was in Toronto",
+ "number": 1946,
+ "sub": "Are you taller than George?",
+ "facts": {
+  "When": "November 1, 1946",
+  "Where": "Maple Leaf Gardens, Toronto",
+  "Teams": "New York 68, Toronto Huskies 66",
+  "Crowd": "7,090 people"
+ },
+ "story": [
+  "Most people think the NBA began in America. It did not. The very first game was played in Toronto, on a Friday night in 1946, in an arena built for hockey. Workers had to put a wooden floor over the place where the ice was.",
+  "The Toronto Huskies were new, and hardly anyone in the city knew their players. So the team had a clever idea. They put a picture of George Nostrand in the newspaper. George was more than two metres tall. If you were taller than George, you could come in for free!",
+  "More than seven thousand people came. The cheapest ticket was 75 cents. New York jumped ahead, and Toronto fought back and took the lead. It was close until the end. New York won by just two points, 68 to 66.",
+  "The Huskies lasted only one season. Toronto had to wait until 1995 for a new team, the Raptors. But nobody can take this away: it all started here."
+ ],
+ "try_it": "Measure your friends against a wall. Who would get in for free if YOU were George?",
+ "fun_facts": [
+  "Everyone taller than George Nostrand got in for free.",
+  "A ticket cost from 75 cents.",
+  "The Huskies played for only one season."
+ ],
+ "quiz": [
+  {
+   "q": "Which city had the first NBA game?",
+   "options": [
+    "Toronto",
+    "Los Angeles",
+    "Boston"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who could come in for free?",
+   "options": [
+    "Dogs",
+    "People taller than George",
+    "People in red hats"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What was the arena built for?",
+   "options": [
+    "Concerts",
+    "Horses",
+    "Hockey"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "NBA.com"
+  },
+  {
+   "name": "Museum of Toronto"
+  }
+ ],
+ "pic": {
+  "who": "Sam",
+  "move": "jumpball",
+  "place": "arena",
+  "team": "Storm"
+ },
+ "title": "The first NBA game was in Toronto: Are you taller than George?",
+ "description": "Most people think the NBA began in America. It did not. The very first game was played in Toronto, on a Friday night in 1946, in an arena built for…",
+ "order": 21
+}

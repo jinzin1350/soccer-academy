@@ -1,0 +1,76 @@
+{
+ "kind": "current",
+ "slug": "jamal-murray",
+ "name": "Jamal Murray",
+ "number": 27,
+ "sub": "Calm like a frozen lake",
+ "facts": {
+  "Country": "Canada",
+  "Born": "February 23, 1997",
+  "Home": "Kitchener, Ontario",
+  "Team": "Denver Nuggets",
+  "Position": "Guard",
+  "Prizes": "NBA champion 2023, All-Star 2026"
+ },
+ "story": [
+  "When Jamal Murray was a baby, his stroller stood beside the outdoor courts of Kitchener while his dad, Roger, played. The sound of a bouncing ball was his lullaby.",
+  "His dad trained him in unusual ways. There were push-ups in the snow. There were quiet minutes sitting still with closed eyes, so his mind would stay calm when a game was not. As a teenager he even chose to live without a mobile phone for a while, because he wanted to think about basketball.",
+  "All that calm was useful. In 2023 he helped the Denver Nuggets win the first championship in their history. When the last minutes are tight and everybody is nervous, Jamal looks as if he is shooting alone in an empty gym.",
+  "He had to wait nine seasons to be chosen as an All-Star. It happened in 2026. He did not complain while he waited. He just kept shooting."
+ ],
+ "try_it": "Sit still, close your eyes and take five slow breaths. Then shoot five free throws. Did they feel easier?",
+ "fun_facts": [
+  "He is from Kitchener, Ontario.",
+  "He helped Denver win its first title, in 2023.",
+  "He became an All-Star for the first time in his ninth season."
+ ],
+ "quiz": [
+  {
+   "q": "What did Jamal do in the snow?",
+   "options": [
+    "Push-ups",
+    "Lay-ups",
+    "Snow angels"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why did he sit still with closed eyes?",
+   "options": [
+    "He was tired",
+    "To hide",
+    "To stay calm in big moments"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Which team did he win the title with?",
+   "options": [
+    "Toronto Raptors",
+    "Denver Nuggets",
+    "New York Knicks"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "ESPN"
+  },
+  {
+   "name": "NBA.com"
+  },
+  {
+   "name": "CBC Sports"
+  }
+ ],
+ "pic": {
+  "who": "Noah",
+  "move": "shot",
+  "place": "sunset",
+  "team": "Foxes"
+ },
+ "title": "Jamal Murray: Calm like a frozen lake",
+ "description": "When Jamal Murray was a baby, his stroller stood beside the outdoor courts of Kitchener while his dad, Roger, played. The sound of a bouncing ball…",
+ "order": 1
+}

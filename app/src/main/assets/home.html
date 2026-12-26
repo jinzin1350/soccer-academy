@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kickademy — the club app for small and medium youth sports clubs</title>
-<meta name="description" content="One app to run a youth sports club: registers and skills, an app for parents, chat and videos, and the club's books with HST and T4A. For soccer academies and swim schools in Ontario.">
+<meta name="description" content="One app to run a youth sports club: registers and skills, an app for parents, chat and videos, and the club's books with HST and T4A. For soccer academies, swim schools and basketball clubs in Ontario.">
 <link rel="canonical" href="https://kickademy.ca/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://kickademy.ca/#org","name":"Kickademy","url":"https://kickademy.ca/","logo":"https://kickademy.ca/icon-512.png","description":"Kickademy teaches soccer to kids with free lessons and 3D games, and makes a club app for youth sports clubs in Ontario, Canada.","telephone":"+1-416-316-9202","address":{"@type":"PostalAddress","streetAddress":"214 Stegman Road","addressLocality":"Holland Landing","addressRegion":"ON","addressCountry":"CA"},"parentOrganization":{"@type":"Organization","name":"InfraAI"},"areaServed":{"@type":"AdministrativeArea","name":"Ontario, Canada"},"knowsAbout":["Learning soccer","Soccer games for kids","Youth soccer coaching","Youth sports club management"]},{"@type":"WebSite","@id":"https://kickademy.ca/#site","name":"Kickademy","url":"https://kickademy.ca/","inLanguage":"en-CA","publisher":{"@id":"https://kickademy.ca/#org"}}]}</script>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kickademy.ca/">
 <meta property="og:title" content="Kickademy: run the club, not the paperwork">
-<meta property="og:description" content="Registers and skills, an app for parents, and the club's books, in one app. For soccer academies and swim schools.">
+<meta property="og:description" content="Registers and skills, an app for parents, and the club's books, in one app. For soccer academies, swim schools and basketball clubs.">
 <meta property="og:image" content="https://kickademy.ca/media/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#08131d">
@@ -123,6 +123,8 @@
 .sport .more{display:inline-flex;align-items:center;gap:10px;font-weight:800;padding:13px 22px;border-radius:999px;color:#08131d}
 .sport.soccer .more{background:var(--lime)}
 .sport.swim .more{background:var(--aqua)}
+.sport.hoops .more{background:#ff8a3d}
+.sports .split{grid-template-columns:repeat(3,1fr)}.sports .sport h3{font-size:clamp(44px,4vw,64px)}@media(max-width:1100px){.sports .split{grid-template-columns:1fr}}
 .another{margin-top:18px;border:1px dashed rgba(255,255,255,.22);border-radius:18px;padding:20px 26px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted)}
 .another b{color:var(--ink)}
 .another a{font-weight:800}
@@ -262,12 +264,13 @@
         <span>Now for</span>
         <a class="chip" href="/soccer"><i style="background:var(--lime)"></i>Soccer academies</a>
         <a class="chip" href="/swim"><i style="background:var(--aqua)"></i>Swim schools</a>
+        <a class="chip" href="/basketball"><i style="background:#ff8a3d"></i>Basketball clubs</a>
       </div>
     </div>
     <span class="note sample">The phone shows the real app, with sample data</span>
   </header>
 
-  <div class="strip" aria-label="Kids at soccer training and swim lessons">
+  <div class="strip" aria-label="Kids at soccer, swimming and basketball">
     <div class="row">
       <figure><img src="/media/card-coaches.webp" alt="A soccer coach crouching by the cones at evening training" loading="lazy" width="512" height="458"><figcaption>Soccer</figcaption></figure>
       <figure><img src="/media/swim-card-families.webp" alt="A smiling girl in a pink swim cap at the pool edge" loading="lazy" width="512" height="458"><figcaption>Swimming</figcaption></figure>
@@ -275,12 +278,14 @@
       <figure><img src="/media/swim-card-coaches.webp" alt="A swim instructor talking with three children holding kickboards" loading="lazy" width="512" height="458"><figcaption>Swimming</figcaption></figure>
       <figure><img src="/media/card-families.webp" alt="Young players putting their hands together in a team huddle" loading="lazy" width="512" height="458"><figcaption>Soccer</figcaption></figure>
       <figure><img src="/media/swim-card-players.webp" alt="Children swimming front crawl in lanes, seen from above" loading="lazy" width="512" height="458"><figcaption>Swimming</figcaption></figure>
+      <figure><img src="/media/hoops-card-players.webp" alt="A young player dribbling low, from the Kickademy basketball games" loading="lazy" width="512" height="458"><figcaption>Basketball</figcaption></figure>
       <figure aria-hidden="true"><img src="/media/card-coaches.webp" alt="" loading="lazy" width="512" height="458"><figcaption>Soccer</figcaption></figure>
       <figure aria-hidden="true"><img src="/media/swim-card-families.webp" alt="" loading="lazy" width="512" height="458"><figcaption>Swimming</figcaption></figure>
       <figure aria-hidden="true"><img src="/media/card-players.webp" alt="" loading="lazy" width="512" height="458"><figcaption>Soccer</figcaption></figure>
       <figure aria-hidden="true"><img src="/media/swim-card-coaches.webp" alt="" loading="lazy" width="512" height="458"><figcaption>Swimming</figcaption></figure>
       <figure aria-hidden="true"><img src="/media/card-families.webp" alt="" loading="lazy" width="512" height="458"><figcaption>Soccer</figcaption></figure>
       <figure aria-hidden="true"><img src="/media/swim-card-players.webp" alt="" loading="lazy" width="512" height="458"><figcaption>Swimming</figcaption></figure>
+      <figure aria-hidden="true"><img src="/media/hoops-card-players.webp" alt="" loading="lazy" width="512" height="458"><figcaption>Basketball</figcaption></figure>
     </div>
   </div>
 
@@ -373,9 +378,17 @@
             <span class="more">Kickademy for swimming →</span>
           </div>
         </a>
+        <a class="sport hoops rise" href="/basketball">
+          <div class="ph"><img src="/media/hoops-hero.webp" alt="" loading="lazy" width="1672" height="941" style="object-position:76% center"></div>
+          <div class="copy">
+            <h3>Basketball</h3>
+            <p>For basketball clubs: practice registers, 16 skills from dribbling to defence, jerseys in your colours, and ten 3D games that teach real moves.</p>
+            <span class="more">Kickademy for basketball →</span>
+          </div>
+        </a>
       </div>
       <div class="another rise">
-        <span><b>Another sport?</b> Basketball, martial arts, gymnastics: tell us what your club needs.</span>
+        <span><b>Another sport?</b> Martial arts, gymnastics, hockey: tell us what your club needs.</span>
         <a href="tel:+14163169202">(416) 316-9202</a>
       </div>
     </div>
@@ -444,7 +457,7 @@
     <div class="wrap">
       <h2>Good to know.</h2>
       <div>
-        <details><summary>Who is Kickademy for?</summary><p>Small and medium youth sports clubs, where a few coaches run everything. Today that means soccer academies and swim schools.</p></details>
+        <details><summary>Who is Kickademy for?</summary><p>Small and medium youth sports clubs, where a few coaches run everything. Today that means soccer academies, swim schools and basketball clubs.</p></details>
         <details><summary>Is the accounting module included?</summary><p>Yes. Every club gets the books: monthly bills, payments, expenses with HST, HST by quarter, the T4A list and CSV downloads. It is not tax advice: your accountant still files.</p></details>
         <details><summary>What do parents see?</summary><p>Only their own child: progress, the coach's notes, the evening check-in, chat, videos and the game. The coach approves each family before anything private opens.</p></details>
         <details><summary>Do families need an app store?</summary><p>No. Parents open your club's link and add it to their home screen, on iPhone or Android. It installs with your club's name and logo.</p></details>
@@ -458,7 +471,7 @@
     <div class="halves" aria-hidden="true"><img src="/media/closing.webp" alt="" loading="lazy" width="1672" height="459"><img src="/media/swim-closing.webp" alt="" loading="lazy" width="1672" height="459"></div>
     <div class="wrap rise">
       <h2>Great clubs grow together.</h2>
-      <p>Bring your coaches, families and the books onto the same team, on the pitch, in the pool and at home.</p>
+      <p>Bring your coaches, families and the books onto the same team, on the pitch, in the pool, on the court and at home.</p>
       <a class="btn go" href="#sports">Start your club</a>
     </div>
   </section>
@@ -467,8 +480,8 @@
 <footer class="foot">
   <div class="wrap">
     <div class="col"><img src="/media/logo.webp" alt="Kickademy" width="173" height="30" loading="lazy" style="height:26px;width:auto;margin-bottom:10px"><span>Run the club. Not the paperwork.</span><span>Made by InfraAI, 214 Stegman Road, Holland Landing, ON</span><a href="tel:+14163169202">(416) 316-9202</a></div>
-    <div class="col"><b>Sports</b><a href="/soccer">Kickademy for soccer</a><a href="/swim">Kickademy for swimming</a></div>
-    <div class="col"><b>Play</b><a href="/play">Free soccer games for kids</a><a href="/play/pitch-crew">Pitch Crew</a><a href="/play/street-3v3">Street 3v3</a><a href="/play/keep-ball">Keep Ball</a><a href="/news">Football scores for kids</a><a href="/players">100+ football players</a></div>
+    <div class="col"><b>Sports</b><a href="/soccer">Kickademy for soccer</a><a href="/swim">Kickademy for swimming</a><a href="/basketball">Kickademy for basketball</a></div>
+    <div class="col"><b>Play</b><a href="/play">Free soccer games for kids</a><a href="/play/pitch-crew">Pitch Crew</a><a href="/play/street-3v3">Street 3v3</a><a href="/play/keep-ball">Keep Ball</a><a href="/news">Football scores for kids</a><a href="/players">100+ football players</a><a href="/basketball/stories">Basketball stories</a></div>
     <div class="col"><b>Learn</b><a href="/learn">Learn soccer by playing</a><a href="/learn/rules">Soccer rules for kids</a><a href="/learn/offside">Offside, explained</a><a href="/blog">Blog</a><a href="/manual/coaches">Coaches' guide</a><a href="/manual/parents">Parents' guide</a><a href="/manual/coaches-fa" lang="fa" dir="rtl">راهنمای مربیان</a><a href="/manual/parents-fa" lang="fa" dir="rtl">راهنمای والدین</a></div>
     <div class="col"><b>The app</b><a href="/app" data-signin>Sign in</a><a href="#sports">Start your club</a></div>
   </div>

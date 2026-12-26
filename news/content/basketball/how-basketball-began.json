@@ -1,0 +1,75 @@
+{
+ "kind": "history",
+ "slug": "how-basketball-began",
+ "name": "How basketball began",
+ "number": 1891,
+ "sub": "Two peach baskets and a Canadian teacher",
+ "facts": {
+  "When": "December 21, 1891",
+  "Where": "Springfield, Massachusetts",
+  "Who": "James Naismith, from Almonte, Ontario",
+  "Players": "9 against 9",
+  "Ball": "A soccer ball"
+ },
+ "story": [
+  "It was winter. It was cold. And eighteen bored young men were making a lot of noise in a gym. Their teacher, James Naismith, had two weeks to invent a game that would keep them busy indoors.",
+  "James came from Almonte, a small town in Ontario. As a boy he had played a game there called duck on a rock: you threw a stone at another stone on a big rock. If you threw hard and flat, you missed. A soft, high throw was better. He remembered that.",
+  "So he wanted a goal that was high up. He asked the caretaker for two boxes. The man had no boxes, but he found two peach baskets. James nailed them to the balcony, about three metres from the floor, wrote thirteen rules, and threw in a soccer ball.",
+  "In that first game there were nine players in each team, and the score was one to nothing. The baskets still had a bottom, so somebody had to climb up to get the ball. Today the ring is still ten feet high, just like that balcony."
+ ],
+ "try_it": "Try duck on a rock with soft balls: put one ball on a box, and knock it off with a high, soft throw.",
+ "fun_facts": [
+  "The inventor of basketball was Canadian.",
+  "The first ball was a soccer ball.",
+  "The ring is still as high as that first balcony: 3.05 metres."
+ ],
+ "quiz": [
+  {
+   "q": "What were the first goals?",
+   "options": [
+    "Two buckets",
+    "Two peach baskets",
+    "Two hats"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which country was Naismith from?",
+   "options": [
+    "Canada",
+    "England",
+    "Italy"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many rules did he write?",
+   "options": [
+    "Three",
+    "Fifty",
+    "Thirteen"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "McGill University"
+  },
+  {
+   "name": "Smithsonian Magazine"
+  }
+ ],
+ "pic": {
+  "who": "Leo",
+  "move": "basket",
+  "place": "gym",
+  "team": "Bears"
+ },
+ "title": "How basketball began: Two peach baskets and a Canadian teacher",
+ "description": "It was winter. It was cold. And eighteen bored young men were making a lot of noise in a gym. Their teacher, James Naismith, had two weeks to invent…",
+ "order": 19
+}

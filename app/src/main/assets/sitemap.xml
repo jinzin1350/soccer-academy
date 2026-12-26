@@ -164,4 +164,34 @@
 <url><loc>https://kickademy.ca/awards/ballon-dor</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
 <url><loc>https://kickademy.ca/awards/golden-boot</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
 <!-- /news pages -->
+<!-- basketball pages (scripts/hoops_news.py) -->
+<url><loc>https://kickademy.ca/basketball</loc><priority>0.8</priority></url>
+<url><loc>https://kickademy.ca/basketball/stories</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://kickademy.ca/basketball/shai-gilgeous-alexander</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/jamal-murray</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/stephen-curry</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/lebron-james</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/giannis-antetokounmpo</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/nikola-jokic</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/luka-doncic</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/victor-wembanyama</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/jalen-brunson</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/aja-wilson</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/caitlin-clark</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/michael-jordan</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/steve-nash</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/vince-carter</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/hamed-haddadi</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/bill-russell</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/kareem-abdul-jabbar</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/lisa-leslie</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/magic-johnson</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/how-basketball-began</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/edmonton-grads</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/first-nba-game</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/the-shot-clock</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/the-three-point-line</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/raptors-champions-2019</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/basketball/three-on-three</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<!-- /basketball pages -->
 </urlset>

@@ -1,0 +1,72 @@
+{
+ "kind": "legend",
+ "slug": "lisa-leslie",
+ "name": "Lisa Leslie",
+ "number": 9,
+ "sub": "She opened the door",
+ "facts": {
+  "Country": "United States",
+  "Born": "July 7, 1972, in California",
+  "Team": "Los Angeles Sparks",
+  "Position": "Centre",
+  "Prizes": "3 MVP awards, 2 WNBA titles, 4 Olympic golds"
+ },
+ "story": [
+  "At school everybody asked the tall girl the same question: do you play basketball? Lisa Leslie got so tired of it that she did not want to. In the end a friend talked her into trying, and she liked it more than she expected.",
+  "When she finished university in 1994 there was no big league for women in the United States. She played in Italy, and with the American team that won the Olympics in 1996. So many people watched that a league was started. It was called the WNBA, and in 1997 Lisa played in its very first game.",
+  "On the thirtieth of July 2002 she ran alone towards the ring, jumped, and dunked the ball with one hand. No woman had ever done it in a WNBA game.",
+  "She won four Olympic gold medals. But ask the players of today, and many will say something else: when I was little, I saw her on TV, and I knew I could do it too."
+ ],
+ "try_it": "Show someone younger one move today. That is how doors open.",
+ "fun_facts": [
+  "She made the first dunk in a WNBA game, in 2002.",
+  "She won four Olympic gold medals.",
+  "She played in the first WNBA game ever, in 1997."
+ ],
+ "quiz": [
+  {
+   "q": "What did Lisa do first in the WNBA?",
+   "options": [
+    "Score with her head",
+    "Dunk",
+    "Coach"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How many Olympic golds did she win?",
+   "options": [
+    "One",
+    "Two",
+    "Four"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Why did she not want to play at first?",
+   "options": [
+    "People asked her all the time",
+    "She was too small",
+    "It rained"
+   ],
+   "answer": 0
+  }
+ ],
+ "sources": [
+  {
+   "name": "WNBA.com"
+  },
+  {
+   "name": "Naismith Hall of Fame"
+  }
+ ],
+ "pic": {
+  "who": "Maya",
+  "move": "reach",
+  "place": "sunset",
+  "team": "Owls"
+ },
+ "title": "Lisa Leslie: She opened the door",
+ "description": "At school everybody asked the tall girl the same question: do you play basketball? Lisa Leslie got so tired of it that she did not want to. In the…",
+ "order": 17
+}

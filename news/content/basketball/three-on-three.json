@@ -1,0 +1,75 @@
+{
+ "kind": "history",
+ "slug": "three-on-three",
+ "name": "3x3: from the street to the Olympics",
+ "number": 21,
+ "sub": "Half a court, ten minutes, no coach",
+ "facts": {
+  "Players": "3 against 3, one substitute",
+  "Court": "Half a court, one ring",
+  "Time": "10 minutes, or first to 21",
+  "Clock": "12 seconds",
+  "Olympics": "Since Tokyo 2020"
+ },
+ "story": [
+  "No big arena? No problem. All over the world children play on half a court, with one ring and whoever is there. For a long time that was just street basketball.",
+  "Then somebody asked: what if we give it real rules? Three players in each team. Ten minutes, or the first to 21 points. Only twelve seconds to shoot, so there is no time to sleep. A normal basket is one point, and a shot from far is two. During the game the coach may not tell you what to do. You have to think for yourselves.",
+  "At the Tokyo Olympics it was a real Olympic sport for the first time. Latvia won for the men and the United States for the women. In Paris in 2024 it was the Netherlands and Germany.",
+  "Think about it: you can play the same game as Olympic champions, with five friends, in the park on your street."
+ ],
+ "try_it": "Play a real 3x3 game: first to 7, and you must pass once before you may shoot. No coach. You decide!",
+ "fun_facts": [
+  "You have only 12 seconds to shoot.",
+  "There is no coaching during the game.",
+  "A shot from behind the arc is worth 2 points."
+ ],
+ "quiz": [
+  {
+   "q": "How many points win a 3x3 game?",
+   "options": [
+    "21",
+    "50",
+    "100"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How long do you have to shoot?",
+   "options": [
+    "24 seconds",
+    "12 seconds",
+    "A minute"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where was 3x3 first in the Olympics?",
+   "options": [
+    "Rio",
+    "London",
+    "Tokyo"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "Olympics.com"
+  },
+  {
+   "name": "CBC Sports"
+  },
+  {
+   "name": "ESPN"
+  }
+ ],
+ "pic": {
+  "who": "Mei",
+  "move": "trio",
+  "place": "street",
+  "team": "Storm"
+ },
+ "title": "3x3: from the street to the Olympics: Half a court, ten minutes, no coach",
+ "description": "No big arena? No problem. All over the world children play on half a court, with one ring and whoever is there. For a long time that was just street…",
+ "order": 25
+}

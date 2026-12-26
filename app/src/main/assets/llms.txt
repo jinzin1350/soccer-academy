@@ -36,4 +36,8 @@ The games are free, with no ads, no purchases, no download, no sign-up, no chat 
 ## Kickademy for clubs
 - [Kickademy for soccer clubs](https://kickademy.ca/soccer): registers, skill reports, an app for parents, chat, training videos, and games with the club's own leaderboard
 - [Kickademy for swim schools](https://kickademy.ca/swim): the same for swimming
+- [Kickademy for basketball clubs](https://kickademy.ca/basketball): the same for basketball, with ten 3D games that teach dribbling, shooting, lay-ups, passing, defence and 3x3
 - [Blog](https://kickademy.ca/blog): guides on running a small youth sports club in Ontario
+
+## Basketball stories for kids
+- [Basketball stories](https://kickademy.ca/basketball/stories): players of today, legends and the history of the game, each with a story, a move to try, a quiz and audio

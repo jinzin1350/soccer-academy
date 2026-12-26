@@ -1,5 +1,5 @@
 // Kickademy site router.
-// The front page (/) is home.html, for every sport; /soccer and /swim are soccer.html and swim.html. /a/<academy>/ and
+// The front page (/) is home.html, for every sport; /soccer, /swim and /basketball are soccer.html, swim.html and basketball.html. /a/<academy>/ and
 // /join/<academy> are the app wearing that academy's name and logo, so adding it to a
 // home screen gives the academy's own app. /api/* and /v/* are the training videos and
 // the academy logo upload. Every other path is served as before: files by name, and
@@ -25,6 +25,8 @@ const SUPABASE_URL = "https://pklgynkyabqfyazmzuvu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_oT5pYRHhOP98QzbHu7fCsw_CyRCTKMC";   // public by design
 const PART_SIZE = 10 * 1024 * 1024;
 const GIVE_UP_MS = 6 * 60 * 60 * 1000;   // a queued video still failing after 6 hours is marked failed
+// what each sport changes outside the app's own code: the browser bar, the class on <html> and the Bolt icon
+const SPORT_LOOK = { swimming: { bar: "#051A2C", css: "swim", icon: "swim-" }, basketball: { bar: "#0B1730", css: "hoops", icon: "hoops-" } };
 const GITHUB_REPO = "jinzin1350/soccer-academy";
 const WORKFLOW = "compress-video.yml";
 const OIDC_ISSUER = "https://token.actions.githubusercontent.com";
@@ -400,7 +402,7 @@ async function academyPage(request, env, url) {
       const info = await brandInfo(env, slug, wantTag);
       if (!info) return new Response("Not found", { status: 404 });
       const v = info.brand.tag;
-      const bg = info.sport === "swimming" ? "#051A2C" : "#071B16";   // the pool's deep blue, or the pitch's green
+      const bg = (SPORT_LOOK[info.sport] || { bar: "#071B16" }).bar;   // the pitch's green, unless the sport has its own
       // on an iPhone the page adds a one-time code (k) so the installed app can sign in
       // by itself; it is personal, so that version of the file is never shared or kept
       const k = url.searchParams.get("k") || "";
@@ -425,8 +427,8 @@ async function academyPage(request, env, url) {
         const obj = await env.VIDEOS.get(`brand/${slug}/${info.brand.v}/${file}`);
         if (obj) return new Response(obj.body, { headers: { "content-type": "image/png", "cache-control": "public, max-age=86400" } });
       }
-      // the standard Bolt icon; a swimming academy gets Bolt in his pool kit
-      const std = await env.ASSETS.fetch(new Request(`${url.origin}/${info && info.sport === "swimming" ? "swim-" : ""}${file}`));
+      // the standard Bolt icon; a swimming or basketball academy gets Bolt in that kit
+      const std = await env.ASSETS.fetch(new Request(`${url.origin}/${(info && SPORT_LOOK[info.sport] || { icon: "" }).icon}${file}`));
       return new Response(std.body, { status: std.status, headers: { "content-type": "image/png", "cache-control": "public, max-age=3600" } });
     }
     if (file.includes(".") || p.length > 3) return new Response("Not found", { status: 404 });
@@ -438,7 +440,7 @@ async function academyPage(request, env, url) {
   }
   const page = await env.ASSETS.fetch(new Request(`${url.origin}/app`));
   const v = info.brand.tag;
-  const swim = info.sport === "swimming";
+  const look = SPORT_LOOK[info.sport];
   const out = new Response(page.body, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
   return new HTMLRewriter()
     .on('link[rel="manifest"]', { element(e) { e.setAttribute("href", `${base}manifest.webmanifest?v=${v}`); } })
@@ -446,9 +448,9 @@ async function academyPage(request, env, url) {
     .on('link[rel="icon"]', { element(e) { e.setAttribute("href", `${base}icon-192.png?v=${v}`); } })
     .on('meta[name="apple-mobile-web-app-title"]', { element(e) { e.setAttribute("content", info.brand.appName); } })
     .on("title", { element(e) { e.setInnerContent(info.name); } })
-    // a swimming academy opens in its own colours from the first frame
-    .on('meta[name="theme-color"]', { element(e) { if (swim) e.setAttribute("content", "#051A2C"); } })
-    .on("html", { element(e) { if (swim) e.setAttribute("class", "swim"); } })
+    // an academy opens in its sport's colours from the first frame
+    .on('meta[name="theme-color"]', { element(e) { if (look) e.setAttribute("content", look.bar); } })
+    .on("html", { element(e) { if (look) e.setAttribute("class", look.css); } })
     .transform(out);
 }
 

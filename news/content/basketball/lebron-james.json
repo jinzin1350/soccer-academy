@@ -1,0 +1,75 @@
+{
+ "kind": "current",
+ "slug": "lebron-james",
+ "name": "LeBron James",
+ "number": 23,
+ "sub": "The player who never stops",
+ "facts": {
+  "Country": "United States",
+  "Born": "December 30, 1984, in Akron, Ohio",
+  "Team": "Philadelphia 76ers",
+  "Position": "Forward",
+  "Prizes": "4 NBA titles, 4 MVP awards, most points ever"
+ },
+ "story": [
+  "LeBron James grew up in Akron, Ohio, with his mom. They moved house again and again, and life was not easy. Basketball was the place that stayed the same.",
+  "By the time he was in high school, his games were on television. He went straight to the NBA at eighteen. People asked him to be the next great one, which is a heavy thing to carry when you are a teenager.",
+  "He carried it. He won championships with three different teams: Miami, Cleveland and Los Angeles. In 2023 he passed Kareem Abdul-Jabbar and became the player with the most points in the history of the NBA. He is big and strong, but the thing his team-mates love most is his passing. He sees a friend who is free before the friend knows it.",
+  "In October 2024 he played in an NBA game together with his son Bronny. No father and son had ever done that. In 2026 he joined Philadelphia and became the first person to play twenty-four seasons. In Akron he also helped to open a school for children who need extra help."
+ ],
+ "try_it": "Next time you play, count your passes that become a basket for a friend. Try to beat your own points with your passes.",
+ "fun_facts": [
+  "He won titles with three different teams.",
+  "He played in the NBA at the same time as his son.",
+  "No one else has ever played 24 NBA seasons."
+ ],
+ "quiz": [
+  {
+   "q": "What do his team-mates love most?",
+   "options": [
+    "His shoes",
+    "His passing",
+    "His songs"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who played with him in 2024?",
+   "options": [
+    "His son Bronny",
+    "His uncle",
+    "His coach"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many NBA seasons did he reach in 2026-27?",
+   "options": [
+    "Ten",
+    "Eighteen",
+    "Twenty-four"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "NBA.com"
+  },
+  {
+   "name": "TSN"
+  },
+  {
+   "name": "ESPN"
+  }
+ ],
+ "pic": {
+  "who": "Jay",
+  "move": "pass",
+  "place": "arena",
+  "team": "Storm"
+ },
+ "title": "LeBron James: The player who never stops",
+ "description": "LeBron James grew up in Akron, Ohio, with his mom. They moved house again and again, and life was not easy. Basketball was the place that stayed the…",
+ "order": 3
+}

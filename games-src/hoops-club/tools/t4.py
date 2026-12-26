@@ -1,0 +1,4 @@
+from b import *
+with sync_playwright() as p:
+    G=Game(p,'hoops-3x3',320,200)
+    print(G.js("""()=>{const o={};const add=k=>o[k]=(o[k]||0)+1;for(let g=0;g<3;g++){__g.play(48);const P=__g.p;const X=__g.X,pop=X.pop;const f0=P.fire.bind(P);P.fire=c=>{add((c.who.t?'AI':'me')+' jump d'+Math.round(Math.hypot(c.who.x,c.who.z))+' op'+(P.near(c.who)<1?'close':'open'));f0(c)};const s0=P.shoot.bind(P);P.shoot=h=>{s0(h);if(P.act&&P.act.lay)add((h.t?'AI':'me')+' lay')};const g0=P.score.bind(P);P.score=()=>{const c=P.shotBy;add((c.who.t?'AI':'me')+(c.lay?' LAY IN':' JUMP IN'));g0()};const st=P.steal.bind(P);P.steal=m=>{add('steal by '+(m.t?'AI':'me'));st(m)};X.pop=(t,c)=>{if(/CLOCK|BLOCK/.test(t))add(t+' '+P.att);pop(t,c)};for(let i=0;i<9000&&__g.mode!=='card';i++){if(__g.mode==='play')P.bot(.6,1/30);__g.tick(1/30)}X.pop=pop;add(P.sc.join(':'))}return o}"""))

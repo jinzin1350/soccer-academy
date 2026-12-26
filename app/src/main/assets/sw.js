@@ -29,7 +29,7 @@ self.addEventListener("fetch", function (event) {
 
   if (req.mode === "navigate" && url.origin === self.location.origin) {
     // the free games, the blog and the other public pages are ordinary web pages: never kept as "the app"
-    if (/^\/(play|blog|manual|soccer|swim|news|players|world-cup|awards)(\/|$)/.test(url.pathname)) return;
+    if (/^\/(play|blog|manual|soccer|swim|basketball|news|players|world-cup|awards)(\/|$)/.test(url.pathname)) return;
     // each academy's app keeps its own copy (its own name, icon and colours), the rest share /app
     const own = url.pathname.match(/^\/a\/[a-z0-9-]+\//i);
     const key = url.pathname === "/" ? "/" : own ? own[0] : "/app";

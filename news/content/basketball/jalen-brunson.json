@@ -1,0 +1,75 @@
+{
+ "kind": "current",
+ "slug": "jalen-brunson",
+ "name": "Jalen Brunson",
+ "number": 11,
+ "sub": "Small steps, big heart",
+ "facts": {
+  "Country": "United States",
+  "Born": "August 31, 1996",
+  "Team": "New York Knicks",
+  "Position": "Guard",
+  "Prizes": "NBA champion and Finals MVP 2026"
+ },
+ "story": [
+  "In a sport of giants, Jalen Brunson is about 1.88 metres tall. That is short for the NBA. When teams chose their new players in 2018, thirty-two others were called before him.",
+  "His father Rick had been an NBA player, and he taught Jalen that feet can beat height. Stop. Turn. Pretend. Wait. While tall defenders are still in the air, Jalen is under them, putting the ball softly in the basket.",
+  "New York had been waiting for a championship since 1973. Grandparents told their grandchildren about it. In June 2026 the Knicks were in the Finals against San Antonio, and in the last game Jalen scored 45 points. New York won, 94 to 90. He was named the best player of the Finals.",
+  "When the game ended there was one long, long hug. It was for his dad."
+ ],
+ "try_it": "Practise the pivot. Hold the ball, keep one foot glued to the floor and turn with the other. Then fake a shot, and step past.",
+ "fun_facts": [
+  "He scored 45 points in the game that won the 2026 title.",
+  "New York had waited 53 years.",
+  "His father Rick played for the Knicks too."
+ ],
+ "quiz": [
+  {
+   "q": "How can a smaller player score?",
+   "options": [
+    "With clever feet and fakes",
+    "By pushing",
+    "Only from far"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How long had New York waited for a title?",
+   "options": [
+    "3 years",
+    "53 years",
+    "100 years"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who got the long hug?",
+   "options": [
+    "The referee",
+    "A fan",
+    "His dad"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "NBA.com"
+  },
+  {
+   "name": "ESPN"
+  },
+  {
+   "name": "NBC Sports"
+  }
+ ],
+ "pic": {
+  "who": "You",
+  "move": "fake",
+  "place": "night",
+  "team": "Foxes"
+ },
+ "title": "Jalen Brunson: Small steps, big heart",
+ "description": "In a sport of giants, Jalen Brunson is about 1.88 metres tall. That is short for the NBA. When teams chose their new players in 2018, thirty-two…",
+ "order": 8
+}

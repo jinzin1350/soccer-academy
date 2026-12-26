@@ -1,0 +1,75 @@
+{
+ "kind": "legend",
+ "slug": "hamed-haddadi",
+ "name": "Hamed Haddadi",
+ "number": 15,
+ "sub": "The giant from Ahvaz",
+ "facts": {
+  "Country": "Iran",
+  "Born": "May 19, 1985, in Ahvaz",
+  "Teams": "Memphis, Phoenix and clubs in Iran and China",
+  "Position": "Centre",
+  "Prizes": "3 Asia Cup titles, 4 times best player of the Asia Cup"
+ },
+ "story": [
+  "Ahvaz is a hot city in the south of Iran, with a wide river and many bridges. A boy there kept growing, and growing, until he was 2.18 metres tall. His name was Hamed Haddadi, and playing in the NBA was his childhood dream. Nobody from Iran had ever done it.",
+  "In 2007 he led Iran to its first championship of Asia. That took the team to the Olympic Games in Beijing. Against the best players in the world, Hamed had the most rebounds and the most blocked shots per game of anyone.",
+  "The Memphis Grizzlies saw it and signed him. In 2008 he walked onto the court as the first Iranian in the history of the NBA.",
+  "With the national team he won Asia three times and was the best player of the tournament four times. No one else has done that. Tall players get rebounds, people say. But Hamed’s secret was his hands and his eyes: he was a clever passer too."
+ ],
+ "try_it": "Rebound like Hamed: first find a player and stand in front of him, then look for the ball, then jump.",
+ "fun_facts": [
+  "He was the first Iranian to play in the NBA.",
+  "He was best player of the Asia Cup four times, a record.",
+  "At the 2008 Olympics he led everyone in rebounds and blocks."
+ ],
+ "quiz": [
+  {
+   "q": "Which city is he from?",
+   "options": [
+    "Ahvaz",
+    "Beijing",
+    "Memphis"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was he the first Iranian to do?",
+   "options": [
+    "Climb Everest",
+    "Play in the NBA",
+    "Win Wimbledon"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How many times was he best player of the Asia Cup?",
+   "options": [
+    "Once",
+    "Twice",
+    "Four times"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "FIBA"
+  },
+  {
+   "name": "Olympics.com"
+  },
+  {
+   "name": "NBA.com"
+  }
+ ],
+ "pic": {
+  "who": "Sam",
+  "move": "rebound",
+  "place": "arena",
+  "team": "Owls"
+ },
+ "title": "Hamed Haddadi: The giant from Ahvaz",
+ "description": "Ahvaz is a hot city in the south of Iran, with a wide river and many bridges. A boy there kept growing, and growing, until he was 2.18 metres tall.…",
+ "order": 14
+}

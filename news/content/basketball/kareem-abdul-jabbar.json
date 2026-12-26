@@ -1,0 +1,72 @@
+{
+ "kind": "legend",
+ "slug": "kareem-abdul-jabbar",
+ "name": "Kareem Abdul-Jabbar",
+ "number": 33,
+ "sub": "The shot nobody could stop",
+ "facts": {
+  "Country": "United States",
+  "Born": "April 16, 1947, in New York",
+  "Teams": "Milwaukee, Los Angeles Lakers",
+  "Position": "Centre",
+  "Prizes": "6 NBA titles, 6 MVP awards"
+ },
+ "story": [
+  "When he was a boy, a coach showed him a simple drill: a small hook from the right side, a small hook from the left side, over and over. Most children get bored of it. He did not.",
+  "The hook grew with him. He was 2.18 metres tall, and he let the ball go with one long arm, high above everyone. It was named the skyhook. For twenty years the best defenders in the world tried to stop it, and they could not reach it.",
+  "It made him six times champion and six times MVP, more than any other player. For almost thirty-nine years nobody had scored more points in the NBA, until LeBron James passed him in 2023. Kareem was there that night, and handed LeBron the ball.",
+  "He also wrote many books, because he loved history. One simple drill, and a boy who did not get bored: that was the start of it all."
+ ],
+ "try_it": "Try the drill. Under the ring: right foot side, right-hand hook. Left side, left-hand hook. Ten without a break!",
+ "fun_facts": [
+  "He has six MVP awards, the most ever in the NBA.",
+  "His shot was called the skyhook.",
+  "He has written many books."
+ ],
+ "quiz": [
+  {
+   "q": "What was his famous shot called?",
+   "options": [
+    "The skyhook",
+    "The rainbow",
+    "The rocket"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How did he learn it?",
+   "options": [
+    "In one day",
+    "With a simple drill, over and over",
+    "From television"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What else does he love?",
+   "options": [
+    "Cooking",
+    "Racing cars",
+    "History and writing"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "NBA.com"
+  },
+  {
+   "name": "Naismith Hall of Fame"
+  }
+ ],
+ "pic": {
+  "who": "Jay",
+  "move": "hook",
+  "place": "gym",
+  "team": "Foxes"
+ },
+ "title": "Kareem Abdul-Jabbar: The shot nobody could stop",
+ "description": "When he was a boy, a coach showed him a simple drill: a small hook from the right side, a small hook from the left side, over and over. Most children…",
+ "order": 16
+}

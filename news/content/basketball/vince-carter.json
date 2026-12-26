@@ -1,0 +1,75 @@
+{
+ "kind": "legend",
+ "slug": "vince-carter",
+ "name": "Vince Carter",
+ "number": 15,
+ "sub": "Air Canada",
+ "facts": {
+  "Country": "United States",
+  "Born": "January 26, 1977",
+  "Teams": "Toronto Raptors and seven others",
+  "Position": "Guard and forward",
+  "Prizes": "Rookie of the Year 1999, dunk champion 2000, Hall of Fame"
+ },
+ "story": [
+  "In 1998 many Canadian kids only had hockey posters on their walls. Then a young man named Vince Carter came to Toronto, and he could fly.",
+  "His dunks were so high and so strange that the crowd forgot to sit down. People called him Air Canada. In the dunk contest of 2000 he spun in the air, put the ball between his legs, and once hung from the ring by his elbow. The other players stood on the side with their mouths open.",
+  "All over Ontario, children put hoops above garage doors. Some of those children grew up and played in the NBA themselves.",
+  "When he left Toronto in 2004 many fans were sad and angry. It took years to become friends again. But in November 2024 his number 15 was lifted to the roof, the first in the history of the Raptors, and the whole arena stood up. He had played twenty-two seasons in four different decades."
+ ],
+ "try_it": "Jump for the wall, not the ring. Mark how high you touch with a bit of tape, and try again every month.",
+ "fun_facts": [
+  "He is the only player to play in four different decades.",
+  "His number was the first the Raptors ever retired.",
+  "He was dunk champion in 2000."
+ ],
+ "quiz": [
+  {
+   "q": "What was his nickname?",
+   "options": [
+    "The Wall",
+    "Air Canada",
+    "Fast Feet"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did kids in Ontario put up?",
+   "options": [
+    "Hoops",
+    "Tents",
+    "Flags"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did the Raptors lift to the roof?",
+   "options": [
+    "A car",
+    "His shoes",
+    "His number 15"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "NBA.com"
+  },
+  {
+   "name": "ESPN"
+  },
+  {
+   "name": "Global News"
+  }
+ ],
+ "pic": {
+  "who": "Jay",
+  "move": "reach",
+  "place": "arena",
+  "team": "Ravens"
+ },
+ "title": "Vince Carter: Air Canada",
+ "description": "In 1998 many Canadian kids only had hockey posters on their walls. Then a young man named Vince Carter came to Toronto, and he could…",
+ "order": 13
+}

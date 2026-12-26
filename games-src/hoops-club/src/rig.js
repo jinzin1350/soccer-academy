@@ -1,0 +1,74 @@
+// The player's skeleton. A pose is one flat array of numbers (see F), so poses blend, smooth and record easily.
+// The rig turns a pose into bones: two-bone IK for the legs (and arms when asked), so feet land where they should.
+import * as T from 'three';
+import meta from './player-meta.json';
+const V=T.Vector3,Q=T.Quaternion,E=T.Euler;
+export const F={px:0,py:1,pz:2,pyaw:3,ppitch:4,proll:5,cyaw:6,cpitch:7,croll:8,hyaw:9,hpitch:10,
+ L:11,R:18, AL:25,AR:29, ry:33,rroll:34,rpitch:35, HL:41,HR:57, N:73};
+// a hand: 0 how much it is led by its target,1-3 wrist (root space),4-6 where the palm looks,7-9 where the fingers point,10 elbow out,11 finger curl,12 finger tips,13 thumb,14 collar bone,15 wrist bend when the arm hangs free
+// leg block: 0 x,1 y,2 z (ankle, root space),3 toe-down,4 foot yaw (outward +),5 foot roll,6 knee yaw (outward +)
+// arm block: 0 swing forward,1 out to the side,2 twist,3 elbow
+export const ANK=.085;
+const B=meta.names,rest=B.map(n=>new V(...meta.bones[n]));
+const id=n=>B.indexOf(n);
+const X=new V(1,0,0),Y=new V(0,1,0),Zax=new V(0,0,1);
+const A35=35*Math.PI/180;
+const LEN={th:rest[id('thighL')].distanceTo(rest[id('shinL')]),sh:rest[id('shinL')].distanceTo(rest[id('footL')]),
+ ua:rest[id('armL')].distanceTo(rest[id('foreL')]),fa:rest[id('foreL')].distanceTo(rest[id('handL')])};
+const t1=new V,t2=new V,t3=new V,t4=new V,t5=new V,q1=new Q,q2=new Q,q3=new Q,e1=new E,m1=new T.Matrix4;
+function basis(out,down,fwd){ // down is the bone's direction, fwd roughly where its front faces
+ t4.copy(down).negate(); t5.crossVectors(t4,fwd).normalize(); const f=t3.crossVectors(t5,t4).normalize(); m1.makeBasis(t5,t4,f); return out.setFromRotationMatrix(m1)}
+export const defaultPose=()=>{const p=new Float32Array(F.N);p[F.L]=.095;p[F.R]=-.095;p[F.L+1]=p[F.R+1]=ANK;for(const h of [F.HL,F.HR]){p[h+11]=.35;p[h+12]=.35;p[h+13]=.25;p[h+8]=-1;p[h+4]=h===F.HL?-1:1}return p};
+export function makeBones(){return B.map((n,i)=>{const b=new T.Bone;b.name=n;b.position.copy(rest[i]);return b})}
+export const boneInverses=()=>rest.map(r=>new T.Matrix4().makeTranslation(-r.x,-r.y,-r.z));
+const pelvisQ=new Q,chestQ=new Q,spineQ=new Q,headQ=new Q,hip=new V,knee=new V,ank=new V,foot=new Q,dir=new V,pole=new V;
+export function applyPose(b,p){
+ pelvisQ.setFromEuler(e1.set(p[F.ppitch],p[F.pyaw],p[F.proll],'YXZ')); chestQ.setFromEuler(e1.set(p[F.cpitch],p[F.cyaw],p[F.croll],'YXZ'));
+ spineQ.slerpQuaternions(pelvisQ,chestQ,.5);
+ const H=b[0]; H.position.copy(rest[0]).add(t1.set(p[F.px],p[F.py],p[F.pz])); H.quaternion.copy(pelvisQ);
+ const S=b[1]; S.position.copy(rest[1]).sub(rest[0]).applyQuaternion(pelvisQ).add(H.position); S.quaternion.copy(spineQ);
+ const C=b[2]; C.position.copy(rest[2]).sub(rest[1]).applyQuaternion(spineQ).add(S.position); C.quaternion.copy(chestQ);
+ headQ.setFromEuler(e1.set(p[F.hpitch],p[F.hyaw],0,'YXZ'));
+ const N=b[3]; N.position.copy(rest[3]).sub(rest[2]).applyQuaternion(chestQ).add(C.position); N.quaternion.slerpQuaternions(chestQ,headQ,.45);
+ const D=b[4]; D.position.copy(rest[4]).sub(rest[3]).applyQuaternion(N.quaternion).add(N.position); D.quaternion.copy(headQ);
+ for(let k=0;k<2;k++){
+  const s=k?-1:1,o=k?F.R:F.L,n=k?'R':'L',iT=k?LG.R:LG.L;
+  hip.copy(rest[iT]).sub(rest[0]).applyQuaternion(pelvisQ).add(H.position); ank.set(p[o],p[o+1],p[o+2]);
+  dir.subVectors(ank,hip); let d=dir.length(); const max=(LEN.th+LEN.sh)*.9995; if(d>max){dir.multiplyScalar(max/d);ank.copy(hip).add(dir);d=max} dir.divideScalar(d);
+  const ky=s*p[o+6]; pole.set(Math.sin(ky),0,Math.cos(ky)).applyQuaternion(q1.setFromAxisAngle(Y,p[F.pyaw]*.6));
+  // keep the knee pointing forward even when the leg swings high behind or in front
+  pole.addScaledVector(dir,-pole.dot(dir)); if(pole.lengthSq()<.02)pole.set(0,dir.z>0?1:-1,0).addScaledVector(dir,-dir.y*(dir.z>0?1:-1)); pole.normalize();
+  const a=(LEN.th*LEN.th+d*d-LEN.sh*LEN.sh)/(2*d),h0=Math.sqrt(Math.max(0,LEN.th*LEN.th-a*a));
+  knee.copy(hip).addScaledVector(dir,a).addScaledVector(pole,h0);
+  const Th=b[iT],Sh=b[iT+1],Ft=b[iT+2],Tt=b[iT+3];
+  Th.position.copy(hip); basis(Th.quaternion,t1.subVectors(knee,hip).normalize(),pole); Sh.position.copy(knee); basis(Sh.quaternion,t1.subVectors(ank,knee).normalize(),pole);
+  foot.setFromEuler(e1.set(p[o+3],s*p[o+4],s*p[o+5],'YXZ')); Ft.position.copy(ank); Ft.quaternion.copy(foot);
+  // toes stay flat while the heel lifts off the ground
+  Tt.position.copy(rest[iT+3]).sub(rest[iT+2]).applyQuaternion(foot).add(ank); const bend=ank.y<.24&&p[o+3]>0?Math.min(p[o+3],.75)*T.MathUtils.smoothstep(.26-ank.y,0,.08):0; Tt.quaternion.copy(foot).multiply(q1.setFromAxisAngle(X,-bend));
+  // arms
+  const w=k?F.AR:F.AL,h=k?F.HR:F.HL,iA=k?LG.AR:LG.AL,Ua=b[iA],Fa=b[iA+1],Hd=b[iA+2],J=X2[n],Cl=b[J.clav],W2=p[h];
+  Cl.position.copy(rest[J.clav]).sub(rest[2]).applyQuaternion(chestQ).add(C.position); Cl.quaternion.copy(chestQ).multiply(q1.setFromAxisAngle(Zax,s*p[h+14]));
+  Ua.position.copy(rest[iA]).sub(rest[J.clav]).applyQuaternion(Cl.quaternion).add(Cl.position);
+  q2.setFromAxisAngle(Zax,s*p[w+1]).multiply(q1.setFromAxisAngle(X,-p[w])).multiply(q1.setFromAxisAngle(Y,-s*p[w+2])); q3.copy(chestQ).multiply(q2);
+  const un=R35[n]; Ua.quaternion.copy(q3).multiply(un); t1.set(0,-LEN.ua,0).applyQuaternion(q3).add(Ua.position); Fa.position.copy(t1);
+  q2.copy(q3).multiply(q1.setFromAxisAngle(X,-p[w+3])); Fa.quaternion.copy(q2).multiply(un); Hd.position.set(0,-LEN.fa,0).applyQuaternion(q2).add(Fa.position); Hd.quaternion.copy(Fa.quaternion).multiply(q1.setFromAxisAngle(Zax,-s*p[h+15]));
+  if(W2>.001){ // the hand goes to its target, the elbow follows
+   t2.set(p[h+1],p[h+2],p[h+3]).sub(Ua.position); let l=t2.length(); const mx=(LEN.ua+LEN.fa)*.997,mn=.10; if(l>mx){t2.multiplyScalar(mx/l);l=mx}if(l<mn){t2.multiplyScalar(mn/l);l=mn}
+   u.copy(t2).divideScalar(l); pl.set(0,-1,(u.y>0?.75:-.75)*Math.abs(u.y)).applyQuaternion(chestQ); pl.addScaledVector(u,-pl.dot(u)).normalize().applyQuaternion(q1.setFromAxisAngle(u,s*p[h+10]*(u.z>-.2||u.y>.3?-1:-1)*-1));
+   const aa=(LEN.ua**2+l*l-LEN.fa**2)/(2*l),hh=Math.sqrt(Math.max(0,LEN.ua**2-aa*aa)); el.copy(Ua.position).addScaledVector(u,aa).addScaledVector(pl,hh); wr.copy(Ua.position).add(t2); fw.copy(pl).negate();
+   basis(qa,t1.subVectors(el,Ua.position).normalize(),fw).multiply(un); basis(qf,t1.subVectors(wr,el).normalize(),fw).multiply(un);
+   Ua.quaternion.slerp(qa,W2); t1.copy(ADIR[n]).applyQuaternion(Ua.quaternion); Fa.position.copy(Ua.position).addScaledVector(t1,LEN.ua); Fa.quaternion.slerp(qf,W2); t1.copy(ADIR[n]).applyQuaternion(Fa.quaternion); Hd.position.copy(Fa.position).addScaledVector(t1,LEN.fa);
+   fg.set(p[h+7],p[h+8],p[h+9]);if(fg.lengthSq()<1e-4)fg.copy(t1);fg.normalize();pm.set(p[h+4],p[h+5],p[h+6]).addScaledVector(fg,-(p[h+4]*fg.x+p[h+5]*fg.y+p[h+6]*fg.z));if(pm.lengthSq()<1e-4)pm.set(-s,0,0);pm.normalize();
+   th.crossVectors(pm,fg).multiplyScalar(s); basis(qa,fg,th).multiply(un); Hd.quaternion.slerp(qa,W2) }
+  // the forearm turns with the hand, more and more towards the wrist
+  q1.copy(Fa.quaternion).invert().multiply(Hd.quaternion); const ax=ADIR[n],dt=q1.x*ax.x+q1.y*ax.y+q1.z*ax.z; q2.set(ax.x*dt,ax.y*dt,ax.z*dt,q1.w); if(q2.lengthSq()<1e-6)q2.identity();else q2.normalize(); if(q2.w<0)q2.set(-q2.x,-q2.y,-q2.z,-q2.w); q3.identity().slerp(q2,.62);
+  b[J.fore2].position.copy(rest[J.fore2]).sub(rest[iA+1]).applyQuaternion(Fa.quaternion).add(Fa.position); b[J.fore2].quaternion.copy(Fa.quaternion).multiply(q3);
+  const A2=b[J.fing],B2=b[J.tip],T2=b[J.thumb]; A2.position.copy(rest[J.fing]).sub(rest[iA+2]).applyQuaternion(Hd.quaternion).add(Hd.position); A2.quaternion.copy(Hd.quaternion).multiply(q1.setFromAxisAngle(Zax,-s*p[h+11]));
+  B2.position.copy(rest[J.tip]).sub(rest[J.fing]).applyQuaternion(A2.quaternion).add(A2.position); B2.quaternion.copy(A2.quaternion).multiply(q1.setFromAxisAngle(Zax,-s*p[h+12]));
+  T2.position.copy(rest[J.thumb]).sub(rest[iA+2]).applyQuaternion(Hd.quaternion).add(Hd.position); T2.quaternion.copy(Hd.quaternion).multiply(q1.setFromAxisAngle(ADIR[n],s*p[h+13]));
+ }
+}
+const u=new V,pl=new V,el=new V,wr=new V,fw=new V,fg=new V,pm=new V,th=new V,qa=new Q,qf=new Q,X2={},R35={},ADIR={}; for(const n of 'LR'){const s=n==='L'?1:-1;X2[n]={};for(const k of ['clav','fore2','fing','tip','thumb'])X2[n][k]=id(k+n);R35[n]=new Q().setFromAxisAngle(Zax,-s*A35);ADIR[n]=new V(s*Math.sin(A35),-Math.cos(A35),0)}
+export const ARM=LEN;
+const LG={L:id('thighL'),R:id('thighR'),AL:id('armL'),AR:id('armR')};
+export const HEAD=id('head'),HANDL=id('handL'),HANDR=id('handR'),HIPS=0;

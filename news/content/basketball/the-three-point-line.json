@@ -1,0 +1,71 @@
+{
+ "kind": "history",
+ "slug": "the-three-point-line",
+ "name": "The story of the three",
+ "number": 3,
+ "sub": "The line that people laughed at",
+ "facts": {
+  "When": "1979 in the NBA",
+  "First": "Chris Ford, October 12, 1979",
+  "Worth": "3 points",
+  "In3x3": "2 points"
+ },
+ "story": [
+  "For a long time every basket was worth two points. Why shoot from far away when close is easier? So everyone stood near the ring, and the tallest team usually won.",
+  "In the 1960s some small leagues tried an idea: draw a curved line on the floor, and give three points for a shot from behind it. Many coaches laughed. It is a circus trick, they said.",
+  "The NBA tried it in 1979. On the first day of the season Chris Ford of Boston made one of the first. In that whole year teams tried only about three of them per game. Some coaches told their players not to do it.",
+  "Then children who had grown up with the line became players. They practised it in driveways and parks. Today a team tries more than thirty in a game, and small quick players can beat tall ones. One curved line changed the shape of the game."
+ ],
+ "try_it": "Do not start at the line. Shoot with good form from close. When it is easy, take one step back.",
+ "fun_facts": [
+  "In the first season teams tried only about three per game.",
+  "Today a team tries more than thirty.",
+  "In 3x3 a shot from behind the line is worth two."
+ ],
+ "quiz": [
+  {
+   "q": "What did many coaches say at first?",
+   "options": [
+    "It is a circus trick",
+    "It is perfect",
+    "It is too easy"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "When did the NBA start with the line?",
+   "options": [
+    "1891",
+    "1979",
+    "2020"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who can win more often because of it?",
+   "options": [
+    "Only giants",
+    "Goalkeepers",
+    "Smaller, quick players"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "NBA.com"
+  },
+  {
+   "name": "Naismith Hall of Fame"
+  }
+ ],
+ "pic": {
+  "who": "You",
+  "move": "far",
+  "place": "street",
+  "team": "Bears"
+ },
+ "title": "The story of the three: The line that people laughed at",
+ "description": "For a long time every basket was worth two points. Why shoot from far away when close is easier? So everyone stood near the ring, and the tallest…",
+ "order": 23
+}

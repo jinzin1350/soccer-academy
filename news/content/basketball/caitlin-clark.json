@@ -1,0 +1,72 @@
+{
+ "kind": "current",
+ "slug": "caitlin-clark",
+ "name": "Caitlin Clark",
+ "number": 22,
+ "sub": "Shots from the logo",
+ "facts": {
+  "Country": "United States",
+  "Born": "January 22, 2002, in Des Moines, Iowa",
+  "Team": "Indiana Fever",
+  "Position": "Guard",
+  "Prizes": "Rookie of the Year 2024, most points in college history"
+ },
+ "story": [
+  "Some players shoot from the line. Caitlin Clark shoots from the picture in the middle of the court. The first time people see it they laugh. Then the ball goes in.",
+  "She grew up in Iowa, and as a little girl she played in a boys’ team, because there was no team for girls her age. At the University of Iowa she scored more points than any college player before her. Thousands of people who had never watched women’s basketball bought tickets.",
+  "In 2024 she joined the Indiana Fever and was Rookie of the Year. People talk about her long shots, but she broke records for passing too: 19 assists in one game and 337 in one season.",
+  "In 2025 she was injured and could only watch most of the games. In 2026 she came back, and in her fourth game she had already set another record."
+ ],
+ "try_it": "Long shots need legs. Bend your knees, push the floor away, and let the arm finish. If the ball is short, use more legs.",
+ "fun_facts": [
+  "She has the most points in the history of college basketball in the United States.",
+  "She once had 19 assists in a single game.",
+  "As a child she played with boys."
+ ],
+ "quiz": [
+  {
+   "q": "Which part of the body gives power for a long shot?",
+   "options": [
+    "The legs",
+    "The head",
+    "The fingers"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What else is she very good at?",
+   "options": [
+    "Goalkeeping",
+    "Passing",
+    "Running marathons"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which team does she play for?",
+   "options": [
+    "Toronto Raptors",
+    "Las Vegas Aces",
+    "Indiana Fever"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "NBC"
+  },
+  {
+   "name": "WNBA.com"
+  }
+ ],
+ "pic": {
+  "who": "Zoe",
+  "move": "far",
+  "place": "arena",
+  "team": "Bulls"
+ },
+ "title": "Caitlin Clark: Shots from the logo",
+ "description": "Some players shoot from the line. Caitlin Clark shoots from the picture in the middle of the court. The first time people see it they laugh. Then the…",
+ "order": 10
+}

@@ -1,0 +1,2 @@
+import {GAMES} from '../src/games/index.js'; import {FAULTS} from '../src/games/eye.js'; import {writeFileSync} from 'fs';
+const s=new Set(['What was the last number?','All good!','Look far ahead and change hands early.']);let n={};for(const g in GAMES){n[g]=GAMES[g].levels.length;for(const l of GAMES[g].levels){s.add(l.coach);s.add(l.learn)}}for(const f in FAULTS)s.add(FAULTS[f][2]);writeFileSync('/home/claude/hoops/voice/lines.json',JSON.stringify([...s].filter(Boolean)));console.log(s.size,n)

@@ -1,0 +1,75 @@
+{
+ "kind": "current",
+ "slug": "nikola-jokic",
+ "name": "Nikola Jokić",
+ "number": 15,
+ "sub": "The big man who passes",
+ "facts": {
+  "Country": "Serbia",
+  "Born": "February 19, 1995, in Sombor",
+  "Team": "Denver Nuggets",
+  "Position": "Centre",
+  "Prizes": "MVP 2021, 2022 and 2024, NBA champion 2023"
+ },
+ "story": [
+  "Not every star is a fast runner. As a boy in Sombor, a quiet town in Serbia, Nikola Jokić loved horses more than running, and he was not very fit. When NBA teams chose their new players in 2014, he was number forty-one. His name was shown on TV during a commercial, so hardly anybody saw it.",
+  "But Nikola had something you cannot measure with a stopwatch. He could see everything. While others looked at the ball, he looked at where people would be one second later. He threw passes over his head, behind his back and across the whole court, as if he had eyes everywhere.",
+  "He became the best player in the world three times, and in 2023 he led Denver to its first championship. In 2025-26 he did something nobody had done before: he had the most rebounds and the most assists per game in the whole league in the same season.",
+  "When the season ends, he goes home to Sombor, to his horses."
+ ],
+ "try_it": "Before you catch the ball, look around once. When it arrives you already know where to pass.",
+ "fun_facts": [
+  "He was only pick number 41 in 2014.",
+  "He loves horses and horse racing with carts.",
+  "In 2025-26 he led the league in rebounds and assists."
+ ],
+ "quiz": [
+  {
+   "q": "What was Nikola best at?",
+   "options": [
+    "Seeing where to pass",
+    "Running fast",
+    "Shouting"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which animals does he love?",
+   "options": [
+    "Dogs",
+    "Horses",
+    "Parrots"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which pick was he in 2014?",
+   "options": [
+    "Number 1",
+    "Number 10",
+    "Number 41"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "NBA.com"
+  },
+  {
+   "name": "Sports Illustrated"
+  },
+  {
+   "name": "ESPN"
+  }
+ ],
+ "pic": {
+  "who": "Max",
+  "move": "overhead",
+  "place": "gym",
+  "team": "Bears"
+ },
+ "title": "Nikola Jokić: The big man who passes",
+ "description": "Not every star is a fast runner. As a boy in Sombor, a quiet town in Serbia, Nikola Jokić loved horses more than running, and he was not very fit.…",
+ "order": 5
+}

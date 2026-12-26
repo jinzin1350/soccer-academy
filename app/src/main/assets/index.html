@@ -999,6 +999,31 @@
   .photo-banner.stacked > img { position: static; display: block; height: auto; aspect-ratio: 1080 / 528; z-index: auto; }
   .photo-banner.stacked::after { display: none; }
   .photo-banner.stacked .words { padding-top: 14px; }
+  /* ---------- basketball: the same app on the court, dark navy and orange over a wooden floor ---------- */
+  html.hoops {
+    --paper: #0B1730; --card: #14244A; --raised: #1D3160; --soft: #284078; --line: #30498A;
+    --ink: #F6F8FD; --muted: #B4C1DE;
+    --accent: #FF8A3D; --on-accent: #2A1002; --accent-rgb: 255, 138, 61;
+    --paper-rgb: 11, 23, 48; --paper-top: #2A2436;
+  }
+  html.hoops .player-notes { background: #081124; }
+  html.hoops .photo-banner p { color: #E3E9F8; }
+  html.hoops .tabs { background: rgba(13, 26, 54, .96); }
+  html.hoops .player { background: rgba(5, 11, 25, .96); }
+  html.hoops .msg.me .time { color: rgba(42, 16, 2, .74); }
+  html.hoops header.bar {
+    background: linear-gradient(180deg, rgba(11, 23, 48, .62) 0%, rgba(11, 23, 48, .84) 62%, var(--paper) 100%), url("/media/hoops-floor.webp") center 20% / cover no-repeat;
+  }
+  /* News at a basketball academy */
+  .hn h2 { margin: 18px 0 10px; } .hn .kh-head { margin-top: 20px; } .hn .kh-head h2 { margin: 0; }
+  .hn .kh-bar { background: rgba(11, 23, 48, .97); } .hn .kh-bar button { background: #1D3160; color: #DCE5FA; padding: 0 12px; } .hn .kh-bar [aria-current], .hn .kh-all { background: #FF8A3D; color: #2A1002; }
+  .hn-card { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 22px; overflow: hidden; background: #14244A; color: #fff; text-align: left; cursor: pointer; box-shadow: 0 6px 0 rgba(0, 0, 0, .35); touch-action: manipulation; }
+  .hn-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .hn-card span { display: block; padding: 11px 14px 14px; font: 600 16px/1.3 Lexend, system-ui, sans-serif; color: #C9D5F0; }
+  .hn-card b { display: block; margin-bottom: 3px; font: 400 21px/1.1 "Lilita One", system-ui, sans-serif; color: #fff; }
+  .hn-big b { font-size: 29px; } .hn-big span { padding: 14px 18px 18px; font-size: 17px; }
+  .hn-row > .hn-card { width: 236px; } .hn-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 14px; }
+  @media (min-width: 640px) { .hn-grid { grid-template-columns: 1fr 1fr; } }
 /* admin activity reports */
 .admin-switch { margin-bottom: 2px; }
 .act-days button { padding: 8px 6px; font-size: 14px; }
@@ -1328,7 +1353,10 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     { id: "violet", name: "Violet",        p: "#56287F", s: "#FFFFFF", lt: "#8B4FD0", a: "#8C6107", stripe: false },
     { id: "teal",   name: "Teal",          p: "#0A6468", s: "#FFFFFF", lt: "#15A3A8", a: "#C8501C", stripe: false }
   ];
-  function kitOf(id) { return KITS.find(function (k) { return k.id === id; }) || KITS[0]; }
+  // the first kit is the one a new academy starts with; some sports start with their own colours
+  let kitNow = "pitch", kitSport = "football";
+  function kitList() { const own = SPORTS[kitSport].kit0; return own ? [Object.assign({}, KITS[0], own)].concat(KITS.slice(1)) : KITS; }
+  function kitOf(id) { return kitList().find(function (k) { return k.id === id; }) || kitList()[0]; }
 
   // The standard list: every player who came is graded on each of these after every
   // session. An academy can change it on the Academy tab.
@@ -1366,17 +1394,53 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     { id: "focus",            group: "Mindset",      name: "Focus in the lesson",    drill: "Before the lesson, pick one thing to remember from last week, and ask about it afterwards." }
   ];
 
+  // the standard list for a basketball academy; the home tips need a ball and a little room
+  const HOOPS_SKILLS = [
+    { id: "dribbling",      group: "Ball skills", name: "Dribbling",               drill: "Pound the ball below the waist, 30 seconds with each hand, eyes on you. Hold up fingers and let them call the number." },
+    { id: "crossover",      group: "Ball skills", name: "Changing hands",          drill: "Slow crossovers in front of the knees: low, wide and quick. 3 sets of 15, then try it while walking." },
+    { id: "passing",        group: "Ball skills", name: "Passing",                 drill: "Chest passes to you from three steps away, thumbs down at the end. 20 passes, then 20 bounce passes." },
+    { id: "catching",       group: "Ball skills", name: "Catching",                drill: "Show two hands as a target before every pass. Catch, bend the knees, look up. 20 catches." },
+    { id: "shooting",       group: "Scoring",     name: "Shooting form",           drill: "Lying on the back, shoot the ball straight up with one hand and catch it. Elbow under the ball, soft wrist. 3 sets of 10." },
+    { id: "layups",         group: "Scoring",     name: "Lay-ups",                 drill: "Without a ball, step right, left, up with the right knee. 10 times each side, then with a rolled-up sock." },
+    { id: "free_throws",    group: "Scoring",     name: "Free throws",             drill: "Make up one routine together: two bounces, a breath, eyes on the ring. Practise the routine 10 times." },
+    { id: "defending",      group: "Defence",     name: "Defending",               drill: "Slide side to side between two shoes, hips low, feet never touching. 3 times 20 seconds." },
+    { id: "rebounding",     group: "Defence",     name: "Rebounding",              drill: "Throw the ball up, jump, catch it with two hands at the highest point and keep it under the chin. 10 times." },
+    { id: "footwork",       group: "Movement",    name: "Stops and pivots",        drill: "Run three steps, land on two feet, then turn on one foot like a door. 10 times each foot." },
+    { id: "fitness",        group: "Movement",    name: "Speed and jumping",       drill: "Skipping rope, 5 rounds of 30 seconds with a short rest. Land softly on the front of the feet." },
+    { id: "spacing",        group: "Game sense",  name: "Spacing",                 drill: "Watch five minutes of a game together and ask: where is the empty space right now?" },
+    { id: "decisions",      group: "Game sense",  name: "Shoot, pass or drive",    drill: "Stand in front of them, close or far. Far means shoot, close means drive. Let them say it fast." },
+    { id: "teamwork",       group: "Mindset & team", name: "Teamwork",             drill: "At dinner, ask who they helped to score today, before asking how many points they scored." },
+    { id: "confidence",     group: "Mindset & team", name: "Self-confidence",      drill: "Praise the next shot after a miss. Everybody misses. Brave players shoot again." },
+    { id: "focus",          group: "Mindset & team", name: "Listening and focus",  drill: "Play \"Coach says\": give two-step instructions and see if they can follow both." }
+  ];
+
   // the academy's sport changes the look, a few words, the standard skills and the game
+  // css: the class on <html>; bar: the browser bar; the rest are pictures and words
   const SPORTS = {
-    football: { motivation: "Keen on training", motivationQ: "How keen is {n} on training?", practiceHint: "10 minutes with the ball", game: true },
-    swimming: { motivation: "Keen on swimming", motivationQ: "How keen is {n} on swimming?", practiceHint: "5 minutes of breathing or kicking drills", game: true }
+    football: { name: "Football", css: "", bar: "#071B16", motivation: "Keen on training", motivationQ: "How keen is {n} on training?", practiceHint: "10 minutes with the ball", game: true,
+      bolt: ["media/bolt-300.webp", 213], hello: "Let's get you on the pitch.", coach: "media/app-coach.webp", rules: "football", board: "Challenge board", earn: "How to earn board points",
+      kit: "The app and every player's shirt wear these, for you and for every family.", create: "Create your academy" },
+    swimming: { name: "Swimming", css: "swim", bar: "#051A2C", motivation: "Keen on swimming", motivationQ: "How keen is {n} on swimming?", practiceHint: "5 minutes of breathing or kicking drills", game: true,
+      bolt: ["media/bolt-swim-300.webp", 201], hello: "Let's get you in the pool.", coach: "media/swim-coach.webp", rules: "swim", board: "Swim board", earn: "How to earn swim points",
+      family: ["media/swim-family.webp", "100% 20%"], join: "media/swim-join.webp",
+      kit: "Every swimmer's cap wears these, for you and for every family.", create: "Create your swim school" },
+    basketball: { name: "Basketball", css: "hoops", bar: "#0B1730", kit0: { name: "Court orange", p: "#D9500B", s: "#FFFFFF", lt: "#FF8A3D", a: "#1C44A0" }, team: "Northside Hoops", motivation: "Keen on basketball", motivationQ: "How keen is {n} on basketball?", practiceHint: "10 minutes of dribbling or shooting form", game: true,
+      bolt: ["media/bolt-hoops-300.webp", 213], hello: "Let's get you on the court.", coach: "media/hoops-coach.webp", rules: "basketball", board: "Hoops board", earn: "How to earn hoops points",
+      family: ["media/hoops-family.webp", "100% 20%"], join: "media/hoops-join.webp",
+      kit: "The app and every player's jersey wear these, for you and for every family.", create: "Create your basketball club" }
   };
+  function sportId(x) { return SPORTS[x] ? x : "football"; }
+  function pageSport() { return Object.keys(SPORTS).find(function (k) { return SPORTS[k].css && document.documentElement.classList.contains(SPORTS[k].css); }) || "football"; }
+  function sport() { return SPORTS[sportId(S.settings && S.settings.sport)]; }
   function isSwim() { return (S.settings && S.settings.sport) === "swimming"; }
+  function isHoops() { return (S.settings && S.settings.sport) === "basketball"; }
+  function isSoccer() { return sport() === SPORTS.football; }
   function applySport(sp) {
-    const swim = sp === "swimming", w = SPORTS[swim ? "swimming" : "football"];
-    document.documentElement.classList.toggle("swim", swim);
+    const w = SPORTS[sportId(sp)];
+    if (kitSport !== sportId(sp)) { kitSport = sportId(sp); applyKit(kitNow); }
+    Object.keys(SPORTS).forEach(function (k) { if (SPORTS[k].css) document.documentElement.classList.toggle(SPORTS[k].css, SPORTS[k] === w); });
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", swim ? "#051A2C" : "#071B16");
+    if (meta) meta.setAttribute("content", w.bar);
     CHECKS[1].label = w.motivation; CHECKS[1].q = w.motivationQ;
     GOOD[2].label = w.motivation;
     PRACTICE.hint = w.practiceHint;
@@ -1534,7 +1598,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
   function otherAccounts() { return accounts().filter(function (x) { return x.code !== S.code; }); }
   // the standard list, in the shape an academy's own list is stored in
   function standardList() {
-    return (isSwim() ? SWIM_SKILLS : SKILLS).map(function (sk) { return { id: sk.id, name: sk.name, group: sk.group, drill: sk.drill }; });
+    return (isSwim() ? SWIM_SKILLS : isHoops() ? HOOPS_SKILLS : SKILLS).map(function (sk) { return { id: sk.id, name: sk.name, group: sk.group, drill: sk.drill }; });
   }
   function inList(id) { return skillList().some(function (sk) { return sk.id === id; }); }
   // grades on points that are on the academy's list now (older ones stay stored, unseen)
@@ -1610,17 +1674,18 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
 
   // Bolt, the Kickademy mascot: one small picture (about 25 KB), drawn at the height asked for.
   // The site serves it from /media; the Android app loads it next to this page.
-  // At a swimming academy Bolt wears his pool kit: goggles, swim shorts and sliders.
+  // At a swimming academy Bolt wears his pool kit; at a basketball club, his jersey.
   function bolt(h, cls, alt) {
-    const swim = isSwim() || document.documentElement.classList.contains("swim");
-    return el("img", { src: asset(swim ? "media/bolt-swim-300.webp" : "media/bolt-300.webp"),
-      width: String(Math.round(h * (swim ? 201 : 213) / 300)), height: String(h),
+    const b = (isSoccer() ? SPORTS[pageSport()] : sport()).bolt;
+    return el("img", { src: asset(b[0]),
+      width: String(Math.round(h * b[1] / 300)), height: String(h),
       alt: alt || "", class: "bolt" + (cls ? " " + cls : ""), decoding: "async" });
   }
 
   /* ================= the club kit ================= */
 
   function applyKit(id) {
+    kitNow = id;
     const k = kitOf(id);
     const r = document.documentElement.style;
     r.setProperty("--kit", k.p);
@@ -1651,8 +1716,32 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     s.appendChild(t);
     return s;
   }
+  // basketball players wear a jersey without sleeves
+  const VEST = "M12.6 4.5 L16.6 4.5 C17 9.6 18.2 11.4 20 11.4 C21.8 11.4 23 9.6 23.4 4.5 L27.4 4.5 C27.4 11 28.6 14.6 32 16.6 L32 36 L8 36 L8 16.6 C11.4 14.6 12.6 11 12.6 4.5 Z";
+  function vestShape(body, trim, stripe) {
+    const g = sv("g", {});
+    g.appendChild(sv("path", { d: VEST, style: "fill:" + body }));
+    g.appendChild(sv("path", { d: "M8 16.6 L8 36 L10.6 36 L10.6 14.6 Z M32 16.6 L32 36 L29.4 36 L29.4 14.6 Z", style: "fill:" + trim + ";opacity:" + stripe }));
+    g.appendChild(sv("path", { d: "M16.6 4.5 C17 9.6 18.2 11.4 20 11.4 C21.8 11.4 23 9.6 23.4 4.5 M12.6 4.5 C12.6 11 11.4 14.6 8 16.6 M27.4 4.5 C27.4 11 28.6 14.6 32 16.6", fill: "none", style: "stroke:" + trim, "stroke-width": "1.9", "stroke-linecap": "round" }));
+    g.appendChild(sv("path", { d: VEST, fill: "none", stroke: "rgba(255,255,255,.3)", "stroke-width": "1" }));
+    return g;
+  }
+  function vest(p, size, onDark) {
+    const body = onDark ? "var(--kit-trim)" : "var(--kit)", trim = onDark ? "var(--kit)" : "var(--kit-trim)";
+    const s = sv("svg", { viewBox: "0 0 40 40", width: size, height: size, class: "shirt vest", "aria-hidden": "true" });
+    s.appendChild(vestShape(body, trim, "calc(.4 + var(--kit-stripe) * .6)"));
+    const num = String((p && p.jersey) || "").trim();
+    const label = num || String((p && p.name) || "?").trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase();
+    const t = sv("text", { x: 20, y: 24.5, "text-anchor": "middle", "dominant-baseline": "central",
+      "font-size": num ? (num.length > 2 ? "9.5" : "13") : "10",
+      style: "fill:" + trim + ";stroke:" + body + ";stroke-width:2.2;paint-order:stroke" });
+    t.textContent = label || "?";
+    s.appendChild(t);
+    return s;
+  }
   function shirt(p, size, onDark) {
     if (isSwim()) return cap(p, size, onDark);
+    if (isHoops()) return vest(p, size, onDark);
     // on the club-coloured header the shirt turns inside out: trim colour body, club colour detail
     const body = onDark ? "var(--kit-trim)" : "var(--kit)", trim = onDark ? "var(--kit)" : "var(--kit-trim)";
     const s = sv("svg", { viewBox: "0 0 40 40", width: size, height: size, class: "shirt", "aria-hidden": "true" });
@@ -1678,6 +1767,11 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
   }
 
   function kitSwatch(k) {
+    if (isHoops()) {
+      const v = sv("svg", { viewBox: "0 0 40 40", "aria-hidden": "true" });
+      v.appendChild(vestShape(k.p, k.s, k.stripe ? "1" : ".4"));
+      return v;
+    }
     if (isSwim()) {
       const c = sv("svg", { viewBox: "0 0 40 40", "aria-hidden": "true" });
       c.appendChild(sv("path", { d: CAP, fill: k.p }));
@@ -2494,13 +2588,13 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     const today = (d.today || [])[0];
     if (today) {
       const done = today.total > 0 && today.marked >= today.total;
-      body.appendChild(photoBanner({ id: "todayBanner", img: isSwim() ? "media/swim-coach.webp" : "media/app-coach.webp", pos: isSwim() ? "100% 0%" : null, eyebrow: "Today's session",
+      body.appendChild(photoBanner({ id: "todayBanner", img: sport().coach, pos: isSoccer() ? null : "100% 0%", eyebrow: "Today's session",
         title: kindLabel(today.kind) + (today.place ? " at " + today.place : ""),
         text: (today.team || "Whole academy") + ". " + (done ? "Everyone's marked." : today.marked + " of " + today.total + " marked so far."),
         action: el("button", { class: "btn primary small", type: "button", text: done ? "Open the session" : "Mark and grade",
           onclick: function () { S.tab = "sessions"; openSession(today.id); } }) }));
     } else if (!classesToday(new Date()).length) {
-      body.appendChild(photoBanner({ id: "todayBanner", img: isSwim() ? "media/swim-coach.webp" : "media/app-coach.webp", pos: isSwim() ? "100% 0%" : null, eyebrow: "No session today",
+      body.appendChild(photoBanner({ id: "todayBanner", img: sport().coach, pos: isSoccer() ? null : "100% 0%", eyebrow: "No session today",
         title: isSwim() ? "Lesson today?" : "Training today?",
         text: d.players ? "Create the session, then mark and grade your players." : "Add your players first, then create your first session.",
         action: el("button", { class: "btn primary small", type: "button", text: d.players ? "New session" : "Add players",
@@ -2640,8 +2734,8 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     body.appendChild(doneTonight
       ? el("div", { class: "card row tonight-done", id: "tonightCard" }, [icon("i-check", "head-ic"), el("div", { class: "grow" }, [el("h3", { text: "Tonight's check-in is done" }), el("p", { class: "small muted", text: "Thank you." })]),
           el("button", { class: "btn small", type: "button", text: "Change", onclick: function () { go("tonight"); } })])
-      : isSwim()
-        ? photoBanner({ id: "tonightBanner", img: "media/swim-family.webp", pos: "100% 20%", eyebrow: "Tonight", title: "How was " + firstName(p.name) + "'s day?",
+      : sport().family
+        ? photoBanner({ id: "tonightBanner", img: sport().family[0], pos: sport().family[1], eyebrow: "Tonight", title: "How was " + firstName(p.name) + "'s day?",
             text: "Four quick taps, then save. The coach sees how the week went.",
             action: el("button", { class: "btn primary small", type: "button", id: "tonightCard", onclick: function () { go("tonight"); } }, [icon("i-moon"), el("span", { text: "Do tonight's check-in" })]) })
         : el("button", { class: "btn primary big block", type: "button", id: "tonightCard", onclick: function () { go("tonight"); } }, [icon("i-moon"), el("span", { text: "Do tonight's check-in" })]));
@@ -3353,9 +3447,30 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
       src: "/game/aqua-rush/index.html?v=4", img: "/game/aqua-rush/cover.svg", pitch: "Your swimming adventure" },
     { id: "swim-iq", title: "Swim IQ", sub: "Freestyle quiz · 8 skills · a 30-second lesson after each",
     src: "/game/swim-iq/index.html?v=2", img: "/game/swim-iq/question1.webp", pitch: "8 freestyle skills" }];
+  const HOOPS_GAMES = [
+    { id: "hoops-3x3", title: "Court Kings 3x3", sub: "Real 3x3 street basketball: pass, drive, block and shoot. 50 games against ten teams. Each new game you win puts 20 points on the board, up to 5 a day.",
+      src: "/game/hoops-3x3/index.html?v=1", img: "/game/hoops-3x3/cover.webp", pitch: "50 games", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "hoops-shot", title: "Shooting School", sub: "Learn the shot step by step: feet, elbow, the lift and the soft wrist. Then find the perfect arc from every spot. 50 levels. Each new level puts 20 points on the board, up to 3 a day.",
+      src: "/game/hoops-shot/index.html?v=1", img: "/game/hoops-shot/cover.webp", pitch: "50 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "hoops-dribble", title: "Dribble School", sub: "Bounce to the beat, look up and read the coach’s numbers. Pound, crossover, between the legs and behind the back. 50 levels. Each new level puts 20 points on the board, up to 3 a day.",
+      src: "/game/hoops-dribble/index.html?v=1", img: "/game/hoops-dribble/cover.webp", pitch: "50 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "hoops-cross", title: "Crossover Run", sub: "Run down the street with the ball. Change hands away from every defender and finish at the ring. 50 levels. Each new level puts 20 points on the board, up to 3 a day.",
+      src: "/game/hoops-cross/index.html?v=1", img: "/game/hoops-cross/cover.webp", pitch: "50 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "hoops-layup", title: "Lay-up Lane", sub: "Two steps, one knee up, and a kiss off the board. Right hand, left hand, and past a defender. 50 levels. Each new level puts 20 points on the board, up to 3 a day.",
+      src: "/game/hoops-layup/index.html?v=1", img: "/game/hoops-layup/cover.webp", pitch: "50 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "hoops-spots", title: "Hot Spots", sub: "A shooting contest around the arc, with money balls and a clock. Can you beat your rival? 50 levels. Each new level puts 20 points on the board, up to 3 a day.",
+      src: "/game/hoops-spots/index.html?v=1", img: "/game/hoops-spots/cover.webp", pitch: "50 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "hoops-defense", title: "Lockdown", sub: "Stay low, slide your feet and watch the hips. Hands up on the shot, and steal only when it is safe. 50 levels. Each new level puts 20 points on the board, up to 3 a day.",
+      src: "/game/hoops-defense/index.html?v=1", img: "/game/hoops-defense/cover.webp", pitch: "50 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "hoops-pass", title: "Pass Master", sub: "Chest, bounce and overhead. Find the open friend before the defender does. 50 levels. Each new level puts 20 points on the board, up to 3 a day.",
+      src: "/game/hoops-pass/index.html?v=1", img: "/game/hoops-pass/cover.webp", pitch: "50 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "hoops-rebound", title: "Rebound King", sub: "Guess where the miss will fall, get in front of the other player and catch the ball at the top. 50 levels. Each new level puts 20 points on the board, up to 3 a day.",
+      src: "/game/hoops-rebound/index.html?v=1", img: "/game/hoops-rebound/cover.webp", pitch: "50 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "hoops-eye", title: "Coach’s Eye: Hoops", sub: "You are the coach. Watch the player, find the mistake and say how to fix it. 50 levels. Each new level puts 20 points on the board, up to 3 a day.",
+      src: "/game/hoops-eye/index.html?v=1", img: "/game/hoops-eye/cover.webp", pitch: "50 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." }];
   const AWARD_CARDS = ["penalty-duel", "street-3v3", "stadium-league", "draw-the-play", "dream-draft", "skill-runner",
-    "swim-free", "swim-back", "swim-breast", "swim-fly", "swim-race", "coach-eye", "swim-coach", "swim-relay", "swim-turns", "swim-medley"];
-  function games() { return isSwim() ? SWIM_GAMES : FOOTBALL_GAMES; }
+    "swim-free", "swim-back", "swim-breast", "swim-fly", "swim-race", "coach-eye", "swim-coach", "swim-relay", "swim-turns", "swim-medley"].concat(HOOPS_GAMES.map(function (g) { return g.id; }));
+  function games() { return isSwim() ? SWIM_GAMES : isHoops() ? HOOPS_GAMES : FOOTBALL_GAMES; }
   // what each game is worth comes from the server (public.game_rules): a new game shows up here
   // as soon as its row is added. Quiz games keep their own lines below.
   let gameRules = null, rulesAsked = false;
@@ -3369,14 +3484,16 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     }).catch(function () { rulesAsked = false; });
   }
   function ruleLines() {
-    const sport = isSwim() ? "swim" : "football";
-    return (gameRules || []).filter(function (r) { return r.sport === sport; }).map(function (r) { return [String(r.points), r.earn]; });
+    const mine = sport().rules;
+    return (gameRules || []).filter(function (r) { return r.sport === mine; }).map(function (r) { return [String(r.points), r.earn]; });
   }
   function fillEarn(list) {
     list.replaceChildren();
     earnList().forEach(function (e) { list.appendChild(el("li", {}, [el("b", { text: e[0] }), el("span", { text: e[1] })])); });
   }
   function earnList() {
+    if (isHoops()) return (gameRules ? ruleLines() : [["20", "for each new level you pass (up to 3 a day in each game)"], ["20", "for each new Court Kings game you win (up to 5 a day)"]]).concat([
+      ["+50", "for finishing all of today’s quests"], ["+20", "for playing 7 days in a row"], ["1×", "each level counts once. Playing it again is good practice, so try the next one too!"]]);
     if (gameRules && !isSwim()) return ruleLines().concat([["10", "for every right Keep Ball move"], ["+10", "for a perfect Keep Ball set (every move right)"],
       ["+50", "for finishing all of today’s quests"], ["+20", "for playing 7 days in a row"], ["1×", "each mission, level and play counts once a day. Replays are practice, so try a new one!"]]);
     if (gameRules && isSwim()) return ruleLines().concat([["10", "for every right Swim IQ answer"], ["+10", "for a perfect round (all 8 skills right)"],
@@ -3391,7 +3508,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
 
   function renderGame(R) {
     const coach = isCoach();
-    view.appendChild(header(coach ? { title: "Game", sub: isSwim() ? "Kids play at home, learn a skill and climb the board" : "Kids play at home, learn a move and climb the board", role: "Coach" }
+    view.appendChild(header(coach ? { title: "Game", sub: "Kids play at home, learn a " + (isSwim() ? "skill" : "move") + " and climb the board", role: "Coach" }
       : { title: "Game", sub: isSwim() ? "Play, learn a skill, win points" : "Play, learn a move, win points", role: "Parent" }));
     const body = el("div", { class: "pad stack" });
     view.appendChild(body);
@@ -3433,7 +3550,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
       const quests = el("div", { id: "questBox" });
       body.appendChild(quests);
       loadQuests(quests, p, R);
-      if (!isSwim()) syncGrowth(p);
+      if (isSoccer()) syncGrowth(p);
     }
 
     games().forEach(function (g) {
@@ -3481,14 +3598,14 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
 
     if (S.kid && p) { body.appendChild(installCard()); body.appendChild(kidFoot(p)); }
     // the board has its own tab for families (coaches don't get one)
-    if (wait) body.appendChild(el("div", { class: "card stack" }, [el("div", { class: "row ghead" }, [icon("i-trophy"), el("h3", { class: "grow", text: isSwim() ? "Swim board" : "Challenge board" })]),
+    if (wait) body.appendChild(el("div", { class: "card stack" }, [el("div", { class: "row ghead" }, [icon("i-trophy"), el("h3", { class: "grow", text: sport().board })]),
       el("p", { class: "small muted", text: "The academy's board opens once you're approved, with your saved points on it." })]));
   }
 
   // The Board tab: who's on top this week, for the families (kids) only.
   function renderBoard(R) {
     const p = S.players.find(function (x) { return x.id === S.child; }) || S.players[0];
-    view.appendChild(header({ title: isSwim() ? "Swim board" : "Challenge board", sub: "Who’s on top? Play games and finish missions to climb!", role: "Parent" }));
+    view.appendChild(header({ title: sport().board, sub: "Who’s on top? Play games and finish missions to climb!", role: "Parent" }));
     const body = el("div", { class: "pad stack" });
     view.appendChild(body);
     if (p && S.players.length > 1) body.appendChild(childSwitch(p));
@@ -3499,7 +3616,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
       [icon("i-game"), el("span", { text: "Play and climb the board" })]));
     // closed until tapped: the rules are there for whoever wants them
     const how = el("details", { class: "card earn-box", id: "earnBox" }, [
-      el("summary", {}, [icon("i-trophy"), el("span", { class: "grow", text: isSwim() ? "How to earn swim points" : "How to earn board points" })])]);
+      el("summary", {}, [icon("i-trophy"), el("span", { class: "grow", text: sport().earn })])]);
     const list = el("ul", { class: "earn", id: "earnList" });
     fillEarn(list); loadRules(R);
     how.appendChild(list);
@@ -3513,10 +3630,12 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     "keep-ball": "game/keep-ball/cover.webp", "pitch-crew": "game/pitch-crew/cover.webp", "penalty-duel": "game/penalty-duel/cover.webp",
     "road-to-glory": "game/road-to-glory/cover.webp", "street-3v3": "game/street-3v3/cover.webp", "stadium-league": "game/stadium-league/cover.webp", "draw-the-play": "game/draw-the-play/cover.webp?v=2", "dream-draft": "game/dream-draft/cover.webp?v=2", "skill-runner": "game/skill-runner/cover.webp", "swim-free": "game/swim-free/cover.webp", "swim-back": "game/swim-back/cover.webp", "swim-breast": "game/swim-breast/cover.webp", "swim-fly": "game/swim-fly/cover.webp", "swim-race": "game/swim-race/cover.webp", "coach-eye": "game/coach-eye/cover.webp", "swim-coach": "game/swim-coach/cover.webp", "swim-relay": "game/swim-relay/cover.webp", "swim-turns": "game/swim-turns/cover.webp", "swim-medley": "game/swim-medley/cover.webp", "swim-iq": "game/swim-iq/question1.webp", "aqua-rush": "game/aqua-rush/cover.svg"
   };
+  HOOPS_GAMES.forEach(function (g) { QUEST_ART[g.id] = g.img.slice(1); });
   const QUEST_FOCUS = { "pitch-crew": "50% 45%", "penalty-duel": "60% 35%", "road-to-glory": "35% 70%", "keep-ball": "50% 55%", "street-3v3": "36% 50%" };
   const QUEST_COLOR = { points: "gold", tonight: "night", video: "pink", "keep-ball": "green", "pitch-crew": "blue",
     "penalty-duel": "orange", "street-3v3": "blue", "stadium-league": "green", "draw-the-play": "blue", "dream-draft": "green", "skill-runner": "orange", "road-to-glory": "red", "swim-iq": "blue",
-    "swim-free": "blue", "swim-back": "orange", "swim-breast": "green", "swim-fly": "pink", "swim-race": "blue", "coach-eye": "gold", "swim-coach": "green", "swim-relay": "orange", "swim-turns": "red", "swim-medley": "night" };
+    "swim-free": "blue", "swim-back": "orange", "swim-breast": "green", "swim-fly": "pink", "swim-race": "blue", "coach-eye": "gold", "swim-coach": "green", "swim-relay": "orange", "swim-turns": "red", "swim-medley": "night",
+    "hoops-dribble": "orange", "hoops-shot": "blue", "hoops-layup": "gold", "hoops-pass": "green", "hoops-cross": "pink", "hoops-defense": "night", "hoops-rebound": "red", "hoops-spots": "gold", "hoops-3x3": "orange", "hoops-eye": "blue" };
   function questArt(q) {
     if (q.kind === "points") return "media/quests/trophy.svg";
     if (q.kind === "tonight") return "media/quests/moon.svg";
@@ -3577,6 +3696,10 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     // a small football for the progress path and the bars
     const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", cls || "");
+    if (isHoops()) {
+      svg.innerHTML = '<circle cx="12" cy="12" r="11" fill="#F47B20" stroke="#14224A" stroke-width="1.5"/><path d="M12 1v22M1 12h22M4.3 4.2c4.6 4.6 4.6 11 0 15.6M19.7 4.2c-4.6 4.6-4.6 11 0 15.6" fill="none" stroke="#14224A" stroke-width="1.4"/>';
+      return svg;
+    }
     // classic ball: a centre patch, five half patches at the rim, seams between them
     svg.innerHTML = '<defs><clipPath id="kqb"><circle cx="12" cy="12" r="10.6"/></clipPath></defs>' +
       '<circle cx="12" cy="12" r="11" fill="#fff" stroke="#14224A" stroke-width="1.5"/>' +
@@ -3971,7 +4094,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
 
   function openRush(g, p, wait) {
     const soccer = g.id === "pitch-crew";
-    if (isSwim() === soccer || activeRush) return;
+    if ((soccer ? !isSoccer() : !isSwim()) || activeRush) return;
     const coach = isCoach(), account = S.code, role = S.role, slug = S.slug;
     const linked = !!(account && role === "parent" && p && !wait);
     const scope = JSON.stringify([slug,linked ? "player" : coach ? "practice" : "waiting",linked ? p.id : wait ? wait.id : null]);
@@ -3986,7 +4109,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     // coaches grade after class, a couple of times a week: one read when the game opens is enough.
     // After that only the Scores button reads again (at most once a minute), or a retry after a failed read.
     function current() {
-      return !done && account===S.code && role===S.role && slug===S.slug && isSwim()!==soccer && S.tab==="game" &&
+      return !done && account===S.code && role===S.role && slug===S.slug && (soccer ? isSoccer() : isSwim()) && S.tab==="game" &&
         (!linked || (p.id===S.child && S.players.some(x=>x.id===p.id)));
     }
     let scored=false;   // a mission went on the board while the game was open
@@ -4142,7 +4265,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
   }
 
   /* ================= News: football stories for kids, to read and to hear =================
-     Football academies only, for families and the child's tablet (not the coach's bar, which is full).
+     Football and basketball academies, for families and the child's tablet (not the coach's bar, which is full).
      It opens with the scores: results, next games, tables and scorers in pictures (site/js/scores.js,
      numbers from /api/scores). Below them, the players, the World Cup and the awards
      from the site's list (kickademy.ca/news-data/index.json). A story opens over the app, as the site's
@@ -4172,7 +4295,37 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
   }
   // the front page shows all four parts at once and a taste of each; inside a part, a bar stays on top to
   // move to another part or back, so nothing is further than one tap away
+  // basketball: no scores, just the players and how the game began. Every story has its own picture.
+  const HOOPS_NEWS = [["bb-current", "Stars of today"], ["bb-legend", "Legends"], ["bb-history", "History"]];
+  function renderHoopsNews(R) {
+    view.appendChild(header({ title: "News", sub: S.kid ? "" : "Players and the story of basketball", role: S.kid ? "" : "Parent" }));
+    const body = el("div", { class: "pad news kh hn" });
+    view.appendChild(body);
+    body.appendChild(el("p", { class: "loading", text: "Loading…" }));
+    const card = function (i, big) {
+      return el("button", { type: "button", class: "hn-card" + (big ? " hn-big" : ""), "data-story": i.slug, onclick: function () { openStory(i.title, i.path); } }, [
+        el("img", { src: siteBase() + i.img, alt: "", loading: big ? null : "lazy" }), el("span", {}, [el("b", { text: i.title }), document.createTextNode(i.sub)])]);
+    };
+    loadNewsIndex().then(function (idx) {
+      if (!alive(R)) return;
+      const all = idx.filter(function (i) { return i.sport === "basketball"; }), sec = HOOPS_NEWS.some(function (x) { return x[0] === NEWS.sec; }) ? NEWS.sec : "";
+      const go = function (x) { return function () { NEWS.sec = x; render(); window.scrollTo(0, 0); }; };
+      const kids = [el("nav", { class: "kh-bar hn-bar", "aria-label": "Parts of the news" }, [["", "All"]].concat(HOOPS_NEWS).map(function (x) {
+        const b = el("button", { type: "button", "data-news": x[0] || "all", onclick: go(x[0]), text: x[1] }); if (x[0] === sec) b.setAttribute("aria-current", "page"); return b; }))];
+      if (sec) kids.push(el("div", { class: "hn-grid" }, all.filter(function (i) { return i.kind === sec; }).map(function (i) { return card(i); })));
+      else {
+        // a new story every day, the same one for everybody
+        kids.push(el("h2", { text: "Story of the day" }), card(all[(Math.floor((Date.now() - 5 * 36e5) / 864e5) * 5) % all.length], true));
+        HOOPS_NEWS.forEach(function (x) {
+          kids.push(el("div", { class: "kh-head" }, [el("h2", { text: x[1] }), el("button", { type: "button", class: "kh-all", "aria-label": "See all: " + x[1], onclick: go(x[0]), text: "See all" })]),
+            el("div", { class: "kh-row hn-row" }, all.filter(function (i) { return i.kind === x[0]; }).map(function (i) { return card(i); })));
+        });
+      }
+      body.replaceChildren.apply(body, kids);
+    }).catch(function () { if (alive(R)) body.replaceChildren(msgBox("warn", "Couldn't load the stories. Check the connection and try again.")); });
+  }
   function renderNews(R) {
+    if (isHoops()) return renderHoopsNews(R);
     view.appendChild(header({ title: "News", sub: S.kid ? "" : "Scores, players and the World Cup", role: S.kid ? "" : isCoach() ? "Coach" : "Parent" }));
     const body = el("div", { class: "pad news kh" });
     view.appendChild(body);
@@ -4546,7 +4699,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     if (standalone()) body.appendChild(phoneCodeCard());
 
     body.appendChild(el("div", { class: "bolt-hello" }, [bolt(124, "", "Bolt, the Kickademy mascot, giving a thumbs up"),
-      el("p", {}, [el("b", { text: "Hey, I'm Bolt!" }), el("span", { text: document.documentElement.classList.contains("swim") ? "Let's get you in the pool." : "Let's get you on the pitch." })])]));
+      el("p", {}, [el("b", { text: "Hey, I'm Bolt!" }), el("span", { text: SPORTS[pageSport()].hello })])]));
     body.appendChild(el("h2", { class: "section-title", text: "Who's using this phone?" }));
     [["coach", "i-whistle", "I'm a coach", "Take the register at training and follow every player."],
      ["parent", "i-team", "I'm a parent", "Do the evening check-in and see your child's progress."]
@@ -4639,7 +4792,8 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     return r.set_name || ("Plays " + r.plays);
   }
   const GAME_NAMES = { "daily-quest": "Daily quests", "stadium-league": "Stadium League", "draw-the-play": "Draw the Play", "dream-draft": "Dream Draft", "skill-runner": "Skill Runner", "keep-ball": "Keep Ball", "swim-iq": "Swim IQ", "pitch-crew": "Pitch Crew", "aqua-rush": "Aqua Rush", "penalty-duel": "Penalty Duel", "street-3v3": "Street 3v3", "road-to-glory": "Road to Glory",
-    "swim-free": "Freestyle School", "swim-back": "Backstroke School", "swim-breast": "Breaststroke School", "swim-fly": "Butterfly School", "swim-race": "Swim Race", "coach-eye": "Coach’s Eye", "swim-coach": "Be the Coach", "swim-relay": "Relay Team", "swim-turns": "Start and Turn", "swim-medley": "Medley Cup" };
+    "swim-free": "Freestyle School", "swim-back": "Backstroke School", "swim-breast": "Breaststroke School", "swim-fly": "Butterfly School", "swim-race": "Swim Race", "coach-eye": "Coach’s Eye", "swim-coach": "Be the Coach", "swim-relay": "Relay Team", "swim-turns": "Start and Turn", "swim-medley": "Medley Cup",
+    "hoops-dribble": "Dribble School", "hoops-shot": "Shooting School", "hoops-layup": "Lay-up Lane", "hoops-pass": "Pass Master", "hoops-cross": "Crossover Run", "hoops-defense": "Lockdown", "hoops-rebound": "Rebound King", "hoops-spots": "Hot Spots", "hoops-3x3": "Court Kings 3x3", "hoops-eye": "Coach’s Eye: Hoops" };
   function actMetrics(list) {
     return el("div", { class: "metrics act-metrics" }, list.map(function (m) {
       return el("div", { class: "metric" }, [el("div", { class: "mk", text: m[0] }), el("div", { class: "mv" }, [el("span", { text: String(m[1]) })]),
@@ -5081,9 +5235,9 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
 
   function newAcademyCard() {
     return emailFlow({
-      id: "newAcademy", title: S.newSport === "swimming" ? "Create your swim school" : "Create your academy", lede: "You sign in with your email on any phone, and get a link to send to families.",
+      id: "newAcademy", title: SPORTS[sportId(S.newSport)].create, lede: "You sign in with your email on any phone, and get a link to send to families.",
       fields: [
-        { id: "acNew", label: "Academy name", required: true, attrs: { type: "text", placeholder: "Northside FC Academy", maxlength: "60" } },
+        { id: "acNew", label: "Academy name", required: true, attrs: { type: "text", placeholder: SPORTS[sportId(S.newSport)].team || "Northside FC Academy", maxlength: "60" } },
         { id: "acCoach", label: "Your name", attrs: { type: "text", autocomplete: "name", maxlength: "60" } }
       ],
       purpose: "coach_signup", button: "Create academy",
@@ -5120,7 +5274,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
         img.addEventListener("error", function () { img.src = asset("icon-192.png"); }, { once: true });
         box.appendChild(el("button", { class: "choice academy", type: "button", "data-slug": a.slug, onclick: function () { open(a.slug); } }, [
           el("div", { class: "ic" }, [img]),
-          el("div", { class: "grow" }, [el("b", { text: a.name }), el("span", { text: a.sport === "swimming" ? "Swimming" : "Football" })]),
+          el("div", { class: "grow" }, [el("b", { text: a.name }), el("span", { text: SPORTS[sportId(a.sport)].name })]),
           icon("i-chev", "chev")
         ]));
       });
@@ -5217,7 +5371,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     applyKit(info.kit || "pitch"); applySport(info.sport);
     const mine = !!S.code && S.role === "parent" && S.slug === info.slug;
     const h = header({ brand: true, title: info.name || "Your academy", sub: mine ? "Add another child to this phone." : "Join the academy's evening check-in." });
-    if (info.sport === "swimming") h.appendChild(el("img", { class: "head-photo", src: asset("media/swim-join.webp"), alt: "", width: "1080", height: "528", decoding: "async" }));
+    if (SPORTS[sportId(info.sport)].join) h.appendChild(el("img", { class: "head-photo", src: asset(SPORTS[sportId(info.sport)].join), alt: "", width: "1080", height: "528", decoding: "async" }));
     view.appendChild(h);
 
     // returning families sign in with their email; new ones join with it. First: which is it?
@@ -7228,7 +7382,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     fs.appendChild(el("label", { for: "sportSel", text: "Sport" }));
     fs.appendChild(el("span", { class: "hint", text: "Sets the look of the app, a few words and the standard skills, for you and every family." }));
     const ssel = el("select", { id: "sportSel" });
-    [["football", "Football"], ["swimming", "Swimming"]].forEach(function (o) { ssel.appendChild(el("option", { value: o[0], text: o[1], selected: (S.settings.sport || "football") === o[0] })); });
+    Object.keys(SPORTS).forEach(function (o) { ssel.appendChild(el("option", { value: o, text: SPORTS[o].name, selected: sportId(S.settings.sport) === o })); });
     fs.appendChild(ssel);
     const smsg = el("div");
     fs.appendChild(smsg);
@@ -7237,7 +7391,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
       try {
         await rpc("pr_save_sport", { p_code: S.code, p_sport: ssel.value });
         S.settings.sport = ssel.value; applySport(ssel.value); forget();
-        render(); toast(ssel.value === "swimming" ? "Swimming saved for the whole club" : "Football saved for the whole club");
+        render(); toast(SPORTS[ssel.value].name + " saved for the whole club");
       } catch (e) { ssel.disabled = false; smsg.appendChild(msgBox("warn", friendly(e))); }
     });
     card.appendChild(fs);
@@ -7259,10 +7413,10 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
 
     const f3 = el("div", { class: "field" });
     f3.appendChild(el("label", { text: "Club colours" }));
-    f3.appendChild(el("span", { class: "hint", text: isSwim() ? "Every swimmer's cap wears these, for you and for every family." : "The app and every player's shirt wear these, for you and for every family." }));
+    f3.appendChild(el("span", { class: "hint", text: sport().kit }));
     const kits = el("div", { class: "kits", role: "group", "aria-label": "Club colours" });
     const kmsg = el("div");
-    KITS.forEach(function (k) {
+    kitList().forEach(function (k) {
       const b = el("button", { type: "button", class: "kitbtn", "aria-pressed": (S.settings.kit || "pitch") === k.id ? "true" : "false" }, [kitSwatch(k), el("span", { text: k.name })]);
       b.addEventListener("click", async function () {
         S.settings.kit = k.id; applyKit(k.id);
@@ -8577,7 +8731,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
 
   (async function boot() {
     // an academy's own page arrives already in its colours: keep them until it loads
-    applyKit("pitch"); applySport(document.documentElement.classList.contains("swim") ? "swimming" : "football");
+    applyKit("pitch"); applySport(pageSport());
     if ("serviceWorker" in navigator && (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
       // an academy's own app gets its own worker, so its notifications belong to it
       const ownSw = location.pathname.match(/^\/a\/[a-z0-9-]+\//i);
@@ -8635,8 +8789,9 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     // the landing page's "Start your academy" opens the create form straight away
     if (/^https?:$/.test(location.protocol) && /[?&]start=new\b/.test(location.search)) {
       if (!S.code) S.gate = "new";
-      // from the swimming page: the new academy starts as a swim school
-      if (/[?&]sport=swimming\b/.test(location.search)) { S.newSport = "swimming"; applySport("swimming"); }
+      // from a sport's own page: the new academy starts with that sport
+      const from = (location.search.match(/[?&]sport=([a-z]+)/) || [])[1];
+      if (from && from !== "football" && SPORTS[from]) { S.newSport = from; applySport(from); }
       try { history.replaceState(null, "", "/app"); } catch (e) { /* not on a real site */ }
     }
     if (hit) {

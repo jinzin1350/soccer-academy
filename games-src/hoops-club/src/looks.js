@@ -1,0 +1,8 @@
+// Who plays. Invented children, invented teams.
+const S=['#f0c39a','#e3b18c','#c98a5e','#a86f47','#8a5638','#5c3a26'];
+export const TEAMS={me:['#ff6b1a','#12234a','#ffffff'],Owls:['#5a3fa0','#ffd23f','#ffffff'],Foxes:['#c8402a','#ffe2b8','#ffffff'],Bears:['#6b4a2f','#ffcf7a','#ffffff'],Wolves:['#4a5a70','#d9e4f0','#ffffff'],Eagles:['#0f6a4a','#ffffff','#ffffff'],Sharks:['#0a7f9c','#ffffff','#ffffff'],Lynx:['#d99a00','#1b1b2a','#1b1b2a'],Bulls:['#8c1024','#ffffff','#ffffff'],Ravens:['#1b1b2a','#ff6b1a','#ff6b1a'],Storm:['#101a3a','#4ad4ff','#ffffff']};
+export const kit=(team,home=true)=>{const [a,b,ink]=TEAMS[team]||TEAMS.me;return home?{a,b,ink,shorts:a,boots:b,socks:'#ffffff'}:{a:'#f6f8fb',b:a,ink:a,shorts:'#f6f8fb',boots:a,socks:'#ffffff'}};
+const P=(name,skin,head,hair,hairColor,number,o={})=>({name,skin:S[skin],head,hair,hairColor,number,...o});
+export const KIDS={You:P('You',4,'kofi','flat','#1a1210',7),Maya:P('Maya',3,'zuri','puffs','#1d120e',10,{girl:1}),Leo:P('Leo',1,'kian','short','#4a2c17',4),Aisha:P('Aisha',2,'lina','tail','#1b1210',12,{girl:1}),Noah:P('Noah',0,'max','mop','#b5793a',8),Zoe:P('Zoe',0,'ruby','tail','#a8401f',3,{girl:1,freckles:1}),Jay:P('Jay',5,'kofi','curly','#120c0a',21),Mei:P('Mei',1,'lina','mop','#15100f',9,{girl:1}),Sam:P('Sam',2,'mika','side','#2a1a12',15),Kai:P('Kai',3,'kian+kofi*.5','short','#1a1210',6),Tia:P('Tia',4,'zuri','curly','#1a1010',11,{girl:1}),Max:P('Max',0,'max','side','#d9b06a',5),Coach:P('Coach',2,'max+kofi*.3','short','#2a1d16',0,{scale:1.12})};
+export const look=(who,team='me',home=true,o={})=>({...KIDS[who],...kit(team,home),style:'plain',...o});
+export const NAMES=Object.keys(KIDS).filter(n=>n!=='You'&&n!=='Coach');

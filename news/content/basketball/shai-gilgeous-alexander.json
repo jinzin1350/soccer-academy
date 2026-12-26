@@ -1,0 +1,76 @@
+{
+ "kind": "current",
+ "slug": "shai-gilgeous-alexander",
+ "name": "Shai Gilgeous-Alexander",
+ "number": 2,
+ "sub": "The kid from Hamilton who became MVP",
+ "facts": {
+  "Country": "Canada",
+  "Born": "July 12, 1998, in Toronto",
+  "Home": "Hamilton, Ontario",
+  "Team": "Oklahoma City Thunder",
+  "Position": "Guard",
+  "Prizes": "MVP 2025 and 2026, NBA champion 2025"
+ },
+ "story": [
+  "Before the trophies, there was a boy in Hamilton, Ontario, who was not picked for the top team at his school. His mother, Charmaine, had run for Antigua and Barbuda at the Olympics, and she knew something about patience. Play for the lower team, she told him, and show them.",
+  "So Shai did. He won the city championship with that team and was its best player. A few years later he left home to find harder games in the United States. He was never the fastest or the highest jumper. He learned something better: how to change speed. Slow, slow, then suddenly gone.",
+  "In 2025 it all came together. In one single season he was the top scorer of the league, the Most Valuable Player and the best player of the Finals, and Oklahoma City won the championship. No Canadian had ever been Finals MVP before. In 2026 he was named MVP again.",
+  "His home town gave him the key to the city. Not bad for a kid from the lower team."
+ ],
+ "try_it": "Dribble slowly towards a chair. Two steps before it, change speed and go past. The change is the trick, not the speed.",
+ "fun_facts": [
+  "He was MVP two years in a row, in 2025 and 2026.",
+  "His mother ran the 400 metres at the 1992 Olympics.",
+  "In 2025-26 he broke a very old record for games in a row with at least 20 points."
+ ],
+ "quiz": [
+  {
+   "q": "What is Shai’s special trick?",
+   "options": [
+    "He changes speed",
+    "He jumps the highest",
+    "He never dribbles"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where did he grow up?",
+   "options": [
+    "Vancouver",
+    "Hamilton",
+    "Chicago"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did he win in 2025 AND 2026?",
+   "options": [
+    "The dunk contest",
+    "An Olympic medal",
+    "The MVP award"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "NBA.com"
+  },
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "Global News"
+  }
+ ],
+ "pic": {
+  "who": "You",
+  "move": "run",
+  "place": "arena",
+  "team": "Lynx"
+ },
+ "title": "Shai Gilgeous-Alexander: The kid from Hamilton who became MVP",
+ "description": "Before the trophies, there was a boy in Hamilton, Ontario, who was not picked for the top team at his school. His mother, Charmaine, had run for…",
+ "order": 0
+}

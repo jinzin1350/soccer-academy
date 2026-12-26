@@ -1,0 +1,74 @@
+{
+ "kind": "history",
+ "slug": "edmonton-grads",
+ "name": "The Edmonton Grads",
+ "number": 1915,
+ "sub": "The team that almost never lost",
+ "facts": {
+  "When": "1915 to 1940",
+  "Where": "Edmonton, Alberta",
+  "Coach": "Percy Page",
+  "Losses": "About 20 in 25 years"
+ },
+ "story": [
+  "In 1914 a teacher in Edmonton named Percy Page was asked to coach the girls’ basketball team at his school. When the girls finished school they did not want to stop. So they made their own team and called it the Commercial Graduates. Everybody said: the Grads.",
+  "They had jobs during the day and trained twice a week. Many people at that time thought that hard sport was not for women. The Grads did not argue. They won.",
+  "And they won. And they won. For twenty-five years they played more than four hundred games in Canada, the United States and Europe, and lost only about twenty. When they needed a harder test they played against men’s teams, and often won that too.",
+  "James Naismith, the man who invented basketball, saw them play. He called them the finest basketball team that ever stepped out on a floor. In 1940, during the war, their arena was needed for training, and the Grads said goodbye."
+ ],
+ "try_it": "The Grads won with short, quick passes. Play three minutes without any dribble at all: only passes!",
+ "fun_facts": [
+  "They won about 95 of every 100 games.",
+  "They sometimes played against men’s teams.",
+  "The inventor of basketball was a fan."
+ ],
+ "quiz": [
+  {
+   "q": "How often did the Grads lose?",
+   "options": [
+    "Every week",
+    "Never",
+    "About twenty times in 25 years"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Who praised them?",
+   "options": [
+    "James Naismith",
+    "A king",
+    "Michael Jordan"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where was the team from?",
+   "options": [
+    "Toronto",
+    "Edmonton",
+    "New York"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "City of Edmonton Archives"
+  },
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "Canada’s History"
+  }
+ ],
+ "pic": {
+  "who": "Maya",
+  "move": "pass",
+  "place": "gym",
+  "team": "Bulls"
+ },
+ "title": "The Edmonton Grads: The team that almost never lost",
+ "description": "In 1914 a teacher in Edmonton named Percy Page was asked to coach the girls’ basketball team at his school. When the girls finished school they did…",
+ "order": 20
+}
