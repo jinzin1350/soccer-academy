@@ -1,0 +1,12 @@
+// The file of the city: small packs of triangles, one for every 28 metres.
+import * as T from 'three'; import {MeshoptDecoder as D} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+export async function loadCity(url,on){ const r=await fetch(url),len=+r.headers.get('content-length')||0; let buf; if(r.body&&on){const rd=r.body.getReader(),l=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;l.push(value);n+=value.length;on(n,len)}buf=new Uint8Array(n);let o=0;for(const c of l){buf.set(c,o);o+=c.length}}else buf=new Uint8Array(await r.arrayBuffer());
+ await D.ready; const j=new DataView(buf.buffer,buf.byteOffset).getUint32(0,true),J=JSON.parse(new TextDecoder().decode(buf.subarray(4,4+j))),B0=4+j; J.data=buf; J.base=B0; return J }
+export function chunkGeo(J,m){ const S=24,V=new Uint8Array(m.n*S),I=new Uint32Array(m.i3);D.decodeVertexBuffer(V,m.n,S,J.data.subarray(J.base+m.o,J.base+m.o+m.vl));D.decodeIndexBuffer(new Uint8Array(I.buffer),m.i3,4,J.data.subarray(J.base+m.o+m.vl,J.base+m.o+m.vl+m.il));
+ const g=new T.BufferGeometry,u=new Float32Array(m.n*2),dv=new DataView(V.buffer),lb=new Int16Array(V.buffer);for(let i=0;i<m.n;i++){u[i*2]=dv.getUint16(i*S+12,true)*m.us;u[i*2+1]=dv.getUint16(i*S+14,true)*m.us}
+ const ib16=new T.InterleavedBuffer(lb,S/2),ib8=new T.InterleavedBuffer(new Int8Array(V.buffer),S),iu8=new T.InterleavedBuffer(V,S); g.setAttribute('position',new T.InterleavedBufferAttribute(ib16,3,0));g.setAttribute('layer',new T.InterleavedBufferAttribute(ib16,1,3));
+ // the small numbers lie in their own list, so that the graphics card reads them in one go
+ const nr=new Int8Array(m.n*4),ti=new Uint8Array(m.n*4),am=new Uint8Array(m.n*4),po=new Int16Array(m.n*4);for(let i=0;i<m.n;i++)for(let k=0;k<4;k++){po[i*4+k]=lb[i*12+k];nr[i*4+k]=dv.getInt8(i*S+8+k);ti[i*4+k]=V[i*S+16+k];am[i*4+k]=V[i*S+20+k]}
+ const p=new T.InterleavedBuffer(po,4);g.setAttribute('position',new T.InterleavedBufferAttribute(p,3,0));g.setAttribute('layer',new T.InterleavedBufferAttribute(p,1,3));g.setAttribute('normal',new T.InterleavedBufferAttribute(new T.InterleavedBuffer(nr,4),3,0,true));g.setAttribute('uv',new T.BufferAttribute(u,2));g.setAttribute('tint',new T.BufferAttribute(ti,4,true));g.setAttribute('amb',new T.BufferAttribute(am,4,true));
+ g.setIndex(new T.BufferAttribute(m.n<65535?new Uint16Array(I):I,1));g.boundingSphere=new T.Sphere(new T.Vector3,m.r/m.sc);return g }
+export const drop=J=>{J.data=null};

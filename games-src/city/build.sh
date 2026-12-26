@@ -1,0 +1,1 @@
+cd /home/claude/world && npx esbuild src/main.js --bundle --minify --target=es2020 --format=iife --loader:.json=json --alias:three=/home/claude/karate/node_modules/three --outfile=public/game.js 2>&1 | grep -iE "error|warn" -A6; ls -la public/game.js | awk '{print $5}'

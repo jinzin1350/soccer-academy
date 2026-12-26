@@ -1,0 +1,6 @@
+Kickademy City
+- Some wall, floor and sky pictures: Poly Haven (polyhaven.com), CC0 1.0, public domain. Changed: made smaller.
+- People: Quaternius "Universal Base Characters", CC0 1.0. See ../street-3v3/Characters-LICENSE.txt
+- three.js, Copyright (c) 2010-2026 three.js authors, MIT License. See ../street-3v3/Three-LICENSE.txt
+- meshoptimizer, Copyright (c) 2016-2026 Arseny Kapoulkine, MIT License.
+- Fonts Lilita One and Nunito: SIL Open Font License. See ../street-3v3/Lilita-LICENSE.txt and Nunito-LICENSE.txt
