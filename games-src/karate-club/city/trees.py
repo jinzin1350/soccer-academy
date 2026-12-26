@@ -1,0 +1,7 @@
+import sys; sys.path.insert(0,'/home/claude/city/tools'); from lab import *; import glob
+k,node,out,port=sys.argv[1],sys.argv[2],sys.argv[3],int(sys.argv[4])
+f=glob.glob(f'/tmp/city3d/a/{k}/**/*.gltf',recursive=True)[0].replace('/tmp/city3d/','')
+with sync_playwright() as p:
+    g=page(p,port,1024,1024,exp=.9)
+    b=g.evaluate("""async([f,node])=>{const T=window.T;const G=await lab.load(f);const o=node?G.scene.getObjectByName(node):G.scene;o.position.set(0,0,0);s.add(o);o.traverse(m=>{if(m.isMesh){for(const q of [].concat(m.material)){if(/leav|twig|leaf/i.test(q.name)){q.side=T.DoubleSide;q.alphaTest=.42;q.transparent=false;q.depthWrite=true}q.envMapIntensity=1}m.castShadow=m.receiveShadow=true}});o.updateMatrixWorld(true);const B=new T.Box3().setFromObject(o),z=B.getSize(new T.Vector3),c0=B.getCenter(new T.Vector3);const R=Math.max(z.x,z.y)*.52;const c=window.c=new T.OrthographicCamera(-R,R,2*R-.02*R,-.02*R,.1,200);c.position.set(c0.x,B.min.y,c0.z+60);const d=new T.DirectionalLight('#fff2dc',3.2);d.position.set(c0.x+R*1.2,B.min.y+R*3,c0.z+R*2.2);d.target.position.copy(c0);d.castShadow=true;d.shadow.mapSize.set(2048,2048);const q=d.shadow.camera;q.left=q.bottom=-R*1.5;q.right=q.top=R*1.5;q.far=R*9;d.shadow.bias=-.002;s.add(d,d.target);r.render(s,c);return [z.x,z.y,z.z,R]}""",[f,'' if node=='-' else node])
+    g.wait_for_timeout(500); m=shot(g); m.save(f'/tmp/city3d/out/{out}.png'); print(out,b,m.getbbox())
