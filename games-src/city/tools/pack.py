@@ -1,10 +1,11 @@
 import pickle,json,numpy as np,sys
-D=pickle.load(open('/home/claude/world/out/city.pkl','rb')); LAY=D['lay']+['lamp']; CELL=28.; B={}
+ZN=sys.argv[1]; D=pickle.load(open('/home/claude/world/out/'+ZN+'.pkl','rb')); LAY=[m for m in D['lay']+['lamp'] if any(q['m']==m for q in D['p'])]; CELL=float(D['marks'].get('cell',28)); B={}
 cnt={}
 for p in D['p']:
-    m=p['m']; P=p['P'];F=p['F']; ext=np.ptp(P,axis=0); ex=float(ext.max()); far=float(np.hypot(P[:,0].mean()+10,P[:,2].mean()+30))>175
+    m=p['m']; P=p['P'];F=p['F']; ext=np.ptp(P,axis=0); ex=float(ext.max()); far=float(np.hypot(P[:,0].mean()-D['marks'].get('mid',[-10,-30])[0],P[:,2].mean()-D['marks'].get('mid',[-10,-30])[1]))>D['marks'].get('farat',175)
     if m=='leaf': b='leaf'
     elif m=='glass': b='glass'
+    elif m=='mesh': b='mesh'
     elif p['k']==2: b='ground'
     else: b='solid' if ex>.62 or far or m in('screen','clock') else 'detail'
     if b=='solid' and m in('metal','plain') and np.sort(ext)[1]<.13 and not far: b='detail'

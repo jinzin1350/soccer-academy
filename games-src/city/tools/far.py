@@ -1,5 +1,5 @@
 # Hills, houses on them, and what stands far away
-import random; from central import *
+import random; from central import *; from kit import ss
 r=random.Random(21); rs=np.random.RandomState(4); K=[(rs.uniform(.008,.03),rs.uniform(0,6.28),rs.uniform(0,6.28),rs.uniform(.5,1)) for _ in range(9)]
 def fn(x,z): return sum(a*np.sin(f*(x*np.cos(t)+z*np.sin(t))+p)*(.02/f)**.7 for f,t,p,a in K)
 def hh(x,z):
@@ -63,3 +63,9 @@ def pagoda(X,Z,y):
                 with g.push(0,h,0,k*pi/2): g.quad('plain',(-w/2,0,w/2),(w/2,0,w/2),(w/2,5.4,w/2),(-w/2,5.4,w/2),'#a8432c',sub=99);[g.quad('plain',(-w/2+w*(j+.25)/4,1.2,w/2+.05),(-w/2+w*(j+.75)/4,1.2,w/2+.05),(-w/2+w*(j+.75)/4,4,w/2+.05),(-w/2+w*(j+.25)/4,4,w/2+.05),'#ffdf9a',sub=99) for j in range(4)];e=w/2+3;g.quad('plain',(-e,4.6,e),(e,4.6,e),(w/2-.6,7.4,w/2-.6),(-w/2+.6,7.4,w/2-.6),'#3d4c58',sub=99);g.quad('plain',(e,4.55,e),(-e,4.55,e),(-w/2,5,w/2),(w/2,5,w/2),'#5a3326',sub=99)
         g.lathe('metal',0,9*7.2-.2,0,[(4.2,0),(2,2.2),(.7,3),(.5,9),(.001,14)],8,'#caa04a')
 x,z=-190,-250; pagoda(x,z,float(hh(x,z))-3)
+
+def terr(x,z):
+    e=np.where((z<=G1[1])&(z>=G1[0]),x1_,np.where((z<=G2[1])&(z>=G2[0]),x2_,12.)); return (x>=e)&(z<=26)&(z>=-77)
+x1_,x2_=[q for q in fl if q['k']=='rampx'][0]['x1'],[q for q in fl if q['k']=='rampx'][1]['x1']
+SUNRECT=(-31.,39.,-131.,67.,20)
+def top(x,z): return np.where(terr(x,z),YT,H(z))

@@ -1,19 +1,11 @@
 # Central Station: the river, the street up the hill, the station, the shop, the score tower.
 import random, json, sys, numpy as np
-from geo import *; from houses import *
-def ss(a,b,x): t=np.clip((np.asarray(x,float)-a)/(b-a),0,1); return t*t*(3-2*t)
-def cx(z): return 5*np.sin((np.asarray(z,float)+8)/24)
-def H(z): return 7*ss(-30,-112,z)
+from kit import *
+def cx_(z): return 5*np.sin((np.asarray(z,float)+8)/24)
+def H_(z): return 7*ss(-30,-112,z)
+K.H=staticmethod(H_);K.cx=staticmethod(cx_)
 def qx(z): return -27+10.5*ss(31,44,z)   # the river wall
 YT=5.2; XT=21.5; XE=38; ZS=66; ZN=-130; WB=-60
-g=Geo(); col=[]; fl=[]; rnd=random.Random(11); marks={}
-def B(x,z,hw,hd,ry=0,y0=-9,y1=99): col.append(['b',x,z,hw,hd,ry,y0,y1])
-def C(t): x,z,r,y0,y1=t; col.append(['c',x,z,r,y0,y1])
-def floor(kind,pts,y=0,**k): fl.append(dict(k=kind,p=[[float(a),float(b)] for a,b in pts],y=y,**k))
-def ground(mat,f0,f1,za,zb,c='#ffffff',dz=.5,dt=.6,y=None,uvs=None,lift=0,rotuv=0):
-    n=max(1,round(abs(za-zb)/dz)); z=np.linspace(za,zb,n+1); a=f0(z)*np.ones_like(z); b=f1(z)*np.ones_like(z); m=max(1,round(np.max(b-a)/dt)); t=np.linspace(0,1,m+1); X=a[:,None]*(1-t)+b[:,None]*t; Z=np.repeat(z[:,None],m+1,1); Y=(H(Z) if y is None else np.full_like(Z,y))+lift
-    s=SIZE[mat]; U=np.stack([(X-(cx(Z) if rotuv else 0))/s,-Z/s],-1); P=np.stack([X,Y,Z],-1).reshape(-1,3); dy=(H(Z-.1)-H(Z+.1))/.2 if y is None else np.zeros_like(Z); N=np.stack([np.zeros_like(Z),np.ones_like(Z),dy],-1).reshape(-1,3)
-    i=(np.arange(n)[:,None]*(m+1)+np.arange(m)).ravel(); F=np.concatenate([np.stack([i,i+1,i+m+2],1),np.stack([i,i+m+2,i+m+1],1)]); g.add(mat,P,N,U.reshape(-1,2),F,c,2)
 # ================= the street
 trk=2.35; E=lambda z:cx(z)+8; 
 ground('cobble',lambda z:qx(z),lambda z:cx(z)-trk,ZS,-99,'#f3e6d4')
@@ -35,15 +27,6 @@ for s in(-1.45,1.45): P+=[(branch(z)+s,H(z)+.008,z) for z in zz]
 F=[t for i in range(k-1) for t in((i,i+1,k+i+1),(i,k+i+1,k+i))]; g.add('pave',P,[(0,1,0)]*(2*k),[((-.72 if j<k else .72)/1.0,-P[j][2]/2.2) for j in range(2*k)],F if 0 else [(a,c2,b) for a,b,c2 in F] if np.cross(np.subtract(P[F[0][1]],P[F[0][0]]),np.subtract(P[F[0][2]],P[F[0][0]]))[1]<0 else F,'#d8694c',2)
 fl.append(dict(k='street')); 
 # ================= the river wall with its stone posts, lamps and flowers
-def parapet(pts,h=1.0,w=.5,posts=5.5,y=None,lampe=2,pl=0,mat='rough',seed=1,deep=-5):
-    r=random.Random(seed); P=[np.array([p[0],0,p[1]],float) for p in pts]; 
-    for a,b in zip(P,P[1:]):
-        l=np.linalg.norm(b-a); ry=np.arctan2(-(b-a)[2],(b-a)[0]); m=(a+b)/2; ya=(y if y is not None else float(min(H(a[2]),H(b[2])))); yb=(y if y is not None else float(max(H(a[2]),H(b[2]))))
-        with g.push(m[0],0,m[2],ry): g.box(mat,0,ya+deep,0,l+.02,yb-ya+h-deep,w,'#ecdcb8',skip='u');g.box('stone',0,yb+h,0,l+.04,.14,w+.16,STONE)
-        B(m[0],m[2],l/2,w/2,ry,ya+max(-6,deep-.2),yb+h)
-def post(x,z,y,lamp=1,s=.8,h=1.35):
-    g.box('stone',x,y-.1,z,s,h+.1,s,STONE,skip='u');g.box('stone',x,y+h,z,s+.18,.16,s+.18,STONE); B(x,z,s/2,s/2,0,y-1,y+3)
-    if lamp: lantern(g,x,y+h+.16,z,.86); marks.setdefault('lamps',[]).append([x,y+h+3.0,z])
 W=[(float(qx(z)),z) for z in np.arange(ZS,28.5,-3.2)]; parapet(W[:-1]+[(-27,29.6)]); 
 for i in range(0,len(W)-1,3): post(W[i][0],W[i][1],0,1)
 for i in range(1,len(W)-1,3): 
@@ -173,37 +156,10 @@ YB=float(H(-44)); bridge(-40.2,-47.8,YB)
 with g.push(-26.95,-2.58,-44,-pi/2): g.arch('stone',0,1.3,.75,1.1,0,.18,n=10,col=STONE,key=1);[g.box('stone',t*.92,0,.09,.34,1.3,.18,STONE,sub=9) for t in(-1,1)];g.box('wood',0,0,.04,1.5,1.35,.08,'#7a4a2a',sub=9);q=[(0,1.3,.09)]+[(.75*cos(a),1.3+.75*sin(a),.09) for a in np.linspace(0,pi,11)];g.add('wood',q,[(0,0,1)]*12,[(p[0],p[1]) for p in q],[(0,i,i+1) for i in range(1,11)],'#7a4a2a');[g.box('metal',0,y,.09,1.4,.07,.03,IRON,sub=9) for y in(.35,1.15)];g.lathe('metal',.5,.85,.12,[(.05,0),(.05,.05)],8,'#c9a24a')
 marks['secret']=[-28.3,-2.6,-44]
 # ================= houses in a row along a line of points
-KINDS=[('brick','#f3c9ae'),('stone','#f4e2bd'),('plaster','#f2cf86'),('stone','#ead6ae'),('brick','#e8b294'),('plaster','#f0dcb8'),('stone','#f7e8c8'),('plaster','#e8b088')]
-def row(F,za,zb,side,wid,fls,seed,shops,D=8.4,gaps=(),deep=None):
-    z=za;i=0; sg=-1 if zb<za else 1
-    while abs(z-zb)>4:
-        w=wid[i%len(wid)]; w=min(w,abs(z-zb))
-        if abs(z-zb)-w<4.5: w=abs(z-zb)
-        z2=z+sg*w; skip=[q for q in gaps if min(z,z2)<q[1] and max(z,z2)>q[0]]
-        if skip:
-            q=skip[0]; e=q[1] if sg<0 else q[0]
-            if abs(z-e)>4: z2=e
-            else: z=q[0] if sg<0 else q[1]; continue
-        a=np.array([F(z),z]);b=np.array([F(z2),z2]); p,q=(b,a) if side*sg<0 else (a,b)   # local x: north to south on the east side
-        d=q-p; l=np.linalg.norm(d); y=float(max(H(z),H(z2))) ; m,c=KINDS[(i*3+seed)%8]; fln=fls[i%len(fls)]; sh=shops[i%len(shops)]
-        yield i,p,d/l,l,y,m,c,fln,sh,z,z2; z=z2;i+=1
-def place(p,d,y): return g.push(p[0],y,p[1],ax=((d[0],0,d[1]),(0,1,0),(-d[1],0,d[0])))
-hd=[]
-def put(it,D,seed,far=0):
-    i,p,d,l,y,m,c,f,sh,z,z2=it; dd=D(p,d,l) if callable(D) else D
-    with place(p,d,y): h=house(g,l,dd,f,m,c,sh,seed=seed+i,aw=AWN[(i*2+seed)%5] if sh else 0,roof=1.5+.25*(i%3),base=3.4,shut=['#ffffff','#ffffff','#c8dcff','#ffe2c8'][(i+seed)%4],bal=1)
-    c0=np.array([p[0],p[1]])+np.array(d)*l/2+np.array([d[1],-d[0]])*dd/2; B(float(c0[0]),float(c0[1]),l/2,dd/2,float(np.arctan2(-d[1],d[0])),-9,y+h); hd.append(dict(y=y,h=h,p=list(map(float,p)),d=list(map(float,d)),l=float(l),D=float(dd),sh=sh)); return h
 G1,G2=(10.4,14.4),(-66.4,-62.4)
 for it in row(E,ZS+1,-119,1,[8.2,6.6,9.0,7.2,8.6],[2,3,2,2,3,2],2,[1,1,1,0,1,1],gaps=(G1,G2,(15,25))): put(it,lambda p,d,l:max(8.2,XT-max(p[0],p[0]+d[0]*l)+.0) if -76<p[1]<26 else 9,2)
 for it in row(lambda z:cx(z)-8,-52,-119,-1,[7.6,8.6,6.8,8.0],[2,2,3,2],5,[1,0,1,1]): put(it,9,5)
 # ================= the clothes shop with its round front, between two houses
-def bend(W,R):
-    sag=R-math.sqrt(max(0,R*R-W*W/4)); th=math.asin(W/2/R)
-    def f(P,N,Q):
-        def m(P):
-            a=(P[:,0]-W/2)/(W/2)*th; k=np.clip((P[:,2]+2.2)/2.2,0,1); X=W/2+R*np.sin(a);Z=R*np.cos(a)-R+sag; o=P.copy(); o[:,0]=P[:,0]*(1-k)+(X+np.sin(a)*P[:,2])*k; o[:,2]=P[:,2]*(1-k)+(Z+np.cos(a)*P[:,2])*k; return o
-        a=(P[:,0]-W/2)/(W/2)*th; k=np.clip((P[:,2]+2.2)/2.2,0,1); a=a*k; n=N.copy(); n[:,0]=N[:,0]*np.cos(a)+N[:,2]*np.sin(a); n[:,2]=-N[:,0]*np.sin(a)+N[:,2]*np.cos(a); return m(P),n,m(Q)
-    return f
 a=np.array([float(E(15)),15.]);b=np.array([float(E(25)),25.]);d=b-a;l=float(np.linalg.norm(d));d=d/l
 with place(a-np.array([.4,0]),d,0):
     g.fx=[bend(l,7.2)]; Hs=house(g,l,9.5,2,'brick','#f0bfa0',2,seed=11,aw='#b3262c',flat=1,bal=1); g.fx=[]
@@ -220,28 +176,14 @@ with place(a-np.array([.4,0]),d,0):
 c0=(a+b)/2+np.array([d[1],-d[0]])*(4.7-.4);B(float(c0[0]),float(c0[1]),l/2,4.9,float(np.arctan2(-d[1],d[0])),-9,30); B(float((a+b)[0]/2-1.2*d[1]*1),float((a+b)[1]/2),3.2,.9,float(np.arctan2(-d[1],d[0])),-9,30) if 0 else C((float(a[0]+b[0])/2+5.3,20.0,7.1-.4,-9,30)); marks['shop']=[float(a[0]+b[0])/2-2.6,0,20.4]
 # ================= the terrace behind the houses, and the two stairs that lead there
 def slab(z0,z1,x0): g.quad('slabs',(x0,YT,z0),(XE,YT,z0),(XE,YT,z1),(x0,YT,z1),'#eadfc9',sub=.7); g.p[-1]['k']=2; floor('flat',[(x0,z0),(XE,z0),(XE,z1),(x0,z1)],YT)
-def stairs(z0,z1,rise,y0,seed):
-    x0=float(max(E(z0),E(z1)))+.6; n=round(rise/.2); run=.36; x1=x0+n*run; zc=(z0+z1)/2; w=z1-z0-.7; r=random.Random(seed)
-    for i in range(n): g.box('stone',x0+i*run+run/2,y0-.4,zc,run,.2*(i+1)+.4,w,'#efe0c0',skip='urb',sub=.8)
-    floor('rampx',[(x0,z0),(x1,z0),(x1,z1),(x0,z1)],0,x0=x0,x1=x1,y0=y0,y1=y0+rise)
-    for z,s in((z0,1),(z1,-1)): B((x0+x1)/2+1,z+s*.12,(x1-x0)/2+1.6,.22,0,-9,YT+3); g.box('rough',(x0+x1)/2,y0-1,z+s*.12,x1-x0+1.2,rise+2,.24,'#ecdcb8',skip='u',sub=.9)
-    rail(g,[(x0+.1,y0+.2,z0+.45),((x0+x1)/2,y0+rise/2+.1,z0+.45),(x1,y0+rise,z0+.45)],.95,.2);rail(g,[(x0+.1,y0+.2,z1-.45),((x0+x1)/2,y0+rise/2+.1,z1-.45),(x1,y0+rise,z1-.45)],.95,.2)
-    for i in range(3): pot(g,x0+1+i*2.6,y0+(1+i*2.6)/run*.2+.02,z1-.75,.62,'low',[[6],[8,7],[14,4]][i],r)
-    # flowers that fall over the wall
-    with g.push(0,0,z0+.24,0): climber(g,[(x0+1.2,y0+3.2),(x0+3.5,y0+4.6),(x0+6.5,y0+5.8)],0,r,(4,4,5,10),110,1.1)
-    return x1
-x1=stairs(*G1,YT,0,1); y2=float(H(-64.4)); x2=stairs(*G2,YT-y2,y2,2)
+x1=stairs(*G1,YT,0,1,max(E(G1[0]),E(G1[1]))+.6,YT); y2=float(H(-64.4)); x2=stairs(*G2,YT-y2,y2,2,max(E(G2[0]),E(G2[1]))+.6,YT)
 slab(26,G1[1],12);slab(G1[1],G1[0],x1);slab(G1[0],G2[1],12);slab(G2[1],G2[0],x2);slab(G2[0],-77,12)
 g.quad('rough',(12,-1,26),(XE,-1,26),(XE,YT,26),(12,YT,26),'#ecdcb8',sub=1);g.quad('rough',(XE,-1,-77),(12,-1,-77),(12,YT,-77),(XE,YT,-77),'#ecdcb8',sub=1)
 parapet([(XT-1,25.8),(30,25.8),(XE,25.8)],.95,.4,y=YT,deep=-.2);parapet([(16,-76.8),(27,-76.8),(XE,-76.8)],.95,.4,y=YT,deep=-.2)
 for i in range(13): z=26-i*8;g.box('rough',XE+.3,YT-1,z-4,.7,3.6,8.02,'#ecdcb8',skip='u',sub=.9);g.box('stone',XE+.3,YT+2.6,z-4,.9,.16,8.04,STONE)
 B(XE+.3,-26,.4,54)
-r=random.Random(3)
-def tree(x,y,z,h,rad,ti,n=130,shape='round'): leaftree(g,x,y,z,h,rad,ti,r,n,shape=shape); C((x,z,.3 if shape=='round' else .5,y-1,y+4))
-def bed(x,z,w,d,y=YT,ti=(10,12)): 
-    g.box('stone',x,y-.05,z,w,.42,d,STONE,skip='u',sub=.8); g.box('grass',x,y+.30,z,w-.3,.12,d-.3,'#ffffff',skip='ublrf',sub=.7); B(x,z,w/2,d/2,0,y-1,y+.37); floor('flat',[(x-w/2,z+d/2),(x+w/2,z+d/2),(x+w/2,z-d/2),(x-w/2,z-d/2)],y+.42)
 for z in(20,2,-14,-32,-50,-70):
-    bed(33,z,5.4,7.5); tree(33.3,YT+.4,z+.4,6.6+r.random(),2.9,[0,1,0] if z%4 else [0,10],150); [bush(g,33+r.uniform(-2,2),YT+.62,z+r.uniform(-3,3),.6,.32,.6,r.choice([[6],[8],[7],[14],[9]]),20,r) for _ in range(6)]
+    bed(33,z,5.4,7.5,YT); tree(33.3,YT+.4,z+.4,6.6+r.random(),2.9,[0,1,0] if z%4 else [0,10],150); [bush(g,33+r.uniform(-2,2),YT+.62,z+r.uniform(-3,3),.6,.32,.6,r.choice([[6],[8],[7],[14],[9]]),20,r) for _ in range(6)]
 for z in(11,-6,-23,-41,-60): bench(g,35.6,YT,z,-pi/2);B(35.6,z,.35,.9,0,YT-1,YT+1);tree(36.9,YT,z+2.6,6.4,.95,3,90,'cypress')
 # the fountain
 fx,fz=27,-24; g.lathe('stone',fx,YT,fz,[(2.6,0),(2.6,.55),(2.75,.58),(2.75,.72),(2.3,.72),(2.3,.35)],24,STONE,uvs=6);g.lathe('stone',fx,YT,fz,[(.42,.2),(.30,.6),(.24,1.3),(.5,1.5),(1.15,1.75),(1.2,1.86),(1.05,1.84),(.3,1.7),(.16,1.75),(.14,2.3),(.42,2.5),(.46,2.58),(.1,2.52),(.08,2.8),(.001,2.95)],16,STONE,uvs=3); C((fx,fz,2.8,YT-1,YT+3)); marks['fountain']=[fx,YT+.5,fz]
@@ -304,18 +246,6 @@ def tower(X,Z,y,w=5.6):
     marks['tower']=[X,y,Z]
 tower(float(cx(-110)),-110,float(H(-110)))
 # ================= the ends: gates to the next parts of the city
-def gate(x,z,y,w,ry,seed,hh=7):
-    with g.push(x,y,z,ry):
-        g.wall('rough',-w/2,-2,w/2,hh,.5,[(-2.6,-2,2.6,5.4)],'#ecdcb8',sub=.9);g.spandrel('rough',0,2.8,2.6,5.41,.5,14,'#ecdcb8');g.arch('stone',0,2.8,2.58,3.2,-.6,.66,n=16,col=STONE,key=1.8);[g.box('stone',t*2.9,0,.02,.66,2.8,1.3,STONE,sub=.9) for t in(-1,1)]
-        g.box('stone',0,hh,.2,w+.2,.3,1.1,STONE,sub=1);[g.box('rough',t*(w/2-.9),-1,.4,1.9,hh+2.4,1.4,'#ecdcb8',sub=.9) for t in(-1,1)];[tileroof_small(t*(w/2-.9),hh+1.4) for t in(-1,1)]
-        g.quad('plain',(-2.6,0,-.5),(2.6,0,-.5),(2.6,5.4,-.5),(-2.6,5.4,-.5),'#2a3a4a')
-        for i in range(21): xx=-2.5+i*.25;top=2.8+math.sqrt(max(0,2.55**2-xx*xx));g.bar('metal',(xx,0,.1),(xx,top,.1),.045,col='#1f2a26')
-        for yy in(.4,2.7): g.bar('metal',(-2.6,yy,.1),(2.6,yy,.1),.07,col='#1f2a26')
-        r=random.Random(seed);climber(g,[(-w/2+1.4,1),(-w/2+2,4),(-w/2+3,6.4)],.55,r,(5,10,2),80,.8);climber(g,[(w/2-1.4,1),(w/2-2,4),(w/2-3,6.2)],.55,r,(4,4,5),80,.8)
-    B(x,z,w/2+1,.9,ry)
-def tileroof_small(x,y): 
-    for k in range(4):
-        with g.push(x,y,.4,k*pi/2): g.quad('roof',(-1.3,0,1.3),(1.3,0,1.3),(0,1.5,0),(0,1.5,0),sub=.8);g.quad('plain',(-1.3,0,-1.3),(1.3,0,-1.3),(0,0,0),(0,0,0),'#9a8c78')
 gate(float(cx(-126)) if 0 else 0,-126,7,34,0,1); gate(-4,ZS-1,0,27,pi,2); marks['gates']=[[0,7,-124.6,'Stadium Heights'],[-4,0,ZS-2.6,'Blue Bay']]
 B(-22,-124,6,3);B(21,-122,6,5)
 for x,z in((-18,-122),(17,-121),(-13,-104),(14,-119)): tree(x,7*1.0 if z<-111 else float(H(z)),z,7.2,2.7,[0,1],130)
