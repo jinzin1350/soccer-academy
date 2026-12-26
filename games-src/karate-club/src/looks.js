@@ -1,5 +1,6 @@
 // Who trains here. Invented people, invented clubs. Everyone wears a gi; red (aka) or blue (ao) only on the match mat.
 const S=['#eab497','#d69c7c','#bb8060','#9c6344','#7a4a34','#583425'];
+export const SKIN=S;
 export const BELTS={white:'#f4f4f0',yellow:'#f4c728',orange:'#ee7a1c',green:'#1f8a4c',blue:'#1f55b8',purple:'#6a3aa2',brown:'#6b4023',black:'#17181b',red:'#d3202c',ao:'#1d5fd0'};
 const P=(name,kind,skin,hair,hairColor,face,o={})=>({name,kind,skin:S[skin],hair,hairColor,face,headS:1.06,...o});
 export const KIDS={

@@ -1,0 +1,61 @@
+// The fifty who wait in the tower. All of them are invented. Everybody has a look, a way to fight and one thing that only few can do.
+import {SKIN,BELTS} from '../looks.js';
+// what they can do
+export const GIFT={fire:['Fire Fists','His hits keep burning for a moment.'],ice:['Ice Hands','Big hits make you slow.'],wind:['Wind','Big hits blow you far away.'],rage:['Fury','Gets stronger when he is tired.'],heal:['Deep Breath','Gets energy back when you leave him alone.'],vamp:['Energy Catcher','Every hit gives him energy.'],thief:['Power Thief','Every hit takes your power.'],stone:['Stone Skin','Some hits do not stop him.'],bird:['Bird','Very strong in the air.'],ball:['Energy Ball','Throws balls of light. Jump over them!'],blink:['Shadow Step','Suddenly he is behind you.'],shield:['Iron Skin','For a moment nothing hurts him.'],healS:['Second Breath','Breathes in and gets energy back.'],giant:['Giant','Big, slow and very strong.'],quick:['Quick Feet','Faster than you.'],wall:['The Wall','Blocks nearly everything. Break the guard!'],hands:['Fast Hands','Only punches, many of them.'],legs:['Long Legs','Kicks from far away.'],low:['Low Kicks','Goes for your feet. Jump!'],wait:['Patience','Waits for your mistake.'],rush:['Non-stop','Runs at you again and again.'],copy:['Mirror','Has the same strength as you.'],none:['Beginner','Still learning, like all of us.']};
+// name, sort, skin, hair, hair colour, jacket, trim, trousers, belt, things he wears, style, gift, power move, more
+const R=[
+ ['Pip','M',1,'spikes','#c08a42','#f7f7f4','#1f8a4c','#f4f4f1','white',[],'all','none','bolt',{k:.90}],
+ ['Dot','F',3,'buns','#17100d','#ff8fb8','#ffffff','#f4f4f1','white',['bow|#ffffff'],'hands','hands','storm',{k:.92}],
+ ['Biscuit','M',4,'buzz','#120c0a','#d99a52','#7a4a24','#7a4a24','yellow',['cap|#7a4a24|#ffd23f'],'rush','rush','quake'],
+ ['Hayley Hay','F',0,'long','#e0b04a','#5a9c4a','#f7f7f4','#e9dfc4','yellow',['straw|#d3202c'],'legs','legs','tornado'],
+ ['Big Ben Bo','M',2,'buzz','#1c120d','#c5282d','#ffffff','#1b1c22','orange',[],'rush','giant','quake',{k:1.20,beard:1}],
+ ['Woolly','M',5,'long','#0e0a09','#2f6fd0','#ffffff','#1b2c50','yellow',['beanie|#ff7a1f|#ffffff'],'wait','wall','bolt',{ai:{block:.9}}],
+ ['Specs','F',1,'knot','#5b3317','#7ec8c0','#1d3b46','#1d3b46','orange',['glasses'],'wait','wait','bolt'],
+ ['Sandy','F',4,'parted','#120c0a','#ffd23f','#1b1c22','#1b1c22','orange',['shades'],'low','low','tornado'],
+ ['Tumble','M',0,'spikes','#a63a17','#8a3fd0','#ffd23f','#ffffff','orange',['paint|#ffd23f'],'fly','bird','dragon'],
+ ['Master Oak','M',3,'long','#e6e6e8','#3f6b3a','#d9b56a','#2c3f28','black',['bag'],'all','ball','quake',{beard:1,k:1.05,teach:'ball'}],
+ ['Petal','F',2,'long','#1a100c','#ffd3e2','#d83a7a','#ffffff','green',['flower|#ff5c93'],'legs','legs','tornado'],
+ ['Bunny Bo','F',0,'buzz','#f0d9b0','#ffffff','#ff8fb8','#ffe3ee','green',['bunny|#ffffff|#ff9cc0'],'fly','bird','dragon',{k:.94}],
+ ['Gus Goggles','M',4,'parted','#120c0a','#c9772c','#3a2d22','#3a2d22','green',['goggles|#7fe0ff','scarf|#d3202c'],'rush','ball','bolt'],
+ ['Hush','M',1,'buzz','#0f0c0c','#1a1b22','#7a35c8','#1a1b22','black',['ninja|#1a1b22|#7a35c8'],'wait','blink','storm'],
+ ['Bruno Bump','M',5,'buzz','#0e0a09','#2a7a5a','#ffd23f','#1b1c22','blue',['pads|#8d97a8|#ffd23f'],'rush','giant','quake',{k:1.25,beard:1}],
+ ['Whisker','F',3,'parted','#3a2418','#f08a2c','#ffffff','#f4f4f1','blue',['ears|#3a2418|#ffb0a0','paint|#ffffff'],'low','quick','storm'],
+ ['One-Eye Olly','M',2,'long','#1c120d','#f4f4f1','#c5282d','#1d3557','blue',['patch','scarf|#c5282d'],'all','thief','dragon',{beard:1}],
+ ['Ranger Sol','F',4,'knot','#120c0a','#5d7a3a','#e9dfc4','#4a4030','blue',['bag','capback|#4a4030|#e9dfc4'],'wait','heal','tornado'],
+ ['Nina Night','F',1,'long','#2a1a6a','#241a4a','#c9b8ff','#241a4a','blue',['mask|#c9b8ff'],'high','vamp','tornado'],
+ ['Master Mist','F',0,'knot','#dfe3ea','#b9c6d6','#4b6a8a','#ffffff','black',['cape|#7f95ad'],'all','blink','storm',{teach:'blink'}],
+ ['DJ Volt','M',4,'spikes','#ffe14a','#1b1c22','#ffe14a','#1b1c22','purple',['phones|#ffe14a','shades'],'hands','quick','bolt'],
+ ['Neon Nia','F',3,'buzz','#ff3d9a','#1f1740','#ff3d9a','#1f1740','purple',['visor|#ff3d9a'],'high','ball','tornado'],
+ ['Spike','M',0,'buzz','#17100d','#2b2e3a','#38e07a','#2b2e3a','purple',['mohawk|#38e07a','paint|#38e07a'],'rush','rage','quake'],
+ ['Cool Carl','M',5,'buzz','#0e0a09','#38b6e0','#ffffff','#ffffff','purple',['shades','cap|#ffffff|#38b6e0'],'wait','wait','bolt',{ai:{parry:.24}}],
+ ['Titan Tin','M',1,'buzz','#000000','#f0b52f','#8a5a10','#8a5a10','black',[],'rush','giant','quake',{k:1.28,robot:'gold'}],
+ ['Jetty','F',2,'parted','#e0322c','#e9edf4','#e0322c','#2b2e3a','brown',['jet|#c9ced8|#e0322c','goggles|#ffb52e'],'fly','bird','dragon'],
+ ['Pixel','M',1,'buzz','#000000','#aeb9c6','#1d6be0','#5a6675','brown',[],'hands','blink','bolt',{robot:'tin'}],
+ ['Ruby Roar','F',5,'long','#c5282d','#8a1020','#ffd23f','#1b1c22','brown',['horns|#ffd23f'],'rush','rage','dragon'],
+ ['Ember','M',2,'spikes','#ff6a1f','#3a1a14','#ff7a2b','#1b1c22','brown',['scarf|#ff7a2b'],'all','fire','dragon'],
+ ['Master Iron','M',4,'buzz','#4b5563','#5b6675','#c9ced8','#2a2d38','black',['pads|#aab4c2|#c9ced8'],'wait','shield','quake',{beard:1,k:1.12,teach:'shield'}],
+ ['Finn Frost','M',0,'parted','#e8eef6','#8fd0f0','#ffffff','#ffffff','brown',['beanie|#ffffff|#3aa0e0','scarf|#3aa0e0'],'all','ice','bolt'],
+ ['Snow Lynx','F',1,'knot','#f0f0f4','#f4f7fb','#8a98ab','#f4f7fb','brown',['ears|#c9d2de|#ffb0c0'],'low','quick','storm'],
+ ['Windy Wren','F',3,'long','#3a2418','#bff0e0','#1f8a7a','#f4f4f1','brown',['wings|#d8fff0'],'high','wind','tornado'],
+ ['Mister Glacier','M',1,'buzz','#000','#bfe6f7','#6aa9cc','#6aa9cc','black',[],'wait','ice','quake',{robot:'ice',k:1.18}],
+ ['Yeti Yo','M',1,'long','#ffffff','#e9f3fb','#5fa8d8','#e9f3fb','black',['horns|#5fa8d8'],'rush','giant','quake',{k:1.32,beard:1,hc:'#ffffff'}],
+ ['Skater Skye','F',4,'buns','#2a6bff','#ff5c93','#2a6bff','#1b2c50','brown',['beanie|#2a6bff|#ff5c93'],'legs','legs','tornado',{speed:1.16}],
+ ['Grey Fox','M',2,'parted','#8a929e','#5a6068','#ff8a2c','#3a3f48','black',['mask|#ff8a2c','ears|#8a929e|#ffd0b0'],'wait','thief','storm'],
+ ['Stella Stone','F',5,'buzz','#0e0a09','#9a8f80','#5a5044','#5a5044','black',['paint|#5a5044','pads|#9a8f80|#5a5044'],'rush','stone','quake',{k:1.08}],
+ ['Al Avalanche','M',0,'knot','#c08a42','#2f5f9a','#ffffff','#ffffff','black',['goggles|#ffd23f','bag'],'rush','rush','quake',{k:1.10,beard:1}],
+ ['Master Breath','F',4,'long','#f2f2f4','#ffffff','#3fb8a0','#ffffff','black',['halo'],'wait','healS','tornado',{teach:'heal'}],
+ ['Cosmo Cape','M',3,'parted','#120c0a','#2447c0','#ffd23f','#c5282d','black',['cape|#c5282d'],'fly','bird','dragon'],
+ ['Goldie Gala','F',0,'buns','#f4d060','#f0c030','#ffffff','#ffffff','black',['bow|#ffffff','champ'],'high','ball','storm'],
+ ['Your Mirror','M',2,'spikes','#15100e','#26282e','#c4f03c','#26282e','black',['mask|#c4f03c'],'all','copy','dragon'],
+ ['Bumble Bea','F',5,'knot','#ffd23f','#ffd23f','#1b1c22','#1b1c22','black',['wings|#fff6c8','paint|#1b1c22'],'fly','quick','storm',{k:.94,speed:1.2}],
+ ['Sir Clank','M',1,'buzz','#5b3317','#c9ced8','#c5282d','#5b6675','black',['helm|#c9ced8|#c5282d','pads|#c9ced8|#ffd23f','cape|#c5282d'],'wait','wall','quake',{k:1.12,ai:{block:.92}}],
+ ['Fay Firebird','F',2,'spikes','#ff5a1f','#d8321c','#ffb52e','#7a1410','black',['wings|#ffb52e'],'high','fire','tornado'],
+ ['Theo Thunder','M',5,'long','#e9edf4','#1b1c3a','#7fd8ff','#1b1c3a','black',['visor|#7fd8ff'],'hands','ball','bolt',{speed:1.1}],
+ ['Magma Mo','M',1,'buzz','#000','#3a2a2a','#ff5a1f','#1d1414','black',[],'rush','fire','quake',{robot:'lava',k:1.30}],
+ ['Lady Eclipse','F',3,'long','#17101a','#17101f','#ffd23f','#17101f','black',['cape|#3a1a5a','horns|#ffd23f'],'all','blink','storm',{ab2:'vamp'}],
+ ['Grandmaster Zenith','M',2,'long','#ffffff','#ffffff','#e0a800','#ffffff','black',['crown','cape|#e0a800','champ'],'all','shield','dragon',{beard:1,k:1.14,ab2:'fire'}]];
+const SK={ball:1,blink:1,shield:1,healS:'heal'},AB=new Set(['fire','ice','wind','rage','heal','vamp','thief','stone','bird']);
+const nz=(i,k)=>((Math.sin(i*12.9898+k*78.233)*43758.5453)%1+1)%1*2-1;
+export const FOES=R.map((r,i)=>{const [name,kind,skin,hair,hairColor,a,b,shorts,belt,acc,style,gift,sup,o={}]=r,face={};['jaw','eye','nose','lips','chin','cheek','wide','tip'].forEach((k,j)=>face[k]=+(nz(i+1,j)*.7).toFixed(2));face.eye=Math.abs(face.eye);
+ return {n:i,name,gift,style,sup,teach:o.teach,k:o.k||1,ai:o.ai||{},speed:o.speed||(gift==='quick'?1.15:gift==='giant'?.86:1),skill:SK[gift]?SK[gift]===1?gift:SK[gift]:'',ab:o.ab2||(AB.has(gift)?gift:''),
+  look:o.robot?{robot:o.robot,name}:{name,kind,skin:SKIN[skin],hair,hairColor,face,beard:o.beard,headS:1.06,a,b,shorts,boots:b==='#ffffff'?a:b,mitts:1,guards:1,socks:BELTS[belt],tip:belt==='black',iris:['#5a3517','#2f6fa8','#3f7a3a','#2e1b10','#6b4a1e'][i%5],acc}} });

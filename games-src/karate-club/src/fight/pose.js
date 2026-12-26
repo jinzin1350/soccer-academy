@@ -2,7 +2,7 @@
 import * as M from '../moves.js'; import {sample,len} from '../clips.js'; const F=M.F,{sin,cos,min,max,PI,abs}=Math,{ss,mix,key,lerpPose,tech,guard}=M,T2=M.defaultPose(),T3=M.defaultPose(),D=PI/180,cl=(v,a=0,b=1)=>max(a,min(b,v));
 // the hips at height h, whatever way the body lies
 export const hipsAt=(P,h)=>{const c=cos(P[F.rpitch]),s=sin(P[F.rpitch]);P[F.ry]=h-((.775+P[F.py])*c-P[F.pz]*s);return P};
-const TT={jab:'jab',rev:'reverse',front:'front',round:'round',side:'side',axe:'axe',backfist:'backfist',lunge:'reverse',spin:'hook',jk0:'front',slam:'hammer',stomp:'axe'};
+const TT={jab:'jab',rev:'reverse',front:'front',round:'round',side:'side',axe:'axe',backfist:'backfist',lunge:'reverse',spin:'hook',jk0:'front',slam:'hammer',stomp:'axe',ball:'palmheel'};
 const at=(m,f,h,d)=>f<=m.s?h*Math.pow(f/m.s,1.12):h+(d-h)*((f-m.s)/(m.t-m.s));
 function lower(P,k){ // everything above the feet goes down by k metres, the knees bend
  P[F.py]-=k;P[F.HL+2]-=k*.86;P[F.HR+2]-=k*.86;return P}
@@ -18,6 +18,8 @@ export function flyPunch(P,f,time){tech(P,'reverse',.27*ss(0,6,f)+.05*ss(6,20,f)
 const clip=(P,n,t,loop)=>sample(P,n,t,loop);
 // writes the pose. b: the body, v: what the view remembers about it. Gives back how far the body has turned round itself
 export function write(P,b,v,time){ const f=b.f,s=f/60; let spin=0; switch(b.st){
+ case'flee':M.run(P,4.6,0,1,(time*2.5)%1);break;
+ case'idle':if(b.jog>1&&abs(b.vx)>3.2){M.run(P,min(5,abs(b.vx)),0,1,v.a.ph2=((v.a.ph2||0)+(v.dt||.016)*2.6)%1);break}return null;
  case'crouch':crouch(P,time,1);break;
  case'block':cover(P,time,v.kick||0);break;
  case'dash':{const u=b.f/(b.dd>0?15:19),k=sin(PI*cl(u));guard(P,time);if(b.dd>0){P[F.cpitch]+=.26*k;P[F.ppitch]+=.12*k;P[F.L+2]+=.26*k;P[F.R+2]-=.14*k;P[F.L+1]+=.06*k;P[F.R+3]+=.5*k}else{P[F.cpitch]-=.14*k;P[F.L+2]+=.14*k;P[F.R+2]-=.22*k;P[F.ry]=.07*k;P[F.L+3]-=.2*k;P[F.R+3]+=.3*k}P[F.py]-=.07*k;break}
@@ -33,7 +35,7 @@ export function write(P,b,v,time){ const f=b.f,s=f/60; let spin=0; switch(b.st){
  case'up':v.kip?clip(P,'KipUp',.12+s*1.55):clip(P,'LayToIdle',.10+s*2.35);if(f>24){guard(T2,time);lerpPose(P,P,T2,ss(24,34,f))}break;
  default:return null } return spin }
 function attack(P,b,v,time){ const m=b.m,f=b.f,k=b.id,q=TT[k]; let spin=0;
- if(q&&k!=='stomp'&&k!=='slam'){const X=M.T[q];tech(P,q,at(m,f,X.hit,X.dur),{h:k==='jk0'?1:undefined}); if(k==='spin'){spin=-PI*2*(1-ss(0,m.s*.92,f))} if(k==='lunge'){const w=ss(0,m.s,f)*(1-ss(m.s+6,m.t,f));P[F.cpitch]+=.16*w;P[F.R+2]-=.20*w;P[F.R+3]+=.45*w;P[F.R+1]+=.07*w;P[F.py]-=.05*w} if(k==='jk0'){P[F.ry]=b.y;const w=cl(b.y*3);P[F.L+1]+=.10*w;P[F.L+3]+=.6*w}return spin}
+ if(q&&k!=='stomp'&&k!=='slam'){const X=M.T[q];tech(P,q,at(m,f,X.hit,X.dur),{h:k==='jk0'?1:undefined}); if(k==='spin'){spin=-PI*2*(1-ss(0,m.s*.92,f))} if(k==='lunge'){const w=ss(0,m.s,f)*(1-ss(m.s+6,m.t,f));P[F.cpitch]+=.16*w;P[F.R+2]-=.20*w;P[F.R+3]+=.45*w;P[F.R+1]+=.07*w;P[F.py]-=.05*w} if(k==='jk0'){P[F.ry]=b.y;const w=cl(b.y*3);P[F.L+1]+=.10*w;P[F.L+3]+=.6*w}if(k==='ball'){const w=M.ss(3,m.s,f)*(1-M.ss(m.s+12,m.t,f));for(let i=1;i<14;i++)P[F.HL+i]=mix(P[F.HL+i],P[F.HR+i]*(i===1||i===4||i===7?-1:1)+(i===1?.05:0),w);P[F.HR+1]-=.05*w}return spin}
  switch(k){
  case'hookp':case'swing':{const h=.27,s=m.s,t=f<=s?h*f/s:h+(f-s)/60*(k==='swing'?.7:1);if(t<.46)clip(P,'Melee_Hook',t);else clip(P,'Melee_Hook_Rec',(f-s-11)/max(1,m.t-s-11)*.6);break}
  case'upper':clip(P,'Melee_Uppercut',at(m,f,.31,1.0));break;
