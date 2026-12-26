@@ -6,21 +6,22 @@ let vOn=get('kickademy.voice',true),mOn=true,sOn=true;
 export function attach(ctx,out){ if(A===ctx)return;A=ctx;mix=out;mg=A.createGain();mg.gain.value=0;mg.connect(mix);vg=A.createGain();vg.gain.value=1.05;vg.connect(mix);player();load();next();for(const n of ['pointerup','keydown'])addEventListener(n,resume,{passive:true}) }
 const load=()=>want=want||fetch(BASE+'voice.json?v='+V).then(r=>r.ok?r.json():Promise.reject()).then(m=>map=m).catch(()=>{want=null;map=null});
 // ---- songs. The file is fetched whole and played as a stream, so a long song takes little memory
-const SONGS=['floodlights','cage','theblock','samba','glory','twelveyards','derbyday','victorylap']; let first='floodlights',list=[],el=null,node=null,url='',busy=false,lvl=.3,duck=1,wait=0,hold=false;
-export const theme=n=>{first=n};
+const SONGS=['floodlights','cage','theblock','samba','glory','twelveyards','derbyday','victorylap']; let first='floodlights',list=[],el=null,node=null,url='',busy=false,lvl=.3,duck=1,wait=0,hold=false,solo='';
+// own: this song and no other, again and again, until another one is asked for
+export const theme=(n,own)=>{first=n;solo=own?n:'';if(own&&A&&last&&last!==n){clearTimeout(wait);if(mg)mg.gain.setTargetAtTime(0,now(),.12);wait=setTimeout(next,busy?900:380)}};
 const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
-function player(){ el=new Audio;el.preload='auto';el.src=SILENT;node=A.createMediaElementSource(el);node.connect(mg);el.addEventListener('ended',()=>{if(!url)return;clearTimeout(wait);wait=setTimeout(next,1800)});el.play().catch(()=>{}) }
+function player(){ el=new Audio;el.preload='auto';el.src=SILENT;node=A.createMediaElementSource(el);node.connect(mg);el.addEventListener('ended',()=>{if(!url)return;clearTimeout(wait);wait=setTimeout(next,solo?60:1800)});el.play().catch(()=>{}) }
 const live=()=>mOn&&!hold&&!document.hidden,resume=()=>{if(live()&&el&&url&&el.paused&&!el.ended)el.play().catch(()=>{})};
-async function next(){ if(!A||busy||!live())return;busy=true;try{ if(!last)list=[first];if(!list.length)list=SONGS.filter(s=>s!==last).sort(()=>rnd()-.5);
+async function next(){ if(!A||busy||!live())return;if(solo&&solo===last&&url){el.currentTime=0;level(true);resume();return}busy=true;const mine=solo;try{ if(solo)list=[solo];else if(!last)list=[first];if(!list.length)list=SONGS.filter(s=>s!==last).sort(()=>rnd()-.5);
   const n=list[0],r=await fetch(BASE+n+'.mp3?v='+V);if(!r.ok)throw 0;const b=await r.blob();list.shift();last=n;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));el.src=url;level(true);resume()
- }catch{clearTimeout(wait);wait=setTimeout(next,20000)}finally{busy=false} }
+ }catch{clearTimeout(wait);wait=setTimeout(next,20000)}finally{busy=false;if(solo&&solo!==mine&&live())next()} }
 let last='';
 function level(quick){ if(mg)mg.gain.setTargetAtTime(mOn?lvl*duck:0,now(),quick?.05:.4) }
 export function tune(v){lvl=v;level()}
-export function tuneOn(v){mOn=v;level(true);if(!A)return;if(!v)el.pause();else if(url&&!el.ended)resume();else next()}
+export function tuneOn(v){mOn=v;level(true);if(!A)return;if(!v)el.pause();else if(url&&!el.ended&&!(solo&&solo!==last))resume();else next()}
 export function soundOn(v){sOn=v;level(true);if(!v)hush()}
-export function rest(p){hold=p;if(!A)return;if(p)el.pause();else if(url&&!el.ended)resume();else next()}
-document.addEventListener('visibilitychange',()=>{if(!el)return;if(document.hidden){el.pause();hush()}else if(url&&!el.ended)resume();else next()});
+export function rest(p){hold=p;if(!A)return;if(p)el.pause();else if(url&&!el.ended&&!(solo&&solo!==last))resume();else next()}
+document.addEventListener('visibilitychange',()=>{if(!el)return;if(document.hidden){el.pause();hush()}else if(url&&!el.ended&&!(solo&&solo!==last))resume();else next()});
 // ---- clips
 function clip(key){ const f=map&&map[key];if(!f||!A)return null;let p=bufs.get(f);if(!p){p=fetch(BASE+'v/'+f+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((ok,no)=>A.decodeAudioData(b,ok,no)));bufs.set(f,p);p.catch(()=>bufs.delete(f));if(bufs.size>90)bufs.delete(bufs.keys().next().value)}return p }
 export const has=key=>!!(map&&map[key]);
