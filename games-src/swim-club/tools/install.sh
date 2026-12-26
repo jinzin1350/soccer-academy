@@ -1,5 +1,5 @@
 set -e
-R=/home/claude/soccer-academy; A=$R/app/src/main/assets/game; S=/home/claude/swim; V=${1:-1}
+R=/home/claude/soccer-academy; A=$R/app/src/main/assets/game; S=/home/claude/swim; V=${1:-3}
 bash /tmp/bs.sh; mkdir -p $A/swim-club; for f in game.js style.css swimmer.bin lilita.woff2 nunito.woff2 Lilita-LICENSE.txt Nunito-LICENSE.txt Three-LICENSE.txt LICENSE.txt; do cp $S/public/$f $A/swim-club/; done
 python3 $S/tools/pages.py $A $V
 python3 - <<'P'
