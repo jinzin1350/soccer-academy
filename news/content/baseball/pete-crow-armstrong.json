@@ -1,0 +1,72 @@
+{
+ "kind": "current",
+ "slug": "pete-crow-armstrong",
+ "name": "Pete Crow-Armstrong",
+ "sub": "The boy whose catcher was his mom",
+ "facts": {
+  "Country": "United States",
+  "Born": "March 25, 2002",
+  "Plays": "Centre field",
+  "Team": "Chicago Cubs"
+ },
+ "story": [
+  "Pete’s mother is an actress. Long before he was born she played the mom in a film about a boy and a baseball team. Then she got a boy of her own, and he wanted to throw, every day, in the backyard. Somebody had to catch. So she put on the glove.",
+  "She caught him for years. When he was eleven, one of his fast balls hit her on the leg. That was the day she said: now you need somebody else.",
+  "Pete grew up near Los Angeles, but he cheered for the Chicago Cubs, like his dad. And one day he really played for them, in the middle of the outfield, where you have to run the furthest and never be afraid of the wall.",
+  "In 2026 he hit 45 home runs and stole 41 bases. Only six players had ever reached forty of both before him. Every single voter chose him as the most valuable player of the National League."
+ ],
+ "try_it": "Ask someone in your family to throw or catch with you for ten minutes. Then swap jobs.",
+ "fun_facts": [
+  "People call him PCA, after his three names.",
+  "He won the prize for the best outfield glove too.",
+  "Stealing a base is allowed. It means running while the pitcher throws."
+ ],
+ "quiz": [
+  {
+   "q": "Who caught his balls when he was little?",
+   "options": [
+    "A robot",
+    "His mother",
+    "A famous pitcher"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which team did he cheer for as a boy?",
+   "options": [
+    "The Chicago Cubs",
+    "The Toronto Blue Jays",
+    "The New York Yankees"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does “40 and 40” mean?",
+   "options": [
+    "Forty hot dogs",
+    "Forty years old",
+    "Forty home runs and forty stolen bases"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "MLB.com"
+  },
+  {
+   "name": "Wikipedia"
+  },
+  {
+   "name": "Fangirl Sports Network"
+  }
+ ],
+ "pic": {
+  "who": "Noah",
+  "move": "fly",
+  "place": "park"
+ },
+ "title": "Pete Crow-Armstrong: The boy whose catcher was his mom",
+ "description": "Pete’s mother is an actress. Long before he was born she played the mom in a film about a boy and a baseball team. Then she got a boy of her own, and…",
+ "order": 2
+}

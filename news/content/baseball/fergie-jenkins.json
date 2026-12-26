@@ -1,0 +1,72 @@
+{
+ "kind": "legend",
+ "slug": "fergie-jenkins",
+ "name": "Fergie Jenkins",
+ "sub": "The pitcher from Chatham, Ontario",
+ "facts": {
+  "Country": "Canada",
+  "Born": "December 13, 1942",
+  "Played": "Mostly for the Chicago Cubs and Texas Rangers",
+  "Wins": "284"
+ },
+ "story": [
+  "Fergie was tall, very tall, and what he wanted most was to play hockey. His father had been a ballplayer in a famous Black team from Chatham, the All-Stars. When Fergie came home from hockey with stitches in his head, his mother had an idea: how about baseball?",
+  "He practised throwing at small things, again and again, until the ball went exactly where he looked. That was his secret. Others threw harder. Hardly anyone threw so exactly.",
+  "Six years in a row he won 20 games or more for the Cubs. In 1971 he got the prize for the best pitcher of the National League. No Canadian had ever won it before.",
+  "He finished with 284 wins and more than three thousand strikeouts. In 1991 he became the first Canadian in the Hall of Fame. His father was sitting in the crowd."
+ ],
+ "try_it": "Stand five steps from a box. How many of ten soft throws go in? Count again tomorrow.",
+ "fun_facts": [
+  "He also played basketball at school.",
+  "He often pitched the whole game without a break.",
+  "There is a statue of him."
+ ],
+ "quiz": [
+  {
+   "q": "What did he want to play first?",
+   "options": [
+    "Tennis",
+    "Hockey",
+    "Golf"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What was his secret?",
+   "options": [
+    "He threw very exactly",
+    "He threw with both hands",
+    "He wore two gloves"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was he first at in 1991?",
+   "options": [
+    "The first astronaut",
+    "The first mayor",
+    "The first Canadian in the Hall of Fame"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "National Baseball Hall of Fame"
+  },
+  {
+   "name": "MLB.com"
+  }
+ ],
+ "pic": {
+  "who": "Jay",
+  "move": "windup",
+  "place": "stadium"
+ },
+ "title": "Fergie Jenkins: The pitcher from Chatham, Ontario",
+ "description": "Fergie was tall, very tall, and what he wanted most was to play hockey. His father had been a ballplayer in a famous Black team from Chatham, the…",
+ "order": 9
+}

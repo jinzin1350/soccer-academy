@@ -8,6 +8,10 @@ SPORTS = {
                "groups": [("current", "Champions"), ("legend", "Great teachers"), ("history", "How it all began")],
                "title": "Karate stories for kids: champions, teachers and history", "desc": "Short karate stories for children to read or listen to: Grace Lau, Ryo Kiyuna, Sandra Sánchez, Gichin Funakoshi, the father of Canadian karate, and where the belts come from.",
                "lede": "short stories about champions, great teachers and how karate began. Each one ends with something to try and a small quiz."},
+    "baseball": {"name": "Baseball", "clubs": "baseball clubs", "pics": "baseball", "pre": "ba-", "bg": "#241009", "bg2": "#46251a", "accent": "#ffe2ae", "deep": "#b81a28", "soft": "#fbf6ec", "line": "#2a1218", "at": "on the diamond", "card": "Player card",
+               "groups": [("current", "Stars of today"), ("legend", "Legends"), ("history", "How it all began")],
+               "title": "Baseball stories for kids: stars, legends and history", "desc": "Short baseball stories for children to read or listen to: Shohei Ohtani, Vladimir Guerrero Jr., Jackie Robinson in Montreal, Fergie Jenkins, and the old game in Beachville, Ontario.",
+               "lede": "short stories about players of today, legends and how baseball began. Each one ends with something to try and a small quiz."},
 }
 
 def build(N, sp):

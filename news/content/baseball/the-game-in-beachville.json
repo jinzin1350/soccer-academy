@@ -1,0 +1,71 @@
+{
+ "kind": "history",
+ "slug": "the-game-in-beachville",
+ "name": "The game in Beachville",
+ "sub": "An old letter from Ontario",
+ "facts": {
+  "Where": "Beachville, Ontario",
+  "When": "June 4, 1838",
+  "Ball": "Twisted yarn covered with calfskin"
+ },
+ "story": [
+  "On a holiday in June 1838 two teams met in a field near a small village in Ontario. They had a club cut from cedar wood, and a ball made of yarn with calfskin around it. There were five bases, not four.",
+  "A seven-year-old boy was watching. His name was Adam Ford. He looked at everything very carefully.",
+  "Nearly fifty years later, when he was a doctor, he wrote a letter to a sports newspaper. He remembered where the bases were, how the ball was made, and even the names of the players. Later a professor checked the names. The people had really lived there.",
+  "Was it already baseball? People still argue about that. In 1846 there was a game in New Jersey with rules more like today’s. But the story from Beachville is one of the oldest we have, and we only have it because a child paid attention."
+ ],
+ "try_it": "Tonight, write down one game you played today: who, where, and what the ball was made of. Somebody may read it in fifty years.",
+ "fun_facts": [
+  "In that game you could be hit by the ball to be out.",
+  "Beachville is a little east of London, Ontario.",
+  "The two teams are in the Canadian Baseball Hall of Fame."
+ ],
+ "quiz": [
+  {
+   "q": "Who remembered the game?",
+   "options": [
+    "A boy named Adam Ford",
+    "The king",
+    "A newspaper robot"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was the ball made of?",
+   "options": [
+    "Plastic",
+    "Yarn and calfskin",
+    "Stone"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How many bases were there?",
+   "options": [
+    "Two",
+    "Ten",
+    "Five"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "SABR"
+  },
+  {
+   "name": "Canada’s History"
+  }
+ ],
+ "pic": {
+  "who": "Noah",
+  "move": "trio",
+  "place": "sunset"
+ },
+ "title": "The game in Beachville: An old letter from Ontario",
+ "description": "On a holiday in June 1838 two teams met in a field near a small village in Ontario. They had a club cut from cedar wood, and a ball made of yarn with…",
+ "order": 13
+}

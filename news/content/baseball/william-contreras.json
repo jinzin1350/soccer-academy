@@ -1,0 +1,72 @@
+{
+ "kind": "current",
+ "slug": "william-contreras",
+ "name": "William Contreras",
+ "sub": "The little brother behind the mask",
+ "facts": {
+  "Country": "Venezuela",
+  "Born": "December 24, 1997",
+  "Plays": "Catcher",
+  "Team": "Milwaukee Brewers"
+ },
+ "story": [
+  "In the harbour town of Puerto Cabello three brothers had no real baseball. So they made one, from old paper and tape. A stick was the bat. William was the smallest.",
+  "His brother Willson became a catcher in the big leagues. For years people said about William: that is Willson’s little brother. He became a catcher too. In 2022 both of them started in the All-Star Game, on the same team.",
+  "A catcher sits behind the plate and sees the whole field. He shows the pitcher what to throw. He gets dirty, he gets bruises, and he hardly ever gets the applause.",
+  "In October 2026 he got it. He hit very well in the World Series, threw out four runners who tried to steal, and Milwaukee won its first title ever. The best player of the final was the one behind the mask."
+ ],
+ "try_it": "Roll some old paper into a ball and put tape around it. Now you have a ball that is safe to hit in the yard.",
+ "fun_facts": [
+  "He was born on Christmas Eve.",
+  "As a boy he played second base and shortstop.",
+  "A catcher wears a mask, a chest protector and shin guards."
+ ],
+ "quiz": [
+  {
+   "q": "What was their first ball made of?",
+   "options": [
+    "Glass",
+    "Paper and tape",
+    "Wood"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does a catcher do?",
+   "options": [
+    "Sits behind the plate and helps the pitcher",
+    "Sells tickets",
+    "Stands far in the outfield"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did his team win in 2026?",
+   "options": [
+    "A cooking show",
+    "A swimming race",
+    "The World Series"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "MLB.com"
+  },
+  {
+   "name": "World Baseball News"
+  },
+  {
+   "name": "Fox Sports"
+  }
+ ],
+ "pic": {
+  "who": "Leo",
+  "move": "catcher",
+  "place": "night"
+ },
+ "title": "William Contreras: The little brother behind the mask",
+ "description": "In the harbour town of Puerto Cabello three brothers had no real baseball. So they made one, from old paper and tape. A stick was the bat. William…",
+ "order": 5
+}

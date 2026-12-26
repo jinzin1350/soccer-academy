@@ -1,0 +1,72 @@
+{
+ "kind": "current",
+ "slug": "shohei-ohtani",
+ "name": "Shohei Ohtani",
+ "sub": "He pitches, he hits, and he picks up luck",
+ "facts": {
+  "Country": "Japan",
+  "Born": "July 5, 1994",
+  "Plays": "Pitcher and hitter",
+  "Team": "Los Angeles Dodgers"
+ },
+ "story": [
+  "Most players choose. You are a pitcher, or you are a hitter. A boy from a quiet part of Japan wanted to be both. His father coached him, and people told him later that nobody could do two jobs at once.",
+  "When he was sixteen, Shohei drew a big square and split it into 81 small boxes. In the middle he wrote his dream. In the boxes around it he wrote what he had to do for it. Some boxes were about throwing. But one box said: pick up trash.",
+  "Why trash? He believes that somebody has dropped a little luck, and that you can pick it up. If you watch him closely, you can still see him bend down and put a bit of paper in his pocket.",
+  "He became the first player with 50 home runs and 50 stolen bases in one season. In 2026 he hit 30 home runs and hardly let anyone score when he pitched. Then his knee and his arm hurt, and he had to stop pitching in July. Even the best have to rest, heal and begin again."
+ ],
+ "try_it": "Draw nine boxes. Write your dream in the middle and eight small things around it. One of them has to be something kind.",
+ "fun_facts": [
+  "His mother was a strong badminton player.",
+  "He was also a very good swimmer at school.",
+  "His childhood team is called the Mizusawa Pirates."
+ ],
+ "quiz": [
+  {
+   "q": "What is special about Shohei?",
+   "options": [
+    "He pitches and he hits",
+    "He only runs",
+    "He plays without a cap"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did he write in one of his boxes?",
+   "options": [
+    "Buy a car",
+    "Pick up trash",
+    "Sleep all day"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why did he stop pitching in July 2026?",
+   "options": [
+    "He was bored",
+    "It was raining",
+    "His body needed to heal"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "MLB.com"
+  },
+  {
+   "name": "Nippon.com"
+  },
+  {
+   "name": "NPR"
+  }
+ ],
+ "pic": {
+  "who": "Kai",
+  "move": "pitch",
+  "place": "stadium"
+ },
+ "title": "Shohei Ohtani: He pitches, he hits, and he picks up luck",
+ "description": "Most players choose. You are a pitcher, or you are a hitter. A boy from a quiet part of Japan wanted to be both. His father coached him, and people…",
+ "order": 1
+}

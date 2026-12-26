@@ -1,0 +1,72 @@
+{
+ "kind": "legend",
+ "slug": "larry-walker",
+ "name": "Larry Walker",
+ "sub": "The goalie who became a slugger",
+ "facts": {
+  "Country": "Canada",
+  "Born": "December 1, 1966, in Maple Ridge",
+  "Played": "Montreal, Colorado and St. Louis",
+  "Prize": "Most valuable player 1997"
+ },
+ "story": [
+  "Larry was a goalie. He stood in the net for thirteen years and dreamed of the National Hockey League. One of his teammates, Cam Neely, really made it there. Larry did not. At seventeen he was told: sorry, not you.",
+  "His high school in Maple Ridge had no baseball team at all. He had only played it in the summer, for fun. But a scout from Montreal saw him swing and thought: this boy can learn the rest.",
+  "And he had a lot to learn. He was far behind boys who had played all year since they were small. He asked, he tried, he laughed about his mistakes, and he got better every month.",
+  "In 1997 he was the most valuable player of the National League, the first Canadian ever. He had to wait until his very last chance for the Hall of Fame. In 2020 the call came. He had not become a goalie. He had become Larry Walker."
+ ],
+ "try_it": "Try a sport you have never played for a whole week. Being a beginner is allowed.",
+ "fun_facts": [
+  "He won seven Gold Gloves.",
+  "He batted left and threw right.",
+  "He and Fergie Jenkins are both from Canada and both in the Hall of Fame."
+ ],
+ "quiz": [
+  {
+   "q": "What was he first?",
+   "options": [
+    "A hockey goalie",
+    "A cook",
+    "A swimmer"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was missing at his school?",
+   "options": [
+    "Windows",
+    "A teacher",
+    "A baseball team"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What did he win in 1997?",
+   "options": [
+    "A car race",
+    "The prize for the most valuable player",
+    "A singing contest"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "National Baseball Hall of Fame"
+  },
+  {
+   "name": "CBC"
+  }
+ ],
+ "pic": {
+  "who": "Max",
+  "move": "homer",
+  "place": "sunset"
+ },
+ "title": "Larry Walker: The goalie who became a slugger",
+ "description": "Larry was a goalie. He stood in the net for thirteen years and dreamed of the National Hockey League. One of his teammates, Cam Neely, really made it…",
+ "order": 10
+}

@@ -1,0 +1,72 @@
+{
+ "kind": "legend",
+ "slug": "toni-stone",
+ "name": "Toni Stone",
+ "sub": "The girl who would not go home",
+ "facts": {
+  "Country": "United States",
+  "Born": "July 17, 1921",
+  "Played": "Second base",
+  "Team": "Indianapolis Clowns, 1953"
+ },
+ "story": [
+  "In St. Paul there was a girl who only wanted one thing: to play ball. People told her that girls do not do that. She went back to the field every day. The children called her Tomboy, and she did not mind.",
+  "When she was grown up there was still no place for her. The big leagues did not take women. So she played with men’s teams that travelled by bus from town to town.",
+  "In 1953 the Indianapolis Clowns needed somebody at second base. The last one had been very good. His name was Hank Aaron. They gave the job to Toni. She was the first woman to play as a regular in a men’s big league, the Negro American League.",
+  "Not everyone was kind to her. But one spring day, she told people later, she faced Satchel Paige, the most famous pitcher of them all, and got a hit. It was, she said, the happiest moment of her life."
+ ],
+ "try_it": "Write down one thing people say is “not for you”. Under it, write what you will do about it.",
+ "fun_facts": [
+  "Her real name was Marcenia.",
+  "Two more women played in the league after her.",
+  "A field in St. Paul carries her name."
+ ],
+ "quiz": [
+  {
+   "q": "Which position did she play?",
+   "options": [
+    "Pitcher",
+    "Second base",
+    "Umpire"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who had played there before her?",
+   "options": [
+    "Hank Aaron",
+    "Babe Ruth",
+    "Her brother"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was her happiest moment?",
+   "options": [
+    "A new bus",
+    "A long sleep",
+    "A hit against Satchel Paige"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "MLB.com"
+  },
+  {
+   "name": "Minnesota Historical Society"
+  },
+  {
+   "name": "SABR"
+  }
+ ],
+ "pic": {
+  "who": "Aisha",
+  "move": "ground",
+  "place": "school"
+ },
+ "title": "Toni Stone: The girl who would not go home",
+ "description": "In St. Paul there was a girl who only wanted one thing: to play ball. People told her that girls do not do that. She went back to the field every…",
+ "order": 11
+}

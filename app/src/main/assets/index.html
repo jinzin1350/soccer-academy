@@ -1023,6 +1023,21 @@
   html.hoops header.bar {
     background: linear-gradient(180deg, rgba(11, 23, 48, .62) 0%, rgba(11, 23, 48, .84) 62%, var(--paper) 100%), url("/media/hoops-floor.webp") center 20% / cover no-repeat;
   }
+  /* ---------- baseball: clay, cream and red stitches ---------- */
+  html.baseball {
+    --paper: #241009; --card: #34190F; --raised: #46251A; --soft: #573023; --line: #6E4131;
+    --ink: #FFF9EE; --muted: #DCC3AE;
+    --accent: #FFE2AE; --on-accent: #2A1218; --accent-rgb: 255, 226, 174;
+    --paper-rgb: 36, 16, 9; --paper-top: #4A2415;
+  }
+  html.baseball .player-notes { background: #1A0B06; }
+  html.baseball .photo-banner p { color: #F6E9DA; }
+  html.baseball .tabs { background: rgba(38, 17, 10, .97); }
+  html.baseball .player { background: rgba(18, 8, 4, .97); }
+  html.baseball .msg.me .time { color: rgba(42, 18, 24, .74); }
+  html.baseball header.bar {
+    background: linear-gradient(180deg, rgba(36, 16, 9, .42) 0%, rgba(36, 16, 9, .78) 62%, var(--paper) 100%), url("/media/baseball-field.webp") center 40% / cover no-repeat;
+  }
   /* ---------- karate: white and black, like the gi and the belt, with a little red ---------- */
   html.karate {
     --paper: #0E0F12; --card: #1A1C21; --raised: #25282F; --soft: #32363F; --line: #3F444F;
@@ -1458,7 +1473,27 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     { id: "courage", group: "Character", name: "Courage", drill: "Ask what was hard at the dojo this week and what they did about it. Praise the try, not the result." }
   ];
 
-  const NEW_SKILLS = { basketball: HOOPS_SKILLS, karate: KARATE_SKILLS };
+  // the standard list for a baseball club
+  const BASEBALL_SKILLS = [
+    { id: "stance",        group: "Hitting",     name: "Stance and load",         drill: "In front of a mirror: feet wide, knees soft, hands at the back shoulder. Lift the front foot a little and put it down softly. 15 times." },
+    { id: "swing",         group: "Hitting",     name: "Swing",                   drill: "10 slow swings: step, turn on the back foot, hands come last. Then 10 at normal speed. Make sure nobody stands near." },
+    { id: "contact",       group: "Hitting",     name: "Hitting the ball",        drill: "Toss a rolled-up sock from the side. They hit it with an empty paper roll. Count how many of 15 they touch." },
+    { id: "good_eye",      group: "Hitting",     name: "Good eye",                drill: "Throw 10 soft balls. They do not swing, they only say STRIKE or BALL before you catch it." },
+    { id: "throwing",      group: "Throwing",    name: "Throwing",                drill: "Elbow as high as the shoulder, step to the target, let the arm finish. 20 easy throws from 8 big steps." },
+    { id: "accuracy",      group: "Throwing",    name: "Accuracy",                drill: "Put a bucket or draw a square on a wall. How many of 15 throws hit it? Write the number down." },
+    { id: "pitching",      group: "Throwing",    name: "Pitching",                drill: "Without a ball: knee up, stand still and count to three, long step, throw. 10 times. No curveballs at this age." },
+    { id: "ground_balls",  group: "Fielding",    name: "Ground balls",            drill: "Roll 15 balls on the floor. Bottom down, glove on the ground, other hand on top. Slow first, then to the sides." },
+    { id: "fly_balls",     group: "Fielding",    name: "Fly balls",               drill: "Throw a soft ball up high. Two hands, above the forehead. 15 catches, then with two steps back first." },
+    { id: "footwork",      group: "Fielding",    name: "Footwork",                drill: "Ready position, then two quick shuffles left, two right, and back. 5 rounds of 20 seconds." },
+    { id: "base_running",  group: "Bases",       name: "Base running",            drill: "Four shoes as bases. Run through first, turn the corner at the others. Three rounds with a rest." },
+    { id: "speed",         group: "Bases",       name: "Speed",                   drill: "Five short sprints from a standing start: one, two, go. Walk back each time." },
+    { id: "rules",         group: "Game sense",  name: "Rules",                   drill: "At dinner ask one question: how many strikes, how many balls, how many outs? Let them explain it to you." },
+    { id: "decisions",     group: "Game sense",  name: "Where to throw",          drill: "Say: runner on first, ground ball to you. Where do you throw? Change the runners each time. 10 questions." },
+    { id: "teamwork",      group: "Mindset & team", name: "Teamwork",             drill: "Ask who made a good play today, before you ask about their own hits." },
+    { id: "patience",      group: "Mindset & team", name: "Patience and focus",   drill: "After a strikeout: one deep breath, one kind word to yourself, next try. Practise it when it is easy." }
+  ];
+
+  const NEW_SKILLS = { basketball: HOOPS_SKILLS, karate: KARATE_SKILLS, baseball: BASEBALL_SKILLS };
 
   // the academy's sport changes the look, a few words, the standard skills and the game
   // css: the class on <html>; bar: the browser bar; the rest are pictures and words
@@ -1479,7 +1514,12 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
       bolt: ["media/bolt-karate-300.webp", 213], hello: "Let's get you on the mat.", coach: "media/karate-coach.webp", rules: "karate", board: "Dojo board", earn: "How to earn dojo points",
       family: ["media/karate-family.webp", "100% 20%"], join: "media/karate-join.webp",
       kit: "The app and every student's belt wear these, for you and for every family.", create: "Create your karate dojo",
-      wear: "gi", news: "Champions and the story of karate", big: "20 for each new match you win (up to 5 a day)" }
+      wear: "gi", news: "Champions and the story of karate", big: "20 for each new match you win (up to 5 a day)" },
+    baseball: { name: "Baseball", css: "baseball", bar: "#241009", kit0: { name: "Diamond red", p: "#C8202F", s: "#FFFFFF", lt: "#F3DFC0", a: "#1C2B4A" }, team: "Maple Sluggers", motivation: "Keen on baseball", motivationQ: "How keen is {n} on baseball?", practiceHint: "10 minutes of throwing, catching or slow swings", game: true,
+      bolt: ["media/bolt-baseball-300.webp", 213], hello: "Let's play ball.", coach: "media/baseball-coach.webp", rules: "baseball", board: "Diamond board", earn: "How to earn diamond points",
+      family: ["media/baseball-family.webp", "100% 20%"], join: "media/baseball-join.webp",
+      kit: "The app and every player's jersey wear these, for you and for every family.", create: "Create your baseball club",
+      wear: "jersey", news: "Players and the story of baseball", big: "20 for each new Diamond Cup match you win (up to 5 a day)" }
   };
   function sportId(x) { return SPORTS[x] ? x : "football"; }
   function pageSport() { return Object.keys(SPORTS).find(function (k) { return SPORTS[k].css && document.documentElement.classList.contains(SPORTS[k].css); }) || "football"; }
@@ -1792,6 +1832,27 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     s.appendChild(t);
     return s;
   }
+  // a baseball jersey: white, with sleeves, buttons and piping in the club's colour
+  const JERSEY = "M13.4 4.6 L26.6 4.6 C30.4 5.6 34.4 7.6 38.2 11.4 L34.2 18.8 L30.4 16.8 L30.4 36 L9.6 36 L9.6 16.8 L5.8 18.8 L1.8 11.4 C5.6 7.6 9.6 5.6 13.4 4.6 Z";
+  function jerseyShape(col, edge) {
+    const g = sv("g", {});
+    g.appendChild(sv("path", { d: JERSEY, fill: "#FBF6EC", stroke: "rgba(42,18,24,.35)", "stroke-width": "1" }));
+    g.appendChild(sv("path", { d: "M9.8 6.2 C6.6 7.5 4 9.3 1.8 11.4 L5.8 18.8 L9.6 16.8 Z M30.2 6.2 C33.4 7.5 36 9.3 38.2 11.4 L34.2 18.8 L30.4 16.8 Z", style: "fill:" + col }));
+    g.appendChild(sv("path", { d: "M13.8 4.6 C15 9.4 18 11.2 20 12.2 C22 11.2 25 9.4 26.2 4.6 M20 12.2 L20 36", fill: "none", style: "stroke:" + col, "stroke-width": "1.7", "stroke-linecap": "round" }));
+    [30.4, 34].forEach(function (y) { g.appendChild(sv("circle", { cx: 20, cy: y, r: 1.15, fill: "#fff", style: "stroke:" + col, "stroke-width": ".8" })); });
+    g.appendChild(sv("path", { d: "M9.6 36 L9.6 16.8 L5.8 18.8 M30.4 36 L30.4 16.8 L34.2 18.8", fill: "none", style: "stroke:" + edge + ";opacity:.35", "stroke-width": ".8" }));
+    return g;
+  }
+  function jersey(p, size) {
+    const s = sv("svg", { viewBox: "0 0 40 40", width: size, height: size, class: "shirt jersey", "aria-hidden": "true" });
+    s.appendChild(jerseyShape("var(--kit)", "var(--kit)"));
+    const num = String((p && p.jersey) || "").trim();
+    const label = num || String((p && p.name) || "?").trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase();
+    const t = sv("text", { x: 20, y: 21.8, "text-anchor": "middle", "dominant-baseline": "central", "font-size": num.length > 2 ? "9.5" : "13", style: "fill:#2A1218;stroke:#FBF6EC;stroke-width:3;paint-order:stroke" });
+    t.textContent = label || "?";
+    s.appendChild(t);
+    return s;
+  }
   // karate students wear a white gi; the belt has the club's colour
   const GI = "M14.5 4.5 L25.5 4.5 C30 5.6 34 8 38 12.4 L34.6 20.6 L30 18 L30 36 L10 36 L10 18 L5.4 20.6 L2 12.4 C6 8 10 5.6 14.5 4.5 Z";
   function giShape(belt, edge) {
@@ -1816,6 +1877,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     if (isSwim()) return cap(p, size, onDark);
     if (sport().wear === "vest") return vest(p, size, onDark);
     if (sport().wear === "gi") return gi(p, size);
+    if (sport().wear === "jersey") return jersey(p, size);
     // on the club-coloured header the shirt turns inside out: trim colour body, club colour detail
     const body = onDark ? "var(--kit-trim)" : "var(--kit)", trim = onDark ? "var(--kit)" : "var(--kit-trim)";
     const s = sv("svg", { viewBox: "0 0 40 40", width: size, height: size, class: "shirt", "aria-hidden": "true" });
@@ -1841,6 +1903,11 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
   }
 
   function kitSwatch(k) {
+    if (sport().wear === "jersey") {
+      const j = sv("svg", { viewBox: "0 0 40 40", "aria-hidden": "true" });
+      j.appendChild(jerseyShape(k.p, k.s));
+      return j;
+    }
     if (sport().wear === "gi") {
       const b = sv("svg", { viewBox: "0 0 40 40", "aria-hidden": "true" });
       b.appendChild(giShape(k.p, k.s));
@@ -3552,7 +3619,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
   // the four newer sports keep their games here. A new level counts once; coaches only try them
   function gameCards(list) {
     return list.map(function (g) {
-      return { id: g[0], title: g[1], sub: g[2] + " Each new one you pass puts 20 points on the board, up to " + (g[3] || 3) + " a day.", src: "/game/" + g[0] + "/index.html?v=" + (g[4] || 1), img: "/game/" + g[0] + "/cover.webp", pitch: /matches/.test(g[2]) ? "50 matches" : "50 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." };
+      return { id: g[0], title: g[1], sub: g[2] + " Each new one you pass puts 20 points on the board, up to " + (g[3] || 3) + " a day.", src: "/game/" + g[0] + "/index.html?v=" + (g[4] || 1), img: "/game/" + g[0] + "/cover.webp", pitch: /fifty matches|50 matches/.test(g[2]) ? "50 matches" : "50 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." };
     });
   }
   const KARATE_GAMES = gameCards([
@@ -3567,7 +3634,19 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     ["karate-boards", "Board Breaker", "Choose the right technique and hit at the right moment. Crack! 50 levels."],
     ["karate-eye", "Sensei’s Eye", "You are the teacher. Watch the student, find the mistake and say how to fix it. 50 levels."]
   ]);
-  const NEW_GAMES = { basketball: HOOPS_GAMES, karate: KARATE_GAMES };
+  const BASEBALL_GAMES = gameCards([
+    ["base-rules", "First Day at the Diamond", "New to baseball? Start here: the four bases, strikes and balls, safe or out, and what the umpire shows. 50 levels."],
+    ["base-bat", "Swing School", "Load, step, swing. First from the tee, then a soft toss, then a real pitcher. 50 levels."],
+    ["base-pitch", "Pitching School", "Knee up, step, throw. Hit the glove, find the corners and mix fast and slow. 50 levels."],
+    ["base-fly", "Catch School", "Ground balls and fly balls: run there, get in front of it, two hands. 50 levels."],
+    ["base-throw", "Strong Arm", "Aim and throw: at targets, to first base, from the outfield, and faster than the runner. 50 levels."],
+    ["base-field", "Golden Glove", "The ball is in the glove. Look at the runners: which base do you throw to? 50 levels."],
+    ["base-run", "Base Runner", "Run, look, decide: go, stay, slide, and wait for the fly ball. 50 levels."],
+    ["base-derby", "Home Run Derby", "Put the circle on the ball and let go. Over the fence it goes! 50 levels."],
+    ["base-cup", "Diamond Cup", "A short real match: you bat, you pitch, your team fields. Five cups, fifty matches.", 5],
+    ["base-eye", "Coach’s Eye: Baseball", "You are the coach. Watch the player, find the mistake and say how to fix it. 50 levels."]
+  ]);
+  const NEW_GAMES = { basketball: HOOPS_GAMES, karate: KARATE_GAMES, baseball: BASEBALL_GAMES };
   const ALL_NEW_GAMES = Object.keys(NEW_GAMES).reduce(function (a, k) { return a.concat(NEW_GAMES[k]); }, []);
   const AWARD_CARDS = ["penalty-duel", "street-3v3", "stadium-league", "draw-the-play", "dream-draft", "skill-runner",
     "swim-free", "swim-back", "swim-breast", "swim-fly", "swim-race", "coach-eye", "swim-coach", "swim-relay", "swim-turns", "swim-medley"].concat(ALL_NEW_GAMES.map(function (g) { return g.id; }));
@@ -3740,7 +3819,8 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     "penalty-duel": "orange", "street-3v3": "blue", "stadium-league": "green", "draw-the-play": "blue", "dream-draft": "green", "skill-runner": "orange", "road-to-glory": "red", "swim-iq": "blue",
     "swim-free": "blue", "swim-back": "orange", "swim-breast": "green", "swim-fly": "pink", "swim-race": "blue", "coach-eye": "gold", "swim-coach": "green", "swim-relay": "orange", "swim-turns": "red", "swim-medley": "night",
     "hoops-dribble": "orange", "hoops-shot": "blue", "hoops-layup": "gold", "hoops-pass": "green", "hoops-cross": "pink", "hoops-defense": "night", "hoops-rebound": "red", "hoops-spots": "gold", "hoops-3x3": "orange", "hoops-eye": "blue",
-    "karate-rules": "gold", "karate-strikes": "red", "karate-kicks": "blue", "karate-blocks": "green", "karate-spar": "red", "karate-cup": "gold", "karate-onestep": "night", "karate-kata": "pink", "karate-boards": "orange", "karate-eye": "blue" };
+    "karate-rules": "gold", "karate-strikes": "red", "karate-kicks": "blue", "karate-blocks": "green", "karate-spar": "red", "karate-cup": "gold", "karate-onestep": "night", "karate-kata": "pink", "karate-boards": "orange", "karate-eye": "blue",
+    "base-rules": "gold", "base-bat": "red", "base-pitch": "blue", "base-fly": "green", "base-throw": "orange", "base-field": "gold", "base-run": "pink", "base-derby": "night", "base-cup": "red", "base-eye": "blue" };
   function questArt(q) {
     if (q.kind === "points") return "media/quests/trophy.svg";
     if (q.kind === "tonight") return "media/quests/moon.svg";
@@ -3801,6 +3881,10 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     // a small football for the progress path and the bars
     const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", cls || "");
+    if (sport().wear === "jersey") {
+      svg.innerHTML = '<circle cx="12" cy="12" r="11" fill="#fff" stroke="#2A1218" stroke-width="1.5"/><path d="M5 3.9c4.2 4.6 4.2 11.6 0 16.2M19 3.9c-4.2 4.6-4.2 11.6 0 16.2" fill="none" stroke="#D3222F" stroke-width="1.4"/><path d="M7.9 6.6l-2.3 1M8.9 9.9l-2.5.4M8.9 14.1l-2.5-.4M7.9 17.4l-2.3-1M16.1 6.6l2.3 1M15.1 9.9l2.5.4M15.1 14.1l2.5-.4M16.1 17.4l2.3-1" stroke="#D3222F" stroke-width="1.2" stroke-linecap="round"/>';
+      return svg;
+    }
     if (sport().wear === "gi") {
       svg.innerHTML = '<circle cx="12" cy="12" r="11" fill="#fff" stroke="#17181C" stroke-width="1.5"/><circle cx="12" cy="12" r="6.2" fill="#D3202C"/>';
       return svg;
@@ -4405,7 +4489,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
   // the front page shows all four parts at once and a taste of each; inside a part, a bar stays on top to
   // move to another part or back, so nothing is further than one tap away
   // basketball: no scores, just the players and how the game began. Every story has its own picture.
-  const NEW_NEWS = { basketball: [["bb-current", "Stars of today"], ["bb-legend", "Legends"], ["bb-history", "History"]], karate: [["ka-current", "Champions"], ["ka-legend", "Great teachers"], ["ka-history", "History"]] };
+  const NEW_NEWS = { basketball: [["bb-current", "Stars of today"], ["bb-legend", "Legends"], ["bb-history", "History"]], karate: [["ka-current", "Champions"], ["ka-legend", "Great teachers"], ["ka-history", "History"]], baseball: [["ba-current", "Stars of today"], ["ba-legend", "Legends"], ["ba-history", "History"]] };
   function renderStories(R) {
     const mine = sportId(S.settings && S.settings.sport), PARTS = NEW_NEWS[sport().rules];
     view.appendChild(header({ title: "News", sub: S.kid ? "" : sport().news, role: S.kid ? "" : "Parent" }));
@@ -4908,7 +4992,8 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
   const GAME_NAMES = { "daily-quest": "Daily quests", "stadium-league": "Stadium League", "draw-the-play": "Draw the Play", "dream-draft": "Dream Draft", "skill-runner": "Skill Runner", "keep-ball": "Keep Ball", "swim-iq": "Swim IQ", "pitch-crew": "Pitch Crew", "aqua-rush": "Aqua Rush", "penalty-duel": "Penalty Duel", "street-3v3": "Street 3v3", "road-to-glory": "Road to Glory",
     "swim-free": "Freestyle School", "swim-back": "Backstroke School", "swim-breast": "Breaststroke School", "swim-fly": "Butterfly School", "swim-race": "Swim Race", "coach-eye": "Coach’s Eye", "swim-coach": "Be the Coach", "swim-relay": "Relay Team", "swim-turns": "Start and Turn", "swim-medley": "Medley Cup",
     "hoops-dribble": "Dribble School", "hoops-shot": "Shooting School", "hoops-layup": "Lay-up Lane", "hoops-pass": "Pass Master", "hoops-cross": "Crossover Run", "hoops-defense": "Lockdown", "hoops-rebound": "Rebound King", "hoops-spots": "Hot Spots", "hoops-3x3": "Court Kings 3x3", "hoops-eye": "Coach’s Eye: Hoops",
-    "karate-rules": "First Day at the Dojo", "karate-strikes": "Strike School", "karate-kicks": "Kick School", "karate-blocks": "Block School", "karate-spar": "Point Fighter", "karate-cup": "Karate Cup", "karate-onestep": "Block and Counter", "karate-kata": "Kata Road", "karate-boards": "Board Breaker", "karate-eye": "Sensei’s Eye" };
+    "karate-rules": "First Day at the Dojo", "karate-strikes": "Strike School", "karate-kicks": "Kick School", "karate-blocks": "Block School", "karate-spar": "Point Fighter", "karate-cup": "Karate Cup", "karate-onestep": "Block and Counter", "karate-kata": "Kata Road", "karate-boards": "Board Breaker", "karate-eye": "Sensei’s Eye",
+    "base-rules": "First Day at the Diamond", "base-bat": "Swing School", "base-pitch": "Pitching School", "base-fly": "Catch School", "base-throw": "Strong Arm", "base-field": "Golden Glove", "base-run": "Base Runner", "base-derby": "Home Run Derby", "base-cup": "Diamond Cup", "base-eye": "Coach’s Eye: Baseball" };
   function actMetrics(list) {
     return el("div", { class: "metrics act-metrics" }, list.map(function (m) {
       return el("div", { class: "metric" }, [el("div", { class: "mk", text: m[0] }), el("div", { class: "mv" }, [el("span", { text: String(m[1]) })]),

@@ -1,0 +1,71 @@
+{
+ "kind": "history",
+ "slug": "venezuela-2026",
+ "name": "A whole country gets a holiday",
+ "sub": "The World Baseball Classic 2026",
+ "facts": {
+  "When": "March 17, 2026",
+  "Where": "Miami",
+  "Final": "Venezuela 3, United States 2"
+ },
+ "story": [
+  "Every few years the best players go home, in a way. They take off the shirts of their clubs and put on the shirts of their countries. That is the World Baseball Classic.",
+  "In 2026 Venezuela reached the final for the first time. On the other side stood the United States, a team full of stars. Venezuela led by two. Then, late in the game, Bryce Harper hit a home run and it was level.",
+  "Many teams would have dropped their heads. Venezuela went back to bat. In the last inning Eugenio Suárez hit a long double, a teammate raced home, and it was 3 to 2. Their pitcher finished the job.",
+  "No team from South America had ever won before. The best player of the tournament was Maikel García. And at home, in Venezuela, the whole country got a holiday."
+ ],
+ "try_it": "When something goes wrong today, say: we still have one more turn. Then take it.",
+ "fun_facts": [
+  "Japan had won three times before.",
+  "The Americans made only three hits in the final.",
+  "García did not make a hit in the final, but his fly ball brought in the first run."
+ ],
+ "quiz": [
+  {
+   "q": "Who won the final?",
+   "options": [
+    "Venezuela",
+    "Iceland",
+    "Canada"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What happened late in the game?",
+   "options": [
+    "The lights went out",
+    "It started to snow",
+    "The other team made it level"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What did they get at home?",
+   "options": [
+    "More homework",
+    "A holiday",
+    "A new bat for everyone"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "MLB.com"
+  },
+  {
+   "name": "Olympics.com"
+  },
+  {
+   "name": "World Baseball Softball Confederation"
+  }
+ ],
+ "pic": {
+  "who": "Aisha",
+  "move": "cheer3",
+  "place": "night"
+ },
+ "title": "A whole country gets a holiday: The World Baseball Classic 2026",
+ "description": "Every few years the best players go home, in a way. They take off the shirts of their clubs and put on the shirts of their countries. That is the…",
+ "order": 16
+}

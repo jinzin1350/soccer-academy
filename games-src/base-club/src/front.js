@@ -1,0 +1,5 @@
+// the picture behind the first page: a batter, a pitcher, and the ball over the fence
+import {Pitcher,Batter,hit,DRAG,look} from './games/common.js'; import {MOUND} from './place.js'; const {sin,PI,random}=Math;
+export function front(X,id){ if(/pitch|throw/.test(id)){const p=new Pitcher(X,{look:look('You','me',true,{mitt:1})});let w=.8;return {step(dt){if(p.st==='wait'&&(w-=dt)<=0){p.throw([0,.7],19);w=1.0}if(p.st==='fly'&&p.f.t>.9)p.rest();p.step(dt);const q=X.time*.12,t=X.tall?1.35:1;X.look([-3.6*t+sin(q)*.8,1.5,MOUND-3.8*t],[X.tall?-.1:-1.0,X.tall?.7:.95,MOUND-.35],X.tall?46:36,3)}}}
+ const b=new Batter(X),a=X.ball();a.visible=false;let w=1.2;b.on=()=>{const p=[0,.80,.34];a.flight.go(p,hit(p,-.1+random()*.4,.5+random()*.5,.95).v,{drag:DRAG});X.FX.crack(.35)};
+ return {step(dt){if((w-=dt)<=0){b.load(.6);w=4.2;this.g=.52}if(this.g>0&&(this.g-=dt)<=0)b.swing(.80);b.step(dt);if(a.flight.on){a.flight.step(dt);a.flight.place(a);a.flight.ev.length=0}const q=X.time*.12,t=X.tall?1.4:1;X.look([-2.9*t,1.35+sin(q)*.15,2.5*t+sin(q)*.5],[X.tall?.55:-.10,X.tall?.72:.95,X.tall?.1:-.9],X.tall?46:38,3)}} }

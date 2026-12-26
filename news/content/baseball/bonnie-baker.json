@@ -1,0 +1,72 @@
+{
+ "kind": "legend",
+ "slug": "bonnie-baker",
+ "name": "Mary “Bonnie” Baker",
+ "sub": "The catcher from Regina",
+ "facts": {
+  "Country": "Canada",
+  "From": "Regina, Saskatchewan",
+  "Played": "Catcher for the South Bend Blue Sox",
+  "Stolen bases": "506"
+ },
+ "story": [
+  "In the George family in Regina everybody played ball: nine children, and nearly all of them could catch. Mary was one of them.",
+  "In 1943 there was a war, and many ballplayers were soldiers. So a chewing gum maker from Chicago started a league for women. They came from all over, 68 of them from Canada. Mary worked in a store. She put her glove in a suitcase and went.",
+  "The players had to wear skirts, even when they slid into a base. It scraped their legs. They slid anyway. Mary, whom everyone called Bonnie, was one of the best catchers, and she loved to run. In one season she stole 94 bases.",
+  "In 1950 she even became the manager of a team. When her playing days were over, she talked about sport on the radio. Many years later a film was made about the league."
+ ],
+ "try_it": "Put your glove by the door tonight. Bonnie always knew where hers was.",
+ "fun_facts": [
+  "Her sister played in the league too.",
+  "The Canadian players are all in the Canadian Baseball Hall of Fame.",
+  "A catcher has to stand up and sit down more than a hundred times in a game."
+ ],
+ "quiz": [
+  {
+   "q": "Where was she from?",
+   "options": [
+    "Regina",
+    "Paris",
+    "Boston"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why did a women’s league start in 1943?",
+   "options": [
+    "It was too hot",
+    "Many men were away in the war",
+    "There were no more bats"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the players have to wear?",
+   "options": [
+    "Ski boots",
+    "Raincoats",
+    "Skirts"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "Canada’s Sports Hall of Fame"
+  },
+  {
+   "name": "SABR"
+  }
+ ],
+ "pic": {
+  "who": "Mei",
+  "move": "catcher",
+  "place": "park"
+ },
+ "title": "Mary “Bonnie” Baker: The catcher from Regina",
+ "description": "In the George family in Regina everybody played ball: nine children, and nearly all of them could catch. Mary was one of them.",
+ "order": 12
+}

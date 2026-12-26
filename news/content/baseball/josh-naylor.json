@@ -1,0 +1,69 @@
+{
+ "kind": "current",
+ "slug": "josh-naylor",
+ "name": "Josh Naylor",
+ "sub": "Slow feet, a quick mind",
+ "facts": {
+  "Country": "Canada",
+  "Born": "June 22, 1997, in Mississauga",
+  "Plays": "First base",
+  "Team": "Seattle Mariners"
+ },
+ "story": [
+  "Three brothers from Mississauga, Ontario, made a game out of everything. They played catch on the sidewalk. They asked their dad to take them to the batting cage, even on Christmas Day.",
+  "All three were picked by big league clubs in the first round. Josh is the oldest. For a while he and his brother Bo played for the same team, and their parents heard the two names one after the other over the loudspeaker.",
+  "Josh is strong, but he is not fast. In a race most players would beat him. So how did he steal 30 bases in 2025, and get caught only twice? He watched. He studied every pitcher, how he lifts his foot, how he looks over his shoulder. Then he went at just the right moment.",
+  "In 2026 he was the captain of Team Canada. Being quick is a gift. Being ready is something you can learn."
+ ],
+ "try_it": "Watch a friend for one minute before you play tag. What do they do just before they run? Now use it.",
+ "fun_facts": [
+  "His brothers are called Bo and Myles.",
+  "His cousin plays in the big leagues too.",
+  "A stolen base starts with a good look, not with a fast foot."
+ ],
+ "quiz": [
+  {
+   "q": "Where is Josh from?",
+   "options": [
+    "Mississauga",
+    "Vancouver",
+    "Halifax"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How did he steal so many bases?",
+   "options": [
+    "He was the fastest runner",
+    "He watched the pitchers closely",
+    "He wore special shoes"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who else in his family plays?",
+   "options": [
+    "Nobody",
+    "Only his uncle",
+    "His two brothers"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "MLB.com"
+  },
+  {
+   "name": "Wikipedia"
+  }
+ ],
+ "pic": {
+  "who": "Max",
+  "move": "slide",
+  "place": "school"
+ },
+ "title": "Josh Naylor: Slow feet, a quick mind",
+ "description": "Three brothers from Mississauga, Ontario, made a game out of everything. They played catch on the sidewalk. They asked their dad to take them to the…",
+ "order": 4
+}

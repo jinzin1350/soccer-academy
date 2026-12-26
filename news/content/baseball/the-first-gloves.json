@@ -1,0 +1,68 @@
+{
+ "kind": "history",
+ "slug": "the-first-gloves",
+ "name": "The first gloves",
+ "sub": "Why a player was ashamed of his hands",
+ "facts": {
+  "When": "Around 1875",
+  "Before": "Everybody caught with bare hands",
+  "Today": "A big leather pocket"
+ },
+ "story": [
+  "Imagine catching a hard ball with your bare hands, all afternoon. That is how it was in the beginning. Players had crooked fingers and were proud of them.",
+  "Around 1875 a first baseman named Charlie Waitt had had enough. He put on a leather glove. It was not white or brown. It was the colour of skin, because he hoped nobody would notice.",
+  "They noticed. They laughed. But his hands hurt a lot less than theirs. A famous pitcher, Albert Spalding, saw it and thought about it for a while. Then he wore a glove too, a black one, for everyone to see. Later his company sold gloves.",
+  "Bit by bit the glove grew. It got padding, and strings between the fingers, and a deep pocket. Today nobody laughs. The clever thing was not to be tough. The clever thing was to protect your hands."
+ ],
+ "try_it": "Put a ball in your glove, close it and tie a belt around it for the night. That makes a pocket.",
+ "fun_facts": [
+  "At first players wore small gloves on both hands.",
+  "Catchers got their masks at about the same time.",
+  "A glove is worn on the hand you do not throw with."
+ ],
+ "quiz": [
+  {
+   "q": "Why was the first glove the colour of skin?",
+   "options": [
+    "It was cheaper",
+    "He hoped nobody would see it",
+    "It was a rule"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did the others do first?",
+   "options": [
+    "They laughed",
+    "They clapped",
+    "They went home"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "On which hand do you wear a glove?",
+   "options": [
+    "Always the right",
+    "On both",
+    "The one you do not throw with"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "National Baseball Hall of Fame"
+  },
+  {
+   "name": "SABR"
+  }
+ ],
+ "pic": {
+  "who": "Leo",
+  "move": "ground",
+  "place": "sunset"
+ },
+ "title": "The first gloves: Why a player was ashamed of his hands",
+ "description": "Imagine catching a hard ball with your bare hands, all afternoon. That is how it was in the beginning. Players had crooked fingers and were proud of them.",
+ "order": 14
+}

@@ -1,0 +1,72 @@
+{
+ "kind": "current",
+ "slug": "kelsie-whitmore",
+ "name": "Kelsie Whitmore",
+ "sub": "The first name on the list",
+ "facts": {
+  "Country": "United States",
+  "Born": "July 5, 1998",
+  "Plays": "Pitcher and outfielder",
+  "Team": "San Francisco Firebells"
+ },
+ "story": [
+  "Kelsie loved baseball, not softball. As a girl she played Little League with the boys. As she got older there were fewer and fewer girls on the field, until she was often the only one. She stayed.",
+  "In 2022 she joined a men’s team in New York, the Staten Island FerryHawks. She became the first woman ever to start a game in that league, and three days later the first to pitch in it. The bases were full when she came in. She got the out.",
+  "Then something new began. In 2026 women had their own professional baseball league again, after a very long time. Four teams. And when they chose players, the first name that was called was hers.",
+  "She pitched, she played in the outfield, she hit three home runs in one evening, which nobody in the league had done before. Her team finished first in the season. Los Angeles won the final. And in the stands there were girls with gloves on their hands."
+ ],
+ "try_it": "Are you the only one who likes something? Do it anyway, and invite one friend to try it with you.",
+ "fun_facts": [
+  "She was the captain of her team.",
+  "She won a gold medal with Team USA in Toronto in 2015.",
+  "She can bat from the left and from the right side."
+ ],
+ "quiz": [
+  {
+   "q": "What was special about her in 2022?",
+   "options": [
+    "She started a game in a men’s league",
+    "She invented the bat",
+    "She flew to the moon"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "When did the new women’s league play its first season?",
+   "options": [
+    "1910",
+    "1999",
+    "2026"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "What did she do when she was the only girl?",
+   "options": [
+    "She stopped",
+    "She stayed",
+    "She changed to chess"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "MLB.com"
+  },
+  {
+   "name": "Just Women’s Sports"
+  },
+  {
+   "name": "Wikipedia"
+  }
+ ],
+ "pic": {
+  "who": "Tia",
+  "move": "pitch",
+  "place": "sunset"
+ },
+ "title": "Kelsie Whitmore: The first name on the list",
+ "description": "Kelsie loved baseball, not softball. As a girl she played Little League with the boys. As she got older there were fewer and fewer girls on the…",
+ "order": 6
+}

@@ -1,0 +1,72 @@
+{
+ "kind": "legend",
+ "slug": "jackie-robinson",
+ "name": "Jackie Robinson",
+ "sub": "The bravest season",
+ "facts": {
+  "Country": "United States",
+  "Born": "January 31, 1919",
+  "Played": "Brooklyn Dodgers, and Montreal before that",
+  "Number": "42"
+ },
+ "story": [
+  "Once there was a rule nobody had written down: Black players were not allowed in the big leagues. It was not fair, and everybody knew it.",
+  "In 1946 Jackie Robinson came to play in Montreal first. The people there clapped for him, talked to him, and helped his wife Rachel at home. He was the best hitter of the whole league. When Montreal won the final, the fans carried him around the field on their shoulders.",
+  "On April 15, 1947 he walked onto the grass in Brooklyn, and the unfair rule was broken. Some people shouted terrible things at him. He had promised not to shout back. He answered with his legs and his bat. He stole bases, even home plate, and at the end he was the best newcomer of the year.",
+  "After him the door stayed open. Today no team gives out number 42 any more. Only on one day, April 15, every player wears it."
+ ],
+ "try_it": "Is someone in your group always left out? Today, ask that person first.",
+ "fun_facts": [
+  "In Montreal he wore number 9.",
+  "He was also great at running, football and basketball.",
+  "He and Rachel never forgot how kind Montreal was to them."
+ ],
+ "quiz": [
+  {
+   "q": "Which Canadian city did he play in?",
+   "options": [
+    "Calgary",
+    "Montreal",
+    "Ottawa"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did he do when people shouted?",
+   "options": [
+    "He answered with good play",
+    "He went home",
+    "He threw the ball at them"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What happens on April 15?",
+   "options": [
+    "Nobody plays",
+    "Everyone gets a cake",
+    "Every player wears number 42"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "MLB.com"
+  },
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "CBC"
+  }
+ ],
+ "pic": {
+  "who": "Jay",
+  "move": "run",
+  "place": "school"
+ },
+ "title": "Jackie Robinson: The bravest season",
+ "description": "Once there was a rule nobody had written down: Black players were not allowed in the big leagues. It was not fair, and everybody knew it.",
+ "order": 7
+}

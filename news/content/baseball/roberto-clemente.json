@@ -1,0 +1,72 @@
+{
+ "kind": "legend",
+ "slug": "roberto-clemente",
+ "name": "Roberto Clemente",
+ "sub": "The arm and the heart",
+ "facts": {
+  "Country": "Puerto Rico",
+  "Born": "August 18, 1934",
+  "Played": "Pittsburgh Pirates",
+  "Prizes": "12 Gold Gloves, 3,000 hits"
+ },
+ "story": [
+  "Roberto was the youngest of a big family in Puerto Rico. He carried a rubber ball everywhere and squeezed it, all day long, to make his hand strong. When there was no ball, he hit cans with a stick.",
+  "He became one of the best right fielders who ever lived. A runner would think: that ball is far away, I can make it. Then came the throw, straight as a string, and the runner was out.",
+  "He was proud of where he came from, and he spoke up when players from Latin America were treated badly. The last hit he made in the 1972 season was number 3,000. Exactly 3,000.",
+  "That winter an earthquake hit Nicaragua. Roberto collected food and medicine and wanted to bring it there himself. His plane never arrived. People remember him for his throws, but even more for that flight. Every year a player who helps others gets the Roberto Clemente Award."
+ ],
+ "try_it": "Find one thing at home that somebody else needs more than you do. Ask your family how to give it.",
+ "fun_facts": [
+  "He played a season in Montreal before Pittsburgh.",
+  "He was good at throwing the javelin.",
+  "He was the first player from Latin America in the Hall of Fame."
+ ],
+ "quiz": [
+  {
+   "q": "How did he make his hand strong?",
+   "options": [
+    "With a rubber ball",
+    "With a hammer",
+    "With a piano"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many hits did he make?",
+   "options": [
+    "30",
+    "300",
+    "3,000"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Who gets the award with his name?",
+   "options": [
+    "The tallest player",
+    "A player who helps others",
+    "The loudest fan"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "National Baseball Hall of Fame"
+  },
+  {
+   "name": "SABR"
+  },
+  {
+   "name": "Wikipedia"
+  }
+ ],
+ "pic": {
+  "who": "Kai",
+  "move": "throw",
+  "place": "sunset"
+ },
+ "title": "Roberto Clemente: The arm and the heart",
+ "description": "Roberto was the youngest of a big family in Puerto Rico. He carried a rubber ball everywhere and squeezed it, all day long, to make his hand strong…",
+ "order": 8
+}

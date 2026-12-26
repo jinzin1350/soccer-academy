@@ -1,5 +1,5 @@
 // Kickademy site router.
-// The front page (/) is home.html, for every sport; /soccer, /swim, /basketball and /karate are the pages of the sports. /a/<academy>/ and
+// The front page (/) is home.html, for every sport; /soccer, /swim, /basketball, /karate and /baseball are the pages of the sports. /a/<academy>/ and
 // /join/<academy> are the app wearing that academy's name and logo, so adding it to a
 // home screen gives the academy's own app. /api/* and /v/* are the training videos and
 // the academy logo upload. Every other path is served as before: files by name, and
@@ -27,7 +27,7 @@ const PART_SIZE = 10 * 1024 * 1024;
 const GIVE_UP_MS = 6 * 60 * 60 * 1000;   // a queued video still failing after 6 hours is marked failed
 // what each sport changes outside the app's own code: the browser bar, the class on <html> and the Bolt icon
 const SPORT_LOOK = { swimming: { bar: "#051A2C", css: "swim", icon: "swim-" }, basketball: { bar: "#0B1730", css: "hoops", icon: "hoops-" },
-  karate: { bar: "#0E0F12", css: "karate", icon: "karate-" } };
+  karate: { bar: "#0E0F12", css: "karate", icon: "karate-" }, baseball: { bar: "#241009", css: "baseball", icon: "baseball-" } };
 const GITHUB_REPO = "jinzin1350/soccer-academy";
 const WORKFLOW = "compress-video.yml";
 const OIDC_ISSUER = "https://token.actions.githubusercontent.com";

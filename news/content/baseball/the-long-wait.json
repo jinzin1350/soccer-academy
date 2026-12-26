@@ -1,0 +1,71 @@
+{
+ "kind": "history",
+ "slug": "the-long-wait",
+ "name": "The long wait of Milwaukee",
+ "sub": "A first title after more than fifty years",
+ "facts": {
+  "Team": "Milwaukee Brewers",
+  "Began": "1969",
+  "First title": "October 28, 2026"
+ },
+ "story": [
+  "Some teams win all the time. The Milwaukee Brewers were not one of them. They began in 1969 in Seattle, under another name, and after a single year they moved to Milwaukee.",
+  "Then they waited. Children became parents. Parents became grandparents. Once, in 1982, they were very close, and they lost the last game.",
+  "In October 2026 they were in the World Series again, against Tampa Bay. They won three games in a row. Then they lost one that went on for twelve innings. On October 28 they won the fifth, 4 to 1. After more than fifty years they were champions for the first time.",
+  "If your team lost today, think of the people of Milwaukee. They kept coming back, with the same caps and the same songs. That is a kind of winning too."
+ ],
+ "try_it": "Choose something that is hard for you and mark every day you try it. Not every day you win. Every day you try.",
+ "fun_facts": [
+  "The first year they were called the Seattle Pilots.",
+  "A normal game has nine innings.",
+  "The mascots race in sausage costumes in their stadium."
+ ],
+ "quiz": [
+  {
+   "q": "When did they win their first title?",
+   "options": [
+    "1969",
+    "1982",
+    "2026"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Where did the team begin?",
+   "options": [
+    "Seattle",
+    "Rome",
+    "Toronto"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many innings does a normal game have?",
+   "options": [
+    "Three",
+    "Nine",
+    "Twenty"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "Fox Sports"
+  },
+  {
+   "name": "MLB.com"
+  },
+  {
+   "name": "Wikipedia"
+  }
+ ],
+ "pic": {
+  "who": "Zoe",
+  "move": "trophy",
+  "place": "stadium"
+ },
+ "title": "The long wait of Milwaukee: A first title after more than fifty years",
+ "description": "Some teams win all the time. The Milwaukee Brewers were not one of them. They began in 1969 in Seattle, under another name, and after a single year…",
+ "order": 17
+}

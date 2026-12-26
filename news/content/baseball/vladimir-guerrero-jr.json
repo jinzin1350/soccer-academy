@@ -1,0 +1,69 @@
+{
+ "kind": "current",
+ "slug": "vladimir-guerrero-jr",
+ "name": "Vladimir Guerrero Jr.",
+ "sub": "Born in Montreal, loved in Toronto",
+ "facts": {
+  "Country": "Born in Canada, plays for the Dominican Republic",
+  "Born": "March 16, 1999",
+  "Plays": "First base",
+  "Team": "Toronto Blue Jays"
+ },
+ "story": [
+  "When Vladdy was very small, his father played baseball in Montreal. There is a famous photo of the two of them: a tall man in a Montreal shirt, and beside him a tiny boy in the same shirt, lifting his cap to the crowd.",
+  "He grew up in the Dominican Republic, where baseball is played on every street. At sixteen he signed with Toronto. Everyone knew his name already, and that is not always easy. People ask: are you as good as your dad?",
+  "He answered with his bat. In 2021 he hit 48 home runs. No one in the big leagues hit more that year. In the autumn of 2025 he hit and hit, was chosen as the best player of the series, and took the Blue Jays to the World Series for the first time since 1993.",
+  "“I was born here,” he said that night. He has promised to stay in Toronto for many years."
+ ],
+ "try_it": "Think of something a parent or grandparent is good at. Let them show you, then do it your own way.",
+ "fun_facts": [
+  "Fans call him Vladdy.",
+  "He wears number 27, like his father.",
+  "He and his father both once hit more than 40 home runs in a season."
+ ],
+ "quiz": [
+  {
+   "q": "Where was he born?",
+   "options": [
+    "Montreal",
+    "Miami",
+    "Tokyo"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did his father do?",
+   "options": [
+    "He was a pilot",
+    "He was a baker",
+    "He played baseball"
+   ],
+   "answer": 2
+  },
+  {
+   "q": "Which team does he play for?",
+   "options": [
+    "The Cubs",
+    "The Blue Jays",
+    "The Brewers"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "MLB.com"
+  },
+  {
+   "name": "Wikipedia"
+  }
+ ],
+ "pic": {
+  "who": "Sam",
+  "move": "homer",
+  "place": "stadium"
+ },
+ "title": "Vladimir Guerrero Jr.: Born in Montreal, loved in Toronto",
+ "description": "When Vladdy was very small, his father played baseball in Montreal. There is a famous photo of the two of them: a tall man in a Montreal shirt, and…",
+ "order": 3
+}
