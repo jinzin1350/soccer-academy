@@ -3329,10 +3329,32 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     { id: "keep-ball", title: "Keep Ball", sub: "What would you do? 54 football moments in 3D, in 12 sets. Pick your move and watch it happen on the pitch. Each right answer is 10 points, once a day.",
     src: "/game/keep-ball/index.html?v=27", img: "/game/keep-ball/cover.webp", pitch: "54 football moves" }];
   const SWIM_GAMES = [
+    { id: "swim-free", title: "Freestyle School", sub: "Learn freestyle step by step: legs, arms, breathing, then the whole stroke. Draw the arm with your finger, find the right swimmer, and swim for your licence. Each new lesson puts 20 points on the board, up to 3 a day.",
+      src: "/game/swim-free/index.html?v=1", img: "/game/swim-free/cover.webp", pitch: "10 lessons", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "swim-back", title: "Backstroke School", sub: "Learn to float, kick and swing your arms on your back. Can you keep a cup of water on your forehead? Each new lesson puts 20 points on the board, up to 3 a day.",
+      src: "/game/swim-back/index.html?v=1", img: "/game/swim-back/cover.webp", pitch: "10 lessons", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "swim-breast", title: "Breaststroke School", sub: "Pull, breathe, kick, glide. Draw the frog kick with your finger, then put it all together. Each new lesson puts 20 points on the board, up to 3 a day.",
+      src: "/game/swim-breast/index.html?v=1", img: "/game/swim-breast/cover.webp", pitch: "10 lessons", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "swim-fly", title: "Butterfly School", sub: "Move like a dolphin: the wave, two kicks and flying arms, one step at a time. Each new lesson puts 20 points on the board, up to 3 a day.",
+      src: "/game/swim-fly/index.html?v=1", img: "/game/swim-fly/cover.webp", pitch: "10 lessons", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "swim-race", title: "Swim Race", sub: "40 races in four strokes. Dive, swim, turn and touch the wall first, all the way to Storm, the boss. Each new race you pass puts 20 points on the board, up to 5 a day.",
+      src: "/game/swim-race/index.html?v=1", img: "/game/swim-race/cover.webp", pitch: "40 races", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "coach-eye", title: "Coach’s Eye", sub: "You are the coach. Watch the swimmer, find the mistake and say how to fix it. Each new level puts 20 points on the board, up to 3 a day.",
+      src: "/game/coach-eye/index.html?v=1", img: "/game/coach-eye/cover.webp", pitch: "10 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "swim-coach", title: "Be the Coach", sub: "Choose a swimmer, train three days, then stand by the pool and shout what you see. Go from the club race to the Canada Games. Each new medal puts 20 points on the board, up to 3 a day.",
+      src: "/game/swim-coach/index.html?v=1", img: "/game/swim-coach/cover.webp", pitch: "8 meets", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "swim-relay", title: "Relay Team", sub: "Put four friends in the right order and swim all four legs. Dive the moment your friend touches. Each new relay puts 20 points on the board, up to 3 a day.",
+      src: "/game/swim-relay/index.html?v=1", img: "/game/swim-relay/cover.webp", pitch: "10 relays", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "swim-turns", title: "Start and Turn", sub: "Wait for the beep, dive like an arrow, flip at the wall and push off. Each new level puts 20 points on the board, up to 3 a day.",
+      src: "/game/swim-turns/index.html?v=1", img: "/game/swim-turns/cover.webp", pitch: "12 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+    { id: "swim-medley", title: "Medley Cup", sub: "Butterfly, back, breast and free in one race. Win the Bronze, Silver, Gold and World Cup. Each new round puts 20 points on the board, up to 3 a day.",
+      src: "/game/swim-medley/index.html?v=1", img: "/game/swim-medley/cover.webp", pitch: "4 cups", tryIt: "Try a level. Coach games are practice and don't go on the board." },
     { id: "aqua-rush", title: "Aqua Rush", sub: "Explore islands, race and train. Pool grades add XP automatically in your family account.",
       src: "/game/aqua-rush/index.html?v=3", img: "/game/aqua-rush/cover.svg", pitch: "Your swimming adventure" },
     { id: "swim-iq", title: "Swim IQ", sub: "Freestyle quiz · 8 skills · a 30-second lesson after each",
     src: "/game/swim-iq/index.html?v=2", img: "/game/swim-iq/question1.webp", pitch: "8 freestyle skills" }];
+  const AWARD_CARDS = ["penalty-duel", "street-3v3", "stadium-league", "draw-the-play", "dream-draft", "skill-runner",
+    "swim-free", "swim-back", "swim-breast", "swim-fly", "swim-race", "coach-eye", "swim-coach", "swim-relay", "swim-turns", "swim-medley"];
   function games() { return isSwim() ? SWIM_GAMES : FOOTBALL_GAMES; }
   // what each game is worth comes from the server (public.game_rules): a new game shows up here
   // as soon as its row is added. Quiz games keep their own lines below.
@@ -3415,13 +3437,13 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     }
 
     games().forEach(function (g) {
-      if (["penalty-duel", "street-3v3", "stadium-league", "draw-the-play", "dream-draft", "skill-runner"].indexOf(g.id) >= 0) {
+      if (AWARD_CARDS.indexOf(g.id) >= 0) {
         const play = el("button", { class: "btn primary big block", type: "button", "data-game": g.id,
           onclick: function () { openDuel(g, p, wait); } }, [icon("i-game"), el("span", { text: (coach || wait ? "Try " : "Play ") + g.title })]);
         const desc = coach ? g.tryIt || "Try the shootout. Coach games are practice and don't go on the board."
           : wait ? "Play while you wait. Wins are saved and go on the board once the coach approves." : g.sub;
         body.appendChild(el("div", { class: "card flush game-card" }, [
-          el("img", { src: location.protocol === "file:" ? g.img.slice(1) : g.img, alt: "", class: "game-art", style: "background:#071327;object-position:center" }),
+          el("img", { src: location.protocol === "file:" ? g.img.slice(1) : g.img, alt: "", class: "game-art", loading: "lazy", style: "background:#071327;object-position:center" }),
           el("div", { class: "game-info stack" }, [el("h2", { text: g.title }), el("p", { class: "lede", text: desc }), play])]));
         return;
       }
@@ -3459,14 +3481,14 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
 
     if (S.kid && p) { body.appendChild(installCard()); body.appendChild(kidFoot(p)); }
     // the board has its own tab for families (coaches don't get one)
-    if (wait) body.appendChild(el("div", { class: "card stack" }, [el("div", { class: "row ghead" }, [icon("i-trophy"), el("h3", { class: "grow", text: isSwim() ? "Swim IQ board" : "Challenge board" })]),
+    if (wait) body.appendChild(el("div", { class: "card stack" }, [el("div", { class: "row ghead" }, [icon("i-trophy"), el("h3", { class: "grow", text: isSwim() ? "Swim board" : "Challenge board" })]),
       el("p", { class: "small muted", text: "The academy's board opens once you're approved, with your saved points on it." })]));
   }
 
   // The Board tab: who's on top this week, for the families (kids) only.
   function renderBoard(R) {
     const p = S.players.find(function (x) { return x.id === S.child; }) || S.players[0];
-    view.appendChild(header({ title: isSwim() ? "Swim IQ board" : "Challenge board", sub: "Who’s on top? Play games and finish missions to climb!", role: "Parent" }));
+    view.appendChild(header({ title: isSwim() ? "Swim board" : "Challenge board", sub: "Who’s on top? Play games and finish missions to climb!", role: "Parent" }));
     const body = el("div", { class: "pad stack" });
     view.appendChild(body);
     if (p && S.players.length > 1) body.appendChild(childSwitch(p));
@@ -3477,7 +3499,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
       [icon("i-game"), el("span", { text: "Play and climb the board" })]));
     // closed until tapped: the rules are there for whoever wants them
     const how = el("details", { class: "card earn-box", id: "earnBox" }, [
-      el("summary", {}, [icon("i-trophy"), el("span", { class: "grow", text: isSwim() ? "How to earn Swim IQ points" : "How to earn board points" })])]);
+      el("summary", {}, [icon("i-trophy"), el("span", { class: "grow", text: isSwim() ? "How to earn swim points" : "How to earn board points" })])]);
     const list = el("ul", { class: "earn", id: "earnList" });
     fillEarn(list); loadRules(R);
     how.appendChild(list);
@@ -3489,11 +3511,12 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
   // treasure chest (a bonus on the board). This card is for the kids, so it looks like a game.
   const QUEST_ART = {
     "keep-ball": "game/keep-ball/cover.webp", "pitch-crew": "game/pitch-crew/cover.webp", "penalty-duel": "game/penalty-duel/cover.webp",
-    "road-to-glory": "game/road-to-glory/cover.webp", "street-3v3": "game/street-3v3/cover.webp", "stadium-league": "game/stadium-league/cover.webp", "draw-the-play": "game/draw-the-play/cover.webp?v=2", "dream-draft": "game/dream-draft/cover.webp?v=2", "skill-runner": "game/skill-runner/cover.webp", "swim-iq": "game/swim-iq/question1.webp", "aqua-rush": "game/aqua-rush/cover.svg"
+    "road-to-glory": "game/road-to-glory/cover.webp", "street-3v3": "game/street-3v3/cover.webp", "stadium-league": "game/stadium-league/cover.webp", "draw-the-play": "game/draw-the-play/cover.webp?v=2", "dream-draft": "game/dream-draft/cover.webp?v=2", "skill-runner": "game/skill-runner/cover.webp", "swim-free": "game/swim-free/cover.webp", "swim-back": "game/swim-back/cover.webp", "swim-breast": "game/swim-breast/cover.webp", "swim-fly": "game/swim-fly/cover.webp", "swim-race": "game/swim-race/cover.webp", "coach-eye": "game/coach-eye/cover.webp", "swim-coach": "game/swim-coach/cover.webp", "swim-relay": "game/swim-relay/cover.webp", "swim-turns": "game/swim-turns/cover.webp", "swim-medley": "game/swim-medley/cover.webp", "swim-iq": "game/swim-iq/question1.webp", "aqua-rush": "game/aqua-rush/cover.svg"
   };
   const QUEST_FOCUS = { "pitch-crew": "50% 45%", "penalty-duel": "60% 35%", "road-to-glory": "35% 70%", "keep-ball": "50% 55%", "street-3v3": "36% 50%" };
   const QUEST_COLOR = { points: "gold", tonight: "night", video: "pink", "keep-ball": "green", "pitch-crew": "blue",
-    "penalty-duel": "orange", "street-3v3": "blue", "stadium-league": "green", "draw-the-play": "blue", "dream-draft": "green", "skill-runner": "orange", "road-to-glory": "red", "swim-iq": "blue" };
+    "penalty-duel": "orange", "street-3v3": "blue", "stadium-league": "green", "draw-the-play": "blue", "dream-draft": "green", "skill-runner": "orange", "road-to-glory": "red", "swim-iq": "blue",
+    "swim-free": "blue", "swim-back": "orange", "swim-breast": "green", "swim-fly": "pink", "swim-race": "blue", "coach-eye": "gold", "swim-coach": "green", "swim-relay": "orange", "swim-turns": "red", "swim-medley": "night" };
   function questArt(q) {
     if (q.kind === "points") return "media/quests/trophy.svg";
     if (q.kind === "tonight") return "media/quests/moon.svg";
@@ -3829,7 +3852,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
   let activeDuel = null;
   // Opens any "award" game: a full-screen frame with one MessagePort (see GAMES.md).
   function openDuel(g, p, wait) {
-    if (activeDuel || isSwim()) return;
+    if (activeDuel) return;
     const coach = isCoach(), code = S.code, player = p ? p.id : "";
     const linked = !!(code && S.role === "parent" && p && !wait);
     const shade = el("div", { class: "game-over rushGame duelGame", role: "dialog", "aria-modal": "true", "aria-label": g.title });
@@ -4607,6 +4630,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     if (r.game === "pitch-crew") { if (PITCH_WINS[r.set_name]) return PITCH_WINS[r.set_name]; const n = m ? Number(m[2]) : Number(r.plays); return MISSIONS[n - 1] || "Mission " + n; }
     if (m) return (m[1] === "level" ? "Level " : "Mission ") + m[2];
     if (r.game === "penalty-duel") return "Shootout vs CPU";
+    if (/^(swim-|coach-eye)/.test(r.game) && /^(level|meet)-\d+$/.test(r.set_name || "")) return (r.set_name[0] === "m" ? "Medal at meet " : "Level ") + r.set_name.split("-")[1];
     if (r.game === "street-3v3" || r.game === "stadium-league") return "Match won";
     if (r.game === "dream-draft") return "First win of the day";
     if (r.game === "skill-runner") return "Ran 500 metres";
@@ -4614,7 +4638,8 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     if (isAward(r.game)) return r.set_name || "Win";
     return r.set_name || ("Plays " + r.plays);
   }
-  const GAME_NAMES = { "daily-quest": "Daily quests", "stadium-league": "Stadium League", "draw-the-play": "Draw the Play", "dream-draft": "Dream Draft", "skill-runner": "Skill Runner", "keep-ball": "Keep Ball", "swim-iq": "Swim IQ", "pitch-crew": "Pitch Crew", "aqua-rush": "Aqua Rush", "penalty-duel": "Penalty Duel", "street-3v3": "Street 3v3", "road-to-glory": "Road to Glory" };
+  const GAME_NAMES = { "daily-quest": "Daily quests", "stadium-league": "Stadium League", "draw-the-play": "Draw the Play", "dream-draft": "Dream Draft", "skill-runner": "Skill Runner", "keep-ball": "Keep Ball", "swim-iq": "Swim IQ", "pitch-crew": "Pitch Crew", "aqua-rush": "Aqua Rush", "penalty-duel": "Penalty Duel", "street-3v3": "Street 3v3", "road-to-glory": "Road to Glory",
+    "swim-free": "Freestyle School", "swim-back": "Backstroke School", "swim-breast": "Breaststroke School", "swim-fly": "Butterfly School", "swim-race": "Swim Race", "coach-eye": "Coach’s Eye", "swim-coach": "Be the Coach", "swim-relay": "Relay Team", "swim-turns": "Start and Turn", "swim-medley": "Medley Cup" };
   function actMetrics(list) {
     return el("div", { class: "metrics act-metrics" }, list.map(function (m) {
       return el("div", { class: "metric" }, [el("div", { class: "mk", text: m[0] }), el("div", { class: "mv" }, [el("span", { text: String(m[1]) })]),

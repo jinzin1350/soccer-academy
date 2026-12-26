@@ -71,3 +71,10 @@ row. You don't need to change any other SQL.
 Road to Glory checks every shot on its own server (`worker/glory`). That server calls
 `pr_game_award` with `ref` `level-<n>` the first time a level is cleared. Reporting from a server
 like this is the safer pattern for games whose results can be checked.
+
+## The swimming games
+
+Ten games share one engine in `game/swim-club/` (source in `games-src/swim-club/`): Freestyle, Backstroke, Breaststroke and
+Butterfly School, Swim Race, Coach's Eye, Be the Coach, Relay Team, Start and Turn, and Medley Cup. Each game folder holds only a
+small `index.html` that names the game, and its cover. The levels are data in `src/games.js`; the mistakes a coach looks for are in
+`src/tech.js`. After a change raise the version in `tools/install.sh`, because the pages link `game.js?v=N`.

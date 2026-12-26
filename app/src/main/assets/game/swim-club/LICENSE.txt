@@ -1,0 +1,1 @@
+Body: MakeHuman hm08 (CC0). Motion: CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu.
