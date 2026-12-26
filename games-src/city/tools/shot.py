@@ -4,8 +4,8 @@ class HH(http.server.SimpleHTTPRequestHandler):
 def serve(p): h=http.server.ThreadingHTTPServer(('127.0.0.1',p),functools.partial(HH,directory='/tmp/wsite'));threading.Thread(target=h.serve_forever,daemon=True).start()
 ARGS=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]
 class W:
-    def __init__(s,p,w=960,h=540,port=8870,q=1,touch=False):
-        serve(port); s.er=[]; s.b=p.chromium.launch(args=ARGS); c=s.b.new_context(viewport={'width':w,'height':h},has_touch=touch,is_mobile=touch); s.g=c.new_page(); s.g.on('pageerror',lambda e:s.er.append(str(e)[:600])); s.g.on('console',lambda m:s.er.append(m.text[:900]) if m.type in('error','warning') else 0); s.g.goto(f'http://127.0.0.1:{port}/game/city/index.html#test&q{q}')
+    def __init__(s,p,w=960,h=540,port=8870,q=1,touch=False,z='central'):
+        serve(port); s.er=[]; s.b=p.chromium.launch(args=ARGS); c=s.b.new_context(viewport={'width':w,'height':h},has_touch=touch,is_mobile=touch); s.g=c.new_page(); s.g.on('pageerror',lambda e:s.er.append(str(e)[:600])); s.g.on('console',lambda m:s.er.append(m.text[:900]) if m.type in('error','warning') else 0); s.g.goto(f'http://127.0.0.1:{port}/game/city/index.html#test&q{q}&z={z}')
         try: s.g.wait_for_function('window.__w',timeout=120000)
         except Exception: print('ERR',s.er[:4]); raise SystemExit
         s.i=[]

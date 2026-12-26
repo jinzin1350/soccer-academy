@@ -1,12 +1,12 @@
 import sys,time; sys.path.insert(0,'/home/claude/world/tools'); t0=time.time()
 import importlib; ZN_=sys.argv[1]; Z=importlib.import_module({'central':'far'}.get(ZN_,ZN_)); from geo import *; g,col,fl,marks=Z.g,Z.col,Z.fl,Z.marks; import trimesh, cv2, embreex
 from embreex import rtcore_scene as rc; from embreex.mesh_construction import TriangleMesh
-ALB=dict(plain=.8,stone=.62,rough=.50,brick=.30,plaster=.75,cobble=.42,pave=.42,slabs=.42,roof=.32,window=.2,winB=.2,shutter=.2,door=.2,shopA=.3,inside=.3,clay=.5,wood=.5,copper=.45,forest=.12,grass=.18,metal=.5,clock=.8,screen=.05,wing=.8,sand=.5)
-RAT=dict(roof=(1.4,.8,.55),brick=(1.4,.75,.6),forest=(.7,1.2,.6),grass=(.7,1.2,.5),copper=(1.5,.9,.6))
+ALB=dict(plain=.8,stone=.62,rough=.50,brick=.30,plaster=.75,cobble=.42,pave=.42,slabs=.42,roof=.32,window=.2,winB=.2,shutter=.2,door=.2,shopA=.3,inside=.3,clay=.5,wood=.5,copper=.45,forest=.12,grass=.18,metal=.5,clock=.8,screen=.05,wing=.8,sand=.5,mural=.35,court=.3,pitch=.2,clad=.12,seat=.15,trainA=.3,trainB=.3,stadA=.2,sedum=.2)
+RAT=dict(clad=(.4,1.3,.8),seat=(.4,1.3,.8),sedum=(.9,1.2,.4),mural=(1.2,.9,.7),roof=(1.4,.8,.55),brick=(1.4,.75,.6),forest=(.7,1.2,.6),grass=(.7,1.2,.5),copper=(1.5,.9,.6))
 SUN=np.array([-.52,.78,.42]);SUN/=np.linalg.norm(SUN); SKY=np.array([.62,.80,1.05]);HOR=np.array([.95,.97,1.0]); SUNC=np.array([1.,.93,.80])*2.6
 V=[];Fc=[];A=[];o=0; ra=np.random.default_rng(1)
 for p in g.p:
-    if p['m'] in('glass','lamp'): continue
+    if p['m'] in('glass','lamp','mesh'): continue
     if p['m']=='leaf':
         a,b,d=p['P'][0],p['P'][1],p['P'][3]; k=7; u=ra.uniform(.05,.8,(k,2)); s=.24; q0=a+(b-a)*u[:,:1]+(d-a)*u[:,1:]; v=np.stack([q0,q0+(b-a)*s,q0+(d-a)*s*.9+(b-a)*s*.4],1).reshape(-1,3); f=np.arange(3*k).reshape(-1,3); al=np.tile([[.10,.20,.05]],(k,1))
     else: v=p['P'];f=p['F'];al=p['C'][f].mean(1)*ALB[p['m']]*np.array(RAT.get(p['m'],(1,1,1)))

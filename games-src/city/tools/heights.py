@@ -5,7 +5,7 @@ def cr(z): return 5*np.sin((np.asarray(z,float)-62)/24)
 def hr(z): return TOP*np.clip((60-np.asarray(z,float))/126,0,1)
 K.H=staticmethod(hr);K.cx=staticmethod(cr); rnd=random.Random(5); WW=6.0
 kit.KINDS[:]=[('plaster','#f2c45a'),('plaster','#e2816a'),('plaster','#8cc0d0'),('stone','#f4e2bd'),('plaster','#f0d28a'),('plaster','#e79a78'),('brick','#f0bfa0'),('plaster','#a9cfc0')]
-marks.update(cell=28,mid=[0,-50],farat=165,water=-32.,spawn=[0,0,54,pi],name='Stadium Heights')
+marks.update(cell=34,mid=[0,-50],farat=165,water=-32.,spawn=[0,0,54,pi],name='Stadium Heights')
 # ================= the street
 zs=np.arange(66,-67,-1.); fl.append(dict(k='strip',z0=66.,st=-1.,x0=[round(float(cr(z)-WW),2) for z in zs],x1=[round(float(cr(z)+WW),2) for z in zs],y=[round(float(hr(z)),3) for z in zs]))
 ground('cobble',lambda z:cr(z)-WW-.6,lambda z:cr(z)+WW+.6,66,-66,'#f3e6d4')
@@ -47,6 +47,7 @@ edge(3.6,-65,-1,1.0,'mural')
 def slope(z0,z1,d0,d1,side,lift,rise,mat='grass'):
     n=int(abs(z0-z1)/2)+1;m=11;Z=np.linspace(z0,z1,n);T_=np.linspace(0,1,m); X=cr(Z)[:,None]+side*(d0+(d1-d0)*T_[None]);ZZ=np.repeat(Z[:,None],m,1);Y=hr(ZZ)+lift+rise*T_[None]**.9+.35*np.sin(X*.7)*np.sin(ZZ*.5)*np.minimum(1,T_[None]*4); P=np.stack([X,Y,ZZ],-1); gu=np.gradient(P,axis=1);gv=np.gradient(P,axis=0);N=np.cross(gv,gu);N*=np.sign(N[...,1:2]);i=(np.arange(n-1)[:,None]*m+np.arange(m-1)).ravel();F=np.concatenate([np.stack([i,i+1,i+m+1],1),np.stack([i,i+m+1,i+m],1)]);PP=P.reshape(-1,3);t=np.cross(PP[F[0][1]]-PP[F[0][0]],PP[F[0][2]]-PP[F[0][0]]);F=F if t[1]>0 else F[:,::-1];g.add(mat,PP,N.reshape(-1,3),PP[:,[0,2]]/4,F,'#ffffff')
     return lambda z,d:float(hr(z)+lift+rise*max(0,(d-d0)/(d1-d0))**.9)
+for i in range(9): d=WW+.6+i*2.7;g.box('rough',float(cr(.95))-d-1.35,float(hr(1))-2,.95,2.72,3.3+9.5*(max(0,d+1.4-6.4)/23.5)**.9,.35,'#ecdcb8',skip='u')
 sl=slope(0.8,-66,WW+.45,30,-1,.85,9.5); r=random.Random(9)
 for _ in range(95):
     z=r.uniform(-65,-1);d=WW+1.2+abs(r.gauss(0,1))*4.2
@@ -60,7 +61,7 @@ for i,(z,d) in enumerate(((-9,24),(-22,22),(-36,25),(-49,22),(-60,25))):
 # ================= the cage
 YC=float(hr(35)); X0,X1,Z1_,Z0_=3.6,14.8,32.,11.
 g.quad('slabs',(-1.5,YC,37.6),(22,YC,37.6),(22,YC,3),(-1.5,YC,3),'#e2d6c0',sub=.8);g.p[-1]['k']=2;floor('flat',[(-3,37.4),(21.6,37.4),(21.6,3.6),(-3,3.6)],YC-.0)
-edge(33.6,1.5,1,.35,'mural',rl=1); B(9,38.2,14,.5); g.box('rough',10,YC-6,3.2,26,9.5,.5,'#ecdcb8',skip='u');g.box('mural',10,YC+.1,3.48,23,2.4,.02,'#ffffff',skip='ublr',uv=(0,0,2.6,1));B(10,3.2,13,.4)
+edge(33.6,1.5,1,.35,'mural',rl=1); B(12.8,38.2,10.6,.5); g.box('rough',10,YC-6,3.2,26,9.5,.5,'#ecdcb8',skip='u');g.box('mural',10,YC+.1,3.48,23,2.4,.02,'#ffffff',skip='ublr',uv=(0,0,2.6,1));B(13.4,3.2,10.2,.4)
 def fence(pts,y,h=2.4,base=.95,col='#4a4e52',mural=1):
     u=0
     for a,b in zip(pts,pts[1:]):
@@ -119,7 +120,7 @@ Zs=np.linspace(-23.6,-37.4,6); u=0
 for a,b in zip(Zs,Zs[1:]):
     pa,pb=(xw(a)+.3,a),(xw(b)+.3,b);l=math.hypot(pa[0]-pb[0],pa[1]-pb[1]);g.quad('mural',(pb[0],float(hr(b))-.2,pb[1]),(pa[0],float(hr(a))-.2,pa[1]),(pa[0],YTR+.05,pa[1]),(pb[0],YTR+.05,pb[1]),uv=((u+l)/8,0,u/8,.9))if 0 else g.quad('mural',(pb[0],float(hr(b))-.2,pb[1]),(pa[0],float(hr(a))-.2,pa[1]),(pa[0],YTR+.05,pa[1]),(pb[0],YTR+.05,pb[1]),uv=(u/8,0,(u+l)/8,.9)); g.bar('stone',(pa[0]+.1,YTR+.06,pa[1]),(pb[0]+.1,YTR+.06,pb[1]),.5,.14,STONE);rail(g,[(pa[0]+.15,YTR+.1,pa[1]),(pb[0]+.15,YTR+.1,pb[1])],.95,.17);u+=l
     B((pa[0]+pb[0])/2,(a+b)/2,l/2,.2,float(np.arctan2(-(pb[1]-pa[1]),pb[0]-pa[0])),float(hr(b))-3,YTR+1.1)
-ys2=float(hr(-21.6)); xs2=stairs(-23.6,-19.6,YTR-ys2,ys2,4,xw(-21.6)+.1,YTR); edge(-44.5,-66,1,.9,'mural')
+ys2=float(hr(-21.6)); xs2=stairs(-23.6,-19.6,YTR-ys2,ys2,4,xw(-21.6)-.35,YTR); edge(-47.2,-66,1,.9,'mural')
 def training(x0,z0,W,D):   # front to the west: local x runs to the south, z outwards
     WD='#e08a3c';DK='#1c3a30';h1,h2=3.7,3.5; r=random.Random(2)
     with g.push(x0,YTR,z0,-pi/2):   # local: x 0..W along +z world, z towards -x world
@@ -136,7 +137,7 @@ def training(x0,z0,W,D):   # front to the west: local x runs to the south, z out
             with g.push(ax,0,az,ry):
                 hs=[];n=max(2,round(L_/5))
                 for i in range(n): c=(i+.5)*L_/n;hs+=[(c-1.7,1.1,c+1.7,3.0),(c-1.7,h1+1.0,c+1.7,h1+2.8)]
-                g.wall('wood',0,.55,L_,h1+h2,0,hs,WD,sub=.9);[g.box('wood',k*.42+.2,.55,.03,.05,h1+h2-.55,.05,'#b8662a',skip='b',sub=3) for k in range(int(L_/.42)) if not any(q[0]-.05<k*.42+.2<q[2]+.05 for q in hs)]
+                k0=len(g.p);g.wall('wood',0,.55,L_,h1+h2,0,hs,WD,sub=.9);[p.__setitem__('U',p['U'][:,::-1].copy()) for p in g.p[k0:]];[g.box('wood',k*.42+.2,.55,.03,.05,h1+h2-.55,.05,'#b8662a',skip='b',sub=3) for k in range(int(L_/.42)) if not any(q[0]-.05<k*.42+.2<q[2]+.05 for q in hs)]
                 for q in hs: g.quad('trainB',(q[0],q[1],-.1),(q[2],q[1],-.1),(q[2],q[3],-.1),(q[0],q[3],-.1),uv=(0,.2,.8,1),sub=1.5);[g.box('plain',q[0]+(q[2]-q[0])*k/4,q[1],-.02,.09,q[3]-q[1],.12,DK,sub=3) for k in range(5)];[g.box('plain',(q[0]+q[2])/2,yy,-.02,q[2]-q[0]+.1,.09,.14,DK,sub=3) for yy in(q[1]-.04,q[3]-.05)]
         # the balcony
         g.box('wood',W/2,h1-.05,.55,W+.4,.4,1.9,'#d47c30',sub=.9); 
@@ -206,7 +207,7 @@ def stadium():
         for i in range(0,n*2): t=pi*i/n;  
         # stands
         ring('stone',26.6,18.6,-.2,26.6,18.6,1.15,'#d4ccbc',skip=tun,flip=1);ring('stone',26.6,18.6,1.15,27.4,19.4,1.15,'#d4ccbc',skip=tun,flip=1)
-        ring('seat',27.4,19.4,1.15,35.4,27.4,6.3,skip=tun,flip=1);ring('stone',35.4,27.4,6.3,36.6,28.6,6.3,'#cfc7b8',flip=1);ring('stadA',36.6,28.6,6.3,36.6,28.6,8.2,uv=(.42,.45,.60,.95),flip=1);ring('plain',36.6,28.6,8.2,35.8,27.8,8.9,'#e4e8e8',flip=1);ring('plain',35.8,27.8,8.9,35.9,27.9,9.5,'#e4e8e8',flip=1)
+        ring('seat',27.4,19.4,1.15,35.4,27.4,6.3,skip=tun,flip=1);ring('stone',35.4,27.4,6.3,36.6,28.6,6.3,'#cfc7b8',flip=1);ring('plain',36.6,28.6,6.3,36.6,28.6,8.2,'#33424a',flip=1);[g.box('lamp',36.3*cos(t),7.7,28.3*sin(t),.5,.12,.12,'#fff0c8',sub=9) for t in np.linspace(0,2*pi,49)[:-1]];ring('plain',36.6,28.6,8.2,35.8,27.8,8.9,'#e4e8e8',flip=1);ring('plain',35.8,27.8,8.9,35.9,27.9,9.5,'#e4e8e8',flip=1)
         ring('seat',36.,28.,8.9,43.4,34.4,14.2,flip=1);ring('plain',43.4,34.4,14.2,43.6,34.6,17.0,'#c9cfd0',flip=1)
         for i in range(n):
             if i%3==0 and not tun(A[i]): t=A[i];e=.7/27; [g.quad('slabs',P(t-e*27/a0,a0,b0,h0+.05),P(t+e*27/a0,a0,b0,h0+.05),P(t+e*27/a1,a1,b1,h1+.05),P(t-e*27/a1,a1,b1,h1+.05),'#c9c2b4',sub=2.4) for a0,b0,h0,a1,b1,h1 in((27.4,19.4,1.15,35.4,27.4,6.3),(36.,28.,8.9,43.4,34.4,14.2))]
@@ -279,13 +280,13 @@ rs=np.random.RandomState(12); Kn=[(rs.uniform(.008,.03),rs.uniform(0,6.28),rs.un
 def fn(x,z): return sum(a*np.sin(f*(x*np.cos(t)+z*np.sin(t))+p)*(.02/f)**.7 for f,t,p,a in Kn)
 VY=-30.
 def hh(x,z):
-    x=np.asarray(x,float);z=np.asarray(z,float); y=np.interp(z,[-190,-100,-60,60,75,140],[17,14,13,0,-3,VY]); e=np.maximum(x-41,0); w=np.maximum(-34-x,0); n=np.maximum(-176-z,0)
+    x=np.asarray(x,float);z=np.asarray(z,float); y=np.interp(z,[-190,-100,-60,60,75,140],[17,14,13,0,-3,VY]); xe=np.where(z>38.4,13.,np.where(z>-19,22.6,41.));e=np.maximum(x-xe,0); w=np.maximum(-34-x,0); n=np.maximum(-176-z,0)
     ea=y+(VY-y)*ss(0,72,e)-5*ss(0,5,e)*(1-ss(20,70,e)); riv=ss(20,34,np.abs(x-150-16*np.sin(z/70))); ea=ea*riv+(VY-9)*(1-riv); hill=np.maximum(e-190,0)*.24*(1+.35*fn(x,z)); ea=ea+hill
-    we=y+7*ss(0,10,w)+w*.26*(1+.34*fn(x,z)); no=y+np.minimum(n,200)*.22*(1+.3*fn(x,z)); q=np.where(x>41,ea+np.where(n>0,(no-y)*ss(0,60,n)*(1-ss(20,90,e)),0),np.where(x<-34,we,no)); return np.where((z>66)&(x<=41),np.where(x<-34,we*(1-ss(66,150,z))+VY*ss(66,150,z),y-3*ss(66,70,z)),q)
+    we=y+7*ss(0,10,w)+w*.26*(1+.34*fn(x,z)); no=y+np.minimum(n,200)*.22*(1+.3*fn(x,z)); q=np.where(x>xe,ea+np.where(n>0,(no-y)*ss(0,60,n)*(1-ss(20,90,e)),0),np.where(x<-34,we,no)); return np.where((z>66)&(x<=xe),np.where(x<-34,we*(1-ss(66,150,z))+VY*ss(66,150,z),y-3*ss(66,70,z)),q)
 def patch(x0,x1,z0,z1,st):
     xs=np.arange(x0,x1+.1,st);zs_=np.arange(z0,z1+.1,st);X,Z=np.meshgrid(xs,zs_);Y=hh(X,Z);n,m=X.shape
     if st>9: Y=Y-14*ss(0,60,np.minimum(np.minimum(X+230,300-X),np.minimum(Z+330,190-Z))+30)-1.5
-    e=1.5;N=np.stack([hh(X-e,Z)-hh(X+e,Z),np.full_like(X,2*e),hh(X,Z-e)-hh(X,Z+e)],-1).reshape(-1,3);P=np.stack([X,Y,Z],-1).reshape(-1,3);i=(np.arange(n-1)[:,None]*m+np.arange(m-1)).ravel();F=np.concatenate([np.stack([i,i+m,i+m+1],1),np.stack([i,i+m+1,i+1],1)]);ce=P[F].mean(1);core=(ce[:,0]>-31)&(ce[:,0]<40)&(ce[:,2]>-172)&(ce[:,2]<66);F=F[~core];use=np.unique(F);mp=np.full(len(P),-1);mp[use]=np.arange(len(use));k=ss(6,40,P[:,1]-VY)[:,None];c=lin(hexc('#c6d98a'))*(1-k)+lin(hexc('#ffffff'))*k;vn=(.80+.4*(np.sin(P[:,0]*.031+P[:,2]*.017)*np.sin(P[:,2]*.043-P[:,0]*.011)*.5+.5))[:,None];c=c*vn;far=ss(260,700,np.hypot(P[:,0],P[:,2]))[:,None];c=c*(1-far*.45)+lin(hexc('#b8d2e8'))*far*.45
+    e=1.5;N=np.stack([hh(X-e,Z)-hh(X+e,Z),np.full_like(X,2*e),hh(X,Z-e)-hh(X,Z+e)],-1).reshape(-1,3);P=np.stack([X,Y,Z],-1).reshape(-1,3);i=(np.arange(n-1)[:,None]*m+np.arange(m-1)).ravel();F=np.concatenate([np.stack([i,i+m,i+m+1],1),np.stack([i,i+m+1,i+1],1)]);ce=P[F].mean(1);core=(ce[:,0]>-31)&(ce[:,0]<np.where(ce[:,2]>38.4,12,np.where(ce[:,2]>-19,21.6,40)))&(ce[:,2]>-172)&(ce[:,2]<66);F=F[~core];use=np.unique(F);mp=np.full(len(P),-1);mp[use]=np.arange(len(use));k=ss(6,40,P[:,1]-VY)[:,None];c=lin(hexc('#c6d98a'))*(1-k)+lin(hexc('#ffffff'))*k;vn=(.80+.4*(np.sin(P[:,0]*.031+P[:,2]*.017)*np.sin(P[:,2]*.043-P[:,0]*.011)*.5+.5))[:,None];c=c*vn;far=ss(260,700,np.hypot(P[:,0],P[:,2]))[:,None];c=c*(1-far*.45)+lin(hexc('#b8d2e8'))*far*.45
     g.add('forest',P[use],N[use],(P[use][:,[0,2]]*[1,-1])/SIZE['forest'],mp[F],c[use])
 patch(-230,300,-330,190,9.);patch(-900,960,-1060,620,44.)
 rs2=np.random.RandomState(8).uniform(0,6.28,(6,2))
