@@ -418,5 +418,6 @@ if __name__ == "__main__":
     for s in ("ballon-dor", "golden-boot"): award_page(awards[s])
     awards_index()
     app_index(); sitemap()
-    import hoops_news; hoops_news.build(sys.modules[__name__])   # the basketball stories
+    import hoops_news, sport_news; hoops_news.build(sys.modules[__name__])   # the basketball stories, then the other sports
+    for x in sport_news.SPORTS: sport_news.build(sys.modules[__name__], x)
     print("wrote", len(written), "files; audio for", sum(1 for k in DUR), "stories")

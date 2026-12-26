@@ -1,0 +1,72 @@
+{
+ "kind": "history",
+ "slug": "where-the-belts-come-from",
+ "name": "Where the belts come from",
+ "sub": "A judo idea that changed everything",
+ "facts": {
+  "First": "Black belts in judo, in the 1880s",
+  "Karate": "First black belts on April 12, 1924",
+  "Colours": "From England and France, 1920s and 1930s"
+ },
+ "story": [
+  "Everybody knows it: white belt, yellow belt, black belt. But the old masters of karate had no belts like that. They trained in normal clothes.",
+  "The idea came from judo. Its founder, Jigoro Kano, let his best students wear a black belt in the 1880s, so everyone could see who had learned a lot. Gichin Funakoshi was a friend of his and liked the idea. On April 12, 1924, he gave the first black belts in karate to seven students.",
+  "And the colours? They came later and from far away. In England and then in France, judo teachers noticed that people wanted to see their small steps too. So they put yellow, orange, green, blue and brown between white and black.",
+  "Every dojo does it a little differently. But the meaning is the same everywhere. A belt shows how far you have walked. It does not say that you may stop."
+ ],
+ "try_it": "Draw your own belt road: seven colours, and next to each one a thing you want to be able to do.",
+ "fun_facts": [
+  "The first black belts were for judo.",
+  "Karate got its first black belts in 1924.",
+  "The coloured belts were made popular in Europe."
+ ],
+ "quiz": [
+  {
+   "q": "Which sport had black belts first?",
+   "options": [
+    "Judo",
+    "Tennis",
+    "Football"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many students got the first karate black belts?",
+   "options": [
+    "One",
+    "Seven",
+    "A thousand"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why were the colours added?",
+   "options": [
+    "To look nice in photos",
+    "Because white was too dirty",
+    "To show the small steps"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "International Judo Federation"
+  },
+  {
+   "name": "JudoInfo"
+  },
+  {
+   "name": "The History of Karate Belts and Ranks"
+  }
+ ],
+ "pic": {
+  "who": "You",
+  "belt": "yellow",
+  "move": "belts",
+  "place": "dojo"
+ },
+ "title": "Where the belts come from: A judo idea that changed everything",
+ "description": "Everybody knows it: white belt, yellow belt, black belt. But the old masters of karate had no belts like that. They trained in normal…",
+ "order": 13
+}

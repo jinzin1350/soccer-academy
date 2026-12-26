@@ -1,0 +1,73 @@
+{
+ "kind": "legend",
+ "slug": "anko-itosu",
+ "name": "Anko Itosu",
+ "sub": "The master who made karate for children",
+ "facts": {
+  "Born": "About 1831 in Shuri, Okinawa",
+  "Job": "Secretary to the last king, then karate teacher",
+  "Known": "The Heian forms",
+  "Died": "1915"
+ },
+ "story": [
+  "Long ago karate was a secret. People on Okinawa trained at night, behind walls, and they told nobody. Anko Itosu learned it that way. In the daytime he worked as a secretary for the last king of the island.",
+  "When he was an old man he had a new idea. This should not be a secret. It should be for children. In 1901 he began to teach karate in a school.",
+  "But the old forms were long and hard. So he made five shorter ones, like five steps of a stair. Today many schools call them Heian. If you learn karate, the first of them is often your first form too.",
+  "In 1908 he wrote a famous letter with ten lessons. He explained why karate is good for the body and the mind of every young person. Millions of children bow, turn and block today because one old man opened a door."
+ ],
+ "try_it": "Take a long poem or a long dance and cut it into five small parts. Learn only part one today.",
+ "fun_facts": [
+  "He worked for the last king of his island.",
+  "Gichin Funakoshi was his student.",
+  "He made the first form that many children learn today."
+ ],
+ "quiz": [
+  {
+   "q": "What did Itosu want?",
+   "options": [
+    "Karate for children",
+    "Karate only for kings",
+    "No more karate"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How did he make learning easier?",
+   "options": [
+    "With sweets",
+    "With five shorter forms",
+    "With longer forms"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How did people train in the old days?",
+   "options": [
+    "On television",
+    "In big halls",
+    "In secret"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "Wikipedia"
+  },
+  {
+   "name": "Iain Abernethy"
+  },
+  {
+   "name": "FightingArts.com"
+  }
+ ],
+ "pic": {
+  "who": "Sensei",
+  "belt": "black",
+  "move": "teach",
+  "place": "garden"
+ },
+ "title": "Anko Itosu: The master who made karate for children",
+ "description": "Long ago karate was a secret. People on Okinawa trained at night, behind walls, and they told nobody. Anko Itosu learned it that way. In the daytime…",
+ "order": 8
+}

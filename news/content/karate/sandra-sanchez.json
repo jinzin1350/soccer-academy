@@ -1,0 +1,73 @@
+{
+ "kind": "current",
+ "slug": "sandra-sanchez",
+ "name": "Sandra Sánchez",
+ "sub": "Too old? She won Olympic gold at 39",
+ "facts": {
+  "Country": "Spain",
+  "Born": "September 16, 1981",
+  "Event": "Kata",
+  "Prizes": "Olympic gold, world champion, 36 medals in the top league"
+ },
+ "story": [
+  "When Sandra was four, her parents signed her brother up for karate and Sandra for ballet. Sandra looked through the door at the karate class. That was what she wanted.",
+  "She was good, but for a long time the national team did not call. She heard no, and no again. She even asked a famous coach to train her, and he said no as well. So she came back and asked again. In the end he said yes.",
+  "Her first call for the national team came when she was over thirty, an age when many athletes stop. She trained harder. She became champion of Europe, then champion of the world.",
+  "At the Olympic Games in Tokyo she was one month away from her 40th birthday and 15 years older than her youngest rival. Sandra won the very first Olympic gold medal in the history of karate."
+ ],
+ "try_it": "Think of something you were told you cannot do yet. Practise it for five minutes today, and five minutes tomorrow.",
+ "fun_facts": [
+  "Her parents first took her to ballet.",
+  "She has a place in the Guinness World Records.",
+  "She won her gold medal on her wedding anniversary."
+ ],
+ "quiz": [
+  {
+   "q": "What did her parents choose for her first?",
+   "options": [
+    "Ballet",
+    "Swimming",
+    "Chess"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did she do when the coach said no?",
+   "options": [
+    "She stopped",
+    "She asked again",
+    "She got angry"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How old was she at the Olympics?",
+   "options": [
+    "14",
+    "25",
+    "39"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "Olympics.com"
+  },
+  {
+   "name": "Associated Press"
+  },
+  {
+   "name": "Reuters"
+  }
+ ],
+ "pic": {
+  "who": "Aisha",
+  "belt": "black",
+  "move": "kata",
+  "place": "hall"
+ },
+ "title": "Sandra Sánchez: Too old? She won Olympic gold at 39",
+ "description": "When Sandra was four, her parents signed her brother up for karate and Sandra for ballet. Sandra looked through the door at the karate class. That…",
+ "order": 3
+}

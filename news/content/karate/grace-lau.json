@@ -1,0 +1,73 @@
+{
+ "kind": "current",
+ "slug": "grace-lau",
+ "name": "Grace Lau",
+ "sub": "She kept a promise and became number one",
+ "facts": {
+  "Country": "Hong Kong",
+  "Born": "October 19, 1991",
+  "Event": "Kata",
+  "Prizes": "World champion 2025, World Games gold 2025, Olympic bronze"
+ },
+ "story": [
+  "Grace had an older brother who did karate. When she was eleven she went along to the dojo, tried it, and stayed.",
+  "There are two ways to compete. In kumite you face a partner. In kata you are alone on the mat and show a form against partners nobody can see. Grace chose kata, partly because she did not want her mother to worry about her face.",
+  "At the Olympic Games in Tokyo she won a bronze medal, the first Olympic karate medal ever for Hong Kong. Third in the world is wonderful. But Grace had a bigger picture in her head, and she made a promise: I will become world champion.",
+  "In August 2025 she won gold at the World Games. Then, on the last day of November, she walked out alone in a hall in Cairo and won the World Championships too. No one from Hong Kong had ever done that before. She was 34 years old, and she had been practising for 23 years."
+ ],
+ "try_it": "Do one move you know very slowly, as if you were under water. Then do it again fast. Which one was harder?",
+ "fun_facts": [
+  "She started karate because of her older brother.",
+  "She was the first world champion in karate from Hong Kong.",
+  "She studied creative media at university."
+ ],
+ "quiz": [
+  {
+   "q": "What does Grace do on the mat?",
+   "options": [
+    "Kata, a form alone",
+    "Wrestling",
+    "She is a referee"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who did karate in the family before her?",
+   "options": [
+    "Her grandmother",
+    "Her brother",
+    "Nobody"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where did she become world champion?",
+   "options": [
+    "Paris",
+    "Toronto",
+    "Cairo"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "World Karate Federation"
+  },
+  {
+   "name": "Olympics.com"
+  },
+  {
+   "name": "City University of Hong Kong"
+  }
+ ],
+ "pic": {
+  "who": "Mei",
+  "belt": "black",
+  "move": "knife",
+  "place": "final"
+ },
+ "title": "Grace Lau: She kept a promise and became number one",
+ "description": "Grace had an older brother who did karate. When she was eleven she went along to the dojo, tried it, and…",
+ "order": 1
+}

@@ -1,0 +1,73 @@
+{
+ "kind": "current",
+ "slug": "sajjad-ganjzadeh",
+ "name": "Sajjad Ganjzadeh",
+ "sub": "Olympic gold and a lesson about control",
+ "facts": {
+  "Country": "Iran",
+  "Born": "January 4, 1992, in Tehran",
+  "Event": "Kumite, heavy class",
+  "Prizes": "Olympic gold, world champion 2016, world team champion 2014"
+ },
+ "story": [
+  "Sajjad Ganjzadeh comes from Tehran, the big city below the mountains in Iran. He is broad and strong, and he fights in the class of the heaviest men. In 2014 he won the World Championships with his team, and in 2016 alone.",
+  "The last karate match of the Olympic Games in 2021 was his. His rival, Tareg Hamedi from Saudi Arabia, was quick and led on points. Then Tareg kicked to the head, far too hard. Sajjad fell and doctors came to help him.",
+  "The judges talked for a long time. In karate you must stop your kick in time. That is the most important rule of all, even in an Olympic final. So the gold medal went to Sajjad.",
+  "Later the two men stood next to each other with their medals. It was a sad end for one and a strange one for the other. But children everywhere learned something that day: being strong is good, being in control is karate."
+ ],
+ "try_it": "Hold up a sheet of paper. Punch towards it and stop so close that it moves only from the wind.",
+ "fun_facts": [
+  "He was born in Tehran.",
+  "He was world champion alone and with his team.",
+  "His match was the last one of karate at those Olympic Games."
+ ],
+ "quiz": [
+  {
+   "q": "Which city does he come from?",
+   "options": [
+    "Tehran",
+    "Tokyo",
+    "Toronto"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is the most important rule?",
+   "options": [
+    "Hit hard",
+    "Stop in time, with control",
+    "Jump high"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "With whom did he win in 2014?",
+   "options": [
+    "Alone",
+    "With his brother",
+    "With his team"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "Associated Press"
+  },
+  {
+   "name": "Al Jazeera"
+  },
+  {
+   "name": "World Karate Federation"
+  }
+ ],
+ "pic": {
+  "who": "Sam",
+  "side": "red",
+  "move": "front",
+  "place": "hall"
+ },
+ "title": "Sajjad Ganjzadeh: Olympic gold and a lesson about control",
+ "description": "Sajjad Ganjzadeh comes from Tehran, the big city below the mountains in Iran. He is broad and strong, and he fights in the class of the heaviest men.…",
+ "order": 5
+}

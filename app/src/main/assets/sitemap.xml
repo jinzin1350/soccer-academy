@@ -194,4 +194,23 @@
 <url><loc>https://kickademy.ca/basketball/raptors-champions-2019</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
 <url><loc>https://kickademy.ca/basketball/three-on-three</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
 <!-- /basketball pages -->
+<!-- karate pages (scripts/sport_news.py) -->
+<url><loc>https://kickademy.ca/karate</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://kickademy.ca/karate/stories</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://kickademy.ca/karate/grace-lau</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/karate/ryo-kiyuna</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/karate/sandra-sanchez</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/karate/feryal-abdelaziz</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/karate/sajjad-ganjzadeh</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/karate/natalie-olson</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/karate/gichin-funakoshi</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/karate/anko-itosu</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/karate/chojun-miyagi</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/karate/masami-tsuruoka</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/karate/how-karate-began</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/karate/the-empty-hand</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/karate/where-the-belts-come-from</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/karate/karate-at-the-olympics</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/karate/the-first-kata</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<!-- /karate pages -->
 </urlset>

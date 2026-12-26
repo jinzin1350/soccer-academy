@@ -1,0 +1,73 @@
+{
+ "kind": "current",
+ "slug": "ryo-kiyuna",
+ "name": "Ryo Kiyuna",
+ "sub": "The champion from the island of karate",
+ "facts": {
+  "Country": "Japan",
+  "Born": "July 12, 1990, in Okinawa",
+  "Event": "Kata",
+  "Prizes": "Olympic gold, 4 world titles in kata"
+ },
+ "story": [
+  "Okinawa is a warm island in the south of Japan. Karate was born there. But for more than a hundred years of Olympic Games, nobody from Okinawa had ever won a gold medal. Ryo Kiyuna wanted to be the first.",
+  "In ninth grade he joined the school of a famous teacher, Tsuguo Sakumoto. The training was simple and hard: the same moves, again and again, until every step was exactly right. Ryo became world champion in 2014, in 2016, in 2018 and in 2021.",
+  "In August 2021 karate was at the Olympic Games for the first time. Ryo stepped onto the mat in Tokyo. He was so strong and so exact that the judges put him first from the beginning to the end.",
+  "At the medal ceremony he held something in his hand. It was a photo of his mother, who had died two years before. She had always dreamed of this gold medal. Now she stood on the top step with him."
+ ],
+ "try_it": "Choose one move and do it ten times. Do not count the fast ones. Count only the ones that look exactly the same.",
+ "fun_facts": [
+  "He was the first person from Okinawa to win an Olympic gold medal.",
+  "He won four world titles alone and more with his team.",
+  "He joined his teacher’s school in ninth grade."
+ ],
+ "quiz": [
+  {
+   "q": "Where was karate born?",
+   "options": [
+    "On Okinawa",
+    "In London",
+    "In Canada"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did Ryo hold on the podium?",
+   "options": [
+    "A trophy",
+    "A photo of his mother",
+    "A flag of Spain"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How did he become so good?",
+   "options": [
+    "Luck",
+    "New shoes",
+    "The same moves again and again"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "Olympics.com"
+  },
+  {
+   "name": "Nippon.com"
+  },
+  {
+   "name": "Ryukyu Shimpo"
+  }
+ ],
+ "pic": {
+  "who": "Kai",
+  "belt": "black",
+  "move": "punch",
+  "place": "garden"
+ },
+ "title": "Ryo Kiyuna: The champion from the island of karate",
+ "description": "Okinawa is a warm island in the south of Japan. Karate was born there. But for more than a hundred years of Olympic Games, nobody from Okinawa had…",
+ "order": 2
+}

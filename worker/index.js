@@ -1,5 +1,5 @@
 // Kickademy site router.
-// The front page (/) is home.html, for every sport; /soccer, /swim and /basketball are soccer.html, swim.html and basketball.html. /a/<academy>/ and
+// The front page (/) is home.html, for every sport; /soccer, /swim, /basketball and /karate are the pages of the sports. /a/<academy>/ and
 // /join/<academy> are the app wearing that academy's name and logo, so adding it to a
 // home screen gives the academy's own app. /api/* and /v/* are the training videos and
 // the academy logo upload. Every other path is served as before: files by name, and
@@ -26,7 +26,8 @@ const SUPABASE_KEY = "sb_publishable_oT5pYRHhOP98QzbHu7fCsw_CyRCTKMC";   // publ
 const PART_SIZE = 10 * 1024 * 1024;
 const GIVE_UP_MS = 6 * 60 * 60 * 1000;   // a queued video still failing after 6 hours is marked failed
 // what each sport changes outside the app's own code: the browser bar, the class on <html> and the Bolt icon
-const SPORT_LOOK = { swimming: { bar: "#051A2C", css: "swim", icon: "swim-" }, basketball: { bar: "#0B1730", css: "hoops", icon: "hoops-" } };
+const SPORT_LOOK = { swimming: { bar: "#051A2C", css: "swim", icon: "swim-" }, basketball: { bar: "#0B1730", css: "hoops", icon: "hoops-" },
+  karate: { bar: "#0E0F12", css: "karate", icon: "karate-" } };
 const GITHUB_REPO = "jinzin1350/soccer-academy";
 const WORKFLOW = "compress-video.yml";
 const OIDC_ISSUER = "https://token.actions.githubusercontent.com";
@@ -427,7 +428,7 @@ async function academyPage(request, env, url) {
         const obj = await env.VIDEOS.get(`brand/${slug}/${info.brand.v}/${file}`);
         if (obj) return new Response(obj.body, { headers: { "content-type": "image/png", "cache-control": "public, max-age=86400" } });
       }
-      // the standard Bolt icon; a swimming or basketball academy gets Bolt in that kit
+      // the standard Bolt icon; an academy of another sport gets Bolt in that kit
       const std = await env.ASSETS.fetch(new Request(`${url.origin}/${(info && SPORT_LOOK[info.sport] || { icon: "" }).icon}${file}`));
       return new Response(std.body, { status: std.status, headers: { "content-type": "image/png", "cache-control": "public, max-age=3600" } });
     }

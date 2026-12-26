@@ -1,0 +1,73 @@
+{
+ "kind": "legend",
+ "slug": "masami-tsuruoka",
+ "name": "Masami Tsuruoka",
+ "sub": "The father of Canadian karate",
+ "facts": {
+  "Born": "January 12, 1929, in Cumberland, British Columbia",
+  "Home": "Toronto, Ontario",
+  "Known": "First karate dojo in Canada, 1958",
+  "Died": "2014"
+ },
+ "story": [
+  "Masami Tsuruoka was born in Canada, in a small town in British Columbia. During the Second World War his family had to live in a camp, only because their parents had come from Japan. That was a great injustice. After the war he and his father moved to Japan.",
+  "There he learned karate and earned his black belt. In 1956 he came back to Canada. Almost nobody here had ever seen karate.",
+  "He taught in a small gym on Danforth Avenue in Toronto. Then, in 1958, he rented an old bowling alley on Queen Street and opened the first karate dojo in Canada. In the daytime he worked at other jobs. In the evening he taught, seven days a week.",
+  "A few years later he held the first karate tournament in Canada and helped to start the national association. When you bow in a dojo in Ontario today, a little piece of that began in a bowling alley."
+ ],
+ "try_it": "Ask your Sensei who their teacher was, and who taught that teacher. You belong to a long line.",
+ "fun_facts": [
+  "The first dojo in Canada was an old bowling alley.",
+  "He held the first karate tournament in Canada.",
+  "He received the Order of Ontario."
+ ],
+ "quiz": [
+  {
+   "q": "Where was the first karate dojo in Canada?",
+   "options": [
+    "In Toronto",
+    "In Paris",
+    "On a ship"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was the room before?",
+   "options": [
+    "A school",
+    "A bowling alley",
+    "A church"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "When did it open?",
+   "options": [
+    "1858",
+    "2008",
+    "1958"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "Tsuruoka Karate"
+  },
+  {
+   "name": "Karate Ontario history"
+  }
+ ],
+ "pic": {
+  "who": "Kai",
+  "belt": "black",
+  "move": "teach",
+  "place": "dojo"
+ },
+ "title": "Masami Tsuruoka: The father of Canadian karate",
+ "description": "Masami Tsuruoka was born in Canada, in a small town in British Columbia. During the Second World War his family had to live in a camp, only because…",
+ "order": 10
+}

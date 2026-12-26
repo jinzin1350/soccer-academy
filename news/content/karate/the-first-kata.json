@@ -1,0 +1,73 @@
+{
+ "kind": "history",
+ "slug": "the-first-kata",
+ "name": "The first kata",
+ "sub": "21 moves and two shouts",
+ "facts": {
+  "Name": "Heian Shodan",
+  "Moves": "21",
+  "Shape": "Like a capital letter I",
+  "Shouts": "2"
+ },
+ "story": [
+  "Most people who learn karate begin with the same small journey. It has 21 moves and takes less than a minute. Its name is Heian Shodan.",
+  "Imagine a big letter I on the floor. You turn left, you turn right, you walk up the middle, you turn again, and you come back. All the time you block, step and punch against partners who are only in your head.",
+  "Two times you shout as loud as you can. It is called kiai. The first shout comes with the ninth move, the third rising block. The second one comes with move seventeen, a punch.",
+  "If you did every step the same length, something nice happens: you finish on the very same spot where you began. Anko Itosu made the Heian forms more than a hundred years ago for school children. Heian means peace and calm."
+ ],
+ "try_it": "Put a coin on the floor where you start. Walk through your form. Do you finish on the coin?",
+ "fun_facts": [
+  "The form has 21 moves.",
+  "You shout two times.",
+  "You can learn it in our game Kata Road."
+ ],
+ "quiz": [
+  {
+   "q": "How many moves are there?",
+   "options": [
+    "21",
+    "5",
+    "100"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which letter do you walk?",
+   "options": [
+    "The letter O",
+    "The letter I",
+    "The letter Z"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where do you finish?",
+   "options": [
+    "At the door",
+    "Next to Sensei",
+    "Where you began"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "Wikipedia"
+  },
+  {
+   "name": "Shotokan Karate of America"
+  },
+  {
+   "name": "Kata text books"
+  }
+ ],
+ "pic": {
+  "who": "Noah",
+  "belt": "orange",
+  "move": "kata",
+  "place": "garden"
+ },
+ "title": "The first kata: 21 moves and two shouts",
+ "description": "Most people who learn karate begin with the same small journey. It has 21 moves and takes less than a minute. Its name is Heian…",
+ "order": 15
+}

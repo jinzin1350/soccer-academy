@@ -1,0 +1,73 @@
+{
+ "kind": "current",
+ "slug": "feryal-abdelaziz",
+ "name": "Feryal Abdelaziz",
+ "sub": "The student who made Egypt sing",
+ "facts": {
+  "Country": "Egypt",
+  "Born": "February 16, 1999, in Cairo",
+  "Event": "Kumite",
+  "Prizes": "Olympic gold"
+ },
+ "story": [
+  "Feryal lives in Cairo, a huge and noisy city on the river Nile. She likes to read and to draw. When she was seven she began karate, and later she studied pharmacy, so that one day she could help people get well.",
+  "In 2021 she went to the Olympic Games in Tokyo. She was 22, and she was not the favourite. In the last match stood the number one of the world.",
+  "Feryal stayed calm. She did not run in. She waited for the right moment, scored, and gave nothing away. When the time was over the board said two to zero.",
+  "No woman from Egypt had ever won an Olympic gold medal. In the hall they played the song of her country. It had not been heard at the Olympics for 17 years."
+ ],
+ "try_it": "Play the waiting game: stand in front of a friend. The one who moves first loses. Who can stay calm for longer?",
+ "fun_facts": [
+  "She was the first Egyptian woman with an Olympic gold medal.",
+  "Her hobbies are reading and drawing.",
+  "In the final she did not let in one single point."
+ ],
+ "quiz": [
+  {
+   "q": "What did Feryal study?",
+   "options": [
+    "Pharmacy",
+    "Music",
+    "Space"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How did she win the final?",
+   "options": [
+    "She was lucky",
+    "She waited for the right moment",
+    "She shouted the loudest"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What was the score?",
+   "options": [
+    "8 to 7",
+    "1 to 1",
+    "2 to 0"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "Olympics.com"
+  },
+  {
+   "name": "Middle East Eye"
+  },
+  {
+   "name": "The National"
+  }
+ ],
+ "pic": {
+  "who": "Tia",
+  "side": "red",
+  "move": "point",
+  "place": "final"
+ },
+ "title": "Feryal Abdelaziz: The student who made Egypt sing",
+ "description": "Feryal lives in Cairo, a huge and noisy city on the river Nile. She likes to read and to draw. When she was seven she began karate, and later she…",
+ "order": 4
+}

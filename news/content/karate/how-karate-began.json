@@ -1,0 +1,72 @@
+{
+ "kind": "history",
+ "slug": "how-karate-began",
+ "name": "How karate began",
+ "sub": "The secret of a small island",
+ "facts": {
+  "Where": "Okinawa, an island between Japan and China",
+  "When": "Hundreds of years ago",
+  "Old": "People called it simply Te, which means hand"
+ },
+ "story": [
+  "Between Japan and China lies a chain of green islands. The biggest one is Okinawa. For a long time it had its own kings, and ships came from everywhere with silk, stories and new ideas.",
+  "People there had their own way to defend themselves. They called it Te. It means hand. Travellers brought more tricks from China, and the two grew together.",
+  "It was not a sport. There were no belts, no points and no white suits. Teachers showed it to a few students they trusted, often at night. They put the moves into forms, so that nobody would forget them. A form was like a book without paper.",
+  "Around 1900 the secret came into the schools. In 1922 it was shown in Tokyo. From there it travelled to every corner of the world. The books without paper are still alive. You can read them with your arms and legs."
+ ],
+ "try_it": "Make your own form: four moves in a row. Teach it to someone. Now it will not be forgotten.",
+ "fun_facts": [
+  "Te means hand.",
+  "A kata is a way to remember moves without writing.",
+  "Karate came to Tokyo in 1922."
+ ],
+ "quiz": [
+  {
+   "q": "Where does karate come from?",
+   "options": [
+    "Okinawa",
+    "Iceland",
+    "Brazil"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was a form good for?",
+   "options": [
+    "To dance at weddings",
+    "To remember the moves",
+    "To count money"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does Te mean?",
+   "options": [
+    "Foot",
+    "Tree",
+    "Hand"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "Olympedia"
+  },
+  {
+   "name": "Wikipedia"
+  },
+  {
+   "name": "JKA Columbia University"
+  }
+ ],
+ "pic": {
+  "who": "Maya",
+  "belt": "brown",
+  "move": "trio",
+  "place": "garden"
+ },
+ "title": "How karate began: The secret of a small island",
+ "description": "Between Japan and China lies a chain of green islands. The biggest one is Okinawa. For a long time it had its own kings, and ships came from…",
+ "order": 11
+}

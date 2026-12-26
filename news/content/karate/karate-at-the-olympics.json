@@ -1,0 +1,73 @@
+{
+ "kind": "history",
+ "slug": "karate-at-the-olympics",
+ "name": "Karate at the Olympics",
+ "sub": "Eight gold medals for eight countries",
+ "facts": {
+  "When": "August 5 to 7, 2021",
+  "Where": "Nippon Budokan, Tokyo",
+  "Athletes": "82 from 36 countries",
+  "Events": "8"
+ },
+ "story": [
+  "Karate people had dreamed of it for fifty years. In August 2021 it finally happened. At the Olympic Games in Tokyo, karate was there for the first time.",
+  "The hall was the Budokan, the most famous house for the fighting arts in Japan. Two kinds of karate were shown. In kata, one athlete performs alone. In kumite, two athletes meet and score points.",
+  "Then came the wonderful surprise. There were eight gold medals, and they went to eight different countries: Spain, Japan, France, Bulgaria, Serbia, Italy, Egypt and Iran. Every single one went to a different place.",
+  "Karate was not at the next Olympic Games in Paris. But there are World Championships, World Games and children in dojos from Toronto to Tehran. And who knows? Perhaps somebody who reads this story will be there when it comes back."
+ ],
+ "try_it": "Have your own small Olympics at home: one person shows a form, the others give points from 1 to 10 for balance and power.",
+ "fun_facts": [
+  "82 athletes from 36 countries took part.",
+  "Daniel Gaysinsky was Canada’s first Olympic karate athlete.",
+  "All eight gold medals went to different countries."
+ ],
+ "quiz": [
+  {
+   "q": "How many gold medals were there?",
+   "options": [
+    "Eight",
+    "One",
+    "A hundred"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is kata?",
+   "options": [
+    "A match between two",
+    "A form shown alone",
+    "The name of the hall"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "When was karate at the Olympics for the first time?",
+   "options": [
+    "1896",
+    "1964",
+    "2021"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "Olympics.com"
+  },
+  {
+   "name": "Olympedia"
+  },
+  {
+   "name": "Around the Rings"
+  }
+ ],
+ "pic": {
+  "who": "You",
+  "side": "red",
+  "move": "duel",
+  "place": "final"
+ },
+ "title": "Karate at the Olympics: Eight gold medals for eight countries",
+ "description": "Karate people had dreamed of it for fifty years. In August 2021 it finally happened. At the Olympic Games in Tokyo, karate was there for the first…",
+ "order": 14
+}

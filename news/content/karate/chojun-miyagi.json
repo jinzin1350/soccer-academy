@@ -1,0 +1,72 @@
+{
+ "kind": "legend",
+ "slug": "chojun-miyagi",
+ "name": "Chojun Miyagi",
+ "sub": "Hard and soft",
+ "facts": {
+  "Born": "1888 in Naha, Okinawa",
+  "Style": "Goju-ryu",
+  "Died": "1953"
+ },
+ "story": [
+  "Chojun Miyagi grew up in the harbour town of Naha on Okinawa and trained for 15 years with the same teacher. Later he became a teacher himself. The stories say that new students learned no tricks at first. For months they moved stones and trees in his yard. Strong legs first, then karate.",
+  "He also travelled across the sea to China to find out where the old moves came from.",
+  "A tree that is only hard will break in a storm. Grass that is only soft cannot hold anything. Miyagi thought that a person needs both. So he called his karate Goju-ryu: the hard and soft way. A strong fist, and a soft round block. Quick breath out, slow breath in.",
+  "Do you know the old teacher Mr. Miyagi from the Karate Kid films? The writer of the film borrowed the name from Chojun Miyagi."
+ ],
+ "try_it": "Push the wall as hard as you can for five seconds. Then let everything go soft and breathe out. Feel the difference?",
+ "fun_facts": [
+  "Goju means hard and soft.",
+  "He travelled to China to learn more.",
+  "A film teacher has his name."
+ ],
+ "quiz": [
+  {
+   "q": "What does Goju mean?",
+   "options": [
+    "Hard and soft",
+    "High and low",
+    "Red and blue"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did his new students do first?",
+   "options": [
+    "Break boards",
+    "Move stones and trees",
+    "Win a cup"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which film borrowed his name?",
+   "options": [
+    "Star Wars",
+    "Frozen",
+    "The Karate Kid"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "Wikipedia"
+  },
+  {
+   "name": "The History of Karate Belts and Ranks"
+  },
+  {
+   "name": "Goju-ryu schools"
+  }
+ ],
+ "pic": {
+  "who": "Leo",
+  "belt": "black",
+  "move": "outside",
+  "place": "night"
+ },
+ "title": "Chojun Miyagi: Hard and soft",
+ "description": "Chojun Miyagi grew up in the harbour town of Naha on Okinawa and trained for 15 years with the same teacher. Later he became a teacher himself. The…",
+ "order": 9
+}

@@ -1,0 +1,73 @@
+{
+ "kind": "legend",
+ "slug": "gichin-funakoshi",
+ "name": "Gichin Funakoshi",
+ "sub": "The teacher who brought karate to the world",
+ "facts": {
+  "Born": "November 10, 1868, in Shuri, Okinawa",
+  "Job": "School teacher and karate master",
+  "Style": "Shotokan",
+  "Died": "1957 in Tokyo"
+ },
+ "story": [
+  "Gichin was a small and weak baby. When he was about eleven, he began to learn the fighting art of his island from two old masters. He grew stronger, and he stayed friendly and quiet. He became a school teacher.",
+  "In those days hardly anyone outside Okinawa knew karate. In 1922 he was asked to show it in Tokyo. He was already 53. He planned to go home soon after. But so many people wanted to learn that he stayed.",
+  "He liked to write poems and signed them Shoto. That means pine waves: the sound of the wind in the trees. In 1936 his students built a training hall and wrote over the door: Shotokan, the house of Shoto.",
+  "Today Shotokan is the best known style of karate on earth. Funakoshi taught that karate begins and ends with respect. That is why every class still starts with a bow."
+ ],
+ "try_it": "Before your next practice, bow slowly and count to three on the way down. Think: I am ready to learn.",
+ "fun_facts": [
+  "Shotokan means the house of Shoto, his poet’s name.",
+  "He was a school teacher.",
+  "He was over fifty when he brought karate to Tokyo."
+ ],
+ "quiz": [
+  {
+   "q": "What was his job?",
+   "options": [
+    "School teacher",
+    "Fisherman",
+    "King"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What does Shoto mean?",
+   "options": [
+    "Hard fist",
+    "Pine waves",
+    "Big house"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What does karate begin and end with?",
+   "options": [
+    "A shout",
+    "A kick",
+    "Respect"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "Japan Karate Association"
+  },
+  {
+   "name": "Wikipedia"
+  },
+  {
+   "name": "University of Michigan Shotokan Club"
+  }
+ ],
+ "pic": {
+  "who": "Sensei",
+  "belt": "black",
+  "move": "bow",
+  "place": "garden"
+ },
+ "title": "Gichin Funakoshi: The teacher who brought karate to the world",
+ "description": "Gichin was a small and weak baby. When he was about eleven, he began to learn the fighting art of his island from two old masters. He grew stronger,…",
+ "order": 7
+}
