@@ -1,10 +1,10 @@
 // Music, voices and the crowd for every game. The files live next to the games in ../sound/ and come one at a time, when they are needed.
 //  tune: whole songs, one after the other, never the same one twice in a row.  voice: people who talk.  call: the match commentator.
-const V='5',BASE='../sound/'; let A=null,mix=null,mg=null,vg=null,map=null,want=null; const bufs=new Map(),now=()=>A.currentTime,rnd=Math.random;
+const V='1',BASE='../sound/'; let A=null,mix=null,mg=null,vg=null,map=null,want=null; const bufs=new Map(),now=()=>A.currentTime,rnd=Math.random;
 const get=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v==='1'}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,v?'1':'0')}catch{}};
 let vOn=get('kickademy.voice',true),mOn=true,sOn=true;
 export function attach(ctx,out){ if(A===ctx)return;A=ctx;mix=out;mg=A.createGain();mg.gain.value=0;mg.connect(mix);vg=A.createGain();vg.gain.value=1.05;vg.connect(mix);player();load();next();for(const n of ['pointerup','keydown'])addEventListener(n,resume,{passive:true}) }
-const load=()=>want=want||fetch(BASE+'voice.json?v='+V).then(r=>r.ok?r.json():Promise.reject()).then(m=>map=m).catch(()=>{want=null;map=null});
+const load=()=>want=want||fetch(BASE+'voice.json?v=3').then(r=>r.ok?r.json():Promise.reject()).then(m=>map=m).catch(()=>{want=null;map=null});
 // ---- songs. The file is fetched whole and played as a stream, so a long song takes little memory
 const SONGS=['floodlights','cage','theblock','samba','glory','twelveyards','derbyday','victorylap']; let first='floodlights',list=[],el=null,node=null,url='',busy=false,lvl=.3,duck=1,wait=0,hold=false;
 export const theme=n=>{first=n};

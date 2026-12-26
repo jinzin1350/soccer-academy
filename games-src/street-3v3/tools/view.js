@@ -1,6 +1,6 @@
 import * as T from 'three'; import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {loadPlayer,Player,facesReady} from '../src/player.js'; import {defaultPose,F} from '../src/rig.js'; import * as A from '../src/anim.js';
-(async()=>{ const buf=await(await fetch('player.bin')).arrayBuffer(); await document.fonts.load('400 40px "Lilita One"'); loadPlayer(buf); await facesReady();
+(async()=>{ const buf=await(await fetch('people.bin')).arrayBuffer(); await document.fonts.load('400 40px "Lilita One"'); await loadPlayer(buf); await facesReady();
  const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(innerWidth,innerHeight); r.toneMapping=T.NeutralToneMapping; r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap; document.body.appendChild(r.domElement);
  const s=new T.Scene; s.background=new T.Color('#5d7fa8'); const p=new T.PMREMGenerator(r); s.environment=p.fromScene(new RoomEnvironment,.04).texture; s.environmentIntensity=.55;
  const l=new T.DirectionalLight('#fff1dc',2.6); l.position.set(3,5,4); l.castShadow=true; l.shadow.mapSize.set(2048,2048); Object.assign(l.shadow.camera,{left:-4,right:4,top:4,bottom:-4}); l.shadow.normalBias=.02; s.add(l);

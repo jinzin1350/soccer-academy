@@ -1,7 +1,7 @@
 import sys,http.server,threading,functools,io; from playwright.sync_api import sync_playwright; from PIL import Image
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a): pass
-def serve(port): h=http.server.ThreadingHTTPServer(('127.0.0.1',port),functools.partial(H,directory='/tmp/site')); threading.Thread(target=h.serve_forever,daemon=True).start()
+def serve(port): h=http.server.ThreadingHTTPServer(('127.0.0.1',port),functools.partial(H,directory='/tmp/fs2')); threading.Thread(target=h.serve_forever,daemon=True).start()
 ARGS=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]
 class Game:
     def __init__(s,p,w,h,port): s.er=[]; s.b=p.chromium.launch(args=ARGS); g=s.g=s.b.new_page(viewport={'width':w,'height':h}); g.on('pageerror',lambda e:s.er.append(str(e))); g.on('console',lambda m:s.er.append(m.text) if m.type=='error' else 0); g.goto(f'http://127.0.0.1:{port}/game/draw-the-play/index.html#test'); g.wait_for_function("window.__g&&__g.mode==='menu'",timeout=120000); s.ims=[]

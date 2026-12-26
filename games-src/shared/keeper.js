@@ -2,18 +2,18 @@
 // be and when, and works out how a keeper gets there: a hop as the ball is struck, a step towards it, a push from the far
 // leg and then from the near one, flight at full stretch, and a landing on his side.
 import * as T from 'three';
-import {ANK,defaultPose} from './rig.js';
+import {ANK,defaultPose,rigOf,settle} from './rig.js';
 import {ss,sat,mix} from './anim.js';
 import meta from './player-meta.json';
 const {sin,cos,abs,min,max,PI,atan2,hypot,sign}=Math,V=T.Vector3,Q=T.Quaternion,X=new V(1,0,0),Y=new V(0,1,0),Z=new V(0,0,1),A35=35*PI/180;
-const U=1.17,R=meta.names.map(k=>new V(...meta.bones[k])),n=Object.fromEntries(meta.names.map((k,i)=>[k,i])),AN=ANK*U,m=new T.Matrix4;
+let R=rigOf('M').rest; const U=1.17,n=Object.fromEntries(meta.names.map((k,i)=>[k,i])),AN=ANK*U,m=new T.Matrix4;
 const rx=a=>new Q().setFromAxisAngle(X,a),ry=a=>new Q().setFromAxisAngle(Y,a),rz=a=>new Q().setFromAxisAngle(Z,a),v3=(x,y,z)=>new V(x,y,z);
 function basis(down,fwd){const y=down.clone().negate().normalize(),x=new V().crossVectors(y,fwd).normalize(),z=new V().crossVectors(x,y);m.makeBasis(x,y,z);return new Q().setFromRotationMatrix(m)}
 // smooth curve through keys [t,value], without overshoot
 function keys(K,t){ const N=K.length;if(t<=K[0][0])return K[0][1];if(t>=K[N-1][0])return K[N-1][1];let i=0;while(t>K[i+1][0])i++; const sl=j=>(K[j+1][1]-K[j][1])/(K[j+1][0]-K[j][0]),tan=j=>{if(j<=0)return 0;if(j>=N-1)return sl(N-2);const a=sl(j-1),b=sl(j);return a*b<=0?0:2*a*b/(a+b)}; const h=K[i+1][0]-K[i][0],u=(t-K[i][0])/h,a=K[i][1],b=K[i+1][1],p=tan(i)*h,q=tan(i+1)*h,u2=u*u,u3=u2*u; return a*(2*u3-3*u2+1)+p*(u3-2*u2+u)+b*(3*u2-2*u3)+q*(u3-u2) }
 function bend(a,to,pole,l1,l2,stretch){ const d=to.clone().sub(a);let l=d.length();const full=(l1+l2)*.998;let k=1;if(l>full){if(stretch)k=min(stretch,l/full);l=min(l,full*k)}l1*=k;l2*=k;d.normalize();const x=(l*l+l1*l1-l2*l2)/(2*l),h=Math.sqrt(max(0,l1*l1-x*x)),p=pole.clone().addScaledVector(d,-pole.dot(d));if(p.lengthSq()<1e-4)p.set(0,0,1).addScaledVector(d,-d.z);p.normalize();return {mid:a.clone().addScaledVector(d,x).addScaledVector(p,h),end:a.clone().addScaledVector(d,l),p}}
 // g: hip, pq, cq (pelvis, chest), look (a point), hands {L,R: {p, pole}}, feet {L,R: {p, q, pole, free, toe}}. World metres; L is his left, +x
-function solve(H,g){ const P=H.P,b=P.bones; if(!H.keeperSet){P.set(defaultPose(),0,0,0);H.keeperSet=1} P.group.position.set(0,0,0);P.group.rotation.set(0,0,0);P.tilt.position.set(0,0,0);P.tilt.rotation.set(0,0,0);
+function solve(H,g){ const P=H.P,b=P.bones; R=rigOf(P.kind||'M').rest; if(!H.keeperSet){P.set(defaultPose(),0,0,0);H.keeperSet=1} P.group.position.set(0,0,0);P.group.rotation.set(0,0,0);P.tilt.position.set(0,0,0);P.tilt.rotation.set(0,0,0);
  const {pq,cq}=g,sq=pq.clone().slerp(cq,.5); const put=(i,par,from,q)=>{b[i].position.copy(R[i]).sub(R[par]).applyQuaternion(from).add(b[par].position);b[i].quaternion.copy(q)};
  b[0].position.copy(g.hip).divideScalar(U);b[0].quaternion.copy(pq);put(1,0,pq,sq);put(2,1,sq,cq);
  const hp=b[2].position.clone().add(v3(0,.36,0).applyQuaternion(cq)),lk=g.look.clone().divideScalar(U).sub(hp).normalize(),up=v3(0,1,0).applyQuaternion(cq).lerp(Y,.35).normalize(),hx=new V().crossVectors(up,lk).normalize(),hy=new V().crossVectors(lk,hx);m.makeBasis(hx,hy,lk);let hq=new Q().setFromRotationMatrix(m);const an=cq.angleTo(hq);if(an>1.05)hq=cq.clone().slerp(hq,1.05/an); if(g.nod)hq.multiply(rx(g.nod));
@@ -25,7 +25,8 @@ function solve(H,g){ const P=H.P,b=P.bones; if(!H.keeperSet){P.set(defaultPose()
   const f=g.feet[k],t=n['thigh'+k],hip=R[t].clone().sub(R[0]).applyQuaternion(pq).add(b[0].position),L=bend(hip,f.p.clone().divideScalar(U),f.pole,R[t].distanceTo(R[t+1]),R[t+1].distanceTo(R[t+2]));
   // knees and feet stay above the grass
   if(L.mid.y<.075)L.mid.y=.075; if(L.end.y<.06)L.end.y=.06;
-  b[t].position.copy(hip);b[t].quaternion.copy(basis(L.mid.clone().sub(hip),L.p));b[t+1].position.copy(L.mid);const shin=basis(L.end.clone().sub(L.mid),L.p);b[t+1].quaternion.copy(shin); const fq=f.q.clone().slerp(shin.clone().multiply(rx(f.toe??.55)),f.free||0);b[t+2].position.copy(L.end);b[t+2].quaternion.copy(fq);put(t+3,t+2,fq,fq); if(!f.free&&f.heel>0)b[t+3].quaternion.multiply(rx(-min(f.heel,.7))) } }
+  b[t].position.copy(hip);b[t].quaternion.copy(basis(L.mid.clone().sub(hip),L.p));b[t+1].position.copy(L.mid);const shin=basis(L.end.clone().sub(L.mid),L.p);b[t+1].quaternion.copy(shin); const fq=f.q.clone().slerp(shin.clone().multiply(rx(f.toe??.55)),f.free||0);b[t+2].position.copy(L.end);b[t+2].quaternion.copy(fq);put(t+3,t+2,fq,fq); if(!f.free&&f.heel>0)b[t+3].quaternion.multiply(rx(-min(f.heel,.7))); const cl=n['clav'+k];b[cl].position.copy(R[cl]).sub(R[2]).applyQuaternion(cq).add(b[2].position);b[cl].quaternion.copy(cq).slerp(b[i].quaternion.clone().multiply(rz(s*A35)),.12*far) }
+ settle(b,P.kind||'M',1) }
 
 // set position: knees bent, weight on the toes, hands in front, eyes on the ball. hop runs 0..1 over the last moment before the strike
 function ready(o){ const {x,z,time,ball}=o,c=o.crouch||0,h=o.hop||0,air=sin(PI*sat(h/.8)),land=ss(.72,1,h),w=(1-ss(0,.3,h))*(o.calm??1),ph=time*4.4,sw=sin(ph)*w,g={feet:{},hands:{}};

@@ -202,8 +202,8 @@ const SKINC = [0xf1c7a3, 0xe0ac86, 0xc68b62, 0x9c6644, 0x6f4a32];
 
 // The crowd is made of the same people as the players: each pose is drawn once into a small picture,
 // and every seat shows one of those pictures. Red holds skin, green shirt, blue hair and trousers.
-function posed(pose) { const g = playerGeometry("crowd"), n = g.attributes.position.count, b = makeBones(); applyPose(b, pose); for (const x of b) x.updateMatrix();
-  const rest = meta.names.map(k => new THREE.Vector3(...meta.bones[k])), P = new Float32Array(n * 3), N = new Float32Array(n * 3), Z = new Float32Array(n), v = new THREE.Vector3, q = new THREE.Vector3, o = new THREE.Vector3, m = new THREE.Vector3, w0 = new THREE.Vector3;
+function posed(pose) { const g = playerGeometry("crowd"), n = g.attributes.position.count, b = makeBones('C'); applyPose(b, pose, 'C'); for (const x of b) x.updateMatrix();
+  const rest = meta.names.map(k => new THREE.Vector3(...meta.kinds.C.bones[k])), P = new Float32Array(n * 3), N = new Float32Array(n * 3), Z = new Float32Array(n), v = new THREE.Vector3, q = new THREE.Vector3, o = new THREE.Vector3, m = new THREE.Vector3, w0 = new THREE.Vector3;
   for (let i = 0; i < n; i++) { v.fromBufferAttribute(g.attributes.position, i); w0.fromBufferAttribute(g.attributes.normal, i); o.set(0, 0, 0); m.set(0, 0, 0); for (let k = 0; k < 4; k++) { const w = g.attributes.skinWeight.getComponent(i, k); if (!w) continue; const j = g.attributes.skinIndex.getComponent(i, k); q.copy(v).sub(rest[j]).applyMatrix4(b[j].matrix); o.addScaledVector(q, w); q.copy(w0).applyQuaternion(b[j].quaternion); m.addScaledVector(q, w); } o.toArray(P, i * 3); m.normalize().toArray(N, i * 3); Z[i] = g.attributes.za.getX(i); }
   const r = new THREE.BufferGeometry; r.setAttribute("position", new THREE.BufferAttribute(P, 3)); r.setAttribute("normal", new THREE.BufferAttribute(N, 3)); r.setAttribute("zone", new THREE.BufferAttribute(Z, 1)); r.setIndex(g.index); return r; }
 function people(renderer, spots, r, uni) {
