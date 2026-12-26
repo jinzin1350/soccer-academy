@@ -1642,9 +1642,9 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     return Array.isArray(a) ? a.filter(function (x) { return x && typeof x.code === "string" && x.code; }) : [];
   }
   function saveAccounts(a) { lsSet("pr.accounts", JSON.stringify(a.slice(0, 6))); }
-  function rememberAccount(code, role, slug, label) {
+  function rememberAccount(code, role, slug, label, sp) {
     const a = accounts().filter(function (x) { return x.code !== code; });
-    a.unshift({ code: code, role: role, slug: slug, label: label });
+    a.unshift({ code: code, role: role, slug: slug, label: label, sport: sp });
     saveAccounts(a);
   }
   function dropAccount(code) { saveAccounts(accounts().filter(function (x) { return x.code !== code; })); }
@@ -1935,6 +1935,8 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     if (S.kidApp) return kidHead();
     const J = S.gate === "join" ? S.join : null;
     const path = location.pathname;
+    // signed in: the sport asked for at the door has done its job
+    if (S.code && !S.gate && /[?&]sport=/.test(location.search)) { try { history.replaceState(null, "", path); } catch (e) { /* not on a real site */ } }
     let want = path;
     // an academy's own app stays at its own address, whoever is signed in behind the page
     if (S.homeSlug) {
@@ -2160,7 +2162,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     saveCode(code);
     const prev = accounts().find(function (x) { return x.code === code; });
     if (code !== lsGet("pr.adminView")) rememberAccount(code, d.role, S.slug, d.role === "coach" ? (S.settings.academy || "Your academy")
-      : (S.players.length ? listNames(S.players.map(function (p) { return firstName(p.name); })) : (prev && prev.label) || "Your child"));
+      : (S.players.length ? listNames(S.players.map(function (p) { return firstName(p.name); })) : (prev && prev.label) || "Your child"), sportId(S.settings.sport));
     ensureHandoff();
     pushSync();
     chatCheck();
@@ -3484,23 +3486,23 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
   // each sport has its own game: Keep Ball on the pitch, Swim IQ at the pool
   const FOOTBALL_GAMES = [
     { id: "stadium-league", title: "Stadium League", sub: "Eleven a side in a full stadium. Build your club, collect player cards (a new one with every level you reach), make them better, and climb three divisions. Win a match for 20 points on the board, up to 3 a day.",
-      src: "/game/stadium-league/index.html?v=16", img: "/game/stadium-league/cover.webp?v=2", pitch: "3D club football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
+      src: "/game/stadium-league/index.html?v=17", img: "/game/stadium-league/cover.webp?v=2", pitch: "3D club football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
     { id: "street-3v3", title: "Street 3v3", sub: "Real 3D street football: dribble, pass, curl it into the corner. Easy, medium or hard. Win a match for 20 points on the board, up to 3 a day.",
-      src: "/game/street-3v3/index.html?v=16", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
+      src: "/game/street-3v3/index.html?v=17", img: "/game/street-3v3/cover.webp", pitch: "3D street football", tryIt: "Try a match. Coach games are practice and don't go on the board." },
     { id: "draw-the-play", title: "Draw the Play", sub: "Play football by drawing. Draw passes, runs, dribbles, tackles and shots. 100 levels, up to full seven-a-side matches against ten boss teams. Each new level you win puts 20 points on the board, up to 5 a day.",
-      src: "/game/draw-the-play/index.html?v=4", img: "/game/draw-the-play/cover.webp?v=2", pitch: "Play a 3D match by drawing", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+      src: "/game/draw-the-play/index.html?v=5", img: "/game/draw-the-play/cover.webp?v=2", pitch: "Play a 3D match by drawing", tryIt: "Try a level. Coach games are practice and don't go on the board." },
     { id: "dream-draft", title: "Dream Draft", sub: "100 levels against ten teams. Time stops and you choose who gets the ball. Attack, defend, dive in goal, beat the giant keepers and collect 52 cards. Your first win of the day puts 20 points on the board.",
-      src: "/game/dream-draft/index.html?v=5", img: "/game/dream-draft/cover.webp?v=2", pitch: "100 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." },
+      src: "/game/dream-draft/index.html?v=6", img: "/game/dream-draft/cover.webp?v=3", pitch: "100 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." },
     { id: "skill-runner", title: "Skill Runner", sub: "Run through Toronto with the ball at your feet. Jump, nutmeg, dribble past defenders, pass to a friend and shoot at goal. Run 500 metres for 20 points on the board, up to 3 a day.",
-      src: "/game/skill-runner/index.html?v=4", img: "/game/skill-runner/cover.webp", pitch: "3D street run", tryIt: "Try a run. Coach games are practice and don't go on the board." },
+      src: "/game/skill-runner/index.html?v=5", img: "/game/skill-runner/cover.webp", pitch: "3D street run", tryIt: "Try a run. Coach games are practice and don't go on the board." },
     { id: "pitch-crew", title: "Pitch Crew", sub: "Explore twelve Toronto neighbourhoods with the ball. Each one has its own pitch, three different missions and a captain to beat. Missions make your player stronger, captains join your team, and your five play for the City Cup in three stadiums. Each win puts 20 points on the board, up to 8 a day. Your coach’s grades add training XP.",
-      src: "/game/pitch-crew/index.html?v=28", img: "/game/pitch-crew/cover.webp", pitch: "3D street adventure" },
+      src: "/game/pitch-crew/index.html?v=29", img: "/game/pitch-crew/cover.webp", pitch: "3D street adventure" },
     { id: "penalty-duel", title: "Penalty Duel", sub: "A 3D penalty shootout: shoot, then dive to save. Beat the computer, or another player from your academy live online, for 20 points on the board. Up to 3 wins a day.",
-      src: "/game/penalty-duel/index.html?v=11", img: "/game/penalty-duel/cover.webp", pitch: "3D penalty shootout" },
+      src: "/game/penalty-duel/index.html?v=12", img: "/game/penalty-duel/cover.webp", pitch: "3D penalty shootout" },
     { id: "road-to-glory", title: "Road to Glory", sub: "100 levels in ten places: over the wall, through the hoop, from the corner flag, in the snow and on the moon. Plus Wall Rush and a weekly cup. Each new level you clear puts 20 points on the board.",
-      src: "/game/road-to-glory/index.html?v=16", img: "/game/road-to-glory/cover.webp", pitch: "3D free kicks" },
+      src: "/game/road-to-glory/index.html?v=17", img: "/game/road-to-glory/cover.webp", pitch: "3D free kicks" },
     { id: "keep-ball", title: "Keep Ball", sub: "What would you do? 54 football moments in 3D, in 12 sets. Pick your move and watch it happen on the pitch. Each right answer is 10 points, once a day.",
-    src: "/game/keep-ball/index.html?v=28", img: "/game/keep-ball/cover.webp", pitch: "54 football moves" }];
+    src: "/game/keep-ball/index.html?v=29", img: "/game/keep-ball/cover.webp", pitch: "54 football moves" }];
   const SWIM_GAMES = [
     { id: "swim-free", title: "Freestyle School", sub: "Learn freestyle step by step: legs, arms, breathing, then the whole stroke. Draw the arm with your finger, find the right swimmer, and swim for your licence. Each new lesson puts 20 points on the board, up to 3 a day.",
       src: "/game/swim-free/index.html?v=2", img: "/game/swim-free/cover.webp", pitch: "10 lessons", tryIt: "Try a level. Coach games are practice and don't go on the board." },
@@ -3730,7 +3732,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
   // treasure chest (a bonus on the board). This card is for the kids, so it looks like a game.
   const QUEST_ART = {
     "keep-ball": "game/keep-ball/cover.webp", "pitch-crew": "game/pitch-crew/cover.webp", "penalty-duel": "game/penalty-duel/cover.webp",
-    "road-to-glory": "game/road-to-glory/cover.webp", "street-3v3": "game/street-3v3/cover.webp", "stadium-league": "game/stadium-league/cover.webp", "draw-the-play": "game/draw-the-play/cover.webp?v=2", "dream-draft": "game/dream-draft/cover.webp?v=2", "skill-runner": "game/skill-runner/cover.webp", "swim-free": "game/swim-free/cover.webp", "swim-back": "game/swim-back/cover.webp", "swim-breast": "game/swim-breast/cover.webp", "swim-fly": "game/swim-fly/cover.webp", "swim-race": "game/swim-race/cover.webp", "coach-eye": "game/coach-eye/cover.webp", "swim-coach": "game/swim-coach/cover.webp", "swim-relay": "game/swim-relay/cover.webp", "swim-turns": "game/swim-turns/cover.webp", "swim-medley": "game/swim-medley/cover.webp", "swim-iq": "game/swim-iq/question1.webp", "aqua-rush": "game/aqua-rush/cover.svg"
+    "road-to-glory": "game/road-to-glory/cover.webp", "street-3v3": "game/street-3v3/cover.webp", "stadium-league": "game/stadium-league/cover.webp", "draw-the-play": "game/draw-the-play/cover.webp?v=2", "dream-draft": "game/dream-draft/cover.webp?v=3", "skill-runner": "game/skill-runner/cover.webp", "swim-free": "game/swim-free/cover.webp", "swim-back": "game/swim-back/cover.webp", "swim-breast": "game/swim-breast/cover.webp", "swim-fly": "game/swim-fly/cover.webp", "swim-race": "game/swim-race/cover.webp", "coach-eye": "game/coach-eye/cover.webp", "swim-coach": "game/swim-coach/cover.webp", "swim-relay": "game/swim-relay/cover.webp", "swim-turns": "game/swim-turns/cover.webp", "swim-medley": "game/swim-medley/cover.webp", "swim-iq": "game/swim-iq/question1.webp", "aqua-rush": "game/aqua-rush/cover.svg"
   };
   ALL_NEW_GAMES.forEach(function (g) { QUEST_ART[g.id] = g.img.slice(1); });
   const QUEST_FOCUS = { "pitch-crew": "50% 45%", "penalty-duel": "60% 35%", "road-to-glory": "35% 70%", "keep-ball": "50% 55%", "street-3v3": "36% 50%" };
@@ -4801,6 +4803,10 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     const body = el("div", { class: "pad stack" });
     view.appendChild(body);
 
+    // came from another sport's page with an academy open on this phone: one tap goes back to it
+    const back = S.backTo;
+    if (back) body.appendChild(el("button", { class: "btn block", type: "button", id: "backTo",
+      text: "Back to " + (back.label && back.role === "coach" ? back.label : "the academy you had open"), onclick: function () { S.backTo = null; S.newSport = ""; switchAccount(back); } }));
     if (S.gate === "coach") return body.appendChild(coachCodeCard());
     if (S.gate === "new") return body.appendChild(newAcademyCard());
     if (S.gate === "parent") return body.appendChild(findAcademyCard());
@@ -4811,7 +4817,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     body.appendChild(el("h2", { class: "section-title", text: "Who's using this phone?" }));
     [["coach", "i-whistle", "I'm a coach", "Take the register at training and follow every player."],
      ["parent", "i-team", "I'm a parent", "Do the evening check-in and see your child's progress."]
-    ].forEach(function (o) {
+    ].concat(S.newSport ? [["new", "i-plus", SPORTS[S.newSport].create, "Free to set up. It takes about a minute."]] : []).forEach(function (o) {
       body.appendChild(el("button", {
         class: "choice", type: "button", onclick: function () { S.gate = o[0]; render(); window.scrollTo(0, 0); }
       }, [
@@ -8974,6 +8980,26 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
       }
       try { history.replaceState(null, "", location.pathname); } catch (e) { /* not on a real site */ }
     }
+    // from a sport's own page (/app?sport=karate): that sport's sign-in on this phone, not
+    // whichever academy was open last. Nobody is signed out: with none, the way in is that
+    // sport's, with a button back to the academy that was open.
+    const asked = own || !/^https?:$/.test(location.protocol) ? "" : (location.search.match(/[?&]sport=([a-z]+)/) || [])[1] || "";
+    if (asked && SPORTS[asked] && saved && !handed) {
+      const all = accounts(), first = all.find(function (a) { return a.code === saved; });
+      let offline = false;
+      for (const a of all) {                             // sign-ins from before the sport was kept
+        if (a.sport) continue;
+        try { a.sport = sportId((await rpc("pr_join", { p_code: a.code })).sport); }
+        catch (e) { if ((e && e.message) !== "unknown_code") offline = true; }
+      }
+      saveAccounts(all);
+      const mine = all.filter(function (a) { return a.sport === asked; });
+      const starting = /[?&]start=new\b/.test(location.search);
+      if (first && first.sport === asked && !starting) { /* already the right one */ }
+      else if (mine.length && !starting) saved = mine[0].code;
+      else if (!offline || starting) { S.backTo = first || { code: saved, label: "" }; saved = ""; }
+    }
+    if (asked && SPORTS[asked] && !saved) { S.newSport = asked; applySport(asked); }
     if (saved) {
       try { await joinAcademy(saved); }
       catch (e) {
@@ -8986,10 +9012,8 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     // the landing page's "Start your academy" opens the create form straight away
     if (/^https?:$/.test(location.protocol) && /[?&]start=new\b/.test(location.search)) {
       if (!S.code) S.gate = "new";
-      // from a sport's own page: the new academy starts with that sport
-      const from = (location.search.match(/[?&]sport=([a-z]+)/) || [])[1];
-      if (from && from !== "football" && SPORTS[from]) { S.newSport = from; applySport(from); }
-      try { history.replaceState(null, "", "/app"); } catch (e) { /* not on a real site */ }
+      // the sport stays in the address, so a refresh doesn't open another sport
+      try { history.replaceState(null, "", asked && !S.code ? "/app?sport=" + asked : "/app"); } catch (e) { /* not on a real site */ }
     }
     if (hit) {
       const slug = hit[1].toLowerCase();
