@@ -1,0 +1,72 @@
+{
+ "kind": "current",
+ "slug": "sara-parker",
+ "name": "Sara Parker",
+ "sub": "From the school team to the top of the world",
+ "facts": {
+  "Country": "Canada",
+  "From": "Greenfield Park, Quebec",
+  "Plays": "Quarterback",
+  "Big day": "World champion, August 2026"
+ },
+ "story": [
+  "Sara was thirteen when she picked up a football for the first time. She was not dreaming of medals. Her school had a flag team, her friends were going, and she wanted to go with them.",
+  "Thirteen years later she stood on a field in Düsseldorf, Germany, with a maple leaf on her shirt. It was the final of the world championship. Canada against the United States, who had won the title three times in a row.",
+  "It was 14 to 14 at half-time. Sara threw, Canada scored, and then it was 27 to 20. With three seconds left the Americans were only a few yards away. One last try. The defenders of Canada held on, and it was over. World champions!",
+  "Sara was chosen as the best player of the whole tournament. And because of that week, Canada will play at the Olympic Games in Los Angeles in 2028, the first time flag football is part of them."
+ ],
+ "try_it": "Ask a friend to try a new sport with you, just for one day. You both start from zero, and that is the fun of it.",
+ "fun_facts": [
+  "She also played for Concordia University in Montreal.",
+  "In 2025 Canada won bronze at the World Games in China.",
+  "Flag football is very popular in Quebec."
+ ],
+ "quiz": [
+  {
+   "q": "Why did Sara start with flag football?",
+   "options": [
+    "She wanted to go with her friends",
+    "She lost a bet",
+    "Her teacher made her"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who did Canada beat in the final?",
+   "options": [
+    "Japan",
+    "The United States",
+    "Italy"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where will flag football be in 2028?",
+   "options": [
+    "On the Moon",
+    "At the Olympic Games",
+    "Nowhere"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "The Canadian Press"
+  },
+  {
+   "name": "The World Games"
+  },
+  {
+   "name": "Concordia Stingers"
+  }
+ ],
+ "pic": {
+  "who": "Maya",
+  "move": "pass",
+  "place": "stadium"
+ },
+ "title": "Sara Parker: From the school team to the top of the world",
+ "description": "Sara was thirteen when she picked up a football for the first time. She was not dreaming of medals. Her school had a flag team, her friends were…",
+ "order": 1
+}

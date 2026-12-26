@@ -1,0 +1,72 @@
+{
+ "kind": "current",
+ "slug": "housh-doucette",
+ "name": "Darrell “Housh” Doucette",
+ "sub": "He knows where everybody is",
+ "facts": {
+  "Country": "United States",
+  "Born": "June 29, 1989, in New Orleans",
+  "Plays": "Quarterback",
+  "Big days": "World champion again in 2026"
+ },
+ "story": [
+  "Darrell’s first love was not football. It was bowling. His mom, his dad, his uncles and his cousins all bowled, and he grew up between the rolling balls and the falling pins. At school he won a state championship in it.",
+  "But from second grade on he also played flag football. When he was a teenager, a terrible storm called Hurricane Katrina hit New Orleans, and his family had to leave the city. As soon as he finished school, he went back home, and he started to play flag again with friends at university.",
+  "He is not tall, and he was never a star of the big leagues. He became the best at something else: seeing. He looks at the field and knows who will be free in two seconds.",
+  "In March 2026 his team played against famous professionals, with flags instead of tackles. His team won every game. In August he and the United States became world champions again."
+ ],
+ "try_it": "Look at the room for five seconds. Close your eyes. Where is everything? That is how a quarterback trains his eyes.",
+ "fun_facts": [
+  "He has bowled a perfect game: twelve strikes in a row.",
+  "His nickname is Housh.",
+  "He studied how people think. That is called psychology."
+ ],
+ "quiz": [
+  {
+   "q": "What was his first love?",
+   "options": [
+    "Bowling",
+    "Chess",
+    "Skiing"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why did his family leave the city?",
+   "options": [
+    "For a holiday",
+    "Because of a big storm",
+    "To find a lion"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is he very good at?",
+   "options": [
+    "Being tall",
+    "Singing",
+    "Seeing who will be free"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "USA Football"
+  },
+  {
+   "name": "NBC Sports"
+  },
+  {
+   "name": "Team USA"
+  }
+ ],
+ "pic": {
+  "who": "Jay",
+  "move": "pass",
+  "place": "stadium"
+ },
+ "title": "Darrell “Housh” Doucette: He knows where everybody is",
+ "description": "Darrell’s first love was not football. It was bowling. His mom, his dad, his uncles and his cousins all bowled, and he grew up between the rolling…",
+ "order": 3
+}

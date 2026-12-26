@@ -1,0 +1,72 @@
+{
+ "kind": "current",
+ "slug": "chase-and-sydney-brown",
+ "name": "Chase and Sydney Brown",
+ "sub": "Twins from London, Ontario",
+ "facts": {
+  "Country": "Canada",
+  "Born": "March 21, 2000",
+  "Play": "Running back and safety",
+  "Teams in 2026": "Cincinnati Bengals and Atlanta Falcons"
+ },
+ "story": [
+  "Two boys, one face. Chase and Sydney are identical twins from London, Ontario. When they were small, money was short, and the family moved a lot. Their mom became very ill, and a kind helper called Nancy looked after the boys. But the two always had each other, and they had football.",
+  "They played for the London Junior Mustangs. Back then it was the other way round: Sydney ran with the ball, and Chase tried to stop him.",
+  "They left home together to play at a school in Florida, and later they were on the same university team. In 2023 both were picked for the big league, the NFL, but by two different clubs.",
+  "In October 2024 they stood on the same field in different shirts. It was the first time in their lives that they were not on the same team. Their mom sat in the stands and did not know where to look. They call each other almost every evening."
+ ],
+ "try_it": "Do something as a pair today: carry something heavy, cook, or build a tower. Who is good at what?",
+ "fun_facts": [
+  "Chase is a running back: he carries the ball.",
+  "Sydney is a safety: he is the last man of the defence.",
+  "Their mother got well again."
+ ],
+ "quiz": [
+  {
+   "q": "What are Chase and Sydney?",
+   "options": [
+    "Cousins",
+    "Twins",
+    "Neighbours"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where are they from?",
+   "options": [
+    "London in Ontario",
+    "London in England",
+    "Paris"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was new in October 2024?",
+   "options": [
+    "They played against each other",
+    "They stopped playing",
+    "They changed names"
+   ],
+   "answer": 0
+  }
+ ],
+ "sources": [
+  {
+   "name": "Cincinnati Bengals"
+  },
+  {
+   "name": "CTV News"
+  },
+  {
+   "name": "TSN"
+  }
+ ],
+ "pic": {
+  "who": "Kai",
+  "move": "duel",
+  "place": "park"
+ },
+ "title": "Chase and Sydney Brown: Twins from London, Ontario",
+ "description": "Two boys, one face. Chase and Sydney are identical twins from London, Ontario. When they were small, money was short, and the family moved a lot…",
+ "order": 5
+}

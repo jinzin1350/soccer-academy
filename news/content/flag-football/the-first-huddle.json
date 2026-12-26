@@ -1,0 +1,72 @@
+{
+ "kind": "history",
+ "slug": "the-first-huddle",
+ "name": "The first huddle",
+ "sub": "A secret in the middle of the circle",
+ "facts": {
+  "When": "1894",
+  "Where": "Washington, D.C.",
+  "Who": "Paul Hubbard and his team",
+  "Good to know": "They spoke with their hands"
+ },
+ "story": [
+  "Before every play, football teams put their heads together in a circle. It is called a huddle. You see it in basketball, in soccer, in volleyball. But who had the idea first?",
+  "Paul Hubbard was the quarterback of Gallaudet, a university for deaf students. He and his friends did not shout their plans. They made them with their hands, in sign language. That was a big advantage, as long as the others could not read it.",
+  "But then they played against other deaf teams. And those could read every word! So Paul called his friends together, shoulder to shoulder, and made the signs in the middle, where nobody could look in.",
+  "People liked to call Paul “the Eel”, because he was so hard to catch. Most people believe that his circle was the first huddle. So the next time you stand in one, you know who to thank."
+ ],
+ "try_it": "Learn one sign today: hold your flat hand at your chin and move it forward. In American Sign Language that means thank you.",
+ "fun_facts": [
+  "Gallaudet still has a football team.",
+  "Its players use sign language on the field to this day.",
+  "A huddle is also good for another thing: everybody is listening."
+ ],
+ "quiz": [
+  {
+   "q": "What is a huddle?",
+   "options": [
+    "A circle before the play",
+    "A kind of ball",
+    "A song"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How did Paul’s team talk?",
+   "options": [
+    "With whistles",
+    "With their hands",
+    "With drums"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why did they make a circle?",
+   "options": [
+    "It was cold",
+    "So others could not see the plan",
+    "To dance"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "Smithsonian Magazine"
+  },
+  {
+   "name": "Gallaudet University"
+  },
+  {
+   "name": "Signing Savvy"
+  }
+ ],
+ "pic": {
+  "who": "Leo",
+  "move": "huddle",
+  "place": "park"
+ },
+ "title": "The first huddle: A secret in the middle of the circle",
+ "description": "Before every play, football teams put their heads together in a circle. It is called a huddle. You see it in basketball, in soccer, in volleyball…",
+ "order": 11
+}

@@ -1,0 +1,72 @@
+{
+ "kind": "current",
+ "slug": "jordan-mailata",
+ "name": "Jordan Mailata",
+ "sub": "“Where do these pads go?”",
+ "facts": {
+  "Country": "Australia",
+  "Born": "March 31, 1997",
+  "Plays": "Tackle: he protects the quarterback",
+  "Team": "Philadelphia Eagles"
+ },
+ "story": [
+  "Jordan grew up in Sydney, Australia, and played rugby with his brothers. He was huge and quick, but nobody could find the right place for him. So somebody asked: have you ever thought of American football?",
+  "He had seen the Super Bowl on television, once a year. That was all he knew. When he got his first playbook he thought it was a manual for a spaceship. In his first training he held up the pads and asked: where do these go?",
+  "In 2018 the Philadelphia Eagles picked him, although he had never played a single game. For two years he did not play in a match. He learned. How to stand. How to move his feet. Again, and again, and again.",
+  "Then he became one of the best in the world at his job, and in February 2025 he won the Super Bowl. His job is to protect a friend, so the friend can throw. Hardly anybody claps for that. His team does."
+ ],
+ "try_it": "Start something you know nothing about. Ask the very first question out loud. It is not silly.",
+ "fun_facts": [
+  "He sings so well that he was on a television show, hidden in a costume.",
+  "He is more than two metres tall.",
+  "His family comes from Samoa."
+ ],
+ "quiz": [
+  {
+   "q": "Which sport did Jordan play first?",
+   "options": [
+    "Rugby",
+    "Tennis",
+    "Swimming"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did he think his playbook was?",
+   "options": [
+    "A cookbook",
+    "A manual for a spaceship",
+    "A map"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What is his job in the team?",
+   "options": [
+    "He sells tickets",
+    "He protects the quarterback",
+    "He kicks"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "CNN"
+  },
+  {
+   "name": "The Guardian"
+  },
+  {
+   "name": "The Ringer"
+  }
+ ],
+ "pic": {
+  "who": "Max",
+  "move": "coach",
+  "place": "park"
+ },
+ "title": "Jordan Mailata: “Where do these pads go?”",
+ "description": "Jordan grew up in Sydney, Australia, and played rugby with his brothers. He was huge and quick, but nobody could find the right place for him. So…",
+ "order": 6
+}

@@ -1,0 +1,72 @@
+{
+ "kind": "history",
+ "slug": "mcgill-and-harvard",
+ "name": "McGill and Harvard",
+ "sub": "Two teams, two sets of rules",
+ "facts": {
+  "When": "May 14 and 15, 1874",
+  "Where": "Cambridge, near Boston",
+  "Who": "McGill from Montreal and Harvard",
+  "Result": "3–0 for Harvard, then 0–0"
+ },
+ "story": [
+  "In 1874 the students of McGill University in Montreal travelled to Cambridge, near Boston, to play football against Harvard. When the captains met, they found out something funny: they were not playing the same game at all.",
+  "At Harvard the ball was round, and you mostly kicked it. In Montreal you were allowed to pick it up and run with it. What now? They made a deal. One day your rules, one day ours.",
+  "The first day went to Harvard, 3 to 0. On the second day they played the Canadian way, and nobody scored. But the players of Harvard had never had so much fun. Running with the ball in your arms! They kept the new rules, and taught them to other universities.",
+  "From that, step by step, American football grew. So a piece of the most American game of all came down from Montreal."
+ ],
+ "try_it": "Play a game with a friend. First by your rules, then by theirs. Which rule would you keep?",
+ "fun_facts": [
+  "People paid fifty cents to watch.",
+  "In autumn Harvard came to Montreal to play again.",
+  "In those days players wore striped shirts and no helmets."
+ ],
+ "quiz": [
+  {
+   "q": "What was different in the Canadian game?",
+   "options": [
+    "You could run with the ball",
+    "You played at night",
+    "You sang"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How did they solve the problem?",
+   "options": [
+    "They went home",
+    "One day your rules, one day ours",
+    "They asked the king"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who liked the Canadian rules?",
+   "options": [
+    "Nobody",
+    "The players of Harvard",
+    "Only the referee"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "McGill University"
+  },
+  {
+   "name": "CBC"
+  },
+  {
+   "name": "American Heritage"
+  }
+ ],
+ "pic": {
+  "who": "Noah",
+  "move": "line",
+  "place": "school"
+ },
+ "title": "McGill and Harvard: Two teams, two sets of rules",
+ "description": "In 1874 the students of McGill University in Montreal travelled to Cambridge, near Boston, to play football against Harvard. When the captains met…",
+ "order": 13
+}

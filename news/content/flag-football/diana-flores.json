@@ -1,0 +1,72 @@
+{
+ "kind": "current",
+ "slug": "diana-flores",
+ "name": "Diana Flores",
+ "sub": "Eight years old, on a dusty field",
+ "facts": {
+  "Country": "Mexico",
+  "Born": "September 28, 1997",
+  "Plays": "Quarterback and captain",
+  "Big day": "World Games gold, 2022"
+ },
+ "story": [
+  "In Mexico City a father showed his daughter the game he loved. Diana was eight. There was no team for girls of her age, so she played with girls who were sixteen and seventeen, twice as old and much taller.",
+  "The club had a beautiful field with real grass and lights. But that one was for the men. The girls had to play next door, on a field of dust. Diana played there anyway, and she learned to be quick, because she was the smallest.",
+  "People told her she was too small and too short. At sixteen she was called to the national team. In 2022, at the World Games, she was the quarterback when Mexico won gold against the United States, 39 to 6.",
+  "Today many girls in Mexico play flag football, and Diana will be with her team at the Olympic Games in 2028. She says that when she steps on a field, she is still that girl of eight."
+ ],
+ "try_it": "Play one game today with somebody older than you. Do not try to be stronger. Try to be quicker.",
+ "fun_facts": [
+  "Millions of people saw her run away from famous players in a film during the Super Bowl in 2023.",
+  "She has written a book that explains flag football.",
+  "Her father played football at school too."
+ ],
+ "quiz": [
+  {
+   "q": "How old was Diana when she began?",
+   "options": [
+    "Eight",
+    "Eighteen",
+    "Two"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was the field of the girls made of?",
+   "options": [
+    "Ice",
+    "Dust",
+    "Sand from the beach"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What helped her against bigger players?",
+   "options": [
+    "Shouting",
+    "New shoes",
+    "Being quick"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "Sports Illustrated"
+  },
+  {
+   "name": "NBC News"
+  },
+  {
+   "name": "Reuters"
+  }
+ ],
+ "pic": {
+  "who": "Aisha",
+  "move": "run",
+  "place": "sunset"
+ },
+ "title": "Diana Flores: Eight years old, on a dusty field",
+ "description": "In Mexico City a father showed his daughter the game he loved. Diana was eight. There was no team for girls of her age, so she played with girls who…",
+ "order": 2
+}

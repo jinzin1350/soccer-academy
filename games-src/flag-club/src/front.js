@@ -1,0 +1,4 @@
+// the picture behind the first page: a quarterback, a receiver, and the ball between them
+import {Man,look,fly,HW} from './games/common.js'; const {sin,PI,hypot}=Math;
+export function front(X,id){ const q=new Man(X,look('You'),1.1,8,0),w=new Man(X,look('Maya'),-1.6,17,PI),b=X.ball();q.take(b);q.set('hold');let t=1.2,st=0;
+ return {step(dt){t-=dt;q.faceTo=[w.a.x,w.a.z];if(!w.to)w.faceTo=[q.a.x,q.a.z];if(st===0&&t<=0){st=1;const p=[w.a.x,1.45,w.a.z-.35];q.throwTo(p,.7,()=>{t=.7});t=9}else if(st===1&&b.flight.on&&t<.4){w.hands([w.a.x,1.45,w.a.z-.35]).set('grab',.14);if(t<=0){w.take(b,.02);w.t=.3;X.FX.mitt(.4);st=2;t=2.4}}else if(st===2&&t<=0){w.b=null;q.take(b);q.set('hold');w.set('wait');st=0;t=1.4}q.step(dt);w.step(dt);fly(X,b,dt);b.flight.ev.length=0;const s=X.time*.12,k=X.tall?1.35:1;X.look([-2.3*k+sin(s)*.5,1.35,8+3.7*k],[X.tall?.9:.2,X.tall?.55:.95,8],X.tall?48:40,3)}} }

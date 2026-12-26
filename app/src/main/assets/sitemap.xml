@@ -234,4 +234,22 @@
 <url><loc>https://kickademy.ca/baseball/venezuela-2026</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
 <url><loc>https://kickademy.ca/baseball/the-long-wait</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
 <!-- /baseball pages -->
+<!-- flag-football pages (scripts/sport_news.py) -->
+<url><loc>https://kickademy.ca/flag-football</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://kickademy.ca/flag-football/stories</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://kickademy.ca/flag-football/sara-parker</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/flag-football/diana-flores</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/flag-football/housh-doucette</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/flag-football/vanita-krouch</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/flag-football/chase-and-sydney-brown</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/flag-football/jordan-mailata</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/flag-football/josh-allen</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/flag-football/nathan-rourke</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/flag-football/jim-thorpe</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/flag-football/warren-moon</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/flag-football/the-first-huddle</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/flag-football/touch-and-tail</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/flag-football/mcgill-and-harvard</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/flag-football/the-fog-bowl</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<!-- /flag-football pages -->
 </urlset>

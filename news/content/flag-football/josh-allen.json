@@ -1,0 +1,72 @@
+{
+ "kind": "current",
+ "slug": "josh-allen",
+ "name": "Josh Allen",
+ "sub": "One thousand emails",
+ "facts": {
+  "Country": "United States",
+  "Born": "May 21, 1996",
+  "Plays": "Quarterback",
+  "Team": "Buffalo Bills"
+ },
+ "story": [
+  "Firebaugh is a very small town in California, better known for its melons than for its athletes. Josh grew up on a farm there. He worked in the fields, he helped in the restaurant of his mother, and in between he threw a football.",
+  "When he finished school, he waited for a letter from a university team. None came. Not one. So he played for a small college, and when the season was over he sat down and wrote to the coaches himself.",
+  "He sent about one thousand emails. Hello, my name is Josh, please look at my film. Hardly anyone answered. In the end one university, Wyoming, wanted him. One was enough.",
+  "Years later he was chosen as the most valuable player of the whole league. In 2025 the football field of his old school got a new name: Josh Allen Field."
+ ],
+ "try_it": "Is there something you want to ask, but you are shy? Write it down in two sentences, and send it or say it.",
+ "fun_facts": [
+  "As a boy he played many sports, and he tells children to do the same.",
+  "His family has lived in Firebaugh for generations.",
+  "The Buffalo Bills play only about two hours from Toronto."
+ ],
+ "quiz": [
+  {
+   "q": "Where did Josh grow up?",
+   "options": [
+    "On a farm",
+    "On a ship",
+    "In a castle"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many emails did he send?",
+   "options": [
+    "About ten",
+    "About one thousand",
+    "None"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How many universities did he need in the end?",
+   "options": [
+    "One",
+    "Fifty",
+    "All of them"
+   ],
+   "answer": 0
+  }
+ ],
+ "sources": [
+  {
+   "name": "Sports Illustrated"
+  },
+  {
+   "name": "ESPN"
+  },
+  {
+   "name": "Yahoo Sports"
+  }
+ ],
+ "pic": {
+  "who": "Leo",
+  "move": "pass",
+  "place": "sunset"
+ },
+ "title": "Josh Allen: One thousand emails",
+ "description": "Firebaugh is a very small town in California, better known for its melons than for its athletes. Josh grew up on a farm there. He worked in the…",
+ "order": 7
+}

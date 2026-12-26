@@ -1,0 +1,72 @@
+{
+ "kind": "legend",
+ "slug": "jim-thorpe",
+ "name": "Jim Thorpe",
+ "sub": "Gold in two different shoes",
+ "facts": {
+  "Nation": "Sac and Fox Nation",
+  "Born": "1887 in Oklahoma",
+  "Played": "Football, baseball, and athletics",
+  "Big day": "Two Olympic gold medals, 1912"
+ },
+ "story": [
+  "Jim, a boy of the Sac and Fox Nation, could do everything. He ran, he jumped, he threw, and with a football under his arm nobody could catch him. In 1911 his small school beat the famous Harvard team, 18 to 15.",
+  "In 1912 he went to the Olympic Games in Stockholm. On the day of a race his shoes were gone. So he looked for others. One was borrowed, one came out of the rubbish. One was too big, so he put on extra socks. In the photo you can see it: two different shoes.",
+  "He won two gold medals, in contests with five and with ten sports. Later they were taken away, because he had once earned a few dollars with baseball. Many people thought that was unfair. It took a very long time: in 2022 he was named the only winner again.",
+  "He played football as a professional too, and became the first president of the league that is now the NFL."
+ ],
+ "try_it": "Next time something is missing, look around you first. What could you use instead?",
+ "fun_facts": [
+  "A town in Pennsylvania is called Jim Thorpe.",
+  "He also played baseball in the big league.",
+  "He is in the Pro Football Hall of Fame."
+ ],
+ "quiz": [
+  {
+   "q": "What was special about his shoes in 1912?",
+   "options": [
+    "They were golden",
+    "They did not match",
+    "They could fly"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "How many gold medals did he win?",
+   "options": [
+    "Two",
+    "Ten",
+    "None"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did he become later?",
+   "options": [
+    "A king",
+    "The first president of the league",
+    "A dentist"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "Smithsonian Magazine"
+  },
+  {
+   "name": "University of North Carolina"
+  },
+  {
+   "name": "PBS"
+  }
+ ],
+ "pic": {
+  "who": "Sam",
+  "move": "run",
+  "place": "school"
+ },
+ "title": "Jim Thorpe: Gold in two different shoes",
+ "description": "Jim, a boy of the Sac and Fox Nation, could do everything. He ran, he jumped, he threw, and with a football under his arm nobody could catch him. In…",
+ "order": 9
+}

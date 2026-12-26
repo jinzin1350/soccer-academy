@@ -12,6 +12,10 @@ SPORTS = {
                "groups": [("current", "Stars of today"), ("legend", "Legends"), ("history", "How it all began")],
                "title": "Baseball stories for kids: stars, legends and history", "desc": "Short baseball stories for children to read or listen to: Shohei Ohtani, Vladimir Guerrero Jr., Jackie Robinson in Montreal, Fergie Jenkins, and the old game in Beachville, Ontario.",
                "lede": "short stories about players of today, legends and how baseball began. Each one ends with something to try and a small quiz."},
+    "flag-football": {"name": "Flag football", "clubs": "flag football clubs", "pics": "flag-football", "pre": "ff-", "bg": "#1c0f38", "bg2": "#382466", "accent": "#ffc629", "deep": "#5a2ab8", "soft": "#f6f3fd", "line": "#2a1458", "at": "on the field", "card": "Player card",
+               "groups": [("current", "Stars of today"), ("legend", "Legends"), ("history", "How it all began")],
+               "title": "Flag football stories for kids: stars, legends and history", "desc": "Short football stories for children to read or listen to: Sara Parker and Canada’s world title, Diana Flores, the Brown twins from London, Ontario, the first huddle and the Fog Bowl.",
+               "lede": "short stories about players of today, legends and how the game began. Each one ends with something to try and a small quiz."},
 }
 
 def build(N, sp):

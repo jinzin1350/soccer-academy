@@ -1,0 +1,72 @@
+{
+ "kind": "history",
+ "slug": "the-fog-bowl",
+ "name": "The Fog Bowl",
+ "sub": "The final that took two days",
+ "facts": {
+  "When": "December 1 and 2, 1962",
+  "Where": "Toronto",
+  "Who": "Winnipeg and Hamilton",
+  "Result": "28–27 for Winnipeg"
+ },
+ "story": [
+  "The final for the Grey Cup, the biggest football match in Canada. More than thirty thousand people sat in the stadium in Toronto, right next to the lake. At first you could still see everything. Then something grey crept in from the water.",
+  "It was fog. It got thicker and thicker. The people high up could not see the field any more. The players kicked the ball, and it was gone, and then it dropped out of the grey right in front of somebody’s nose.",
+  "It was 28 to 27 for Winnipeg, so close that anything could happen. But with about nine and a half minutes to go, the referee stopped the match. Go home, everybody. We finish tomorrow.",
+  "The next day they came back and played the last minutes. Nobody scored again, and Winnipeg had won by one single point. It is the only Grey Cup that was ever stopped in the middle. One player said: I waited seven years for a final, and then I got two in two days."
+ ],
+ "try_it": "Throw a ball to a friend with one eye closed. Then use both eyes. Now you know why the fog was a problem.",
+ "fun_facts": [
+  "The Grey Cup has nothing to do with the grey fog. It is named after a man called Earl Grey.",
+  "The first Grey Cup was played in 1909.",
+  "That trophy was not even ready then. The winners had to wait until March."
+ ],
+ "quiz": [
+  {
+   "q": "What stopped the match?",
+   "options": [
+    "Fog",
+    "A dog",
+    "Snow"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How long did the final take?",
+   "options": [
+    "One hour",
+    "Two days",
+    "A week"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "By how many points did Winnipeg win?",
+   "options": [
+    "One",
+    "Ten",
+    "Twenty-seven"
+   ],
+   "answer": 0
+  }
+ ],
+ "sources": [
+  {
+   "name": "Canada’s History"
+  },
+  {
+   "name": "National Weather Service"
+  },
+  {
+   "name": "The Canadian Encyclopedia"
+  }
+ ],
+ "pic": {
+  "who": "Tia",
+  "move": "fog",
+  "place": "sunset"
+ },
+ "title": "The Fog Bowl: The final that took two days",
+ "description": "The final for the Grey Cup, the biggest football match in Canada. More than thirty thousand people sat in the stadium in Toronto, right next to the…",
+ "order": 14
+}

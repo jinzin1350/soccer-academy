@@ -1,0 +1,72 @@
+{
+ "kind": "current",
+ "slug": "nathan-rourke",
+ "name": "Nathan Rourke",
+ "sub": "A Canadian in the middle",
+ "facts": {
+  "Country": "Canada",
+  "Born": "In Victoria, raised in Oakville, Ontario",
+  "Plays": "Quarterback",
+  "Team": "BC Lions"
+ },
+ "story": [
+  "In Canada there is a big league of its own, the CFL. The field is longer and wider, there are twelve players on each side, and you have only three downs. For a very long time the quarterbacks almost always came from the United States.",
+  "Nathan is from here. He wanted to be the one in the middle, the one who decides. He went away to learn, played at a university in Ohio, and came back to the BC Lions.",
+  "In 2025 he threw for 5,290 yards. No Canadian quarterback had ever thrown that far in one season. He was chosen as the best player of the league, the first Canadian quarterback since Russ Jackson in 1969.",
+  "He got two rings for it. In spring he said he had forgotten about them. The ring he wants is the one you only win together: the Grey Cup."
+ ],
+ "try_it": "Take three tries at something today instead of four. Plan each one before you start. That is Canadian football.",
+ "fun_facts": [
+  "He also ran more yards than any other quarterback in 2025.",
+  "He tried it in the NFL too, and came back.",
+  "The BC Lions play in Vancouver."
+ ],
+ "quiz": [
+  {
+   "q": "How many downs are there in Canadian football?",
+   "options": [
+    "Three",
+    "Four",
+    "Ten"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was special about his prize?",
+   "options": [
+    "It was made of ice",
+    "He was the first Canadian quarterback since 1969",
+    "He was the youngest ever"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Which ring does he want?",
+   "options": [
+    "A gold ring from a shop",
+    "A key ring",
+    "The Grey Cup ring"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "CFL"
+  },
+  {
+   "name": "theScore"
+  },
+  {
+   "name": "The Canadian Press"
+  }
+ ],
+ "pic": {
+  "who": "Noah",
+  "move": "read",
+  "place": "night"
+ },
+ "title": "Nathan Rourke: A Canadian in the middle",
+ "description": "In Canada there is a big league of its own, the CFL. The field is longer and wider, there are twelve players on each side, and you have only three…",
+ "order": 8
+}

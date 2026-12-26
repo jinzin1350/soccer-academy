@@ -1,0 +1,72 @@
+{
+ "kind": "legend",
+ "slug": "warren-moon",
+ "name": "Warren Moon",
+ "sub": "The long way round, through Edmonton",
+ "facts": {
+  "Country": "United States",
+  "Born": "November 18, 1956",
+  "Played": "Edmonton and the NFL",
+  "Titles": "Five Grey Cups in a row"
+ },
+ "story": [
+  "Warren was the only boy among six sisters. When he was seven, his father died, and everybody had to help. He learned to cook, to sew and to iron. On Thursdays, before his games, he baked cookies to calm down.",
+  "He wanted to be a quarterback. Many people told him to play somewhere else, because in those days teams in the United States hardly trusted Black players with that job. He said no. This is my place.",
+  "So he went north, to Edmonton. There he won the Grey Cup in 1978. And in 1979. And in 1980, 1981 and 1982. Five in a row! Nobody has ever done that again.",
+  "Then the NFL wanted him after all, and he played there for seventeen seasons. He is the only player who is in both halls of fame, the Canadian one and the American one."
+ ],
+ "try_it": "Bake or cook something simple with your family. Then eat it before you play, and think of Warren.",
+ "fun_facts": [
+  "He was the first Black quarterback in the Pro Football Hall of Fame.",
+  "He was still playing at forty-four.",
+  "No team had picked him when he came out of university."
+ ],
+ "quiz": [
+  {
+   "q": "What did he bake before games?",
+   "options": [
+    "Cookies",
+    "Pizza",
+    "Bread"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where did he win five titles in a row?",
+   "options": [
+    "In Mexico",
+    "In Edmonton",
+    "In London"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did he do when people told him to change his place?",
+   "options": [
+    "He gave up",
+    "He learned the piano",
+    "He stayed a quarterback"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "Pro Football Hall of Fame"
+  },
+  {
+   "name": "The Seattle Times"
+  },
+  {
+   "name": "BlackPast"
+  }
+ ],
+ "pic": {
+  "who": "Jay",
+  "move": "pass",
+  "place": "night"
+ },
+ "title": "Warren Moon: The long way round, through Edmonton",
+ "description": "Warren was the only boy among six sisters. When he was seven, his father died, and everybody had to help. He learned to cook, to sew and to iron. On…",
+ "order": 10
+}

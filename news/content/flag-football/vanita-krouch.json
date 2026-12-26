@@ -1,0 +1,72 @@
+{
+ "kind": "current",
+ "slug": "vanita-krouch",
+ "name": "Vanita Krouch",
+ "sub": "The PE teacher with world titles",
+ "facts": {
+  "Country": "United States",
+  "Born": "1980",
+  "Plays": "Quarterback",
+  "Job": "PE teacher in Texas"
+ },
+ "story": [
+  "Vanita’s parents came from Cambodia. They had to run away from a terrible war, and they started again with almost nothing in Texas. Sport cost money, and there was none left for that.",
+  "In third grade her PE teacher, Toni Neibes, noticed how much the girl loved to run. She signed Vanita up for soccer, paid for it, and helped her to get there. Vanita still calls her a second mom.",
+  "She grew up, played basketball at university, and only then tried flag football. She turned out to be wonderful at it. She became quarterback of the United States and won the world championship more than once.",
+  "And her job? She is a PE teacher at an elementary school. On Monday morning there is a world champion in the school gym, with a whistle and a bag full of balls."
+ ],
+ "try_it": "Think of a grown-up who helped you to do something you love. Tell them thank you today.",
+ "fun_facts": [
+  "She was already over forty when she won gold in 2024.",
+  "She wears number 4.",
+  "People call her the Tom Brady of flag football."
+ ],
+ "quiz": [
+  {
+   "q": "Who helped Vanita when she was little?",
+   "options": [
+    "Her PE teacher",
+    "A robot",
+    "The mayor"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Which sport did she play at university?",
+   "options": [
+    "Basketball",
+    "Ice hockey",
+    "Golf"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What is her job?",
+   "options": [
+    "Pilot",
+    "PE teacher",
+    "Baker"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "USA Football"
+  },
+  {
+   "name": "NBC Sports"
+  },
+  {
+   "name": "Alabama News Center"
+  }
+ ],
+ "pic": {
+  "who": "Mei",
+  "move": "hold",
+  "place": "school"
+ },
+ "title": "Vanita Krouch: The PE teacher with world titles",
+ "description": "Vanita’s parents came from Cambodia. They had to run away from a terrible war, and they started again with almost nothing in Texas. Sport cost money…",
+ "order": 4
+}

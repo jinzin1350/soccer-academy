@@ -39,6 +39,7 @@ The games are free, with no ads, no purchases, no download, no sign-up, no chat 
 - [Kickademy for basketball clubs](https://kickademy.ca/basketball): the same for basketball, with ten 3D games that teach dribbling, shooting, lay-ups, passing, defence and 3x3
 - [Kickademy for karate dojos](https://kickademy.ca/karate): the same for karate, with ten 3D games that start from zero: rules, strikes, kicks, blocks, kata, and matches on points
 - [Kickademy for baseball clubs](https://kickademy.ca/baseball): the same for baseball, with ten 3D games that start from zero: rules, hitting, pitching, catching, throwing, base running and short matches
+- [Kickademy for flag football clubs](https://kickademy.ca/flag-football): the same for flag football, with ten 3D games that start from zero: rules, passing, catching, routes, dodging, pulling flags, reading a play and short matches, all without contact
 - [Blog](https://kickademy.ca/blog): guides on running a small youth sports club in Ontario
 
 ## Basketball stories for kids
@@ -49,3 +50,6 @@ The games are free, with no ads, no purchases, no download, no sign-up, no chat 
 
 ## Baseball stories for kids
 - [Baseball stories](https://kickademy.ca/baseball/stories): players of today, legends and the history of the game, each with a story, something to try, a quiz and audio
+
+## Flag football stories for kids
+- [Flag football stories](https://kickademy.ca/flag-football/stories): players of today, legends and the history of the game, each with a story, something to try, a quiz and audio

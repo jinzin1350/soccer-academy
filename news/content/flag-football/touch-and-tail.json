@@ -1,0 +1,72 @@
+{
+ "kind": "history",
+ "slug": "touch-and-tail",
+ "name": "Touch and tail",
+ "sub": "How the flags came into the game",
+ "facts": {
+  "When": "Around 1940",
+  "Where": "Fort Meade, Maryland",
+  "First name": "Touch and tail",
+  "Today": "Played all over the world"
+ },
+ "story": [
+  "Around 1940 many young soldiers in the United States were waiting in big camps. They wanted to play football. But nobody was allowed to get hurt, and when you tackle each other, somebody always does.",
+  "So the men at a camp called Fort Meade tried something else. No tackling! To stop a player, you had to catch what was hanging on him, like a tail. They called it touch and tail.",
+  "After the war the soldiers went home, and they took the game with them. They played it in parks and in school yards. In the 1960s there was a first big league, in the city of St. Louis, and in 1971 the first women’s league started in Philadelphia.",
+  "Nobody wrote down exactly who had the idea first. But the best ideas are often like that: a few friends, a ball, and the wish that everybody can play."
+ ],
+ "try_it": "Tuck a sock into the back of your trousers on each side. Now play tag, but only the socks count.",
+ "fun_facts": [
+  "No helmet and no pads: that makes it easy to start.",
+  "Flags must hang free. Nobody may tie them or cover them.",
+  "Flag football is now played all over the world."
+ ],
+ "quiz": [
+  {
+   "q": "What was the first name of the game?",
+   "options": [
+    "Touch and tail",
+    "Hide and seek",
+    "Run and jump"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why did they stop tackling?",
+   "options": [
+    "It was too loud",
+    "So nobody got hurt",
+    "They had no ball"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What can you use as a flag at home?",
+   "options": [
+    "A chair",
+    "A spoon",
+    "A sock"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "U.S. Army"
+  },
+  {
+   "name": "Under Armour"
+  },
+  {
+   "name": "Wikipedia"
+  }
+ ],
+ "pic": {
+  "who": "Zoe",
+  "move": "pull",
+  "place": "park"
+ },
+ "title": "Touch and tail: How the flags came into the game",
+ "description": "Around 1940 many young soldiers in the United States were waiting in big camps. They wanted to play football. But nobody was allowed to get hurt, and…",
+ "order": 12
+}
