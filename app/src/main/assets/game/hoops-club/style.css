@@ -34,3 +34,5 @@ body:not(.tall) #tip{top:var(--t);max-width:min(46vw,460px);left:54%;font-size:1
 @media(max-height:430px){#menu .tabs{margin-bottom:9px}#menu .tabs button{min-height:40px}#go{padding:9px 24px}#menu .lane{margin-top:10px}}
 #gm .b2{right:calc(var(--r) + 134px);min-width:92px;height:92px;font-size:22px;background:#1f8f5a;box-shadow:0 6px 0 #0f5a36,0 0 0 4px #fff}#gm .b3{bottom:calc(var(--b) + 128px);min-width:84px;height:84px;font-size:19px;background:#3d68b8;box-shadow:0 6px 0 #24407a,0 0 0 4px #fff}
 @media(max-height:430px){#gm .b2{right:calc(var(--r) + 116px);min-width:84px;height:84px;font-size:20px}#gm .b3{bottom:calc(var(--b) + 112px);min-width:78px;height:78px;font-size:18px}}
+
+body:not(.tall) #gm .row.side{left:auto;width:min(38vw,330px);top:calc(var(--t) + 58px);flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:9px}body:not(.tall) #gm .row.side button{width:100%;min-height:46px;padding:5px 14px;font-size:19px}body:not(.tall):has(.row.side) #pop{right:36vw}body:not(.tall):has(.row.side) #tip{left:auto;right:calc(var(--r) + 62px);transform:none;max-width:42vw}
