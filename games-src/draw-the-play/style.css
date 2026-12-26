@@ -26,3 +26,5 @@ h1{font:400 46px/.92 "Lilita One",sans-serif;text-shadow:0 4px 0 #0b102e}h1 em{f
 @media(max-height:480px){.lvs{gap:6px}.lvs button{min-height:44px}.lvs b{font-size:20px}.story .alt{min-height:42px}.chs button{min-height:40px}.keys{font-size:14px;gap:2px}.keys~.row button{min-height:40px}#what{font-size:20px;padding:5px 14px}}
 @media(min-aspect-ratio:1/1){#tip{left:max(14px,env(safe-area-inset-left));top:auto;bottom:max(14px,env(safe-area-inset-bottom));transform:none;max-width:min(46vw,400px)}}
 #pop.sm{top:25%}#pop.sm b{font-size:32px}#pop.sm span{font-size:18px}
+
+#turn{position:absolute;left:50%;top:calc(max(10px,env(safe-area-inset-top)) + 56px);transform:translateX(-50%);padding:6px 16px;border-radius:14px;font:400 18px/1.15 "Lilita One",sans-serif;white-space:nowrap;box-shadow:0 4px 0 #0004;background:#ffd23f;color:#10142e}#turn.them{background:#ff4d4d;color:#fff}#what:not([hidden])~#turn{visibility:hidden}
