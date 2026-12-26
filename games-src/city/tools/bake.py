@@ -1,9 +1,9 @@
 import sys,time; sys.path.insert(0,'/home/claude/world/tools'); t0=time.time()
 import importlib; ZN_=sys.argv[1]; Z=importlib.import_module({'central':'far'}.get(ZN_,ZN_)); from geo import *; g,col,fl,marks=Z.g,Z.col,Z.fl,Z.marks; import trimesh, cv2, embreex
 from embreex import rtcore_scene as rc; from embreex.mesh_construction import TriangleMesh
-ALB=dict(plain=.8,stone=.62,rough=.50,brick=.30,plaster=.75,cobble=.42,pave=.42,slabs=.42,roof=.32,window=.2,winB=.2,shutter=.2,door=.2,shopA=.3,inside=.3,clay=.5,wood=.5,copper=.45,forest=.12,grass=.18,metal=.5,clock=.8,screen=.05,wing=.8,sand=.5,mural=.35,court=.3,pitch=.2,clad=.12,seat=.15,trainA=.3,trainB=.3,stadA=.2,sedum=.2)
+ALB=dict(plain=.8,stone=.62,rough=.50,brick=.30,plaster=.75,cobble=.42,pave=.42,slabs=.42,roof=.32,window=.2,winB=.2,shutter=.2,door=.2,shopA=.3,inside=.3,clay=.5,wood=.5,copper=.45,forest=.12,grass=.18,metal=.5,clock=.8,screen=.05,wing=.8,sand=.5,mural=.35,court=.3,pitch=.2,clad=.12,seat=.15,trainA=.3,trainB=.3,stadA=.2,sedum=.2,gtile=.18,shoji=.6,pdoor=.12,moss=.28)
 RAT=dict(clad=(.4,1.3,.8),seat=(.4,1.3,.8),sedum=(.9,1.2,.4),mural=(1.2,.9,.7),roof=(1.4,.8,.55),brick=(1.4,.75,.6),forest=(.7,1.2,.6),grass=(.7,1.2,.5),copper=(1.5,.9,.6))
-SUN=np.array([-.52,.78,.42]);SUN/=np.linalg.norm(SUN); SKY=np.array([.62,.80,1.05]);HOR=np.array([.95,.97,1.0]); SUNC=np.array([1.,.93,.80])*2.6
+SUN=np.array(getattr(Z,'SUN',[-.52,.78,.42]));SUN/=np.linalg.norm(SUN); SKY=np.array(getattr(Z,'SKY',[.62,.80,1.05]));HOR=np.array(getattr(Z,'HOR',[.95,.97,1.0])); SUNC=np.array(getattr(Z,'SUNC',[1.,.93,.80]))*2.6
 V=[];Fc=[];A=[];o=0; ra=np.random.default_rng(1)
 for p in g.p:
     if p['m'] in('glass','lamp','mesh'): continue
@@ -31,7 +31,9 @@ AMB=np.array([.42,.44,.46])
 for k in range(R):
     u=(k+ra.random(len(Q)))/R;ph=2*pi*ra.random(len(Q));rr=np.sqrt(u);d=X*(rr*np.cos(ph))[:,None]+Y*(rr*np.sin(ph))[:,None]+N*np.sqrt(1-u)[:,None]; h=hit(Q,d,occ=0); m=h<0; y=np.clip(d[:,1:2],0,1); sky=HOR*(1-y**.6)+SKY*y**.6; gnd=np.array([.30,.33,.30]); L=np.where(d[:,1:2]>0,sky,gnd)
     ind+=np.where(m[:,None],L,A[h]*(TS[h][:,None]*SUNC/pi*1.6+AMB))
-ind/=R; print('light',round(time.time()-t0,1))
+ind/=R
+for x0,x1,y0,y1,z0,z1,c in getattr(Z,'BOX',[]): ind+=((Q[:,0]>x0)&(Q[:,0]<x1)&(Q[:,1]>y0)&(Q[:,1]<y1)&(Q[:,2]>z0)&(Q[:,2]<z1))[:,None]*np.array(c)   # rooms with the lights on
+print('light',round(time.time()-t0,1))
 i=0
 for p in g.p: n=len(p['Q']);p['S']=sv[i:i+n];p['I']=ind[i:i+n];i+=n
 # the sun on the ground, fine enough for the shade of leaves

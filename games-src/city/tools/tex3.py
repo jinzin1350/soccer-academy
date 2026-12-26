@@ -1,0 +1,11 @@
+# Pictures for Dojo Hill
+exec(open('/home/claude/world/tools/tex2.py').read().split('# the painted walls')[0])
+P='/home/claude/cityplan/pics/';d=rd(P+'d-dojo-f.png');q=rd(P+'d-pag-f.png')
+wr('shoji',cut(d,[(262,628),(398,630),(398,744),(262,740)],640,540),88);wr('pdoor',cut(q,[(509,1019),(629,1021),(629,1139),(509,1137)],640,620),86)
+r=rd(O+'roof.webp').astype(np.float32);l=cv2.cvtColor(r.astype(np.uint8),cv2.COLOR_BGR2GRAY).astype(np.float32);l=(l-l.mean())*.55+l.mean();wr('gtile',(l[...,None]/l.mean()*np.array([124,106,94])).clip(0,255).astype(np.uint8));import shutil;shutil.copy(O+'roof_n.webp',O+'gtile_n.webp')
+m=rd(O+'rough.webp').astype(np.float32);g=cv2.cvtColor(m.astype(np.uint8),cv2.COLOR_BGR2GRAY).astype(np.float32)[...,None];n=m.shape[0];ns=noise(n,7,3)*.6+noise(n,26,5)*.4;k=np.clip((ns-.52)/.16,0,1)[...,None]*np.clip(g/150,.4,1.1);b=g*np.array([.98,.98,.94]);wr('moss',(b*.86*(1-k*.62)+np.array([46,96,82])*(.35+.75*g/160)*k*.62).clip(0,255).astype(np.uint8));shutil.copy(O+'rough_n.webp',O+'moss_n.webp')
+wr('sky2',cv2.imread('/home/claude/city/pub/sky_eve.webp'),88)
+S=np.zeros((520,1500,3),np.uint8)
+for i,nm in enumerate(['shoji','pdoor','gtile','moss','sky2']): S[i//3*260:i//3*260+256,i%3*500:i%3*500+496]=cv2.resize(rd(O+nm+'.webp'),(496,256))
+L=cv2.imread(O+'leaf.webp',-1);L=cv2.resize(L,(250,250));a=L[...,3:]/255.;S[262:512,1010:1260]=(L[...,:3]*a+90*(1-a)).astype(np.uint8)
+cv2.imwrite('/tmp/tx.jpg',S)

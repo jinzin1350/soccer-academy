@@ -91,7 +91,12 @@ mag=[(.84,.16,.70),(.92,.28,.78),(.72,.10,.60)];tile(4,flow(g2,mag,50,120,19));t
 tile(8,flow(g2,[(.62,.48,.86),(.72,.60,.94),(.50,.40,.80)],50,110,15));tile(9,flow(g2,[(.98,.80,.22),(1,.62,.2)],80,50,17));tile(10,tree([(.22,.42),(.44,.66),(.10,.20)],0,300,(16,29),106));tile(11,tree([(.62,.90),(.30,.52),(.08,.16)],1,300,(16,28),106))
 def grassy():
     for i in range(110): x=rr.uniform(-105,105);l=rr.uniform(70,190);c.move_to(x-4,120);c.curve_to(x,120-l*.5,x+rr.uniform(-20,20),120-l*.8,x+rr.uniform(-45,45),120-l);c.line_to(x+4,120);c.set_source_rgb(*G(0,0,g1));c.fill()
-tile(12,grassy);tile(13,tree([(.80,.95),(.60,.78),(.10,.2)],1,300,(16,28),106));tile(14,flow(g2,[(1,.62,.76),(1,.76,.85)],50,120,18));tile(15,tree(g3,0,300,(16,28),106))
+tile(12,grassy)
+def bam():
+    for i in range(26):
+        x,y=disc(70);a0=rr.uniform(-.5,.5)+pi/2
+        for k in range(rr.randrange(4,8)): a=a0+rr.uniform(-1.1,1.1);cc=rr.uniform(.55,1.1);leaf(x+rr.uniform(-8,8),y-20+k*7,rr.uniform(48,78),a,(.42*cc,.66*cc,.16*cc),.13)
+tile(13,bam);tile(14,flow(g2,[(1,.62,.76),(1,.76,.85)],50,120,18));tile(15,tree([(.62,.86),(.10,.22),(.08,.16)],1,320,(15,26),106))
 a=np.frombuffer(su.get_data(),np.uint8).reshape(N,N,4).astype(np.float32).copy(); al=a[...,3:]/255; rgb=np.where(al>0,a[...,:3]/np.maximum(al,1e-3),0)
 for y in range(4):
     for x in range(4): # colour runs out under the edge
