@@ -61,5 +61,5 @@ class Clash extends Duel{ constructor(X,L){ const l={...L};if(L.half){l.me={...l
  before(dt,raw){super.before(dt,raw);if(this.L.fast&&this.st==='fight')this.acc+=dt*(this.L.fast-1)}
  result(){const r=super.result(),n=JOIN[this.L.n+1];if(r.won&&n&&join(n)){r.line=`${n} joins your team! You can choose ${n} on the first page.`;r.title='New fighter!'}return r} }
 export const duo=place=>({t:'Two players',two:1,who:'Leo',place,rounds:2,coach:'',learn:'Bow, smile and play again.',goals:[['Fight!',()=>true]]});
-export default {id:'karate-clash',title:'Dojo Clash',sub:'One against one, in 3D',theme:'cage',fight:1,duo,chapters:CH,levels,make:(X,L)=>L.two?new Duel(X,{...L,he:{}}):new Clash(X,L)};
+export default {id:'karate-clash',title:'Dojo Clash',sub:'One against one, in 3D',song:(L,i)=>['k-castle','k-jungle','k-cave','k-ice','k-lava'][i/10|0]||'k-castle',fight:1,duo,chapters:CH,levels,make:(X,L)=>L.two?new Duel(X,{...L,he:{}}):new Clash(X,L)};
 export const JOINS=Object.values(JOIN).map(n=>`${n} joins your team! You can choose ${n} on the first page.`);

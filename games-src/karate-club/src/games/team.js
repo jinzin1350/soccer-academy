@@ -20,4 +20,4 @@ class Team extends Duel{ constructor(X,L){super(X,{...L,he:{hp:L.hpT,max:L.hpT},
  end(w,t){super.end(w,t);this.faces()}
  bot(q){super.bot(q);const m=this.me;if(this.st==='fight'&&!this.nx&&this.cool<=0&&!m.busy&&(m.hp<m.max*.35||random()<.002)){const j=[1,2].map(k=>(this.ia+k)%3).find(k=>!this.A[k].out&&this.A[k].hp>m.hp+10);if(j!==undefined)this.tag(0,j)}}
  result(){const r=super.result();r.lostF=this.A.filter(a=>a.out).length;r.tags=this.tags;r.kinds=this.kinds.size;r.bars=[['Friends still in',(3-r.lostF)*33,3-r.lostF],['Changes',min(100,r.tags*15),r.tags],['Longest combo',min(100,r.best*10),r.best]];if(!r.won)r.line='Change before your friend is out of energy. Resting gives it back.';return r} }
-export default {id:'karate-team',title:'Team Battle',sub:'Three against three',theme:'cage',fight:1,chapters:CH,levels,make:(X,L)=>new Team(X,L)};
+export default {id:'karate-team',title:'Team Battle',sub:'Three against three',song:(L,i)=>['k-ride','k-arena','k-move','k-rush','k-lava'][i/10|0],fight:1,chapters:CH,levels,make:(X,L)=>new Team(X,L)};

@@ -74,7 +74,7 @@ blk('knifeblock','Knife-hand Block',[at(0,GL),[.12,-.115,1.215,.13, .2,.3,-.9, -
 // ---- reading the keys: all columns of a table at a time t, with one smooth curve each
 const col=new Map(); function row(K,t,o){ let c=col.get(K); if(!c){const n=K[0].length;c=[];for(let j=1;j<n;j++)c.push(K.map(k=>[k[0],k[j]]));col.set(K,c)} for(let j=0;j<c.length;j++)o[j]=key(c[j],t); return o }
 const R=[[],[],[],[],[],[],[],[],[]];
-function putHand(P,h,s,q,hx,hz){ const w=min(1,hypot(q[3],q[4],q[5])||1); P[h]=1;P[h+1]=q[0]+hx;P[h+2]=q[1];P[h+3]=q[2]+hz;for(let i=0;i<6;i++)P[h+4+i]=q[3+i]; P[h+10]=q[9]; const g=q[10],f=g<=1?g:2-g,ph=max(0,g-1); P[h+11]=mix(.05,1.50,f)*(1-ph)+.05*ph;P[h+12]=mix(.08,1.62,f)*(1-ph)+1.0*ph;P[h+13]=mix(.45,.95,sat(f+ph)); P[h+14]=.04 }
+export function putHand(P,h,s,q,hx,hz){ const w=min(1,hypot(q[3],q[4],q[5])||1); P[h]=1;P[h+1]=q[0]+hx;P[h+2]=q[1];P[h+3]=q[2]+hz;for(let i=0;i<6;i++)P[h+4+i]=q[3+i]; P[h+10]=q[9]; const g=q[10],f=g<=1?g:2-g,ph=max(0,g-1); P[h+11]=mix(.05,1.50,f)*(1-ph)+.05*ph;P[h+12]=mix(.08,1.62,f)*(1-ph)+1.0*ph;P[h+13]=mix(.45,.95,sat(f+ph)); P[h+14]=.04 }
 export function putFoot(P,o,s,q){P[o]=q[0];P[o+1]=q[1];P[o+2]=q[2];P[o+3]=q[4]*D;P[o+4]=s*q[3]*D;P[o+5]=s*q[5]*D}
 // the pose of technique k at time t. o.h: how high a kick goes (0 belly, 1 head); o.fault: a teaching mistake
 export function tech(P,k,t,o={}){ const m=T[k]; P.set(DEF); t=min(m.dur,max(0,t)); const h=row(m.hip,t,R[0]),p=row(m.pel,t,R[1]),c=row(m.che,t,R[2]),n=row(m.hea,t,R[3]),l=row(m.LF,t,R[4]),r=row(m.RF,t,R[5]),a=row(m.LH,t,R[6]),b=row(m.RH,t,R[7]);

@@ -23,4 +23,4 @@ class Play{ constructor(X,L){Object.assign(this,{X,L,n:0,ok:0,hearts:L.hearts,ma
   if(!f.busy){f.a.x+=-f.a.x*min(1,dt*3);f.a.z+=-f.a.z*min(1,dt*3)} for(const g of this.o){if(!g.busy){g.mod=null;const k=min(1,dt*2.2);g.a.x+=(g.h[0]-g.a.x)*k;g.a.z+=(g.h[1]-g.a.z)*k;g.a.yaw+=turn(g.a.yaw,atan2(f.a.x-g.a.x,f.a.z-g.a.z))*min(1,dt*6)}g.step(dt)} f.step(dt);this.fx=this.fx.filter(q=>q.step(dt));this.cam()}
  bot(q,dt){if(this.st==='att'&&!this.did){if(this.bn!==this.n){this.bn=this.n;this.when=.30+random()*.2*q-(random()<(1-q)*.35?.32:0);this.wz=random()<(1-q)*.3&&this.L.zones.length>1?this.L.zones.find(z=>z!==this.zone):this.zone}if(this.left()<this.when&&this.left()>.02)this.btn(this.wz,true)}else if(this.st==='open'&&this.w<this.L.win*(.35+.4*q)&&(this.bo!==this.n)){this.bo=this.n;if(random()<.55+.45*q)this.answer()}}
 }
-export default {id:'karate-onestep',title:'Block and Counter',sub:'They come from every side. Stay calm',theme:'cage',chapters:CH,levels,make:(X,L)=>new Play(X,L)};
+export default {id:'karate-onestep',title:'Block and Counter',sub:'They come from every side. Stay calm',song:()=>'k-jungle',chapters:CH,levels,make:(X,L)=>new Play(X,L)};
