@@ -6906,8 +6906,8 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     return out;
   }
 
-  // opens once the comments have their table in the database (migration_game_comments.sql)
-  const GAME_COMMENTS = false;
+  // the coach comments on games (migration_game_comments.sql)
+  const GAME_COMMENTS = true;
   // the games a child plays: levels passed, points, and what the coach wrote about each one
   function gameInfo(id) {
     const g = FOOTBALL_GAMES.concat(SWIM_GAMES, ALL_NEW_GAMES).filter(function (x) { return x.id === id; })[0];

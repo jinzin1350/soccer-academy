@@ -48,5 +48,7 @@ do $mig$
 declare d text := pg_get_functiondef('app.quests_for(text,uuid)'::regprocedure); n text;
 begin
   n := replace(d, 'in (''swimming'', ''basketball'')', 'in (''swimming'', ''basketball'', ''karate'')');
-  if n <> d then execute n; end if;
+  n := replace(n, 'case when a.sport = ''swimming'' then ''swimming'' when a.sport = ''basketball'' then ''basketball'' else ''football'' end', 'case when a.sport in (''swimming'', ''basketball'', ''karate'') then a.sport else ''football'' end');
+  if n = d then raise exception 'quests_for was not changed'; end if;
+  execute n;
 end $mig$;
