@@ -1,6 +1,6 @@
 set -e
 R=/home/claude/soccer-academy; AS=$R/app/src/main/assets; A=$AS/game; S=/home/claude/karate; V=${1:-1}
-bash /tmp/bk.sh; mkdir -p $A/karate-club; for f in game.js style.css player.bin lilita.woff2 nunito.woff2 Lilita-LICENSE.txt Nunito-LICENSE.txt Three-LICENSE.txt; do cp $S/public/$f $A/karate-club/; done
+bash /tmp/bk.sh; mkdir -p $A/karate-club; for f in game.js style.css player.bin fight.bin Fighters-LICENSE.txt lilita.woff2 nunito.woff2 Lilita-LICENSE.txt Nunito-LICENSE.txt Three-LICENSE.txt; do cp $S/public/$f $A/karate-club/; done
 python3 $S/tools/pages.py $A $V
 python3 - <<'P'
 import json,shutil,os,glob
@@ -33,6 +33,6 @@ if os.path.exists(S+'voice/voice.json'):
     for f in set(d.values()): shutil.copy(S+'voice/v/'+f+'.mp3',A+'sound/v/')
     print('voice',n,'->',len(v))
 P
-D=$R/games-src/karate-club; mkdir -p $D/src/games $D/tools $D/bake; cp $S/src/*.js $S/src/*.json $D/src/; rm -f $D/src/view.js; cp $S/src/games/*.js $D/src/games/; cp $S/tools/*.py $S/tools/*.sh $S/tools/*.html $S/tools/*.mjs $D/tools/ 2>/dev/null || true; cp $S/bake/body.py $D/bake/; cp $S/voice/lines.json /home/claude/hoopart/bolt_karate.py $D/
-cp /home/claude/pitch/migration_karate.sql $R/games-src/karate_games.sql
+D=$R/games-src/karate-club; mkdir -p $D/src/games $D/tools $D/bake; cp $S/src/*.js $S/src/*.json $D/src/; rm -f $D/src/view.js; cp $S/src/games/*.js $D/src/games/; mkdir -p $D/src/fight; cp $S/src/fight/*.js $D/src/fight/; cp $S/tools/*.py $S/tools/*.sh $S/tools/*.html $S/tools/*.mjs $D/tools/ 2>/dev/null || true; cp $S/bake/body.py $D/bake/; cp $S/voice/lines.json /home/claude/hoopart/bolt_karate.py $D/
+cp /home/claude/pitch/migration_karate.sql $R/games-src/karate_games.sql; cp /home/claude/pitch/migration_karate_fights.sql $R/games-src/karate_fights.sql
 du -sh $A/karate-club $D

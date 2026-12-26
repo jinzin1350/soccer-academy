@@ -4,7 +4,7 @@ import * as T from 'three';
 import meta from './player-meta.json';
 const V=T.Vector3,Q=T.Quaternion,E=T.Euler;
 export const F={px:0,py:1,pz:2,pyaw:3,ppitch:4,proll:5,cyaw:6,cpitch:7,croll:8,hyaw:9,hpitch:10,
- L:11,R:18, AL:25,AR:29, ry:33,rroll:34,rpitch:35, HL:41,HR:57, N:73};
+ L:11,R:18, AL:25,AR:29, ry:33,rroll:34,rpitch:35, HL:41,HR:57, EL:73,ER:76,KL:79,KR:82,N:85};
 // a hand: 0 how much it is led by its target,1-3 wrist (root space),4-6 where the palm looks,7-9 where the fingers point,10 elbow out,11 finger curl,12 finger tips,13 thumb,14 collar bone,15 wrist bend when the arm hangs free
 // leg block: 0 x,1 y,2 z (ankle, root space),3 toe-down,4 foot yaw (outward +),5 foot roll,6 knee yaw (outward +)
 // arm block: 0 swing forward,1 out to the side,2 twist,3 elbow
@@ -39,6 +39,7 @@ export function applyPose(b,p,k_='M'){ const {rest,LEN}=RIG[k_];
   const ky=s*p[o+6]; pole.set(Math.sin(ky),0,Math.cos(ky)).applyQuaternion(q1.setFromAxisAngle(Y,p[F.pyaw]*.6));
   // keep the knee pointing forward even when the leg swings high behind or in front
   pole.addScaledVector(dir,-pole.dot(dir)); if(pole.lengthSq()<.02)pole.set(0,dir.z>0?1:-1,0).addScaledVector(dir,-dir.y*(dir.z>0?1:-1)); pole.normalize();
+  {const o=k?F.KR:F.KL,w=Math.min(1,Math.hypot(p[o],p[o+1],p[o+2]));if(w>.01){t1.set(p[o],p[o+1],p[o+2]);t1.addScaledVector(dir,-t1.dot(dir));if(t1.lengthSq()>1e-4){pole.multiplyScalar(1-w).addScaledVector(t1.normalize(),w);if(pole.lengthSq()<1e-4)pole.copy(t1);pole.normalize()}}}
   const a=(LEN.th*LEN.th+d*d-LEN.sh*LEN.sh)/(2*d),h0=Math.sqrt(Math.max(0,LEN.th*LEN.th-a*a));
   knee.copy(hip).addScaledVector(dir,a).addScaledVector(pole,h0);
   const Th=b[iT],Sh=b[iT+1],Ft=b[iT+2],Tt=b[iT+3];
@@ -56,6 +57,7 @@ export function applyPose(b,p,k_='M'){ const {rest,LEN}=RIG[k_];
   if(W2>.001){ // the hand goes to its target, the elbow follows
    t2.set(p[h+1],p[h+2],p[h+3]).sub(Ua.position); let l=t2.length(); const mx=(LEN.ua+LEN.fa)*.997,mn=.10; if(l>mx){t2.multiplyScalar(mx/l);l=mx}if(l<mn){t2.multiplyScalar(mn/l);l=mn}
    u.copy(t2).divideScalar(l); pl.set(0,-1,(u.y>0?.75:-.75)*Math.abs(u.y)).applyQuaternion(chestQ); pl.addScaledVector(u,-pl.dot(u)).normalize().applyQuaternion(q1.setFromAxisAngle(u,s*p[h+10]*(u.z>-.2||u.y>.3?-1:-1)*-1));
+   {const o=k?F.ER:F.EL,w=Math.min(1,Math.hypot(p[o],p[o+1],p[o+2]));if(w>.01){t1.set(p[o],p[o+1],p[o+2]);t1.addScaledVector(u,-t1.dot(u));if(t1.lengthSq()>1e-4){pl.multiplyScalar(1-w).addScaledVector(t1.normalize(),w);if(pl.lengthSq()<1e-4)pl.copy(t1);pl.normalize()}}}
    const aa=(LEN.ua**2+l*l-LEN.fa**2)/(2*l),hh=Math.sqrt(Math.max(0,LEN.ua**2-aa*aa)); el.copy(Ua.position).addScaledVector(u,aa).addScaledVector(pl,hh); wr.copy(Ua.position).add(t2); fw.copy(pl).negate();
    basis(qa,t1.subVectors(el,Ua.position).normalize(),fw).multiply(un); basis(qf,t1.subVectors(wr,el).normalize(),fw).multiply(un);
    Ua.quaternion.slerp(qa,W2); t1.copy(ADIR[n]).applyQuaternion(Ua.quaternion); Fa.position.copy(Ua.position).addScaledVector(t1,LEN.ua); Fa.quaternion.slerp(qf,W2); t1.copy(ADIR[n]).applyQuaternion(Fa.quaternion); Hd.position.copy(Fa.position).addScaledVector(t1,LEN.fa);

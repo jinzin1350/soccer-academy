@@ -1,8 +1,8 @@
 // One player on the court. Each frame a movement writes the pose it wants; the actor walks there softly, looks around, blinks, and knows where the hands and the ball are.
-import * as T from 'three'; import {Player} from './player.js'; import {F,defaultPose} from './rig.js'; import * as M from './moves.js'; const {sin,cos,exp,min,max,hypot,atan2,PI}=Math; const TAU=PI*2;
+import * as T from 'three'; import {Player} from './player.js'; import {Robot} from './fight/robot.js'; import {F,defaultPose} from './rig.js'; import * as M from './moves.js'; const {sin,cos,exp,min,max,hypot,atan2,PI}=Math; const TAU=PI*2;
 export const turn=(a,b)=>{let d=(b-a)%TAU;if(d>PI)d-=TAU;if(d<-PI)d+=TAU;return d};
 export class Actor{
- constructor(scene,look){this.look=look;this.pl=new Player(look);scene.add(this.pl.group);this.P=defaultPose();this.T=defaultPose();this.S=defaultPose();this.f=1;this.ft=.15;this.x=0;this.z=0;this.yaw=0;this.vx=this.vz=0;this.ph=Math.random();this.time=Math.random()*20;this.smile=.3;this.brow=0;this.K=look.scale||1;this.k='';this.px=this.pz=null}
+ constructor(scene,look){this.look=look;this.pl=look.robot?new Robot(look):new Player(look);scene.add(this.pl.group);this.P=defaultPose();this.T=defaultPose();this.S=defaultPose();this.f=1;this.ft=.15;this.x=0;this.z=0;this.yaw=0;this.vx=this.vz=0;this.ph=Math.random();this.time=Math.random()*20;this.smile=.3;this.brow=0;this.K=look.scale||1;this.k='';this.px=this.pz=null}
  at(x,z,yaw){this.x=x;this.z=z;if(yaw!==undefined)this.yaw=yaw;this.px=x;this.pz=z;return this}
  // a new kind of movement starts: blend from where the body is now
  to(k,ft=.16){if(this.k!==k){this.k=k;this.S.set(this.P);this.f=0;this.ft=ft}return this}

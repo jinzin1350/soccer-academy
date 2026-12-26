@@ -3750,23 +3750,28 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     { id: "hoops-eye", title: "Coach’s Eye: Hoops", sub: "You are the coach. Watch the player, find the mistake and say how to fix it. 50 levels. Each new level puts 20 points on the board, up to 3 a day.",
       src: "/game/hoops-eye/index.html?v=2", img: "/game/hoops-eye/cover.webp", pitch: "50 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." }];
   // the four newer sports keep their games here. A new level counts once; coaches only try them
-  function gameCards(list) {
+  function gameCards(list, v) {
     return list.map(function (g) {
-      return { id: g[0], title: g[1], sub: g[2] + " Each new one you pass puts 20 points on the board, up to " + (g[3] || 3) + " a day.", src: "/game/" + g[0] + "/index.html?v=" + (g[4] || 1), img: "/game/" + g[0] + "/cover.webp", pitch: /fifty matches|50 matches/.test(g[2]) ? "50 matches" : "50 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." };
+      return { id: g[0], title: g[1], sub: g[2] + " Each new one you pass puts 20 points on the board, up to " + (g[3] || 3) + " a day.", src: "/game/" + g[0] + "/index.html?v=" + (g[4] || v || 1), img: "/game/" + g[0] + "/cover.webp", pitch: /fifty matches|50 matches/.test(g[2]) ? "50 matches" : "50 levels", tryIt: "Try a level. Coach games are practice and don't go on the board." };
     });
   }
   const KARATE_GAMES = gameCards([
+    ["karate-clash", "Dojo Clash", "One against one in 3D, in rounds. Combos, blocks, jumps and power moves, with 13 fighters. Two players on one phone, too. 50 matches.", 5],
+    ["karate-combo", "Combo Master", "Every button and every combo, step by step, with a patient partner. Start here if you want to fight well. 50 levels."],
+    ["karate-robots", "Robot Rush", "The training robots have gone crazy. They come from both sides. Take them apart! 50 levels.", 5],
+    ["karate-team", "Team Battle", "Three against three. Is your fighter tired? Tap a friend, and he jumps in with a kick. 50 matches.", 5],
+    ["karate-giants", "Giants", "Huge robots with slow, heavy moves. Jump, duck, step back, and then it is your turn. 50 levels.", 5],
+    ["karate-spar", "Point Fighter", "A real match with a referee: distance, attack, block, counter. 1, 2 or 3 points. 50 matches.", 5],
+    ["karate-cup", "Karate Cup", "Five tournaments, from your own dojo to the world final. Every partner fights in another way. 50 matches.", 5],
     ["karate-rules", "First Day at the Dojo", "Learn the game of karate from zero: the bow, the mat, where you may hit, how many points, and what the referee shows. 50 levels."],
     ["karate-strikes", "Strike School", "Nine hand strikes, step by step: Sensei shows each one in slow motion, then you hit the pad. 50 levels."],
     ["karate-kicks", "Kick School", "Knee, turn, kick, back, down. Seven kicks, one step at a time, in the right rhythm. 50 levels."],
     ["karate-blocks", "Block School", "See where the attack goes and choose the block that covers it. Five blocks that keep you safe. 50 levels."],
-    ["karate-spar", "Point Fighter", "A real match with a referee: distance, attack, block, counter. 1, 2 or 3 points. 50 matches.", 5],
-    ["karate-cup", "Karate Cup", "Five tournaments, from your own dojo to the world final. Every partner fights in another way. 50 matches.", 5],
     ["karate-onestep", "Block and Counter", "They come from every side. Block at the right height, then answer on the open spot. 50 levels."],
     ["karate-kata", "Kata Road", "Learn Heian Shodan, the first form, move by move, until you know all 21 by heart. 50 levels."],
     ["karate-boards", "Board Breaker", "Choose the right technique and hit at the right moment. Crack! 50 levels."],
     ["karate-eye", "Sensei’s Eye", "You are the teacher. Watch the student, find the mistake and say how to fix it. 50 levels."]
-  ]);
+  ], 3);
   const BASEBALL_GAMES = gameCards([
     ["base-rules", "First Day at the Diamond", "New to baseball? Start here: the four bases, strikes and balls, safe or out, and what the umpire shows. 50 levels."],
     ["base-bat", "Swing School", "Load, step, swing. First from the tee, then a soft toss, then a real pitcher. 50 levels."],
@@ -3976,7 +3981,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     "penalty-duel": "orange", "street-3v3": "blue", "stadium-league": "green", "draw-the-play": "blue", "dream-draft": "green", "skill-runner": "orange", "road-to-glory": "red", "swim-iq": "blue",
     "swim-free": "blue", "swim-back": "orange", "swim-breast": "green", "swim-fly": "pink", "swim-race": "blue", "coach-eye": "gold", "swim-coach": "green", "swim-relay": "orange", "swim-turns": "red", "swim-medley": "night",
     "hoops-dribble": "orange", "hoops-shot": "blue", "hoops-layup": "gold", "hoops-pass": "green", "hoops-cross": "pink", "hoops-defense": "night", "hoops-rebound": "red", "hoops-spots": "gold", "hoops-3x3": "orange", "hoops-eye": "blue",
-    "karate-rules": "gold", "karate-strikes": "red", "karate-kicks": "blue", "karate-blocks": "green", "karate-spar": "red", "karate-cup": "gold", "karate-onestep": "night", "karate-kata": "pink", "karate-boards": "orange", "karate-eye": "blue",
+    "karate-clash": "red", "karate-combo": "gold", "karate-robots": "blue", "karate-team": "orange", "karate-giants": "night", "karate-rules": "gold", "karate-strikes": "red", "karate-kicks": "blue", "karate-blocks": "green", "karate-spar": "red", "karate-cup": "gold", "karate-onestep": "night", "karate-kata": "pink", "karate-boards": "orange", "karate-eye": "blue",
     "base-rules": "gold", "base-bat": "red", "base-pitch": "blue", "base-fly": "green", "base-throw": "orange", "base-field": "gold", "base-run": "pink", "base-derby": "night", "base-cup": "red", "base-eye": "blue",
     "flag-rules": "gold", "flag-throw": "blue", "flag-catch": "green", "flag-routes": "orange", "flag-pull": "red", "flag-run": "pink", "flag-read": "blue", "flag-plays": "night", "flag-cup": "gold", "flag-eye": "green",
     "ice-rules": "gold", "ice-skate": "blue", "ice-handle": "green", "ice-pass": "orange", "ice-shot": "red", "ice-deke": "pink", "ice-goalie": "blue", "ice-defend": "night", "ice-cup": "gold", "ice-eye": "green" };
@@ -5159,7 +5164,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
   const GAME_NAMES = { "daily-quest": "Daily quests", "stadium-league": "Stadium League", "draw-the-play": "Draw the Play", "dream-draft": "Dream Draft", "skill-runner": "Skill Runner", "keep-ball": "Keep Ball", "swim-iq": "Swim IQ", "pitch-crew": "Pitch Crew", "aqua-rush": "Aqua Rush", "penalty-duel": "Penalty Duel", "street-3v3": "Street 3v3", "road-to-glory": "Road to Glory",
     "swim-free": "Freestyle School", "swim-back": "Backstroke School", "swim-breast": "Breaststroke School", "swim-fly": "Butterfly School", "swim-race": "Swim Race", "coach-eye": "Coach’s Eye", "swim-coach": "Be the Coach", "swim-relay": "Relay Team", "swim-turns": "Start and Turn", "swim-medley": "Medley Cup",
     "hoops-dribble": "Dribble School", "hoops-shot": "Shooting School", "hoops-layup": "Lay-up Lane", "hoops-pass": "Pass Master", "hoops-cross": "Crossover Run", "hoops-defense": "Lockdown", "hoops-rebound": "Rebound King", "hoops-spots": "Hot Spots", "hoops-3x3": "Court Kings 3x3", "hoops-eye": "Coach’s Eye: Hoops",
-    "karate-rules": "First Day at the Dojo", "karate-strikes": "Strike School", "karate-kicks": "Kick School", "karate-blocks": "Block School", "karate-spar": "Point Fighter", "karate-cup": "Karate Cup", "karate-onestep": "Block and Counter", "karate-kata": "Kata Road", "karate-boards": "Board Breaker", "karate-eye": "Sensei’s Eye",
+    "karate-clash": "Dojo Clash", "karate-combo": "Combo Master", "karate-robots": "Robot Rush", "karate-team": "Team Battle", "karate-giants": "Giants", "karate-rules": "First Day at the Dojo", "karate-strikes": "Strike School", "karate-kicks": "Kick School", "karate-blocks": "Block School", "karate-spar": "Point Fighter", "karate-cup": "Karate Cup", "karate-onestep": "Block and Counter", "karate-kata": "Kata Road", "karate-boards": "Board Breaker", "karate-eye": "Sensei’s Eye",
     "base-rules": "First Day at the Diamond", "base-bat": "Swing School", "base-pitch": "Pitching School", "base-fly": "Catch School", "base-throw": "Strong Arm", "base-field": "Golden Glove", "base-run": "Base Runner", "base-derby": "Home Run Derby", "base-cup": "Diamond Cup", "base-eye": "Coach’s Eye: Baseball",
     "flag-rules": "First Day on the Field", "flag-throw": "Quarterback School", "flag-catch": "Sticky Hands", "flag-routes": "Route Runner", "flag-pull": "Flag Hunter", "flag-run": "Flag Dodger", "flag-read": "Open Receiver", "flag-plays": "Playbook", "flag-cup": "Flag Cup", "flag-eye": "Coach’s Eye: Flag Football",
     "ice-rules": "First Day on the Ice", "ice-skate": "Skating School", "ice-handle": "Puck Control", "ice-pass": "Tape to Tape", "ice-shot": "Shooting School", "ice-deke": "Breakaway", "ice-goalie": "The Goalie", "ice-defend": "Poke Check", "ice-cup": "Ice Cup", "ice-eye": "Coach’s Eye: Hockey" };

@@ -4,7 +4,7 @@
 // Written for the fighting stance with the LEFT foot in front; mirror() makes the other one.
 import {F,ANK,defaultPose} from './rig.js'; export {F,defaultPose} from './rig.js'; export * from './anim.js'; import {idle,key,ss,sat,mix,lerpPose} from './anim.js';
 const {sin,cos,PI,min,max,abs,hypot}=Math,D=PI/180;
-export function mirror(P){ for(const i of [F.px,F.pyaw,F.proll,F.cyaw,F.croll,F.hyaw,F.rroll])P[i]=-P[i]; const sw=(a,b,n,neg)=>{for(let i=0;i<n;i++){const k=neg.includes(i)?-1:1,t=P[a+i];P[a+i]=P[b+i]*k;P[b+i]=t*k}}; sw(F.L,F.R,7,[0]);sw(F.AL,F.AR,4,[]);sw(F.HL,F.HR,16,[1,4,7]); return P}
+export function mirror(P){ for(const i of [F.px,F.pyaw,F.proll,F.cyaw,F.croll,F.hyaw,F.rroll])P[i]=-P[i]; const sw=(a,b,n,neg)=>{for(let i=0;i<n;i++){const k=neg.includes(i)?-1:1,t=P[a+i];P[a+i]=P[b+i]*k;P[b+i]=t*k}}; sw(F.L,F.R,7,[0]);sw(F.AL,F.AR,4,[]);sw(F.HL,F.HR,16,[1,4,7]);sw(F.EL,F.ER,3,[0]);sw(F.KL,F.KR,3,[0]); return P}
 // ---- hands: [x,y,z, palm looks xyz, fingers point xyz, elbow out, grip]   x,z from the middle of the hips, y from the floor. grip 0 blade, 1 fist, 2 palm heel
 const GL=[.07,.985,.40, -.9,-.35,.1, -.05,.45,.9, .10,1], GR=[-.07,.855,.235, .9,-.25,.1, .22,.45,.88, .16,1];   // the guard
 const HipL=[.150,.775,-.075, 0,1,.05, -.05,.0,1, -.06,1], HipR=[-.150,.775,-.075, 0,1,.05, .05,.0,1, -.06,1];     // fist at the hip, palm up

@@ -1,0 +1,5 @@
+The fighters and the big movements (falling, flying, getting up, dodging)
+
+Universal Base Characters, Universal Animation Library and Universal Animation Library 2 by Quaternius (quaternius.com).
+Licence: CC0 1.0 Universal, Public Domain Dedication. https://creativecommons.org/publicdomain/zero/1.0/
+Fitted to our own skeleton and colours. The gi, belts, gloves, techniques, robots and arenas are made by InfraAI.

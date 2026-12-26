@@ -1,0 +1,4 @@
+// The big movements of a fight, frame by frame (fight.bin): falling, flying, getting up, dodging. Made from the "Universal Animation Library" 1 and 2 by Quaternius (CC0), fitted to our fighters.
+import meta from './clips.json'; import {F} from './rig.js'; let A=null; const N=meta.n,L=meta.f,S=1/4096,{floor,max,min}=Math;
+export const loadClips=b=>{A=new Int16Array(b)}; export const FPS=30; export const len=n=>(meta.c[n][1]-1)/FPS; export const has=n=>!!meta.c[n];
+export function sample(P,name,t,loop=false){ const [o,n]=meta.c[name];let f=t*FPS;const m=n-1;if(loop){f%=m;if(f<0)f+=m}else f=max(0,min(m,f));const i=min(m-1,floor(f)),u=f-i,w=k=>o+(loop?(k+m)%m:max(0,min(m,k))),a=w(i-1),b=w(i),c=w(i+1),d=w(i+2),u2=u*u,u3=u2*u,h0=-.5*u3+u2-.5*u,h1=1.5*u3-2.5*u2+1,h2=-1.5*u3+2*u2+.5*u,h3=.5*u3-.5*u2; for(let j=0;j<N;j++)P[j]=(A[j*L+a]*h0+A[j*L+b]*h1+A[j*L+c]*h2+A[j*L+d]*h3)*S;return P }
