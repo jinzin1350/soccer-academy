@@ -3,11 +3,13 @@ import * as T from 'three';
 import meta from './player-meta.json';
 import {makeBones,boneInverses,applyPose,defaultPose,F,HEAD,rigOf} from './rig.js';
 const geo={},tx={}; let ready=Promise.resolve(); const id=n=>meta.names.indexOf(n);
+// a jacket for sport: straight in front
+function flat(f,N,n){const K=.024,sx=.055,sy=.058;for(let i=0;i<n;i++){const x=f[i*3],y=f[i*3+1],z=f[i*3+2];if(z<.02||y<.94||y>1.24||Math.abs(x)>.16)continue;const s=x<0?-1:1,ex=(Math.abs(x)-.078)/sx,ey=(y-1.08)/sy,w=Math.min(1,(z-.02)/.07),d=K*w*Math.exp(-ex*ex-ey*ey);f[i*3+2]=z-d;let a=N[i*4],b=N[i*4+1],c=N[i*4+2];if(c>0){a+=c*d*(-2*ex*s/sx);b+=c*d*(-2*ey/sy);const l=127/Math.hypot(a,b,c);N[i*4]=a*l;N[i*4+1]=b*l;N[i*4+2]=c*l}}}
 export function loadPlayer(buf){
  for(const [n,m] of Object.entries(meta.meshes)){ const g=new T.BufferGeometry,p=new Int16Array(buf,m.pos,m.n*3),f=new Float32Array(m.n*3);for(let i=0;i<f.length;i++)f[i]=p[i]/20000;
   g.setAttribute('position',new T.BufferAttribute(f,3));g.setAttribute('normal',new T.InterleavedBufferAttribute(new T.InterleavedBuffer(new Int8Array(buf,m.nrm,m.n*4),4),3,0,true));g.setAttribute('za',new T.BufferAttribute(new Uint8Array(buf,m.za,m.n*2),2));
   g.setAttribute('skinIndex',new T.BufferAttribute(new Uint8Array(buf,m.si,m.n*4),4));g.setAttribute('skinWeight',new T.BufferAttribute(new Uint8Array(buf,m.sw,m.n*4),4,true)); if(m.uv!==undefined)g.setAttribute('uv',new T.BufferAttribute(new Uint16Array(buf,m.uv,m.n*2),2,true));
-  g.setIndex(new T.BufferAttribute(new Uint16Array(buf,m.idx,m.t*3),1));g.boundingSphere=new T.Sphere(new T.Vector3(0,.8,0),2.2);geo[n]=g }
+  g.setIndex(new T.BufferAttribute(new Uint16Array(buf,m.idx,m.t*3),1));g.boundingSphere=new T.Sphere(new T.Vector3(0,.8,0),2.2);if(/^(gi|skin|low)F$/.test(n))flat(f,new Int8Array(buf,m.nrm,m.n*4),m.n);geo[n]=g }
  ready=Promise.all(Object.entries(meta.tex).map(([n,[o,l]])=>{const t=tx[n]=new T.Texture,im=new Image;t.flipY=false;t.anisotropy=4;t.wrapS=t.wrapT=T.RepeatWrapping;if(!/^(nrm|hn)/.test(n))t.colorSpace=T.SRGBColorSpace;t.minFilter=T.LinearMipmapLinearFilter;return new Promise(ok=>{im.onload=()=>{t.image=im;t.needsUpdate=true;ok()};im.onerror=()=>ok();im.src=URL.createObjectURL(new Blob([new Uint8Array(buf,o,l)],{type:'image/webp'}));})}));
 }
 export const facesReady=()=>ready,playerGeometry=n=>geo[n];
@@ -47,7 +49,6 @@ const EYE=`gRough=.12; vec3 e=tx0.rgb; float s0=max(e.r,max(e.g,e.b))-min(e.r,mi
 export function kitTexture(o){
  const S=512,c=document.createElement('canvas');c.width=S*2;c.height=S;const g=c.getContext('2d'); g.textAlign='center';g.textBaseline='middle'; const ink=o.ink||'#16181d';
  g.save();g.translate(S,0);g.fillStyle=ink;g.font='400 66px Lilita One, Arial Black, sans-serif';g.fillText((o.print||'KICKADEMY').toUpperCase().slice(0,10),S/2,172,o.kind==='F'?164:196);if(o.name){g.font='400 44px Lilita One, Arial Black, sans-serif';g.fillText(o.name.toUpperCase().slice(0,9),S/2,232)}g.restore();
- g.save();g.translate(S/2+(o.kind==='F'?74:92),o.kind==='F'?150:205);g.scale(o.kind==='F'?.72:.9,o.kind==='F'?.72:.9);g.strokeStyle=ink;g.lineWidth=5;g.beginPath();g.arc(0,0,25,0,7);g.stroke();g.fillStyle=ink;g.font='400 36px Lilita One, Arial Black';g.fillText('K',0,2);g.restore();
  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.addEventListener('dispose',()=>{c.width=c.height=1});return t}
 const V=T.Vector3,Q=T.Quaternion,a1=new V,a2=new V,a3=new V,q1=new Q,q2=new Q,M1=new T.Matrix4,M2=new T.Matrix4;
 class Tail{ // a loose end of cloth: three links that hang, swing and never go through the legs
