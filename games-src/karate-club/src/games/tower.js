@@ -23,7 +23,7 @@ class Climb extends Duel{ constructor(X,L){super(X,{...L,who:'Sensei'})}
  puff(b){for(let i=0;i<14;i++)this.fx.add({x:b.x+(random()-.5)*.6,y:random()*1.7,z:.1,k:1,col:'#6a5ac8',vy:.5,s0:.2,s1:.6,T:.45,a:.6})}
  extra(dt,raw){this.gifts?.draw();for(const p of this.pets||[])p.draw(raw)}
  // the shadow twin
- on_clone({b}){const w=this.w;for(const o of w.bs.filter(o=>o.minor&&o.team===b.team))this.drop(o);const L=b.v.a.look,D='#1a1433',look=L.robot?L:{...L,a:D,b:'#8a7aff',shorts:D,boots:D,skin:'#4a3f8a',acc:[]};const c=this.body({x:b.x-b.face*.9,face:b.face,team:b.team,name:'',sup:b.sup,speed:b.speed*1.05,power:b.power*.55,pp:b.pp,pk:b.pk,hp:30,max:30,scale:b.sc0||b.scale,minor:1,rim:'#8a7aff',rk:0},look);c.life=420;c.brain=new this.Brain(.62,'rush');this.puff(c)}
+ on_clone({b}){const w=this.w;for(const o of w.bs.filter(o=>o.minor&&o.team===b.team))this.drop(o);const L=b.v.look,D='#1a1433',look=L.robot?L:{...L,a:D,b:'#8a7aff',shorts:D,boots:D,skin:'#4a3f8a',acc:[]};const c=this.body({x:b.x-b.face*.9,face:b.face,team:b.team,name:'',sup:b.sup,speed:b.speed*1.05,power:b.power*.55,pp:b.pp,pk:b.pk,hp:30,max:30,scale:b.sc0||b.scale,minor:1,rim:'#8a7aff',rk:0},look);c.life=420;c.brain=new this.Brain(.62,'rush');this.puff(c)}
  get Brain(){return this.he.brain.constructor}
  on_ko(e){if(e.v.minor){e.v.life=40;return}super.on_ko(e)}
  // ---- the last hit of the last round: up to the stars

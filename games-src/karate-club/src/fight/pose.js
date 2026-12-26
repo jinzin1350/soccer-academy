@@ -19,7 +19,7 @@ const clip=(P,n,t,loop)=>sample(P,n,t,loop);
 // writes the pose. b: the body, v: what the view remembers about it. Gives back how far the body has turned round itself
 export function write(P,b,v,time){ const f=b.f,s=f/60; let spin=0; switch(b.st){
  case'flee':M.run(P,4.6,0,1,(time*2.5)%1);break;
- case'idle':if(b.jog>1&&abs(b.vx)>3.2){M.run(P,min(5,abs(b.vx)),0,1,v.a.ph2=((v.a.ph2||0)+(v.dt||.016)*2.6)%1);break}return null;
+ case'idle':if(b.skate>0){M.stance(P,'back',time);P[F.ry]=.12;P[F.cpitch]+=.16;break}if(b.jog>1&&abs(b.vx)>3.2){M.run(P,min(5,abs(b.vx)),0,1,v.a.ph2=((v.a.ph2||0)+(v.dt||.016)*2.6)%1);break}return null;
  case'ice':cover(P,0);break;
  case'crouch':crouch(P,time,1);break;
  case'block':cover(P,time,v.kick||0);break;
@@ -29,13 +29,15 @@ export function write(P,b,v,time){ const f=b.f,s=f/60; let spin=0; switch(b.st){
  case'atk':spin=attack(P,b,v,time);break;
  case'hit':{const n=v.clip||'Hit_Head',L=len(n),d=b.dur/60,u=cl(s/d);clip(P,n,min(L,.03+u*L*.92));guard(T2,time);const w=ss(.42,1,u);if(w>0)lerpPose(P,P,T2,w);break}
  case'stag':{const u=cl(f/b.dur);clip(P,'Hit_Head',min(.38,.05+u*.55));P[F.cpitch]-=.16*sin(PI*u);P[F.pz]-=.10*sin(PI*u);guard(T2,time);lerpPose(P,P,T2,ss(.6,1,u));break}
- case'dizzy':clip(P,'Idle_Tired_Loop',time*1.2,true);P[F.croll]+=.14*sin(time*5);P[F.hyaw]+=.3*sin(time*4);P[F.px]+=.03*sin(time*5);break;
+ case'dizzy':if(b.dance>0){M.cheer(P,b.dance%2?'pump':'jump',time);break}clip(P,'Idle_Tired_Loop',time*1.2,true);P[F.croll]+=.14*sin(time*5);P[F.hyaw]+=.3*sin(time*4);P[F.px]+=.03*sin(time*5);break;
  case'lift':{if(v.air&&time-v.airT<.42)clip(P,v.air,.04+(time-v.airT)*1.05);else clip(P,'LiftAir_Fall_Air_Loop',time,true);hipsAt(P,b.y+mix(.34,.86,cl(b.y/.75+(b.vy>0?.5:0))));break}
  case'fly':{ if(v.how==='air'){if(!b.fell){clip(P,'LiftAir_Fall_Air_Loop',time,true);hipsAt(P,b.y+.40)}else clip(P,'LiftAir_Fall_Impact',.10+max(0,time-v.fallT)*1.15)} else if(v.how==='trip')clip(P,'LiftAir_Fall',.13+s*1.18);else clip(P,'Hit_Knockback',.05+s*1.02);break}
  case'down':{const t0=f/60;if(b.out&&t0>.75)clip(P,'LayToIdle',min(.47,(t0-.75)*.55));else clip(P,'LayToIdle',0);break}
  case'up':v.kip?clip(P,'KipUp',.12+s*1.55):clip(P,'LayToIdle',.10+s*2.35);if(f>24){guard(T2,time);lerpPose(P,P,T2,ss(24,34,f))}break;
  default:return null } return spin }
 function attack(P,b,v,time){ const m=b.m,f=b.f,k=b.id,q=TT[k]; let spin=0;
+ if(m.arm){if(m.pose==='hook'){const s=m.s,t=f<=s?.27*f/s:.27+(f-s)/60;if(t<.46)clip(P,'Melee_Hook',t);else clip(P,'Melee_Hook_Rec',(f-s-11)/max(1,m.t-s-11)*.6)}else{const X=M.T[m.pose];tech(P,m.pose,at(m,f,X.hit,X.dur))}if(m.round)spin=-PI*2*(1-ss(0,m.s*1.15,f));return spin}
+ if(m.toss){const w=ss(0,m.s*.7,f),r=ss(m.s-2,m.s+3,f)*(1-ss(m.t-10,m.t,f));tech(P,'hammer',at(m,f,M.T.hammer.hit,M.T.hammer.dur));P[F.HL]=1;P[F.HL+2]=mix(P[F.HL+2],1.5,w*(1-r));return 0}
  if(q&&k!=='stomp'&&k!=='slam'){const X=M.T[q];tech(P,q,at(m,f,X.hit,X.dur),{h:k==='jk0'?1:undefined}); if(k==='spin'){spin=-PI*2*(1-ss(0,m.s*.92,f))} if(k==='lunge'){const w=ss(0,m.s,f)*(1-ss(m.s+6,m.t,f));P[F.cpitch]+=.16*w;P[F.R+2]-=.20*w;P[F.R+3]+=.45*w;P[F.R+1]+=.07*w;P[F.py]-=.05*w} if(k==='jk0'){P[F.ry]=b.y;const w=cl(b.y*3);P[F.L+1]+=.10*w;P[F.L+3]+=.6*w}if(k==='castu'){const w=M.ss(1,m.s-2,f)*(1-M.ss(m.s+8,m.t,f));for(const [h,s] of [[F.HL,1],[F.HR,-1]]){P[h+1]=mix(P[h+1],s*.30,w);P[h+2]=mix(P[h+2],1.86,w);P[h+3]=mix(P[h+3],.12,w)}P[F.hpitch]-=.25*w;P[F.cpitch]-=.12*w;return spin}if(k==='ball'||k==='cast'){const w=M.ss(3,m.s,f)*(1-M.ss(m.s+12,m.t,f));for(let i=1;i<14;i++)P[F.HL+i]=mix(P[F.HL+i],P[F.HR+i]*(i===1||i===4||i===7?-1:1)+(i===1?.05:0),w);P[F.HR+1]-=.05*w}return spin}
  switch(k){
  case'hookp':case'swing':{const h=.27,s=m.s,t=f<=s?h*f/s:h+(f-s)/60*(k==='swing'?.7:1);if(t<.46)clip(P,'Melee_Hook',t);else clip(P,'Melee_Hook_Rec',(f-s-11)/max(1,m.t-s-11)*.6);break}

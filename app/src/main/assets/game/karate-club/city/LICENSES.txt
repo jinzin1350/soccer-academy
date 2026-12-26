@@ -1,5 +1,5 @@
 Pictures and models of the streets
-- House fronts, street furniture, trees, floors, walls, skies and shop interiors: Poly Haven (polyhaven.com), CC0 1.0, public domain. Changed: made lighter, painted, rendered as pictures.
+- House fronts, street furniture, things to throw, trees, floors, walls, skies and shop interiors: Poly Haven (polyhaven.com), CC0 1.0, public domain. Changed: made lighter, painted, rendered as pictures.
 - Classic coupe: Copyright (c) 2026 Lovis Odin, MIT License. Changed: made lighter, painted.
 
 MIT License for the coupe:
