@@ -103,7 +103,7 @@ export class World{ constructor(o={}){Object.assign(this,{t:0,bs:[],ev:[],W:4.4,
    case'atk':this.atk(b,on);break;
    case'hit':case'stag':b.vx*=.88;if(b.f>=b.dur){b.set('idle');if(on)this.turn(b)}break;
    case'ice':b.vx=0;b.vy=0;if(b.y>0)b.y=max(0,b.y-.08);if(b.f>=b.dur){this.say('thaw',{b});b.set('idle');b.grace=12}break;
-   case'dizzy':b.vx*=.8;if(b.f>=b.dur)b.set('idle');break;
+   case'dizzy':b.vx*=.8;if(b.y>0)b.y=max(0,b.y-.085);if(b.wob&&++b.wob>(this.wobT||390)){b.wob=0;b.out=1;b.set('fly');b.fell=0;b.how='trip';b.vx=-b.face*.8;b.vy=1.2;b.y=.03;this.say('ko',{v:b,a:b.by||b,self:1,x:b.x,y:1,p:{d:0}});break}if(b.f>=b.dur)b.set('idle');break;
    case'lift':b.vy-=G*(1+b.air*.12);b.vx*=.992;if(b.y<=0&&b.vy<0)this.floor(b);break;
    case'fly':if(b.y>0||b.vy>0)b.vy-=G;b.vx*=b.y>0?.985:.86;if(b.y<=0&&b.vy<0){b.y=0;b.vy=0;if(!b.fell){b.fell=1;this.say('fall',{b})}}if(b.f>=46&&b.y<=0)this.lie(b);break;
    case'down':b.vx*=.8;if(b.out){if(b.out===1&&b.f>20){b.out=2}if(b.runs&&b.f>62){b.set('flee');b.face=b.runs;b.loose=1}break}if(b.f>=(b.buf?12:26)||!on&&b.f>30)b.set('up');break;
@@ -127,6 +127,7 @@ export class World{ constructor(o={}){Object.assign(this,{t:0,bs:[],ev:[],W:4.4,
  reach(b){ const m=b.m,f=b.f; let p=m,s=m.s,e=m.e,k=0; if(m.inv)b.inv=f<=m.inv?1:0; if(m.more)for(let i=0;i<m.more.length;i++)if(f>=m.more[i][0]){[s,e,p]=m.more[i];p={...m,...(p||{})};if(p.down)p.hs=0;k=i+1} if(k!==b.part){b.part=k;b.did.clear()} if(f<s||f>=s+e||!this.on||m.shoot||m.magic)return;
   for(const v of this.bs){ if(v.team===b.team||!v.live||v.hidden||b.did.has(v))continue; const dx=(v.x-b.x)*b.face,r=(p.r-.0)*b.scale+(v.scale-1)*.25+(b.drive!==undefined?.0:0); if(dx<-.25||dx>r+.06+(v.fat||0)||abs(v.z-b.z)>(this.deep?.50*max(1,b.scale):.75))continue;
    const vy=v.y,by=b.y; if(p.y==='l'&&vy>.35)continue; if((p.y==='h')&&v.low)continue; if(vy>1.75*b.scale+by)continue; if(m.air&&by>1.5&&!vy)continue; if(v.inv||v.grace>0||v.st==='down'||v.st==='up')continue; if(v.st==='fly'&&v.fell)continue; b.did.add(v);b.touch=1;this.hit(b,v,p) } }
+ sway(v,dir){v.wob=1;v.hp=0;v.burn=v.slow=v.skin=v.heal=v.leg=v.big=v.ham=0;v.set('dizzy');v.dur=1e9;v.grace=34;v.vx=dir*1.6;v.vy=0;v.warn=0;v.buf=null;if(v.brain)v.brain.act=null;this.zones.length=0;this.balls.length=0}
  hit(a,v,p){ const dir=a.face,y=v.y+(p.y==='l'?.25:p.y==='h'?1.42:p.launch?1.15:1.05)*v.scale,x=v.x-dir*.16*v.scale,big=p.d>=9;
   if(v.prop){v.hp-=p.d*(a.free?1:.6);v.stop=4;a.stop=p.ball?0:4;a.stat.hit++;a.focus=min(100,a.focus+1.5);this.say('prop',{a,v,x:v.x-dir*.2,y:.8,p});if(v.hp<=0){v.out=2;this.say('broke',{a,v})}return}
   const can=v.st==='idle'||v.st==='block'||v.st==='crouch',bl=(v.st==='block'||can&&v.in.bl)&&v.y<=0; if(v.st!=='atk')v.face=-dir;
@@ -138,7 +139,8 @@ export class World{ constructor(o={}){Object.assign(this,{t:0,bs:[],ev:[],W:4.4,
   v.hp=max(0,v.hp-d);v.sum=(v.hits===1?0:v.sum||0)+d;a.stat.hit++;a.stat.dmg+=d;a.stat.log[p.id]=(a.stat.log[p.id]||0)+1;a.stat.best=max(a.stat.best,v.hits);v.stat.taken+=d;if(ctr)a.stat.counter++;if(a.leg<=0)a.rage=min(100,a.rage+d*.42*(a.rk??1));if(v.leg<=0)v.rage=min(100,v.rage+d*.85*(v.rk??1));a.focus=min(100,a.focus+(p.sup?0:p.mag?d*.5:(p.d*k*1.5+1.5)*a.fp));v.focus=min(100,v.focus+d*.9);
   a.chain=v.hits===1?[p.id]:[...(a.chain||[]),p.id].slice(-12); const S=p.sup?9:big?8:5;a.stop=p.ball||p.mag?0:S;v.stop=S+1; const E={a,v,x,y,p,big,ctr,n:v.hits,d}; v.warn=0;
   if(v.hp<=0&&v.last>0){v.last--;v.hp=v.max*.22;v.grace=80;v.set('fly');v.fell=0;v.how='';v.vx=dir*3;v.vy=3;v.y=.03;this.say('hit',E);this.say('last',{b:v});return}
-  if(v.hp<=0&&this.fin===v){this.fin=null;v.hp=1;v.finish=1;v.set('dizzy');v.dur=1e9;v.grace=1e9;v.vx=dir*1.2;v.y=0;v.vy=0;this.zones.length=0;this.balls.length=0;this.on=false;this.say('hit',E);this.say('finish',{a,v});return}
+  if(v.hp<=0&&this.ko&&!v.minor&&!v.wob){this.sway(v,dir);this.say('hit',E);this.say('wobble',{a,v});return}
+  if(v.wob){v.wob=0;E.big=1;E.knock=1;if(this.fin===v&&a.team===0){this.fin=null;v.finish=1;v.grace=1e9;this.zones.length=0;this.balls.length=0;this.on=false;this.say('hit',E);this.say('finish',{a,v});return}v.out=1;v.set('fly');v.fell=0;v.how='';v.vx=dir*5.2;v.vy=5.4;v.y=max(v.y,.03);E.ko=1;this.say('hit',E);this.say('ko',E);return}
   if(v.hp<=0){v.out=1;v.set('fly');v.fell=0;v.how='';v.vx=dir*max(2.4,(p.down||p.launch||[2.4])[0]);v.vy=max(3,(p.down||p.launch||[0,3])[1]);v.y=max(v.y,.02);E.ko=1;this.say('hit',E);this.say('ko',E);return}
   if(arm){this.say('hit',{...E,arm:1});return}
   if(p.freeze&&v.leg<=0&&v.big<=0){v.set('ice');v.dur=p.freeze;v.vx=0;this.say('hit',E);this.say('freeze',{b:v});return}
@@ -155,6 +157,8 @@ export const stunned=b=>b.st==='hit'||b.st==='ice'||b.st==='lift'||b.st==='fly'&
 // q 0..1: how good. It sees an attack late, thinks between two attacks, and often forgets to go on.
 export const STYLE={all:{},hands:{mv:['jab','jab','rev','lunge','backfist','upper'],k:'P'},legs:{mv:['front','side','round','sweep','axe'],k:'K',dist:1.6},rush:{gap:.6,dist:1.0,mv:['lunge','jab','front','hookp'],dash:1},wait:{gap:1.5,block:1.5,dist:1.75},high:{mv:['round','axe','spin','backfist'],dist:1.5},low:{mv:['sweep','upper','front'],dist:1.2},fly:{jump:1,gap:.9,dist:2}};
 const tokOf=(w,b)=>w.tok>=9||w.bs.filter(q=>q!==b&&q.team===b.team&&q.live&&(q.st==='atk'||q.warn||q.brain?.act)).length<w.tok;
+// somebody who always does something: attacks often, jumps, goes on after a hit, uses the big move as soon as he can
+export const lively=(q,k=1)=>({live:1,gap:mix(66,20,max(0,q))/k,combo:mix(.34,.90,max(0,q)),jump:.07+.10*max(0,q),big:mix(.65,1,max(0,q)),lift:mix(.10,.45,max(0,q)),walk:mix(.72,1,max(0,q))});
 export class Brain{ constructor(q=.3,style='all',o={}){const S=STYLE[style]||{};this.q=q;this.S=S;this.P={delay:mix(30,9,q),gap:mix(120,24,q)*(S.gap||1),block:min(.92,mix(.05,.70,q)*(S.block||1)),parry:mix(-.02,.20,q),combo:mix(.10,.88,q),warn:mix(30,5,q),walk:mix(.55,1,q),lift:mix(-.05,.4,q),jump:(S.jump||0)*.4+mix(0,.07,q),big:mix(.25,1,q),...o};this.w=60;this.see=-1;this.act=null;this.sway=0;this.hold=0}
  think(w,b){ const P=this.P,r=w.rnd,o=w.foe(b),i=b.in; if(!o){w.stick(b,0);return} const d=abs(o.x-b.x)-(b.scale-1)*.5,F=o.x>b.x?1:-1; let x=0,dn=0;
   if(b.stop)return; // an attack is coming: he sees it a little later
@@ -163,6 +167,8 @@ export class Brain{ constructor(q=.3,style='all',o={}){const S=STYLE[style]||{};
   // going on after a hit
   if(b.st==='atk'){ if(b.touch&&b.m.next&&this.goOn!==b.seq){this.goOn=b.seq;const K=Object.values(b.m.next).filter(k=>!b.can||b.can.has(k)); if(K.length&&r()<P.combo&&o.st!=='block'){const l=K.includes('upper')&&r()<P.lift?'upper':K[r()*K.length|0];if(l!=='upper'||P.lift>0)w.press(b,l)} } w.stick(b,0);return }
   if(b.busy){w.stick(b,0);return}
+  // the other one is empty: walk there and finish it
+  if(o.wob&&!this.act){b.warn=0;if(o.wob>50+(b.team?55:0)&&d<1.15){this.act={k:['rev','round','upper','side'][r()*4|0],n:b.team?16:8};if(b.can&&!b.can.has(this.act.k))this.act.k=[...b.can][0];return}w.stick(b,d>1.0?F*P.walk:0);return}
   // wind up: he shows what he will do
   if(w.deep){const dz=o.z-b.z,near=d<2.4||this.act;b.in.z=abs(dz)<.12?0:near||this.w<20?(dz>0?1:-1)*min(1,abs(dz)*2):(this.zw||0);if(w.t%70===0)this.zw=r()*1.2-.6;if(!tokOf(w,b)&&d<1.7)b.in.z=(b.z>=o.z?1:-1)*.7}
   // something will come down here: go away from it
@@ -174,10 +180,11 @@ export class Brain{ constructor(q=.3,style='all',o={}){const S=STYLE[style]||{};
   this.w--; const tok=tokOf(w,b);
   if(o.st==='lift'&&P.lift>0&&d<1.5&&r()<.10+P.combo*.2){w.press(b,r()<.5?'rev':'front');return}
   if((o.st==='dizzy'||o.st==='stag')&&d<2&&r()<P.combo*.15){w.press(b,'rev');return}
-  if(this.w<=0&&tok&&o.st!=='down'&&o.st!=='up'&&o.st!=='fly'){ const ok=k=>!b.can||b.can.has(k),near=d<1.25,mid=d<2.1; let L=(this.S.mv||P.mv||(near?['jab','jab','rev','front','sweep','backfist','upper']:mid?['front','lunge','side','round','lunge','axe']:['lunge'])).filter(ok);
+  if(this.w<=0&&tok&&o.st!=='down'&&o.st!=='up'&&o.st!=='fly'){ const ok=k=>!b.can||b.can.has(k),near=d<1.25,mid=d<2.1; let L=(this.S.mv||P.mv||(P.live?near?['jab','jab','rev','hookp','front','sweep','upper','round','spin']:mid?['front','lunge','side','round','spin','axe','lunge']:['lunge']:near?['jab','jab','rev','front','sweep','backfist','upper']:mid?['front','lunge','side','round','lunge','axe']:['lunge'])).filter(ok);
    if(b.focus>=100&&r()<P.big&&ok(b.sup)&&d<3.2){this.act={k:b.sup,n:max(8,P.warn*.8)};return} if(P.mvBig){L=P.mvBig(d,r)||L}
    if(P.jump>0&&d>1.4&&d<3&&r()<P.jump&&b.scale<1.2){this.act={k:'jump',n:6};return} const k=L[r()*L.length|0]; if(k){const R=MV[k].r*b.scale+(MV[k].drive||0);if(d<R+.5&&(!w.deep||abs(o.z-b.z)<.45)){this.act={k,n:max(3,P.warn*(.7+r()*.5)|0)};return}x=F}else x=F }
   else { // keep a good distance and move a little
+   if(P.live&&!w.deep){if(this.w===(P.gap*.45|0)&&d<1.7&&r()<.35)b.dashGo=-F;else if(d>2.2&&tok&&r()<.014)b.dashGo=F}
    if(--this.sway<0)this.sway=30+r()*50|0,this.sd=r()*.7-.35; const D=(tok?this.S.dist||1.45:2.3)+(this.sd||0)+(b.scale-1)*.4,e=d-D; x=abs(e)<.14?0:e>0?F:-F; if(this.S.dash&&d>2.6&&r()<.02)b.dashGo=F }
   if(b.y>0&&this.jk>0)this.jk--; w.stick(b,x*P.walk,dn) }
  }

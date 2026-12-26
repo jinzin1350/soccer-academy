@@ -1,5 +1,5 @@
 // Dojo Clash: fifty opponents, one after the other. Combos, blocks, jumps and power moves.
-import {Duel,G} from '../fight/duel.js'; import {JOIN,join,TEAM} from '../fight/fighters.js';
+import {Duel,G} from '../fight/duel.js'; import {JOIN,join,TEAM} from '../fight/fighters.js'; import {lively} from '../fight/core.js';
 const CH=['The Dojo','Cherry Garden','City Roofs','Snow Temple','Grand Final'];
 // title, who, place, how good, two more goals, what the coach says, more rules
 const R=[
@@ -55,7 +55,7 @@ const R=[
  ['Sensei','Sensei','final',.86,G.launch(3),G.clean,'Your own teacher. Show respect. Show everything!',{he:{max:120}}]];
 const LEARN=['A combo works because each hit starts before the last one ends.','Block with the arms, breathe with the belly.','A good fighter looks at the whole body, not at one hand.','Bow before the match. Bow after the match.','Good distance is the best defence.','In the real dojo we stop just before we touch.','Who stays calm sees more.','Train both sides, left and right.','After a mistake: guard up, smile, go on.','Strong is good. Quick is better. Fair is best.'];
 export const levels=R.map((r,i)=>({t:r[0],who:r[1],place:r[2],q:r[3]*.80,boss:i%10===9||i%5===4,coach:r[6],learn:LEARN[i%10],goals:[G.win,r[4],r[5]],n:i,...(r[7]||{})}));
-class Clash extends Duel{ constructor(X,L){ const l={...L};if(L.half){l.me={...l.me,max:50};l.he={...l.he,max:50}}if(L.hp)l.he={...l.he,max:L.hp};if(L.sup)l.me={...l.me,sup:L.sup};if(L.heSup)l.he={...l.he,sup:L.heSup};for(const k of['me','he'])if(l[k]?.max)l[k].hp=l[k].max;if(L.same)l.heCan=L.can;if(L.noblock)l.pad={block:false};if(L.noblock)l.ai={block:0,parry:-1};super(X,l) }
+class Clash extends Duel{ constructor(X,L){ const l={...L};if(L.half){l.me={...l.me,max:50};l.he={...l.he,max:50}}if(L.hp)l.he={...l.he,max:L.hp};if(L.sup)l.me={...l.me,sup:L.sup};if(L.heSup)l.he={...l.he,sup:L.heSup};for(const k of['me','he'])if(l[k]?.max)l[k].hp=l[k].max;if(L.same)l.heCan=L.can;l.ai={...lively(L.q),...(L.ai||{})};l.he={...l.he,power:(l.he?.power||TEAM[L.who].power)*(.60+.42*L.q)};if(L.noblock){l.pad={block:false};l.ai={...l.ai,block:0,parry:-1}}super(X,l) }
  each(){super.each();const m=this.me,L=this.L;if(L.turbo&&this.w.on){m.focus=Math.min(100,m.focus+.9)}}
  on_hit(e){if(this.L.boost&&e.a===this.me&&!e.p.sup)this.me.focus=Math.min(100,this.me.focus+e.d*1.4)}
  before(dt,raw){super.before(dt,raw);if(this.L.fast&&this.st==='fight')this.acc+=dt*(this.L.fast-1)}

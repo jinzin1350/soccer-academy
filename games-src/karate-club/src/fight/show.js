@@ -1,6 +1,6 @@
 // A fight on the screen: bodies, camera, light, sounds and the bars above. The games below add their own rules.
-import {World,Body,Brain,airThink,MV,SUPERS,SKILLS,MAGIC,clamp,mix} from './core.js'; import {Magic,MC} from './magic.js'; import {write,F} from './pose.js'; import {Fx,Trail} from './fx.js'; import {Pad} from './pad.js'; import * as M from '../moves.js'; import * as T from 'three'; import {turn} from '../actor.js'; const {abs,min,max,sin,cos,PI,random,ceil,round,exp,sign}=Math,V=T.Vector3;
-export {World,Body,Brain,MV,SUPERS,SKILLS,MAGIC,Pad,clamp,mix};
+import {World,Body,Brain,lively,airThink,MV,SUPERS,SKILLS,MAGIC,clamp,mix} from './core.js'; import {Magic,MC} from './magic.js'; import {write,F} from './pose.js'; import {Fx,Trail} from './fx.js'; import {Pad} from './pad.js'; import * as M from '../moves.js'; import * as T from 'three'; import {turn} from '../actor.js'; const {abs,min,max,sin,cos,PI,random,ceil,round,exp,sign}=Math,V=T.Vector3;
+export {World,Body,Brain,lively,MV,SUPERS,SKILLS,MAGIC,Pad,clamp,mix};
 export const ABC={fire:'#ff7a2b',ice:'#8fe3ff',wind:'#d8fff0',rage:'#ff3b30',heal:'#7dffb4',vamp:'#c06bff',thief:'#ffd23f',stone:'#c9b79a',bird:'#ffffff'};
 const FT={idle:.14,crouch:.09,block:.055,dash:.06,squat:.04,air:.05,land:.05,atk:.05,hit:.03,stag:.05,dizzy:.18,lift:.05,fly:.04,down:.08,up:.10,ko:.1,ice:.05,win:.22,pose:.2,flee:.2};
 const LIMB={jab:'L',backfist:'L',rev:'R',lunge:'R',hookp:'R',upper:'R',dragon:'R',bolt:'R',storm:'R',swing:'R',slam:'R',jp:'R'},t0=new V,t1=new V;
@@ -47,7 +47,8 @@ export class Fight{ constructor(X,L,o={}){ Object.assign(this,{X,L,acc:0,al:0,ho
   case'swing':S.whoosh(e.m.sup?1.1:e.m.t>38?.9:.55);if(e.m.big)S.whoosh(1.2);break;
   case'super':{this.hold=.52;this.cut=.62;this.cutB=b;this.cutS=1;this.cutM=1;this.fx.ring(b.x,b.z,COL[b.sup],2.2,.6);b.v.gl=.35;for(let i=0;i<16;i++)this.fx.aura(b.x,.2+random()*1.2,b.z+.1,COL[b.sup]);S.power?.();X.say(SUPERS[b.sup]+'!',4);this.shout(SUPERS[b.sup]+'!','sup',1100);break}
   case'hit':{const p=e.p,c=p.sup||a.boost?COL[a.sup]:e.big?'#ffb52e':'#ffe88a',k=p.sup?1.5:e.big?1.15:.8;this.fx.spark(e.x,e.y,v.z+.25,c,k*(v.scale>1.2?1.4:1),e.big?16:9,a.face);v.v.gl=e.arm?.12:.30;v.v.sh=1;v.v.clip=p.y==='h'?(random()<.5?'Hit_Head':'Hit_Shoulder_L'):p.y==='o'?'Hit_Head':e.big||p.id==='rev'?'Hit_Stomach':'Hit_Chest';S.punch?S.punch(p.sup?1.25:e.big?1:.65,p.y==='h'):S.thud(.6);if(v.v.robot)S.clank?.(e.big?1:.6);if(e.big){this.shake=max(this.shake,p.sup?1.5:.8);this.zoom=max(this.zoom,.5)}else this.shake=max(this.shake,.22);if(a===this.me)this.buzz(e.big?22:9);else if(v===this.me)this.buzz(e.big?45:22);if(e.n>=2)this.count(a,e.n,e.ctr?' · counter':'');else if(e.ctr)this.tag(e,'COUNTER!','p');if(p.sup)X.cheer(.7);break}
-  case'ko':if(v.minor){this.shake=max(this.shake,.8);break}this.shake=1.7;this.zoom=1.2;X.slow(.28,.85);S.gong(.6);break;
+  case'ko':if(v.minor){this.shake=max(this.shake,.8);break}this.shake=1.7;this.zoom=1.2;X.slow(e.knock?.20:.28,e.knock?1.05:.85);S.gong(.6);if(e.knock){this.flash('#ffffff',.55);S.boom?.(.8);this.fx.ring(v.x,0,'#ffd23f',3,.6);this.buzz(70);X.cheer(1)}break;
+  case'wobble':X.slow(.4,.45);S.gong(.35);this.shake=max(this.shake,1);break;
   case'block':this.fx.guard(e.x-a.face*.12,e.y,v.z+.25,-a.face);v.v.kick=1;S.block(e.big?1.2:.8);if(v===this.me)this.buzz(10);break;
   case'parry':this.fx.spark(e.x-a.face*.2,e.y,v.z+.3,'#9be7ff',1.2,14,-a.face);this.zoom=.8;X.slow(.35,.28);S.block(1.3);S.good(6);this.tag(e,'PERFECT BLOCK!','g');break;
   case'break':this.shake=1;S.crack(1);this.fx.spark(e.x,e.y,v.z+.3,'#bfe4ff',1.5,20);this.tag(e,'GUARD BREAK!','l');break;

@@ -1,5 +1,5 @@
 // How strong everybody is. No pictures here, so it can be tried out quickly with thousands of fights.
-import {FOES} from './tower-roster.js'; import {MAGIC} from '../fight/core.js'; const {round,min,max,floor}=Math;
+import {FOES} from './tower-roster.js'; import {MAGIC,lively} from '../fight/core.js'; const {round,min,max,floor}=Math;
 export const UP={P:['Punch','Your hands hit harder',v=>`+${round(v*5.5)}%`],K:['Kick','Your legs hit harder',v=>`+${round(v*5.5)}%`],M:['Magic','Your magic gets stronger',v=>`+${v*6}%`],E:['Energy','You last longer',v=>100+v*10],G:['Guard','Hits hurt less',v=>`-${round((1-1/(1+v*.045))*100)}%`],S:['Speed','You move faster',v=>`+${round(v*1.8)}%`],F:['Power','Your Power button fills faster',v=>`+${v*9}%`]};
 export const MAXUP=10,price=l=>50+l*30;
 export const mineStats=u=>({pp:1+(u.P||0)*.055,pk:1+(u.K||0)*.055,mp:1+(u.M||0)*.06,max:100+(u.E||0)*10,hp:100+(u.E||0)*10,g:1+(u.G||0)*.045,s:1+(u.S||0)*.018,fp:1+(u.F||0)*.09});
@@ -7,9 +7,9 @@ export const mineStats=u=>({pp:1+(u.P||0)*.055,pk:1+(u.K||0)*.055,mp:1+(u.M||0)*
 export const LEARN={fire:0,bolt:3,ice:5,blink:8,wind:10,clone:15,shield:20,quake:25,giant:30,heal:35,wave:40,meteor:45};
 export const knows=(id,SV)=>!LEARN[id]||!!SV.stars[LEARN[id]-1]; export const teaches=i=>Object.keys(LEARN).find(k=>LEARN[k]===i+1);
 const GM={fire:'fire',ice:'ice',wind:'wind',ball:'fire',blink:'blink',shield:'shield',healS:'heal',giant:'quake',stone:'quake',thief:'blink',vamp:'clone',copy:'clone',bird:'wind',rage:'giant',quick:'bolt',hands:'bolt',rush:'giant',wall:'shield',legs:'wind',low:'ice',wait:'bolt',none:'fire'},EL=['fire','wind','fire','bolt','ice','quake','fire','meteor','bolt','wave'];
-export const foeMag=i=>{if(i<4)return [];const f=FOES[i],l=[];const own=GM[f.gift],el=EL[i/5|0];if(/^(ball|fire|ice|wind|blink|shield|healS|giant|copy|vamp)$/.test(f.gift)||i>=12)l.push(own);if(i>=20&&!l.includes(el))l.push(el);if(i%10===9&&i>20)l.push(i>40?'meteor':'wave');return [...new Set(l)].slice(0,3)};
-export function foeStats(i,ez=1){ const f=FOES[i],t=i/49,boss=i%10===9,g=f.gift==='giant',mag=foeMag(i); const hp=round((74+150*t)*(boss?1.14:1)*(g?1.16:1)*(i<3?.8:1)); return {name:f.name,sup:f.sup,scale:f.k,speed:f.speed*(.94+.12*t),power:(.62+.78*t)*(g?1.12:1)*(boss?1.05:1),tough:1+.14*t,hp,max:hp,ab:f.ab,skill:'',mag,mp:.62+.50*t,cdm:2.5-1.3*t,rk:i<15?0:.42+.2*t,legAt:.45} }
-export const foeBrain=i=>({q:(i<2?-.05:.02+.68*(i/49))+(i%10===9?.02:0),style:FOES[i].style,ai:{mag:.005+.011*(i/49),...FOES[i].ai}});
+export const foeMag=i=>{if(i<1)return [];const f=FOES[i],l=[];const own=GM[f.gift],el=EL[i/5|0];if(/^(ball|fire|ice|wind|blink|shield|healS|giant|copy|vamp)$/.test(f.gift)||i>=1)l.push(own);if(i>=12&&!l.includes(el))l.push(el);if(i%10===9&&i>20)l.push(i>40?'meteor':'wave');return [...new Set(l)].slice(0,3)};
+export function foeStats(i,ez=1){ const f=FOES[i],t=i/49,boss=i%10===9,g=f.gift==='giant',mag=foeMag(i); const hp=round((74+150*t)*(boss?1.14:1)*(g?1.16:1)*(i<3?.8:1)); return {name:f.name,sup:f.sup,scale:f.k,speed:f.speed*(.94+.12*t),power:(.46+.86*t)*(g?1.12:1)*(boss?1.05:1),tough:1+.14*t,hp,max:hp,ab:f.ab,skill:'',mag,mp:.50+.60*t,cdm:1.9-.85*t,rk:i<15?0:.42+.2*t,legAt:.45} }
+export const foeBrain=i=>({q:(i<2?-.05:.02+.68*(i/49))+(i%10===9?.02:0),style:FOES[i].style,ai:{...lively(.02+.68*(i/49)),mag:.010+.012*(i/49),...FOES[i].ai}});
 // coins: more higher up, more for stars, a few for playing again
 export const coins=(i,stars,old)=>round(((old?0:60+i*3.2+(i%10===9?120:0))+max(0,stars-old)*(20+i*.6)+(stars&&old?12+i*.5:0))/5)*5;
 // ---- magic cards. After every new floor you may choose one of three. The same card again makes it stronger (three times at most)

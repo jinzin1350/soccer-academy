@@ -141,3 +141,5 @@ body.fighting:has(.cb):not(.tall) #tip{top:auto;bottom:calc(var(--b) + 2px);max-
 #menu.tower:not(.cutt) .fl.fresh .x path{animation:none;stroke-dashoffset:100}#menu.tower:not(.cutt) .fl.fresh{animation:none}
 .tall .fin{top:42%}.fight:has(.fin) .fbig{top:22%}
 .fighting.tall .fb .rb{top:44px;width:62%}
+/* one last hit */
+#gm .pad.kot .fk.P,#gm .pad.kot .fk.K{animation:hotb .4s infinite alternate}#gm .pad.kot .fk:not(.P):not(.K){opacity:.35}
