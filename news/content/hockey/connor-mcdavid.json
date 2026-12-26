@@ -1,0 +1,72 @@
+{
+ "kind": "current",
+ "slug": "connor-mcdavid",
+ "name": "Connor McDavid",
+ "sub": "Paint cans in the driveway",
+ "facts": {
+  "Country": "Canada",
+  "Born": "January 13, 1997",
+  "From": "Newmarket, Ontario",
+  "Plays": "Centre"
+ },
+ "story": [
+  "Connor was two and a half, and he had little plastic rollerblades on his feet. His father put him down in the basement, and off he went, round and round. Sometimes his stuffed animals had to come down too and watch the match.",
+  "His grandmother stood in goal. She was very good at it, says his family.",
+  "When he was about eight, the driveway became his school. He put paint cans in a long line and tied old sticks to them. Those were the enemies. He raced around them with the puck, looked at the clock, and started again. He wanted to beat only one person: himself, from yesterday.",
+  "Years later he was the first player chosen by any team in the whole big league. Today people say that nobody skates faster with a puck. If you watch closely, you can still see the paint cans."
+ ],
+ "try_it": "Put five cups in a line. Go around them with a ball and a stick, and count the seconds. Tomorrow, try to be one second quicker.",
+ "fun_facts": [
+  "His parents said he was a year older than he was, so that he could start one year earlier.",
+  "He wears the number 97 because he was born in 1997.",
+  "He played on a team that his father coached."
+ ],
+ "quiz": [
+  {
+   "q": "What stood in his driveway?",
+   "options": [
+    "Paint cans",
+    "Snowmen",
+    "Bicycles"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who did he try to beat?",
+   "options": [
+    "His dog",
+    "Himself",
+    "The mailman"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who stood in goal in the basement?",
+   "options": [
+    "His grandmother",
+    "A robot",
+    "Nobody"
+   ],
+   "answer": 0
+  }
+ ],
+ "sources": [
+  {
+   "name": "TSN"
+  },
+  {
+   "name": "The Hockey News"
+  },
+  {
+   "name": "Simon & Schuster: The McDavid Effect"
+  }
+ ],
+ "pic": {
+  "who": "Leo",
+  "move": "cones",
+  "place": "pond"
+ },
+ "title": "Connor McDavid: Paint cans in the driveway",
+ "description": "Connor was two and a half, and he had little plastic rollerblades on his feet. His father put him down in the basement, and off he went, round and…",
+ "order": 2
+}

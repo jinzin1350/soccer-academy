@@ -16,6 +16,10 @@ SPORTS = {
                "groups": [("current", "Stars of today"), ("legend", "Legends"), ("history", "How it all began")],
                "title": "Flag football stories for kids: stars, legends and history", "desc": "Short football stories for children to read or listen to: Sara Parker and Canada’s world title, Diana Flores, the Brown twins from London, Ontario, the first huddle and the Fog Bowl.",
                "lede": "short stories about players of today, legends and how the game began. Each one ends with something to try and a small quiz."},
+    "hockey": {"name": "Hockey", "clubs": "hockey clubs", "pics": "hockey", "pre": "ho-", "bg": "#33080f", "bg2": "#5c1826", "accent": "#bfe8ff", "deep": "#b20d28", "soft": "#f3f9fd", "line": "#4a0f1a", "at": "on the ice", "card": "Player card",
+               "groups": [("current", "Stars of today"), ("legend", "Legends"), ("history", "How it all began")],
+               "title": "Hockey stories for kids: stars, legends and history", "desc": "Short hockey stories for children to read or listen to: Marie-Philip Poulin, Connor McDavid’s paint cans, Sidney Crosby’s dryer, Willie O’Ree’s secret, the first goalie mask and the longest game.",
+               "lede": "short stories about players of today, legends and how hockey began. Each one ends with something to try and a small quiz."},
 }
 
 def build(N, sp):

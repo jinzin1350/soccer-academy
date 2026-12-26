@@ -1038,6 +1038,21 @@
   html.baseball header.bar {
     background: linear-gradient(180deg, rgba(36, 16, 9, .42) 0%, rgba(36, 16, 9, .78) 62%, var(--paper) 100%), url("/media/baseball-field.webp") center 40% / cover no-repeat;
   }
+  /* ---------- hockey: maple red and the blue of the ice ---------- */
+  html.hockey {
+    --paper: #33080F; --card: #48101A; --raised: #5C1826; --soft: #702132; --line: #8E3448;
+    --ink: #FFFFFF; --muted: #EFC9CF;
+    --accent: #BFE8FF; --on-accent: #2B0710; --accent-rgb: 191, 232, 255;
+    --paper-rgb: 51, 8, 15; --paper-top: #7A1426;
+  }
+  html.hockey .player-notes { background: #22050A; }
+  html.hockey .photo-banner p { color: #FBE9EC; }
+  html.hockey .tabs { background: rgba(51, 8, 15, .97); }
+  html.hockey .player { background: rgba(24, 4, 8, .97); }
+  html.hockey .msg.me .time { color: rgba(43, 7, 16, .74); }
+  html.hockey header.bar {
+    background: linear-gradient(180deg, rgba(51, 8, 15, .38) 0%, rgba(51, 8, 15, .76) 62%, var(--paper) 100%), url("/media/hockey-field.webp") center 60% / cover no-repeat;
+  }
   /* ---------- flag football: violet and gold, white lines on the field ---------- */
   html.flag {
     --paper: #1C0F38; --card: #2A1A50; --raised: #382466; --soft: #46307C; --line: #5F479C;
@@ -1528,7 +1543,27 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     { id: "teamwork", group: "Mindset & team", name: "Teamwork and fair play", drill: "Ask who helped the team today, before you ask about their own touchdowns." }
   ];
 
-  const NEW_SKILLS = { basketball: HOOPS_SKILLS, karate: KARATE_SKILLS, baseball: BASEBALL_SKILLS, "flag-football": FLAG_SKILLS };
+  // the standard list for a hockey club
+  const ICE_SKILLS = [
+    { id: "forward_skating", group: "Skating", name: "Forward skating", drill: "In socks on a smooth floor: low knees, push to the side, glide, bring the foot home. 3 times across the room." },
+    { id: "stopping", group: "Skating", name: "Stopping", drill: "On the ice, one side at a time: turn the skates sideways and make snow. At home: jump and land sideways with soft knees, 10 times." },
+    { id: "crossovers", group: "Skating", name: "Crossovers", drill: "Walk around a chair and step the outside foot over the inside foot. 5 rounds each way, knees bent." },
+    { id: "backward_skating", group: "Skating", name: "Backward skating", drill: "Sit like on a chair, head up, and move backwards with small C steps. Hold their hands for the first rounds." },
+    { id: "balance", group: "Skating", name: "Edges and balance", drill: "Stand on one leg while you brush your teeth, one minute each side. Then with the eyes closed." },
+    { id: "stickhandling", group: "Puck", name: "Stickhandling", drill: "A golf ball or a tennis ball on a smooth floor: left, right, soft wrists. 3 minutes, eyes up every few seconds." },
+    { id: "puck_protection", group: "Puck", name: "Protecting the puck", drill: "They keep the ball on the stick for 20 seconds while you try to touch it. Their body goes between you and the ball." },
+    { id: "passing", group: "Puck", name: "Passing", drill: "Sweep the ball along the floor to you, 20 times. The stick ends where the ball should go." },
+    { id: "receiving", group: "Puck", name: "Receiving a pass", drill: "Roll a ball to them, first slowly, then faster. The blade gives a little, so the ball stays. 20 times." },
+    { id: "wrist_shot", group: "Shooting", name: "Wrist shot", drill: "Into a net or an old blanket: weight from the back foot to the front foot, then roll the wrists. 25 shots." },
+    { id: "backhand", group: "Shooting", name: "Backhand", drill: "The same with the other side of the blade, from close. 15 shots, low first." },
+    { id: "positioning", group: "Game sense", name: "Being in the right place", drill: "Watch five minutes of a match together. Ask: where is somebody free? Where would you go?" },
+    { id: "checking", group: "Defence", name: "Poke and stick checks", drill: "You move a ball left and right. They wait, stay low, and poke it away with one long arm. First to five, sticks low." },
+    { id: "goalie", group: "Goalie", name: "Goalie basics", drill: "Low, wide, hands in front. Throw 20 soft balls: catch high ones, close the feet for low ones." },
+    { id: "rules", group: "Game sense", name: "Rules", drill: "At dinner ask one question: what is offside? What is icing? Let them explain it with a glass and a coin." },
+    { id: "teamwork", group: "Mindset & team", name: "Teamwork and fair play", drill: "Ask who passed to them today, and whether they said thank you, before you ask about the goals." }
+  ];
+
+  const NEW_SKILLS = { basketball: HOOPS_SKILLS, karate: KARATE_SKILLS, baseball: BASEBALL_SKILLS, "flag-football": FLAG_SKILLS, hockey: ICE_SKILLS };
 
   // the academy's sport changes the look, a few words, the standard skills and the game
   // css: the class on <html>; bar: the browser bar; the rest are pictures and words
@@ -1559,7 +1594,12 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
       bolt: ["media/bolt-flag-football-300.webp", 213], hello: "Let's get you on the field.", coach: "media/flag-football-coach.webp", rules: "flag-football", board: "Touchdown board", earn: "How to earn touchdown points",
       family: ["media/flag-football-family.webp", "100% 20%"], join: "media/flag-football-join.webp",
       kit: "The app and every player's shirt wear these, for you and for every family.", create: "Create your flag football club",
-      wear: "flags", news: "Players and the story of the game", big: "20 for each new Flag Cup match you win (up to 5 a day)" }
+      wear: "flags", news: "Players and the story of the game", big: "20 for each new Flag Cup match you win (up to 5 a day)" },
+    hockey: { name: "Hockey", css: "hockey", bar: "#33080F", kit0: { name: "Maple red", p: "#C8102E", s: "#FFFFFF", lt: "#BFE8FF", a: "#0C2F5C" }, team: "Maple Lions", motivation: "Keen on hockey", motivationQ: "How keen is {n} on hockey?", practiceHint: "10 minutes of stickhandling, passing or balance", game: true,
+      bolt: ["media/bolt-hockey-300.webp", 213], hello: "Let's get you on the ice.", coach: "media/hockey-coach.webp", rules: "hockey", board: "Goal board", earn: "How to earn goal points",
+      family: ["media/hockey-family.webp", "100% 20%"], join: "media/hockey-join.webp",
+      kit: "The app and every player's jersey wear these, for you and for every family.", create: "Create your hockey club",
+      wear: "sweater", news: "Players and the story of hockey", big: "20 for each new Ice Cup match you win (up to 5 a day)" }
   };
   function sportId(x) { return SPORTS[x] ? x : "football"; }
   function pageSport() { return Object.keys(SPORTS).find(function (k) { return SPORTS[k].css && document.documentElement.classList.contains(SPORTS[k].css); }) || "football"; }
@@ -1893,6 +1933,26 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     s.appendChild(t);
     return s;
   }
+  // hockey: a wide jersey with long sleeves, stripes on the arms and at the hem, and laces at the neck
+  const SWEATER = "M14 4 C16 6.4 24 6.4 26 4 C29.6 4.6 32.4 5.8 34 8.2 L38.6 27.4 L32.6 29.4 L30.8 22 L31.6 35 L8.4 35 L9.2 22 L7.4 29.400 L1.4 27.4 L6 8.2 C7.6 5.8 10.4 4.6 14 4 Z";
+  function sweaterShape(body, trim) {
+    const g = sv("g", {});
+    g.appendChild(sv("path", { d: SWEATER, style: "fill:" + body }));
+    g.appendChild(sv("path", { d: "M8.65 29.2 L31.35 29.2 L31.5 32 L8.5 32 Z M36.9 20.4 L30.4 20.3 L31.1 23.2 L37.6 23.3 Z M3.1 20.4 L9.6 20.3 L8.9 23.2 L2.400 23.3 Z M14 4 C16 6.4 24 6.4 26 4 L27.6 4.3 C25 8.4 15 8.4 12.4 4.3 Z", style: "fill:" + trim }));
+    g.appendChild(sv("path", { d: "M18.4 7 L21.6 9.4 M21.6 7 L18.4 9.4", fill: "none", style: "stroke:" + trim, "stroke-width": "1" }));
+    g.appendChild(sv("path", { d: SWEATER, fill: "none", stroke: "rgba(255,255,255,.32)", "stroke-width": "1" }));
+    return g;
+  }
+  function sweater(p, size) {
+    const s = sv("svg", { viewBox: "0 0 40 40", width: size, height: size, class: "shirt sweater", "aria-hidden": "true" });
+    s.appendChild(sweaterShape("var(--kit)", "var(--kit-trim)"));
+    const num = String((p && p.jersey) || "").trim();
+    const label = num || String((p && p.name) || "?").trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase();
+    const t = sv("text", { x: 20, y: 19.4, "text-anchor": "middle", "dominant-baseline": "central", "font-size": num ? (num.length > 2 ? "9.5" : "13") : "10.5", style: "fill:var(--kit-trim);stroke:var(--kit);stroke-width:2.2;paint-order:stroke" });
+    t.textContent = label || "?";
+    s.appendChild(t);
+    return s;
+  }
   // flag football: a shirt with coloured sleeves, a belt, and the two flags hanging from it
   const FLAGTEE = "M13.6 3.6 L26.4 3.6 C30.2 4.4 34.2 6.4 38 10.2 L34 17.4 L30.2 15.4 L30.2 29 L9.8 29 L9.8 15.4 L6 17.4 L2 10.2 C5.8 6.4 9.8 4.4 13.6 3.6 Z";
   function flagShape(body, trim) {
@@ -1940,6 +2000,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     if (sport().wear === "gi") return gi(p, size);
     if (sport().wear === "jersey") return jersey(p, size);
     if (sport().wear === "flags") return flagShirt(p, size);
+    if (sport().wear === "sweater") return sweater(p, size);
     // on the club-coloured header the shirt turns inside out: trim colour body, club colour detail
     const body = onDark ? "var(--kit-trim)" : "var(--kit)", trim = onDark ? "var(--kit)" : "var(--kit-trim)";
     const s = sv("svg", { viewBox: "0 0 40 40", width: size, height: size, class: "shirt", "aria-hidden": "true" });
@@ -1965,6 +2026,11 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
   }
 
   function kitSwatch(k) {
+    if (sport().wear === "sweater") {
+      const h = sv("svg", { viewBox: "0 0 40 40", "aria-hidden": "true" });
+      h.appendChild(sweaterShape(k.p, k.s));
+      return h;
+    }
     if (sport().wear === "flags") {
       const f = sv("svg", { viewBox: "0 0 40 40", "aria-hidden": "true" });
       f.appendChild(flagShape(k.p, k.s));
@@ -3725,7 +3791,19 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     ["flag-cup", "Flag Cup", "A short real match: choose a play, throw, run, and then stop them. Five cups, fifty matches.", 5],
     ["flag-eye", "Coach’s Eye: Flag Football", "You are the coach. Watch the player, find the mistake and say how to fix it. 50 levels."]
   ]);
-  const NEW_GAMES = { basketball: HOOPS_GAMES, karate: KARATE_GAMES, baseball: BASEBALL_GAMES, "flag-football": FLAG_GAMES };
+  const ICE_GAMES = gameCards([
+    ["ice-rules", "First Day on the Ice", "New to hockey? Start here: the rink, the players, offside, icing, and what the referee shows. 50 levels."],
+    ["ice-skate", "Skating School", "Push, glide, stop, cross over, go backwards. Find the beat of your skates. 50 levels."],
+    ["ice-handle", "Puck Control", "Around the cones, over a stick, past a defender. And your head stays up. 50 levels."],
+    ["ice-pass", "Tape to Tape", "To a friend, ahead of a friend, off the boards, over a stick. And take it softly. 50 levels."],
+    ["ice-shot", "Shooting School", "Aim, load, let it go: low corners, top corners, backhand, and past a goalie. 50 levels."],
+    ["ice-deke", "Breakaway", "You against the goalie. Pull him to one side, then score on the other. 50 levels."],
+    ["ice-goalie", "The Goalie", "Glove, blocker, pads. Stand in the net and let nothing in. 50 levels."],
+    ["ice-defend", "Poke Check", "Skate backwards, stay in front, and take the puck with your stick. 50 levels."],
+    ["ice-cup", "Ice Cup", "A real match, three against three with two goalies. Five cups, fifty matches.", 5],
+    ["ice-eye", "Coach’s Eye: Hockey", "You are the coach. Watch the player, find the mistake and say how to fix it. 50 levels."]
+  ]);
+  const NEW_GAMES = { basketball: HOOPS_GAMES, karate: KARATE_GAMES, baseball: BASEBALL_GAMES, "flag-football": FLAG_GAMES, hockey: ICE_GAMES };
   const ALL_NEW_GAMES = Object.keys(NEW_GAMES).reduce(function (a, k) { return a.concat(NEW_GAMES[k]); }, []);
   const AWARD_CARDS = ["penalty-duel", "street-3v3", "stadium-league", "draw-the-play", "dream-draft", "skill-runner",
     "swim-free", "swim-back", "swim-breast", "swim-fly", "swim-race", "coach-eye", "swim-coach", "swim-relay", "swim-turns", "swim-medley"].concat(ALL_NEW_GAMES.map(function (g) { return g.id; }));
@@ -3900,7 +3978,8 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     "hoops-dribble": "orange", "hoops-shot": "blue", "hoops-layup": "gold", "hoops-pass": "green", "hoops-cross": "pink", "hoops-defense": "night", "hoops-rebound": "red", "hoops-spots": "gold", "hoops-3x3": "orange", "hoops-eye": "blue",
     "karate-rules": "gold", "karate-strikes": "red", "karate-kicks": "blue", "karate-blocks": "green", "karate-spar": "red", "karate-cup": "gold", "karate-onestep": "night", "karate-kata": "pink", "karate-boards": "orange", "karate-eye": "blue",
     "base-rules": "gold", "base-bat": "red", "base-pitch": "blue", "base-fly": "green", "base-throw": "orange", "base-field": "gold", "base-run": "pink", "base-derby": "night", "base-cup": "red", "base-eye": "blue",
-    "flag-rules": "gold", "flag-throw": "blue", "flag-catch": "green", "flag-routes": "orange", "flag-pull": "red", "flag-run": "pink", "flag-read": "blue", "flag-plays": "night", "flag-cup": "gold", "flag-eye": "green" };
+    "flag-rules": "gold", "flag-throw": "blue", "flag-catch": "green", "flag-routes": "orange", "flag-pull": "red", "flag-run": "pink", "flag-read": "blue", "flag-plays": "night", "flag-cup": "gold", "flag-eye": "green",
+    "ice-rules": "gold", "ice-skate": "blue", "ice-handle": "green", "ice-pass": "orange", "ice-shot": "red", "ice-deke": "pink", "ice-goalie": "blue", "ice-defend": "night", "ice-cup": "gold", "ice-eye": "green" };
   function questArt(q) {
     if (q.kind === "points") return "media/quests/trophy.svg";
     if (q.kind === "tonight") return "media/quests/moon.svg";
@@ -3961,6 +4040,10 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     // a small football for the progress path and the bars
     const ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
     svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", cls || "");
+    if (sport().wear === "sweater") {
+      svg.innerHTML = '<path d="M1.6 9.4v5.4c0 3.300 4.700 5.800 10.400 5.800s10.400-2.500 10.400-5.800V9.400Z" fill="#17191F" stroke="#BFE8FF" stroke-width="1.200"/><ellipse cx="12" cy="9.400" rx="10.400" ry="5.400" fill="#2C2F38" stroke="#BFE8FF" stroke-width="1.200"/><path d="M5 15.800v2.400M8.300 17.100v2.400M12 17.500v2.500M15.700 17.100v2.400M19 15.800v2.400" stroke="#5C6270" stroke-width="1.200"/>';
+      return svg;
+    }
     if (sport().wear === "flags") {
       svg.innerHTML = '<path d="M2.2 21.8C.8 13 4.200 3.600 21.800 2.200 23.200 11 19.800 20.400 2.200 21.800Z" fill="#9A4A22" stroke="#1C0F38" stroke-width="1.5"/><path d="M8.300 15.700l7.400-7.400M9.700 12.300l2 2M11.400 10.600l2 2M13.100 8.900l2 2" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M3.400 15.500l5.100 5.100M15.500 3.400l5.100 5.100" stroke="#fff" stroke-width="1.6"/>';
       return svg;
@@ -4573,7 +4656,7 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
   // the front page shows all four parts at once and a taste of each; inside a part, a bar stays on top to
   // move to another part or back, so nothing is further than one tap away
   // basketball: no scores, just the players and how the game began. Every story has its own picture.
-  const NEW_NEWS = { basketball: [["bb-current", "Stars of today"], ["bb-legend", "Legends"], ["bb-history", "History"]], karate: [["ka-current", "Champions"], ["ka-legend", "Great teachers"], ["ka-history", "History"]], baseball: [["ba-current", "Stars of today"], ["ba-legend", "Legends"], ["ba-history", "History"]], "flag-football": [["ff-current", "Stars of today"], ["ff-legend", "Legends"], ["ff-history", "History"]] };
+  const NEW_NEWS = { basketball: [["bb-current", "Stars of today"], ["bb-legend", "Legends"], ["bb-history", "History"]], karate: [["ka-current", "Champions"], ["ka-legend", "Great teachers"], ["ka-history", "History"]], baseball: [["ba-current", "Stars of today"], ["ba-legend", "Legends"], ["ba-history", "History"]], "flag-football": [["ff-current", "Stars of today"], ["ff-legend", "Legends"], ["ff-history", "History"]], hockey: [["ho-current", "Stars of today"], ["ho-legend", "Legends"], ["ho-history", "History"]] };
   function renderStories(R) {
     const mine = sportId(S.settings && S.settings.sport), PARTS = NEW_NEWS[sport().rules];
     view.appendChild(header({ title: "News", sub: S.kid ? "" : sport().news, role: S.kid ? "" : "Parent" }));
@@ -5078,7 +5161,8 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     "hoops-dribble": "Dribble School", "hoops-shot": "Shooting School", "hoops-layup": "Lay-up Lane", "hoops-pass": "Pass Master", "hoops-cross": "Crossover Run", "hoops-defense": "Lockdown", "hoops-rebound": "Rebound King", "hoops-spots": "Hot Spots", "hoops-3x3": "Court Kings 3x3", "hoops-eye": "Coach’s Eye: Hoops",
     "karate-rules": "First Day at the Dojo", "karate-strikes": "Strike School", "karate-kicks": "Kick School", "karate-blocks": "Block School", "karate-spar": "Point Fighter", "karate-cup": "Karate Cup", "karate-onestep": "Block and Counter", "karate-kata": "Kata Road", "karate-boards": "Board Breaker", "karate-eye": "Sensei’s Eye",
     "base-rules": "First Day at the Diamond", "base-bat": "Swing School", "base-pitch": "Pitching School", "base-fly": "Catch School", "base-throw": "Strong Arm", "base-field": "Golden Glove", "base-run": "Base Runner", "base-derby": "Home Run Derby", "base-cup": "Diamond Cup", "base-eye": "Coach’s Eye: Baseball",
-    "flag-rules": "First Day on the Field", "flag-throw": "Quarterback School", "flag-catch": "Sticky Hands", "flag-routes": "Route Runner", "flag-pull": "Flag Hunter", "flag-run": "Flag Dodger", "flag-read": "Open Receiver", "flag-plays": "Playbook", "flag-cup": "Flag Cup", "flag-eye": "Coach’s Eye: Flag Football" };
+    "flag-rules": "First Day on the Field", "flag-throw": "Quarterback School", "flag-catch": "Sticky Hands", "flag-routes": "Route Runner", "flag-pull": "Flag Hunter", "flag-run": "Flag Dodger", "flag-read": "Open Receiver", "flag-plays": "Playbook", "flag-cup": "Flag Cup", "flag-eye": "Coach’s Eye: Flag Football",
+    "ice-rules": "First Day on the Ice", "ice-skate": "Skating School", "ice-handle": "Puck Control", "ice-pass": "Tape to Tape", "ice-shot": "Shooting School", "ice-deke": "Breakaway", "ice-goalie": "The Goalie", "ice-defend": "Poke Check", "ice-cup": "Ice Cup", "ice-eye": "Coach’s Eye: Hockey" };
   function actMetrics(list) {
     return el("div", { class: "metrics act-metrics" }, list.map(function (m) {
       return el("div", { class: "metric" }, [el("div", { class: "mk", text: m[0] }), el("div", { class: "mv" }, [el("span", { text: String(m[1]) })]),

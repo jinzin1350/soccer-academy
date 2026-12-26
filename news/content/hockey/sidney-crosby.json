@@ -1,0 +1,72 @@
+{
+ "kind": "current",
+ "slug": "sidney-crosby",
+ "name": "Sidney Crosby",
+ "sub": "The most famous clothes dryer in the world",
+ "facts": {
+  "Country": "Canada",
+  "Born": "August 7, 1987",
+  "From": "Cole Harbour, Nova Scotia",
+  "Big day": "The golden goal, February 28, 2010"
+ },
+ "story": [
+  "In the basement of a house in Cole Harbour stood a hockey net. Behind the net stood the clothes dryer of the family. That was not a good place for a dryer.",
+  "Sidney shot and shot. If the puck went into the net, fine. If it did not, there was a loud BANG, and the dryer had one more black mark. After some years it looked like a spotted cow.",
+  "In 2010 the whole country watched him. Olympic final in Vancouver, Canada against the United States, two to two after sixty minutes. The next goal wins. Sidney called for the puck, got it, and shot at once. Goal! People danced in the streets from one ocean to the other.",
+  "And the dryer? It stands in a sports museum in Nova Scotia now. It is proof that he did not always hit the net."
+ ],
+ "try_it": "Hang up an old towel and shoot soft balls at it twenty times. Count the hits, and do not worry about the misses. Just move the dryer first.",
+ "fun_facts": [
+  "His number is 87, because he was born on 8/7/87.",
+  "His father was a goalie.",
+  "He could skate when he was three."
+ ],
+ "quiz": [
+  {
+   "q": "What stood behind the net?",
+   "options": [
+    "A clothes dryer",
+    "A piano",
+    "A fish tank"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "When did he score the golden goal?",
+   "options": [
+    "1987",
+    "2010",
+    "2022"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where is the dryer today?",
+   "options": [
+    "In a museum",
+    "On the Moon",
+    "In a lake"
+   ],
+   "answer": 0
+  }
+ ],
+ "sources": [
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "NHL.com"
+  },
+  {
+   "name": "Olympics.com"
+  }
+ ],
+ "pic": {
+  "who": "Sam",
+  "move": "celly",
+  "place": "arena"
+ },
+ "title": "Sidney Crosby: The most famous clothes dryer in the world",
+ "description": "In the basement of a house in Cole Harbour stood a hockey net. Behind the net stood the clothes dryer of the family. That was not a good place for a dryer.",
+ "order": 3
+}

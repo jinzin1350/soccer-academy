@@ -1,0 +1,76 @@
+{
+ "kind": "current",
+ "slug": "connor-hellebuyck",
+ "name": "Connor Hellebuyck",
+ "sub": "The little brother goes in goal",
+ "facts": {
+  "Country": "United States",
+  "Born": "May 19, 1993",
+  "From": "Commerce, Michigan",
+  "Plays": "Goalie",
+  "Big day": "Olympic gold, February 22, 2026"
+ },
+ "story": [
+  "Connor has a brother who is fourteen months older. The brother wanted to shoot. Somebody had to stand in the net. You can guess who that was.",
+  "They were on rollerblades in the basement, and the balls came and came. Connor found out something funny. He liked it.",
+  "The best teams did not ask for him. He played for his normal school, with his classmates. Later he played in a small league in Texas, far away from home. He just kept stopping pucks, one after the other, until people had to look.",
+  "In February 2026 he stood in the net in the Olympic final against Canada. Forty-two shots flew at him. He stopped forty-one, one of them with his stick behind his back! The United States won 2 to 1 in overtime. For Canada it was a sad day. But everybody agreed: what a goalie."
+ ],
+ "try_it": "Let somebody roll twenty soft balls at you. Stop them with your hands, your feet, your knees. How many did you get?",
+ "fun_facts": [
+  "He was voted the best goalie of the league three times.",
+  "His mother is an artist and has written books for children.",
+  "It was the first Olympic gold for the men of the United States since 1980."
+ ],
+ "quiz": [
+  {
+   "q": "Why did he become a goalie?",
+   "options": [
+    "His brother wanted to shoot",
+    "He had a new mask",
+    "He was cold"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many of 42 shots did he stop in the final?",
+   "options": [
+    "Ten",
+    "Forty-one",
+    "None"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Where did he play when he was a teenager?",
+   "options": [
+    "For his school",
+    "On the Moon",
+    "Nowhere"
+   ],
+   "answer": 0
+  }
+ ],
+ "sources": [
+  {
+   "name": "NFHS"
+  },
+  {
+   "name": "NBC Olympics"
+  },
+  {
+   "name": "USA Hockey"
+  },
+  {
+   "name": "International Business Times"
+  }
+ ],
+ "pic": {
+  "who": "Jay",
+  "move": "save",
+  "place": "arena"
+ },
+ "title": "Connor Hellebuyck: The little brother goes in goal",
+ "description": "Connor has a brother who is fourteen months older. The brother wanted to shoot. Somebody had to stand in the net. You can guess who that was.",
+ "order": 5
+}

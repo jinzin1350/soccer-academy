@@ -1,0 +1,5 @@
+// the picture behind the first page: a skater, a goalie, and shots that go in or not
+import {Man,Goalie,look,fly,GL,aimAt,pick,mark} from './games/common.js'; const {sin,PI,random}=Math;
+export function front(X,id){ const q=new Man(X,look('You'),-1.5,13.4,0),g=new Goalie(X,look('Jay','Icebergs')),b=X.ball();q.take(b);q.faceTo=[0,GL];let t=1.4,st=0,hit=null;
+ return {step(dt){t-=dt;const p=b.position;if(st===0&&t<=0){const go=random()<.5,x=pick([-.7,.7]),y=pick([.15,.95]);hit=null;st=1;t=2.6;q.shoot(p0=>{const v=aimAt(p0,[x,y,GL],15);const T=(GL-p0[2])/15;const k=g.kind(go?-x*.5:x,y);X.later(()=>g.save(k,[go?-x*.5:x*.95,y,GL-1],.22),T-.3);if(!go)hit=1;return v},{wind:.5})}else if(st===1&&t<=0){st=0;t=1.4;b.flight.on=false;g.rest();q.take(b)}
+  if(hit&&b.flight.on&&p.z>GL-1.35){hit=null;b.flight.v=[(p.x>0?1:-1)*3,1,-3];X.FX.pad(.5)}g.track(p.x,p.z);q.step(dt);g.step(dt);fly(X,b,dt);const k=X.tall?1.4:1,s=X.time*.12;X.tall?X.look([1.6+sin(s)*.4,1.9,8.4],[-.9,-.1,15],50,3):X.look([1.9+sin(s)*.4,1.5,9.7],[.15,.62,15],42,3)}} }

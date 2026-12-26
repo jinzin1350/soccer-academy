@@ -1,0 +1,1 @@
+import a from "./rules.js"; import b from "./skate.js"; import c from "./handle.js"; import d from "./pass.js"; import e from "./shot.js"; import f from "./deke.js"; import g_ from "./goalie.js"; import h from "./defend.js"; import i from "./eye.js"; import j from "./cup.js"; export const GAMES={};for(const g of [a,b,c,d,e,f,g_,h,j,i])GAMES[g.id]=g;

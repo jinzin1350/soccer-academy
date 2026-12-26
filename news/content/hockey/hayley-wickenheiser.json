@@ -1,0 +1,75 @@
+{
+ "kind": "legend",
+ "slug": "hayley-wickenheiser",
+ "name": "Hayley Wickenheiser",
+ "sub": "The girl who changed in the storage room",
+ "facts": {
+  "Country": "Canada",
+  "Born": "August 12, 1978",
+  "From": "Shaunavon, Saskatchewan",
+  "Medals": "Four Olympic golds and one silver"
+ },
+ "story": [
+  "Shaunavon is a small farming town. At night it is very dark and very quiet there, and you could hear one sound: water. Hayley’s father was in the garden with a hose, making a rink for his daughter.",
+  "There were no girls’ teams near her, so she played with the boys. Not everybody liked that. Hayley cut her hair short, came early, changed her clothes in some spare room and ran quickly through the hall, so that nobody would look at her.",
+  "On the ice she did not hide. At fifteen she played for Canada. In the end she had four Olympic gold medals and one silver, and more goals for her country than any woman before her.",
+  "And then she did something else she had dreamed of as a little girl, after a friend had been hurt and doctors had helped him. She went to university and became a doctor too."
+ ],
+ "try_it": "Is there somebody in your team who comes early and sits alone? Sit down next to them today.",
+ "fun_facts": [
+  "She also played softball at the Olympic Games.",
+  "Her father was a sports teacher.",
+  "She has worked for the Toronto Maple Leafs, to help young players grow."
+ ],
+ "quiz": [
+  {
+   "q": "Who built her rink?",
+   "options": [
+    "Her father",
+    "The boys",
+    "A farmer’s cow"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why did she come early?",
+   "options": [
+    "To sleep",
+    "So nobody would look at her",
+    "For breakfast"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did she become after hockey?",
+   "options": [
+    "A pilot",
+    "A doctor",
+    "A baker"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "NHL.com"
+  },
+  {
+   "name": "CBC Sports"
+  },
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "Reader’s Digest Canada"
+  }
+ ],
+ "pic": {
+  "who": "Zoe",
+  "move": "skate",
+  "place": "pond"
+ },
+ "title": "Hayley Wickenheiser: The girl who changed in the storage room",
+ "description": "Shaunavon is a small farming town. At night it is very dark and very quiet there, and you could hear one sound: water. Hayley’s father was in the…",
+ "order": 7
+}

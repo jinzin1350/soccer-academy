@@ -252,4 +252,23 @@
 <url><loc>https://kickademy.ca/flag-football/mcgill-and-harvard</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
 <url><loc>https://kickademy.ca/flag-football/the-fog-bowl</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
 <!-- /flag-football pages -->
+<!-- hockey pages (scripts/sport_news.py) -->
+<url><loc>https://kickademy.ca/hockey</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://kickademy.ca/hockey/stories</loc><lastmod>2026-12-26</lastmod><priority>0.8</priority></url>
+<url><loc>https://kickademy.ca/hockey/marie-philip-poulin</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/hockey/connor-mcdavid</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/hockey/sidney-crosby</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/hockey/sarah-nurse</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/hockey/connor-hellebuyck</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/hockey/wayne-gretzky</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/hockey/hayley-wickenheiser</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/hockey/bobby-orr</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/hockey/willie-oree</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/hockey/jacques-plante</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/hockey/the-first-indoor-game</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/hockey/the-stanley-cup</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/hockey/the-longest-game</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/hockey/the-ice-machine</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<url><loc>https://kickademy.ca/hockey/the-black-hockey-league</loc><lastmod>2026-12-26</lastmod><priority>0.6</priority></url>
+<!-- /hockey pages -->
 </urlset>

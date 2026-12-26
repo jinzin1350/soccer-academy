@@ -1,0 +1,74 @@
+{
+ "kind": "history",
+ "slug": "the-black-hockey-league",
+ "name": "The League from the Churches",
+ "sub": "Nova Scotia, 1895",
+ "facts": {
+  "When": "Founded in 1895",
+  "Where": "Halifax and Dartmouth, Nova Scotia",
+  "Players": "More than 400"
+ },
+ "story": [
+  "More than a hundred years ago, Black players in Canada were not welcome in many hockey teams. That was wrong and unfair. In Halifax and Dartmouth some church leaders said: then we make our own league.",
+  "Their teams had wonderful names: the Eurekas, the Jubilees, the Sea-Sides. In winter, when church was over, people walked to the rink to watch. Black and white families stood next to each other, because the hockey was so quick and so exciting.",
+  "And these players had new ideas. In those days a goalie had to stand up. One of theirs, Henry Franklyn, went down on the ice to stop the puck, just as goalies do today. Historians think that a very hard shot, the slap shot, was seen there early too. The newspapers called it a baseball shot.",
+  "For a long time hardly anybody knew this story. Two brothers looked through old newspapers and wrote a book about it. In 2020 there was a stamp for the league, and now it is officially a part of the history of Canada."
+ ],
+ "try_it": "Ask the oldest person you know about a game they played as a child. Write it down. That is how stories are saved.",
+ "fun_facts": [
+  "The league began 22 years before the big league of today.",
+  "There were as many as twelve teams.",
+  "Wooden pucks were used at first."
+ ],
+ "quiz": [
+  {
+   "q": "Who started the league?",
+   "options": [
+    "Church leaders",
+    "A king",
+    "A shoe factory"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What was new about their goalies?",
+   "options": [
+    "They went down on the ice",
+    "They sang",
+    "They used two sticks"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How was the story found again?",
+   "options": [
+    "In old newspapers",
+    "In a bottle",
+    "In a dream"
+   ],
+   "answer": 0
+  }
+ ],
+ "sources": [
+  {
+   "name": "Parks Canada"
+  },
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "NHL.com"
+  },
+  {
+   "name": "BlackPast"
+  }
+ ],
+ "pic": {
+  "who": "Jay",
+  "move": "butterfly",
+  "place": "pond"
+ },
+ "title": "The League from the Churches: Nova Scotia, 1895",
+ "description": "More than a hundred years ago, Black players in Canada were not welcome in many hockey teams. That was wrong and unfair. In Halifax and Dartmouth…",
+ "order": 15
+}

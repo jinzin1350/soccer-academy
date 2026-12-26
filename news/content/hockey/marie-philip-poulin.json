@@ -1,0 +1,75 @@
+{
+ "kind": "current",
+ "slug": "marie-philip-poulin",
+ "name": "Marie-Philip Poulin",
+ "sub": "Captain Clutch",
+ "facts": {
+  "Country": "Canada",
+  "Born": "March 28, 1991",
+  "From": "Beauceville, Quebec",
+  "Big days": "Olympic gold in 2010, 2014 and 2022"
+ },
+ "story": [
+  "When Marie-Philip was four, somebody put her into figure skates. She did not like it one bit. Her big brother had a stick and a puck, and that looked like much more fun. So at five she changed her skates and went after him and his friends.",
+  "At eighteen she was the youngest player of Canada at the Olympic Games in Vancouver. In the final against the United States she scored twice. Canada won 2 to 0, and both goals were hers.",
+  "Four years later, another final, another win, and the last goal was hers again. In 2022, the third time. When a match is very close and very important, she seems to become calm. That is why people call her Captain Clutch.",
+  "In 2026 Canada lost the final by a single goal, and she had to be happy with silver. But no woman has ever scored more goals at the Olympic Games than the girl who did not like figure skating."
+ ],
+ "try_it": "Next time a game is close, breathe in slowly and breathe out slowly before you go. Calm is something you can practise.",
+ "fun_facts": [
+  "She has scored in four Olympic finals in a row. Nobody else has done that.",
+  "In 2020 there was even a doll that looked like her, in full hockey gear.",
+  "She shoots left."
+ ],
+ "quiz": [
+  {
+   "q": "What did she try before hockey?",
+   "options": [
+    "Figure skating",
+    "Swimming",
+    "Chess"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who did she want to be like?",
+   "options": [
+    "Her teacher",
+    "Her brother",
+    "A film star"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What do people call her?",
+   "options": [
+    "Captain Clutch",
+    "Queen Puck",
+    "Miss Vancouver"
+   ],
+   "answer": 0
+  }
+ ],
+ "sources": [
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "Team Canada"
+  },
+  {
+   "name": "CBC Sports"
+  },
+  {
+   "name": "TSN"
+  }
+ ],
+ "pic": {
+  "who": "Maya",
+  "move": "shot",
+  "place": "arena"
+ },
+ "title": "Marie-Philip Poulin: Captain Clutch",
+ "description": "When Marie-Philip was four, somebody put her into figure skates. She did not like it one bit. Her big brother had a stick and a puck, and that looked…",
+ "order": 1
+}

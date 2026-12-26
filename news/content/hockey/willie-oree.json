@@ -1,0 +1,72 @@
+{
+ "kind": "legend",
+ "slug": "willie-oree",
+ "name": "Willie O’Ree",
+ "sub": "The secret of number 22",
+ "facts": {
+  "Country": "Canada",
+  "Born": "October 15, 1935",
+  "From": "Fredericton, New Brunswick",
+  "Big day": "January 18, 1958"
+ },
+ "story": [
+  "Willie had a secret, and he told almost nobody. When he was a young player, a puck had hit his face. After that he could see nearly nothing with his right eye. The doctors said: you will never play hockey again.",
+  "Willie thought about it. He still had one good eye, two fast legs, and a big dream. So he went back on the ice and turned his head a little more than the others.",
+  "On January 18, 1958, he played for Boston in Montreal. He was the first Black player in the history of the big league. Boston won 3 to 0. Some people in other rinks shouted ugly things at him. He answered with his skating. He said that he let such words go in one ear and out of the other.",
+  "On New Year’s Day 1961 he scored his first goal in that league. He played hockey until he was over forty. After that he travelled from town to town and helped thousands of children to skate, whatever they looked like and wherever they came from."
+ ],
+ "try_it": "Cover one eye with your hand and catch a soft ball five times. Now think about how Willie played a whole match like that.",
+ "fun_facts": [
+  "His number 22 hangs under the roof in Boston, and nobody else may wear it there.",
+  "He played for more than twenty years with one good eye.",
+  "It took sixteen years until a second Black player came into the league."
+ ],
+ "quiz": [
+  {
+   "q": "What was his secret?",
+   "options": [
+    "He could see with only one eye",
+    "He could not swim",
+    "He had two hats"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did he do when people shouted at him?",
+   "options": [
+    "He shouted back",
+    "He skated on",
+    "He went home"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did he do after his career?",
+   "options": [
+    "He helped children to play",
+    "He became a king",
+    "He sold ice cream"
+   ],
+   "answer": 0
+  }
+ ],
+ "sources": [
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "NHL.com"
+  },
+  {
+   "name": "Smithsonian Magazine"
+  }
+ ],
+ "pic": {
+  "who": "Jay",
+  "move": "skate",
+  "place": "town"
+ },
+ "title": "Willie O’Ree: The secret of number 22",
+ "description": "Willie had a secret, and he told almost nobody. When he was a young player, a puck had hit his face. After that he could see nearly nothing with his…",
+ "order": 9
+}

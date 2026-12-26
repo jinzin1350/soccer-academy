@@ -1,0 +1,71 @@
+{
+ "kind": "history",
+ "slug": "the-longest-game",
+ "name": "The Longest Game",
+ "sub": "Nine periods, one goal",
+ "facts": {
+  "When": "March 24 and 25, 1936",
+  "Where": "The Forum, Montreal",
+  "Score": "Detroit 1, Montreal Maroons 0"
+ },
+ "story": [
+  "It was half past eight in the evening when Detroit and the Montreal Maroons began. After three periods it was still nil to nil. So they had to play on, until somebody scored.",
+  "Fourth period: nothing. Fifth: nothing. The ice was full of holes, and the players could hardly lift their legs. Nobody in the hall had ever seen a match like this. Sixth, seventh, eighth period. It was after midnight.",
+  "The goalie of Detroit, Normie Smith, stopped about ninety shots that night. Then, in the ninth period, his coach sent out the youngest one of all. His name was Modere, but everybody called him Mud. He was 21, he had come to the team only two weeks before, and he still had some strength left.",
+  "Mud got the puck, and Mud shot. It was in! The clock said 2:25 in the morning. They had played almost three whole matches in one night. It is still the longest game in the history of the league."
+ ],
+ "try_it": "When you are tired today, do one more minute of something you like. Only one. Mud needed just one more shot.",
+ "fun_facts": [
+  "The game lasted 176 minutes and 30 seconds of real playing time.",
+  "Two days later the same teams played again.",
+  "Normie Smith lost more than five kilograms that night from sweating."
+ ],
+ "quiz": [
+  {
+   "q": "What was the score?",
+   "options": [
+    "1 to 0",
+    "8 to 7",
+    "0 to 0"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "When did it end?",
+   "options": [
+    "At noon",
+    "At 2:25 in the morning",
+    "Before dinner"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who scored?",
+   "options": [
+    "The youngest player",
+    "The goalie",
+    "A fan"
+   ],
+   "answer": 0
+  }
+ ],
+ "sources": [
+  {
+   "name": "NHL.com"
+  },
+  {
+   "name": "ESPN"
+  },
+  {
+   "name": "Library and Archives Canada"
+  }
+ ],
+ "pic": {
+  "who": "Max",
+  "move": "duel",
+  "place": "night"
+ },
+ "title": "The Longest Game: Nine periods, one goal",
+ "description": "It was half past eight in the evening when Detroit and the Montreal Maroons began. After three periods it was still nil to nil. So they had to play…",
+ "order": 13
+}

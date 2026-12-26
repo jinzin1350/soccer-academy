@@ -1,0 +1,71 @@
+{
+ "kind": "legend",
+ "slug": "jacques-plante",
+ "name": "Jacques Plante",
+ "sub": "No mask, no goalie",
+ "facts": {
+  "Country": "Canada",
+  "Played": "Goalie for Montreal",
+  "Big day": "November 1, 1959"
+ },
+ "story": [
+  "Imagine a goalie with no mask. Nothing at all in front of his face, and hard pucks flying around. For many years that was normal. Whoever asked for a mask was called a coward.",
+  "Jacques Plante thought that was silly. He had a mask made for himself and wore it in training. His coach did not like it. In a match, the coach said, you take that thing off.",
+  "On November 1, 1959, in New York, a shot hit Jacques in the face. He had to be sewn up. Teams had no second goalie with them in those days. Everybody waited. Jacques said: I go back only with my mask. The coach had no choice.",
+  "The crowd stared. A man with a white face stood in the net! Montreal won 3 to 1, and then they won and won. After a while nobody laughed any more. Today every goalie in the world, big or small, wears a mask."
+ ],
+ "try_it": "Check your own gear today: helmet, cage, neck guard, mouthguard. Does everything fit? Good. Say thank you to Jacques.",
+ "fun_facts": [
+  "Another goalie, Clint Benedict, had tried a leather mask in 1930, but only for a short time.",
+  "Montreal did not lose for eighteen matches in that time.",
+  "Later goalies began to paint their masks. Some have dragons, some have bears."
+ ],
+ "quiz": [
+  {
+   "q": "What did goalies wear on their face before 1959?",
+   "options": [
+    "Mostly nothing",
+    "Sunglasses",
+    "A scarf"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Why did the coach have to say yes?",
+   "options": [
+    "There was no other goalie",
+    "He lost a bet",
+    "It was his birthday"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What happened after the first game with the mask?",
+   "options": [
+    "Montreal kept winning",
+    "The mask broke",
+    "He gave up"
+   ],
+   "answer": 0
+  }
+ ],
+ "sources": [
+  {
+   "name": "NHL.com"
+  },
+  {
+   "name": "CBC"
+  },
+  {
+   "name": "The Canadian Encyclopedia"
+  }
+ ],
+ "pic": {
+  "who": "Sam",
+  "move": "mask",
+  "place": "city"
+ },
+ "title": "Jacques Plante: No mask, no goalie",
+ "description": "Imagine a goalie with no mask. Nothing at all in front of his face, and hard pucks flying around. For many years that was normal. Whoever asked for a…",
+ "order": 10
+}

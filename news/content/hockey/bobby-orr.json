@@ -1,0 +1,76 @@
+{
+ "kind": "legend",
+ "slug": "bobby-orr",
+ "name": "Bobby Orr",
+ "sub": "The day he could fly",
+ "facts": {
+  "Country": "Canada",
+  "Born": "March 20, 1948",
+  "From": "Parry Sound, Ontario",
+  "Played": "Defence",
+  "Big day": "May 10, 1970"
+ },
+ "story": [
+  "In Parry Sound the bay freezes in winter, and then you have the biggest rink in the world. Bobby was four when he skated out there. When you play with many children on a huge piece of ice, you learn one thing: if you lose the puck, you may have to run very, very far. So he learned to keep it.",
+  "When he was twelve, some men from Boston came to watch two other boys. They went home and talked only about Bobby.",
+  "In those days defenders stayed at the back. Bobby did not. He took the puck behind his own net and skated all the way to the other one, and then he was back again before anyone noticed. Twice he had more points than every attacker in the league.",
+  "In 1970 Boston had not won the cup for 29 years. Forty seconds into overtime a pass came, he shot, and somebody’s stick lifted him off his feet. The puck was in. Bobby flew through the air with both arms up, like a superhero, and a man took a picture. You can see it in Boston today, made of metal."
+ ],
+ "try_it": "Play keep-away for three minutes in a small space. Do not give the ball away. That is how Bobby learned it.",
+ "fun_facts": [
+  "He was named best defender of the league eight times in a row.",
+  "On his statue in Boston are the names of all his friends from that team. He wanted it so.",
+  "His father built a small rink at home as well."
+ ],
+ "quiz": [
+  {
+   "q": "Where did he skate when he was four?",
+   "options": [
+    "On a frozen bay",
+    "In a shop",
+    "On a roof"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did defenders do before him?",
+   "options": [
+    "They sang",
+    "They stayed at the back",
+    "They wore hats"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did he do after the goal in 1970?",
+   "options": [
+    "He flew through the air",
+    "He went home",
+    "He fell asleep"
+   ],
+   "answer": 0
+  }
+ ],
+ "sources": [
+  {
+   "name": "NHL.com"
+  },
+  {
+   "name": "ESPN"
+  },
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "History.com"
+  }
+ ],
+ "pic": {
+  "who": "Kai",
+  "move": "celly",
+  "place": "city"
+ },
+ "title": "Bobby Orr: The day he could fly",
+ "description": "In Parry Sound the bay freezes in winter, and then you have the biggest rink in the world. Bobby was four when he skated out there. When you play…",
+ "order": 8
+}

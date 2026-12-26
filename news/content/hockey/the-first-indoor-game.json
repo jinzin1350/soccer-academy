@@ -1,0 +1,74 @@
+{
+ "kind": "history",
+ "slug": "the-first-indoor-game",
+ "name": "The First Game Under a Roof",
+ "sub": "March 3, 1875",
+ "facts": {
+  "When": "March 3, 1875",
+  "Where": "Victoria Skating Rink, Montreal",
+  "Players": "Nine on each side"
+ },
+ "story": [
+  "People had played with sticks on frozen ponds for a long time. There were not many rules, and if it snowed, the game was over.",
+  "A young engineer in Montreal, James Creighton, had an idea. Why not play inside? There was a beautiful hall with ice where ladies and gentlemen went skating to music. He put a small notice into the newspaper: a game of hockey will be played this evening.",
+  "There was one problem. A ball jumps, and the hall was full of windows and people. So they used something flat that stays on the ice: a round piece of wood. Today we call it a puck.",
+  "Nine against nine they played, and about forty people came to watch. Some skaters were angry, because they wanted their ice back, and there was a bit of trouble at the end. But the next day it was in the newspaper. Hockey as we know it had begun."
+ ],
+ "try_it": "Slide a coin over a smooth table, and then roll a marble. Which one stays where you want it? Now you know why hockey has a puck.",
+ "fun_facts": [
+  "The ice in that hall was about as big as the ice in the big league today.",
+  "The first pucks were made of wood. Now they are rubber.",
+  "Many of the players were students."
+ ],
+ "quiz": [
+  {
+   "q": "Why did they not use a ball?",
+   "options": [
+    "It jumps too much",
+    "It was too expensive",
+    "Nobody had one"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "How many players had each team?",
+   "options": [
+    "Three",
+    "Nine",
+    "Twenty"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Who were angry?",
+   "options": [
+    "The skaters who wanted the ice",
+    "The horses",
+    "The bakers"
+   ],
+   "answer": 0
+  }
+ ],
+ "sources": [
+  {
+   "name": "McGill University"
+  },
+  {
+   "name": "History.com"
+  },
+  {
+   "name": "Parks Canada"
+  },
+  {
+   "name": "NHL.com"
+  }
+ ],
+ "pic": {
+  "who": "Noah",
+  "move": "faceoff",
+  "place": "town"
+ },
+ "title": "The First Game Under a Roof: March 3, 1875",
+ "description": "People had played with sticks on frozen ponds for a long time. There were not many rules, and if it snowed, the game was over.",
+ "order": 11
+}

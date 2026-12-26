@@ -1,0 +1,75 @@
+{
+ "kind": "current",
+ "slug": "sarah-nurse",
+ "name": "Sarah Nurse",
+ "sub": "Eighteen points in seven games",
+ "facts": {
+  "Country": "Canada",
+  "Born": "January 4, 1995",
+  "From": "Hamilton, Ontario",
+  "Big day": "Olympic gold and a record, 2022"
+ },
+ "story": [
+  "In Sarah’s family everybody seems to be good at something with a ball or a puck. One cousin plays hockey, one cousin plays basketball, an uncle played football, and her two little brothers skate as well. Family dinners must be loud.",
+  "When she was seven, she watched the women of Canada win Olympic gold on television. From that day she knew what she wanted.",
+  "At her first Olympic Games, in 2018, she scored one goal, and Canada came second. It hurt. She went home and worked for four years. In 2022 she came back and collected eighteen points in seven games. No woman had ever had so many at one Olympic Games. She also scored the first goal of the final, and this time it was gold.",
+  "She was the first Black woman to win Olympic gold in hockey. Now she helps girls who have never been to a rink to see a match and to try it."
+ ],
+ "try_it": "Think of something that went wrong for you last time. Practise it for five minutes today. Only that.",
+ "fun_facts": [
+  "Thirteen of her eighteen points were passes to somebody who scored.",
+  "She was the first woman on the cover of a famous hockey video game.",
+  "The old record belonged to Hayley Wickenheiser. You can read about her here too."
+ ],
+ "quiz": [
+  {
+   "q": "How many points did she get in 2022?",
+   "options": [
+    "Three",
+    "Eighteen",
+    "One hundred"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What were most of these points?",
+   "options": [
+    "Passes for a goal",
+    "Fights",
+    "Penalties"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who else plays sport in her family?",
+   "options": [
+    "Nobody",
+    "Only her cat",
+    "Cousins, brothers and an uncle"
+   ],
+   "answer": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "NHL.com"
+  },
+  {
+   "name": "CBC Sports"
+  },
+  {
+   "name": "IIHF"
+  },
+  {
+   "name": "City of Hamilton"
+  }
+ ],
+ "pic": {
+  "who": "Aisha",
+  "move": "pass",
+  "place": "night"
+ },
+ "title": "Sarah Nurse: Eighteen points in seven games",
+ "description": "In Sarah’s family everybody seems to be good at something with a ball or a puck. One cousin plays hockey, one cousin plays basketball, an uncle…",
+ "order": 4
+}

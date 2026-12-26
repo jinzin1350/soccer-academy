@@ -1,0 +1,74 @@
+{
+ "kind": "history",
+ "slug": "the-stanley-cup",
+ "name": "The Cup That Gets Lost",
+ "sub": "A trophy with adventures",
+ "facts": {
+  "Since": "1893",
+  "Named after": "Lord Stanley",
+  "Weighs": "About 16 kilograms"
+ },
+ "story": [
+  "Lord Stanley came to Canada from England, and he saw something he had never seen before: hockey. He and his family loved it at once. So he bought a silver bowl and said: this is for the best team. It cost less than fifty dollars.",
+  "Every winning team may take the cup home. That was not always a good idea. In 1905 some players of Ottawa kicked it like a football, and it landed in a canal. Luckily the canal was frozen. The next morning they came back and found it there.",
+  "In 1924 the players of Montreal had a flat tire on the way to their party. They got out, put the cup on the side of the road, changed the tire and drove off. Something is missing, thought one of them. It was still sitting in the snow, all alone, when they came back.",
+  "Another time the mother of a photographer planted flowers in it. The cup has grown a lot since then, because all the names of the winners are written on it. And today somebody with white gloves travels with it, everywhere."
+ ],
+ "try_it": "Make your own cup from a bowl and some foil. Write on it who won the family game tonight, and leave room for many names.",
+ "fun_facts": [
+  "One player, Henri Richard, has his name on it eleven times as a player.",
+  "Some names are spelled wrong. Once it says “Ilanders” instead of “Islanders”.",
+  "When there is no more room, an old ring is taken off and kept in a museum."
+ ],
+ "quiz": [
+  {
+   "q": "What did the first cup look like?",
+   "options": [
+    "A small silver bowl",
+    "A shoe",
+    "A sword"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Where did the Montreal players forget it?",
+   "options": [
+    "In a hotel",
+    "At the side of the road",
+    "On a train"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "What did somebody once plant in it?",
+   "options": [
+    "Flowers",
+    "Carrots",
+    "A tree"
+   ],
+   "answer": 0
+  }
+ ],
+ "sources": [
+  {
+   "name": "NHL.com"
+  },
+  {
+   "name": "The Canadian Encyclopedia"
+  },
+  {
+   "name": "Popular Science"
+  },
+  {
+   "name": "Mental Floss"
+  }
+ ],
+ "pic": {
+  "who": "Tia",
+  "move": "group",
+  "place": "arena"
+ },
+ "title": "The Cup That Gets Lost: A trophy with adventures",
+ "description": "Lord Stanley came to Canada from England, and he saw something he had never seen before: hockey. He and his family loved it at once. So he bought a…",
+ "order": 12
+}

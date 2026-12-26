@@ -1,0 +1,69 @@
+{
+ "kind": "legend",
+ "slug": "wayne-gretzky",
+ "name": "Wayne Gretzky",
+ "sub": "One goal, then 378",
+ "facts": {
+  "Country": "Canada",
+  "Born": "January 26, 1961",
+  "From": "Brantford, Ontario",
+  "Number": "99"
+ },
+ "story": [
+  "Every winter Walter Gretzky stood in his garden at night with a hose and made ice. He did it for his children, and also because it was cold to stand at the river all day. The other kids of the street came too.",
+  "Wayne started to play in a team when he was six. The others were ten. Do you know how many goals he scored in the whole season? One.",
+  "The next year it was 27. Then 104. Then 196. And when he was ten, he scored 378 goals in one season. That was not magic. It was the garden, every day, until somebody called him in for dinner.",
+  "He was never the biggest or the strongest. He looked, he thought, and he passed. In the big league he scored 92 goals in one season, and nobody has done it since. When he stopped, the league decided that nobody will ever wear his number 99 again."
+ ],
+ "try_it": "Write down one thing you can do only once today. Practise, and write the number down again next week. Remember: Wayne began with one.",
+ "fun_facts": [
+  "He took 99 because of his hero Gordie Howe, who wore number 9.",
+  "His family’s rink in the garden had a nickname: the Wally Coliseum.",
+  "By the age of 13 he had scored more than a thousand goals."
+ ],
+ "quiz": [
+  {
+   "q": "How many goals did he score in his first season?",
+   "options": [
+    "One",
+    "Fifty",
+    "378"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Who made the ice in the garden?",
+   "options": [
+    "The mayor",
+    "His father",
+    "A machine"
+   ],
+   "answer": 1
+  },
+  {
+   "q": "Why may nobody wear 99 any more?",
+   "options": [
+    "It is too heavy",
+    "To honour him",
+    "It got lost"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "NHL.com"
+  },
+  {
+   "name": "The Canadian Encyclopedia"
+  }
+ ],
+ "pic": {
+  "who": "Leo",
+  "move": "pond",
+  "place": "pond"
+ },
+ "title": "Wayne Gretzky: One goal, then 378",
+ "description": "Every winter Walter Gretzky stood in his garden at night with a hose and made ice. He did it for his children, and also because it was cold to stand…",
+ "order": 6
+}

@@ -1,0 +1,72 @@
+{
+ "kind": "history",
+ "slug": "the-ice-machine",
+ "name": "The Machine That Makes New Ice",
+ "sub": "Frank Zamboni and his funny car",
+ "facts": {
+  "When": "1949",
+  "Where": "Paramount, California",
+  "Before": "More than one hour of work",
+  "After": "About ten minutes"
+ },
+ "story": [
+  "You would think that the ice machine was invented where it is cold. No! It comes from sunny California, where people grow oranges.",
+  "Frank Zamboni and his family sold big blocks of ice there. Then people bought refrigerators, and nobody needed the blocks any more. What do you do with a lot of cold? They built a skating rink.",
+  "But skates scratch the ice. So a few times a day everyone had to get off. Three or four men scraped the ice, washed it, wiped it and put new water on it. It took more than an hour. Frank watched, and he thought: there must be a better way.",
+  "He built, and it did not work. He built again. After many years, in 1949, he had a strange car made from old parts. It scraped, washed and put down new water, all at once, in about ten minutes. Children all over the world love to watch it. Maybe you do too."
+ ],
+ "try_it": "Think of a job at home that takes too long. Draw a machine that could do it. Frank also began with an idea and old parts.",
+ "fun_facts": [
+  "The first machine still exists.",
+  "A famous figure skater saw it and wanted one at once. So Frank had to build a second one.",
+  "Some of these machines are made in Brantford, Ontario, the home town of Wayne Gretzky."
+ ],
+ "quiz": [
+  {
+   "q": "Where was the machine invented?",
+   "options": [
+    "In California",
+    "At the North Pole",
+    "In Montreal"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "What did his family sell before?",
+   "options": [
+    "Blocks of ice",
+    "Shoes",
+    "Oranges"
+   ],
+   "answer": 0
+  },
+  {
+   "q": "Did it work the first time?",
+   "options": [
+    "Yes",
+    "No, he needed many years",
+    "Nobody knows"
+   ],
+   "answer": 1
+  }
+ ],
+ "sources": [
+  {
+   "name": "Smithsonian Magazine"
+  },
+  {
+   "name": "NPR"
+  },
+  {
+   "name": "The Canadian Encyclopedia"
+  }
+ ],
+ "pic": {
+  "who": "Mei",
+  "move": "ice",
+  "place": "town"
+ },
+ "title": "The Machine That Makes New Ice: Frank Zamboni and his funny car",
+ "description": "You would think that the ice machine was invented where it is cold. No! It comes from sunny California, where people grow oranges.",
+ "order": 14
+}
