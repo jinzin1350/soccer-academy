@@ -78,4 +78,10 @@ s=rd(D+'actor.js'); s=sub(s,"import {Robot} from './fight/robot.js'; import {dre
 for f in ['core','fx','pad','pose','show','win','winhands']: wr(D+'fight/'+f+'.js',rd(S+'fight/'+f+'.js'))
 s=rd(D+'fight/show.js'); s=sub(s,"import {Magic,MC} from './magic.js';","const Magic=class{},MC=()=>'#fff';"); s=sub(s,'.applyMatrix4(p.tilt.matrixWorld)}','.applyMatrix4(p.tilt.matrixWorld);return this.S.X.scene.worldToLocal(o)}'); s=sub(s,'return o.copy(','o.copy('); wr(D+'fight/show.js',s)
 s=rd(S+'games/common.js').replace("'../","'./"); wr(D+'common.js',s)
-s=rd(S+'games/match.js').replace("'../","'./"); s=sub(s,"side('You',red?'red':'blue')","X.dress?.(0,0)||side('You',red?'red':'blue')"); wr(D+'match.js',s)
+s=rd(S+'games/match.js').replace("'../","'./"); s=sub(s,"side('You',red?'red':'blue')","X.dress?.(0,0)||side('You',red?'red':'blue')"); s=sub(s,"},side(L.who,red?'blue':'red'));","},X.dress?.(1,0)||side(L.who,red?'blue':'red'));")
+s=sub(s,"this.he.brain.w=max(this.he.brain.w,26);this.he.brain.act=null","const B=this.he.brain;if(B){B.w=max(B.w,26);B.act=null}")
+s=sub(s,"if(!m.edge)this.wasOut=0;","if(!m.edge)this.wasOut=0;const h=this.he;if(h.hum){if(h.edge&&h.x>0&&h.in.x>0&&!this.hOut&&this.st==='fight'){this.hOut=1;this.outH=(this.outH||0)+1;this.shout('OUT!','l',800);X.FX.whistle();this.sig('out',1);if(this.outH>=2)this.pm++;this.part(.9)}if(!h.edge)this.hOut=0}")
+s=sub(s,'const T=max(0,this.time);','const T=ceil(max(0,this.time));')
+# a friend takes the other side: both bow, and it starts from nought
+s=sub(s," part(t){"," fresh(){this.pm=this.ph=this.first=this.out=this.outH=this.blocks=this.counter=this.bigs=this.sen=this.dn=this.sg=this.t=0;this.log={};this.time=this.L.time=60;this.st='intro';this.w.on=false;this.root.querySelector('.score sup')?.remove();for(const [b,x,f] of [[this.me,-D0,1],[this.he,D0,-1]]){b.set('idle');b.x=b.ox=x;b.y=b.oy=0;b.face=f;b.buf=null;b.hits=0;b.guard=100;b.hp=b.max;b.warn=0;b.in={x:0,dn:0,up:0,bl:0};b.v.pose((P,t)=>M.bow(P,min(1,t/1.2),t),.2)}this.p.hint(null);this.sig('stand')}\n part(t){")
+wr(D+'match.js',s)

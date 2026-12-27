@@ -109,7 +109,7 @@ export class CityRoom {
       this.wear(p, m.a, true); this.zone(p, { o: "new", c: this.card(p) }); if (r) this.tellRooms();
     } else if (m.o === "say") this.zone(p, { o: "say", r: p.ref, i: int(m.i, 0, 9) });
     else if (m.o === "open") {
-      if (typeof m.f !== "string" || !/^[a-z]{3,8}:[cf]\d$/.test(m.f)) return;
+      if (typeof m.f !== "string" || !/^[a-z]{3,8}:[cfr]\d$/.test(m.f)) return;
       if (r) this.leave(p);
       if (this.rooms.has(m.f)) return this.say(p, { o: "taken", f: m.f });
       const size = int(m.n, 1, 4), q = { f: m.f, size, per: size, seats: new Map(), host: p, beat: Date.now() };
@@ -117,7 +117,7 @@ export class CityRoom {
     } else if (m.o === "join") {
       const q = this.rooms.get(m.f); if (r && r !== q) this.leave(p);
       if (!q || q === r) return this.say(p, { o: "nojoin" });
-      if (Date.now() - q.beat > STALL) this.leave(q.host);
+      if (Date.now() - q.beat > STALL) { const h = q.host; this.say(h, { o: "drop" }); this.leave(h); }
       if (!this.rooms.has(m.f)) return this.say(p, { o: "nojoin" });
       const i = this.sit(q, p); if (i < 0) return this.say(p, { o: "nojoin" });
       this.say(p, { o: "seat", f: q.f, n: q.size, i }); this.mates(q, p, { o: "came", i, c: this.card(p) });
