@@ -1,0 +1,9 @@
+// Lists and menus move with the finger, also when the page (or the app around it) lies on its side, where the browser's own scrolling fails.
+export function drag(turned=()=>false){ let el=null,id=null,x=0,y=0,v=0,on=false,t=0,ax=0,raf=0;const P=e=>turned()?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
+ const can=(n,a)=>{const s=getComputedStyle(n);return a?/auto|scroll/.test(s.overflowX)&&n.scrollWidth>n.clientWidth+3:/auto|scroll/.test(s.overflowY)&&n.scrollHeight>n.clientHeight+3};
+ const find=(n,a)=>{for(;n&&n!==document.documentElement;n=n.parentElement)if(can(n,a))return n;return null};let from=null;
+ addEventListener('pointerdown',e=>{cancelAnimationFrame(raf);if(e.pointerType==='mouse'||id!==null&&e.isPrimary===false)return;if(e.target.closest?.('canvas,input[type=range]'))return;from=e.target;id=e.pointerId;[x,y]=P(e);on=false;v=0;el=null;t=performance.now()},{capture:true,passive:true});
+ addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const [X,Y]=P(e),dx=X-x,dy=Y-y;if(!on){if(Math.hypot(dx,dy)<9)return;ax=Math.abs(dx)>Math.abs(dy)?1:0;el=find(from,ax);if(!el){id=null;return}on=true;x=X;y=Y;return}
+  const d=ax?dx:dy,n=performance.now(),h=Math.max(4,n-t);t=n;v=v*.6-d/h*.4;if(ax)el.scrollLeft-=d;else el.scrollTop-=d;x=X;y=Y},{capture:true,passive:true});
+ const end=e=>{if(e.pointerId!==id)return;id=null;if(!on)return;const stop=c=>{c.stopPropagation();c.preventDefault()};if(e.type==='pointerup'){addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>removeEventListener('click',stop,{capture:true}),60)}on=false;const q=el;let l=performance.now();if(performance.now()-t>90)v=0;const go=n=>{const h=Math.min(40,n-l);l=n;if(ax)q.scrollLeft+=v*h;else q.scrollTop+=v*h;v*=Math.exp(-h/260);if(Math.abs(v)>.03)raf=requestAnimationFrame(go)};raf=requestAnimationFrame(go)};
+ addEventListener('pointerup',end,true);addEventListener('pointercancel',end,true) }
