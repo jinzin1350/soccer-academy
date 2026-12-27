@@ -1,7 +1,7 @@
 import sys,time; sys.path.insert(0,'/home/claude/world/tools'); t0=time.time()
 import importlib; ZN_=sys.argv[1]; Z=importlib.import_module({'central':'far'}.get(ZN_,ZN_)); from geo import *; g,col,fl,marks=Z.g,Z.col,Z.fl,Z.marks; import trimesh, cv2, embreex
 from embreex import rtcore_scene as rc; from embreex.mesh_construction import TriangleMesh
-ALB=dict(plain=.8,stone=.62,rough=.50,brick=.30,plaster=.75,cobble=.42,pave=.42,slabs=.42,roof=.32,window=.2,winB=.2,shutter=.2,door=.2,shopA=.3,inside=.3,clay=.5,wood=.5,copper=.45,forest=.12,grass=.18,metal=.5,clock=.8,screen=.05,wing=.8,sand=.5,mural=.35,court=.3,pitch=.2,clad=.12,seat=.15,trainA=.3,trainB=.3,stadA=.2,sedum=.2,gtile=.18,shoji=.6,pdoor=.12,moss=.28,lwin=.2,steel=.09,conc=.42,hwood=.42,seam=.08,seatb=.12,hmural=.3,hfloor=.2,snow=.82,cliff=.16,ice=.40,fstone=.24,psnow=.62,ptile=.7,bmetal=.2,slate=.12,lead=.15,cdoor=.15,cwing=.3,rooms=.3,rooms2=.3,bdoor=.15,rwin=.3,cwin=.3,view=.4,lap=.5,bark=.16,cstone=.42)
+ALB=dict(plain=.8,stone=.62,rough=.50,brick=.30,plaster=.75,cobble=.42,pave=.42,slabs=.42,roof=.32,window=.2,winB=.2,shutter=.2,door=.2,shopA=.3,inside=.3,clay=.5,wood=.5,copper=.45,forest=.12,grass=.18,metal=.5,clock=.8,screen=.05,wing=.8,sand=.5,mural=.35,court=.3,pitch=.2,clad=.12,seat=.15,trainA=.3,trainB=.3,stadA=.2,sedum=.2,gtile=.18,shoji=.6,pdoor=.12,moss=.28,lwin=.2,steel=.09,conc=.42,hwood=.42,seam=.08,seatb=.12,hmural=.3,hfloor=.2,snow=.82,cliff=.16,ice=.40,fstone=.24,psnow=.62,ptile=.7,bmetal=.2,slate=.12,lead=.15,cdoor=.15,cwing=.3,rooms=.3,rooms2=.3,bdoor=.15,rwin=.3,cwin=.3,view=.4,lap=.5,bark=.16,cstone=.42,wdoor=.1,cwins=.3,ddoor=.2,cend=.4,corr=.5,rroof=.14,nwing=.1)
 RAT=dict(clad=(.4,1.3,.8),seat=(.4,1.3,.8),sedum=(.9,1.2,.4),mural=(1.2,.9,.7),roof=(1.4,.8,.55),brick=(1.4,.75,.6),forest=(.7,1.2,.6),grass=(.7,1.2,.5),copper=(1.5,.9,.6))
 SUN=np.array(getattr(Z,'SUN',[-.52,.78,.42]));SUN/=np.linalg.norm(SUN); SKY=np.array(getattr(Z,'SKY',[.62,.80,1.05]));HOR=np.array(getattr(Z,'HOR',[.95,.97,1.0])); SUNC=np.array(getattr(Z,'SUNC',[1.,.93,.80]))*2.6
 V=[];Fc=[];A=[];o=0; ra=np.random.default_rng(1)
@@ -27,14 +27,18 @@ sv=sunv(Q)
 TS=sunv(tri.mean(1)+TN*.03,3)*np.clip(TN@SUN,0,1)   # how bright every piece is in the sun
 R=int(sys.argv[2]) if len(sys.argv)>2 else 48; ind=np.zeros((len(Q),3),np.float32)
 t=np.where(abs(N[:,1:2])<.9,[[0,1,0]],[[1,0,0]]);X=np.cross(t,N);X/=np.linalg.norm(X,axis=1,keepdims=True)+1e-9;Y=np.cross(N,X)
-AMB=np.array([.42,.44,.46])
+AMB=np.array(getattr(Z,'AMB',[.42,.44,.46]));GND=np.array(getattr(Z,'GND',[.30,.33,.30]))
 for k in range(R):
-    u=(k+ra.random(len(Q)))/R;ph=2*pi*ra.random(len(Q));rr=np.sqrt(u);d=X*(rr*np.cos(ph))[:,None]+Y*(rr*np.sin(ph))[:,None]+N*np.sqrt(1-u)[:,None]; h=hit(Q,d,occ=0); m=h<0; y=np.clip(d[:,1:2],0,1); sky=HOR*(1-y**.6)+SKY*y**.6; gnd=np.array([.30,.33,.30]); L=np.where(d[:,1:2]>0,sky,gnd)
+    u=(k+ra.random(len(Q)))/R;ph=2*pi*ra.random(len(Q));rr=np.sqrt(u);d=X*(rr*np.cos(ph))[:,None]+Y*(rr*np.sin(ph))[:,None]+N*np.sqrt(1-u)[:,None]; h=hit(Q,d,occ=0); m=h<0; y=np.clip(d[:,1:2],0,1); sky=HOR*(1-y**.6)+SKY*y**.6; gnd=GND; L=np.where(d[:,1:2]>0,sky,gnd)
     ind+=np.where(m[:,None],L,A[h]*(TS[h][:,None]*SUNC/pi*1.6+AMB))
 ind/=R
 for bx in getattr(Z,'BOX',[]):
     if len(bx)==2: ind+=bx[0](Q)[:,None]*np.array(bx[1]);continue
     x0,x1,y0,y1,z0,z1,c=bx;ind+=((Q[:,0]>x0)&(Q[:,0]<x1)&(Q[:,1]>y0)&(Q[:,1]<y1)&(Q[:,2]>z0)&(Q[:,2]<z1))[:,None]*np.array(c)   # rooms with the lights on
+for lx,ly,lz,cr_,cg_,cb_,LR in getattr(Z,'LIGHTS',[]):   # lamps: near ones, with shade
+    D=np.array([lx,ly,lz])-Q;d=np.linalg.norm(D,axis=1);k=np.where(d<LR)[0];k=k[(D[k]*N[k]).sum(1)>0];dd=D[k]/d[k][:,None];co=(dd*N[k]).sum(1);a=((1-(d[k]/LR)**2)**2)/(1+.10*d[k]**2)*co;m=a>.004;k,dd,a,dk=k[m],dd[m],a[m],d[k[m]] if 0 else d[k][m]
+    if not len(k): continue
+    sh=dev.run(Q[k].astype(np.float32),dd.astype(np.float32),dists=(dk-.30).clip(.02).astype(np.float32),query='OCCLUDED');ind[k]+=(a*(sh<0))[:,None]*np.array([cr_,cg_,cb_])
 print('light',round(time.time()-t0,1))
 i=0
 for p in g.p: n=len(p['Q']);p['S']=sv[i:i+n];p['I']=ind[i:i+n];i+=n

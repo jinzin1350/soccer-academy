@@ -273,9 +273,9 @@ def hut(x,z,c):
 hut(13.4,-41.6,'#ffffff');hut(18.4,-41.6,'#ffffff')
 for x in(9.6,): urn(x,0,-41,1.3,1);C((x,-41,.4,-1,1))
 balus([(PX1+.3,-38.9),(PX1+.3,-44.4)],pots=0,deep=-4.5);balus([(PX1+.3,-49.6),(PX1+.3,-57.2)],pots=0,deep=-4.5);balus([(PX1+.3,-57.2),(12,-57.2),(6.4,-57.2)],pots=1,deep=-1.,wall=1)
-gb=[(PX0,-44.),(PX0,-57.)];g.box('rough',PX0-.3,-1,-50,.6,3.2,13.6,'#f3e2c0',skip='u',sub=1.2);g.box('stone',PX0-.3,2.2,-50,.8,.14,13.8,'#f7ebd4',sub=1.2);B(PX0-.3,-50,.35,7,0,-2,3);climber(g,[(0,0),(0,1)],0,r,(4,),1,.1)
-for i in range(16): z=-44+r.uniform(-13,0);x=PX0+r.uniform(.4,1.);bush(g,x,.35,z,.7,.42,.7,r.choice([[4,5],[4],[10,2]]),18,r,(.34,.55))
-B(PX0+.9,-50.5,.6,6.6,0,-1,.9);g.box('stone',PX0+1.7,-.2,-50.5,.2,.4,13.2,LS,sub=2)
+gate(PX0-.2,-50.5,0,11,pi/2,8,6.4);g.box('rough',PX0-.3,-1,-44.6,.6,3.2,1.6,'#f3e2c0',skip='u',sub=1.2);g.box('stone',PX0-.3,2.2,-44.6,.8,.14,1.8,'#f7ebd4',sub=1.2);B(PX0-.3,-50,.35,7,0,-2,3)
+
+
 # the way up to the view
 n=30;ux=1.2;zt=-57.4-n*.36
 for i in range(n): g.box('stone',ux,-1.4+.2*i,-57.4-i*.36-.18,5.,1.4+.2,.37,'#efdfc2',skip='ub',sub=1.1)
@@ -393,7 +393,7 @@ for h in hd:
     for k in range(2): u=.5+(h['l']-1.)*k;x=h['p'][0]+h['d'][0]*u-h['d'][1]*.55;z=h['p'][1]+h['d'][1]*u+h['d'][0]*.55;C(tuple(pot(g,x,0,z,r2.uniform(.85,1.1),r2.choice(['ball','low','low']),r2.choice([[4],[4,5],[10,2],[7]]),r2)))
     with place(np.array(h['p']),h['d'],0): climber(g,[(.4,.6),(.6,2.6),(1.2,4.6),(2.4,5.8)],.1,r2,(4,4,5,10),130,.8)
 palm(W0(56)+1.,56.6,8.,0,lean=.2) if 0 else None;bed(E0(56)-1.6,55.,2.6,2.6);palm(E0(56)-1.6,55.,8.6,.3,lean=2.6)
-gate(0,65.6,0,24,pi,2);marks['gates']=[[0,0,63.1,'Central Station','central']]
+gate(0,65.6,0,24,pi,2);marks['gates']=[[0,0,63.1,'Central Station','central'],[PX0+.75,5.95,-50.5,'Night Docks','docks',pi/2]]
 # ================= houses on the hill, trees, the coast far away
 r=random.Random(31);used=[];HC=['#fbf3e2','#f7e6c8','#fdf8ee','#f3dfb8','#f8ead0']
 def okh(x,z): return not((x>-57 and -47<z<9) or (x>W0(min(max(z,-40),60))-20 and z>-44) or (abs(x-3)<16 and -86<z<-40) or x>float(Xe(z))-7 and z<-40)
