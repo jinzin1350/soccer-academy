@@ -1,0 +1,9 @@
+// Home: the dressing room (city/tools/dd_room.py). A bend of lockers, cups, and a star of light to stand on.
+import * as T from 'three'; import {ground} from '../../shared/place.js';
+let ENV=null; function env(r){ if(ENV)return ENV;const s=new T.Scene,b=(w,h,x,y,z,c,k)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,1,0);s.add(m)};s.add(new T.Mesh(new T.SphereGeometry(12,16,12),new T.MeshBasicMaterial({color:'#5a4630',side:T.BackSide})));b(9,1.2,0,4.6,-3,'#ffd9a0',7);b(9,1.2,0,4.6,4,'#ffe6c4',9);b(1.2,5,-7,3,2,'#ffcf90',4);b(1.2,5,7,3,2,'#ffcf90',4);b(14,14,0,-2.5,0,'#a8682e',.8);const p=new T.PMREMGenerator(r);ENV=p.fromScene(s,.03).texture;p.dispose();return ENV }
+export function makeRoom(scene,{r,q=0}){ const g=new T.Group,u={time:{value:0},hype:{value:0}};scene.add(g);scene.environment=env(r);scene.fog=new T.Fog('#241a14',30,90);
+ const key=new T.DirectionalLight('#ffe9cc',2.3);key.position.set(2.2,5.5,4.5);key.castShadow=true;Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-3,near:1,far:14});key.shadow.bias=-.0004;key.shadow.normalBias=.02;const back=new T.DirectionalLight('#ffc27a',1.5);back.position.set(-3,4,-4);g.add(key,key.target,back,new T.HemisphereLight('#fff0dc','#b0763a',.9));
+ const c=new T.Mesh(new T.PlaneGeometry(12,9).rotateX(-Math.PI/2),new T.ShadowMaterial({color:'#2a1204',opacity:.34}));c.position.y=.008;c.receiveShadow=true;c.renderOrder=1;g.add(c);
+ let gone=false,G=null;const free=()=>{G.G.traverse(m=>m.geometry&&m.geometry.dispose());for(const t of G.own)t.dispose()};
+ const ready=ground('dd_room',{leaf:'leaf'},u,q).then(k=>{G=k;if(gone)return free();g.add(k.G)}).catch(e=>console.warn('room',e));
+ return {u,key,near:[],nets:[],ready,hitNet(){},update(dt){u.time.value+=dt},dispose(){gone=true;scene.remove(g);c.geometry.dispose();key.shadow.map&&key.shadow.map.dispose();if(G)free()}} }

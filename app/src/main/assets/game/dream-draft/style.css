@@ -44,3 +44,5 @@
 @media(orientation:portrait){#menu h1{max-width:none}#hearts svg{width:27px}#chain{left:14px;top:58px}#intro{top:30%;font-size:12vw}[data-m=play] #ics [data-a=mus]{display:none}.big{font-size:32px}#ask{top:104px}.backs{gap:9px}}
 #sheet.road,#sheet.album{place-items:normal;padding:0}#sheet.gift{place-items:center;padding:12px;background:#0b1240e0}.sq{display:grid;place-items:center}.cr{width:34px;display:block}.week .cr{width:20px}.worlds button span:has(svg){background:#0b102ea6;border-radius:9px;padding:2px 5px;height:18px;align-items:center}.album .no img{filter:grayscale(1) brightness(.32);border-color:#3a4690}
 @media(orientation:portrait){#sheet .big.gift{font-size:23px;padding:0 18px}#sheet.gift .big.gift{font-size:26px}}
+#c{transition:opacity .35s}.wait #c{opacity:0}
+#sheet.gift,#sheet.road,#sheet.album{background:linear-gradient(#0b1240a6,#0b1240d0),url(room.webp) center/cover fixed}#sheet.gift{background:linear-gradient(#0b124055,#0b124088),url(room.webp) center/cover}
