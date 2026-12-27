@@ -330,6 +330,7 @@ function animate(replay=false){
  pitch.play(move,turn%2,replay?view:-1);
 }
 function outcome(S,replay){
+ seenAt=performance.now();
  musicLevel('result');
  const good=role===(move.result==='Goal');
  const title=move.result==='Goal'?'Goal!':move.result==='Save'?'Saved!':move.result+'!';
@@ -337,7 +338,9 @@ function outcome(S,replay){
  if($('#result'))$('#result').innerHTML=`<div class="verdict ${good?'yes':''}">${title}<small>${detail}</small></div>`;
  if(!replay){$('#screen header').outerHTML=header();const R=move.result;if(R==='Goal'){if(role)V.goalCall(true,pickedHero().name);else V.call('pbeaten')}else if(R==='Save')V.call(role?'pdenied':'psaved');else V.call(role?'pwide':'pmissed')}
 }
-let paid='';
+let paid='',autoT,seenAt=0;
+// the next kick comes by itself, two seconds after the ball. Not while a window is open or the phone is put away
+function goOn(ms){ clearTimeout(autoT);autoT=setTimeout(()=>{if(phase!=='summary')return;if(document.hidden||!layer.hidden)return goOn(700);nextTurn()},ms) }
 function summary(replay){
  queueMicrotask(()=>{const n=$('#boardNote');if(n)n.textContent=boardText||'Saving board points…'});
  if(!['play','replay'].includes(phase))return;
@@ -349,10 +352,11 @@ function summary(replay){
  show('game',header()+`<div class="controls resultbar"><strong class="${(final?won:success)?'yes':''}">${text}</strong>
  ${final&&won&&['solo','online'].includes(mode)&&appPort?'<small id="boardNote" class="board-note" role="status"></small>':''}
  <div class="split">${btn('replay',icon('replay')+' Replay','secondary')}${btn('next',next+icon('arrow'),'primary')}</div>
- ${final?btn('leave','Back to menu','link'):''}</div>`)
+ ${final?btn('leave','Back to menu','link'):''}</div>`);
+ if(!final){const ms=Math.max(900,2000-(performance.now()-seenAt)),b=$('.resultbar .primary');b.classList.add('auto');b.style.setProperty('--ms',ms+'ms');goOn(ms)}
 }
 function nextTurn(){
- if(phase!=='summary')return;
+ clearTimeout(autoT);if(phase!=='summary')return;
  if(mode==='online'){phase='sending';waitView('Waiting for your rival…');submit('ready');return}
  if(matchWinner!==-1){local('solo');return}
  if(practise)round++;else turn++;begin();
