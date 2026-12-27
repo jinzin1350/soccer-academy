@@ -70,7 +70,7 @@ class Play{ constructor(X,L){Object.assign(this,{X,L,n:0,ok:0,list:[],st:'x',use
  step(dt){const X=this.X;this.t0+=dt;this.ev?.(dt);for(const m of this.R)if(!m.b||!m.to&&!m.way||1)m.step(dt);for(const m of this.B)m.step(dt);this.u.step(dt);this.g.track(this.b.position.x,this.b.position.z);this.g.step(dt);fly(X,this.b,dt);if(this.cam==='ref'&&this.u.m==='sign'&&this.u.t>1.9){this.u.t=0}
   if(this.mk.visible){const a=this.ma,p=this.pin;this.mk.position.set(a.x,.03,a.z);this.mk.scale.setScalar(1+.12*sin(X.time*5));p.scale.setScalar(.5);p.position.set(a.x,2.45+.14*sin(X.time*4),a.z);p.rotation.y=X.time*1.5}if(this.zn.visible||this.zc.visible)this.zn.material.opacity=.42+.2*sin(X.time*4);X.num(this.ok,'right')}
  shot(){const X=this.X,t=X.tall,c=this.cam,s=t?0:1,me=this.R[0].a,bz=this.b.position;/* the answers stand on the right */
-  if(c==='board')X.look([4,3,GL-18],[-6.5*s,t?2.0:4.2,HL+3],t?46:33,8);else if(c==='ref')X.look([0,1.5,14-4.4],[-.95*s,t?.75:1.10,14],t?42:36,8);
+  if(c==='board'){const bx=X.place.bx,bg=X.place.th.big;if(bg)X.look([2,3,-15],[-4.6*s,t?4:7.6,2],t?46:36,8);else X.look([bx-3,3,GL-18],[bx-5.5*s,t?2.0:4.2,HL+3],t?46:32,8)}else if(c==='ref')X.look([0,1.5,14-4.4],[-.95*s,t?.75:1.10,14],t?42:36,8);
   else if(c==='man'){const a=this.mm.a,b=a.z>14||this.mm===this.u;X.look([a.x+(b?-1.6:1.8),2.2,a.z+(b?-5.6:4.8)],[a.x-(b?1.5:-1.5)*s,t?.5:1.0,a.z],t?48:40,8)}
   else if(c==='puck')X.look([-1.2,1.0,me.z+3.0],[-1.45+1.15*s,t?0:.35,me.z+.7],t?38:34,8);else if(c==='me')X.look([-.6,1.5,me.z+4.1],[-1.3+1.35*s,t?.5:.92,me.z],t?46:38,8);
   else if(c==='two')X.look([-3.6,1.7,me.z+3.8],[-.2+.6*s,t?.4:.95,me.z+.4-.4*s],t?52:42,8);
