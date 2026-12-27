@@ -2,7 +2,7 @@
 // another walk through the city and play matches together on its fields. There is no chat: only ready
 // phrases by number. Others see the player the child made and its nickname, checked in names.js (without one:
 // the first name with the family name's first letter).
-// One player's phone runs a match; this room passes its news on and finds a new one when that phone leaves.
+// One player's phone runs a match; this room passes its news on. When that phone leaves, each goes on alone.
 import { cityName } from "./names.js";
 
 const HEROES = ["kian", "zuri", "mika", "ruby"], ZONES = ["central", "heights", "dojo", "hoop", "frost", "bay", "green", "homes", "docks"];
@@ -43,7 +43,7 @@ export class CityRoom {
     const now = Date.now(), p = { id: who.player, ref: secret(5), name: who.card.name, real: who.card.name, av: avatar({}), ws, zone: "", at: [0, 0, 0, 0, 0], room: null, seen: now, since: now, count: 0 };
     this.people.set(p.id, p); this.refs.set(p.ref, p);
     ws.addEventListener("message", (e) => {
-      if (this.people.get(p.id) !== p || typeof e.data !== "string" || e.data.length > 3000) return;
+      if (this.people.get(p.id) !== p || typeof e.data !== "string" || e.data.length > 7000) return;
       const t = Date.now(); p.seen = t;
       if (t - p.since > 10000) { p.since = t; p.count = 0; }
       if (++p.count > 320) return;
@@ -84,10 +84,10 @@ export class CityRoom {
   leave(p) {
     const r = p.room; if (!r) return;
     p.room = null; for (const [i, x] of r.seats) if (x === p) { r.seats.delete(i); this.mates(r, p, { o: "gone", i }); }
-    if (!r.seats.size) this.rooms.delete(r.f); else if (r.host === p) this.host(r, [...r.seats.values()][0]);
+    if (!r.seats.size) this.rooms.delete(r.f);
+    else if (r.host === p) { for (const x of r.seats.values()) { x.room = null; this.say(x, { o: "left" }); } this.rooms.delete(r.f); }   // each goes on alone, with the score so far
     this.tellRooms();
   }
-  host(r, p) { r.host = p; r.beat = Date.now(); this.say(p, { o: "host", f: r.f }); }
   sit(r, p) {   // the team with fewer children gets the next one; a computer player gives up the place
     const n = [0, 0]; for (const i of r.seats.keys()) n[i >= r.per ? 1 : 0]++;
     for (const t of n[0] <= n[1] ? [0, 1] : [1, 0]) for (let s = 0; s < r.size; s++) { const i = t * r.per + s; if (!r.seats.has(i)) { r.seats.set(i, p); p.room = r; return i; } }
@@ -112,7 +112,7 @@ export class CityRoom {
       if (typeof m.f !== "string" || !/^[a-z]{3,8}:[cf]\d$/.test(m.f)) return;
       if (r) this.leave(p);
       if (this.rooms.has(m.f)) return this.say(p, { o: "taken", f: m.f });
-      const size = int(m.n, 1, 3), q = { f: m.f, size, per: size + (m.k ? 1 : 0), seats: new Map(), host: p, beat: Date.now() };
+      const size = int(m.n, 1, 4), q = { f: m.f, size, per: size, seats: new Map(), host: p, beat: Date.now() };
       this.rooms.set(m.f, q); q.seats.set(0, p); p.room = q; this.tellRooms();
     } else if (m.o === "join") {
       const q = this.rooms.get(m.f); if (r && r !== q) this.leave(p);
@@ -121,7 +121,7 @@ export class CityRoom {
       if (!this.rooms.has(m.f)) return this.say(p, { o: "nojoin" });
       const i = this.sit(q, p); if (i < 0) return this.say(p, { o: "nojoin" });
       this.say(p, { o: "seat", f: q.f, n: q.size, i }); this.mates(q, p, { o: "came", i, c: this.card(p) });
-      for (const x of q.seats.values()) if (x !== p) this.say(p, { o: "who", c: this.card(x) });
+      for (const [k, x] of q.seats) if (x !== p) this.say(p, { o: "who", i: k, c: this.card(x) });
       this.tellRooms();
     } else if (m.o === "quit") this.leave(p);
     else if (r && r.host === p) {
@@ -131,7 +131,7 @@ export class CityRoom {
       else if (m.o === "over") { for (const x of r.seats.values()) x.room = null; this.mates(r, p, { o: "over" }); this.rooms.delete(r.f); this.tellRooms(); }
     } else if (r && (m.o === "i" || m.o === "a")) {
       if (Date.now() - r.beat > STALL) { const h = r.host; this.say(h, { o: "drop" }); this.leave(h); return; }
-      for (const [i, x] of r.seats) if (x === p) this.say(r.host, m.o === "i" ? { o: "i", i, d: [num(m.d && m.d[0], 1), num(m.d && m.d[1], 1), m.d && m.d[2] ? 1 : 0] } : { o: "a", i, k: String(m.k || "").slice(0, 6) });
+      for (const [i, x] of r.seats) if (x === p) this.say(r.host, m.o === "i" ? { o: "i", i, d: [num(m.d && m.d[0], 1), num(m.d && m.d[1], 1), m.d && m.d[2] ? 1 : 0] } : { o: "a", i, k: String(m.k || "").slice(0, 40) });
     }
   }
 }
