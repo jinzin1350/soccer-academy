@@ -2,15 +2,16 @@ import pickle,json,numpy as np,sys
 ZN=sys.argv[1]; D=pickle.load(open('/home/claude/world/out/'+ZN+'.pkl','rb')); LAY=[m for m in D['lay']+['lamp'] if any(q['m']==m for q in D['p'])]; CELL=float(D['marks'].get('cell',28)); B={}
 cnt={}
 for p in D['p']:
-    m=p['m']; P=p['P'];F=p['F']; ext=np.ptp(P,axis=0); ex=float(ext.max()); far=float(np.hypot(P[:,0].mean()-D['marks'].get('mid',[-10,-30])[0],P[:,2].mean()-D['marks'].get('mid',[-10,-30])[1]))>D['marks'].get('farat',175)
+    m=p['m']; P=p['P'];F=p['F']; ext=np.ptp(P,axis=0); ex=float(ext.max()); wide=min(ext[0],ext[2])>320; far=float(np.hypot(P[:,0].mean()-D['marks'].get('mid',[-10,-30])[0],P[:,2].mean()-D['marks'].get('mid',[-10,-30])[1]))>D['marks'].get('farat',175)
     if m=='leaf': b='leaf'
     elif m=='glass': b='glass'
     elif m=='mesh': b='mesh'
     elif p['k']==2: b='ground'
     else: b='solid' if ex>.62 or far or m in('screen','clock') else 'detail'
     if b=='solid' and m in('metal','plain') and np.sort(ext)[1]<.13 and not far: b='detail'
-    cells=np.floor(P[F].mean(1)[:,[0,2]]/CELL).astype(int) if ex>CELL*1.5 and not far else np.repeat(np.floor(P.mean(0)[[0,2]]/CELL).astype(int)[None],len(F),0)
-    if far: cells=np.full((len(F),2),0)+np.floor((np.arctan2(P[:,2].mean()+30,P[:,0].mean())/(2*np.pi)*6)).astype(int); b='far'
+    cells=np.floor(P[F].mean(1)[:,[0,2]]/CELL).astype(int) if ex>CELL*1.5 and not far and not wide else np.repeat(np.floor(P.mean(0)[[0,2]]/CELL).astype(int)[None],len(F),0)
+    if wide: ce_=P[F].mean(1);b='far';cells=np.stack([100+np.floor(np.arctan2(ce_[:,2]+30,ce_[:,0])/(2*np.pi)*8).astype(int),np.full(len(F),int(len(F)))],1)
+    elif far: cells=np.full((len(F),2),0)+np.floor((np.arctan2(P[:,2].mean()+30,P[:,0].mean())/(2*np.pi)*6)).astype(int)+(500 if m=='leaf' else 0); b='leaf' if m=='leaf' else 'far'
     for c in np.unique(cells,axis=0):
         f=F[(cells==c).all(1)]; u=np.unique(f); mp=np.zeros(len(P),int);mp[u]=np.arange(len(u)); B.setdefault((b,int(c[0]),int(c[1])),[]).append((P[u],p['N'][u],p['U'][u]-np.floor(p['U'][u].min(0)),p['C'][u],p['I'][u],p['S'][u],np.full(len(u),LAY.index(m) if m in LAY else 0),mp[f]))
 meta=[];out=open('/home/claude/world/out/raw.bin','wb');off=0

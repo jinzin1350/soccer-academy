@@ -91,7 +91,7 @@ for s in(-1,1):
     for (xa,za),(xb,zb) in((((float(pc(-13.8))+s*5.3,-13.8),(s*14.6,-18.2))),((s*14.6,-18.2),(s*14.6,-24.4)),((s*14.6,-59.4),(s*5.8,-60.4))): 
         if not(s<0 and za==-13.8): pass
         rfence([(xa,za),(xb,zb)],Y1)
-rfence([(-15.6,-81.6),(-15.6,-95),(-15.6,-108),(-15.6,-123)],20.);rfence([(15.6,-81.6),(15.6,-95),(15.6,-108),(15.6,-123)],20.);rfence([(-6,-78.4),(-15.6,-81.6)],20.);rfence([(6,-78.4),(15.6,-81.6)],20.);rfence([(-15.6,-123),(0,-123),(15.6,-123)],20.)
+rfence([(-15.6,-81.6),(-15.6,-95),(-15.6,-108),(-15.6,-123)],20.);rfence([(15.6,-81.6),(15.6,-95),(15.6,-108),(15.6,-123)],20.);rfence([(-6,-78.4),(-15.6,-81.6)],20.);rfence([(6,-78.4),(15.6,-81.6)],20.);rfence([(-15.6,-123),(-5.2,-123)],20.);rfence([(5.2,-123),(15.6,-123)],20.)
 # ---- roofs that bend up at the corners
 def croof(W,D,w2,d2,y,h,lift=.55,n=18,m=6,tips=1,pw_=1.7,under='#a8431f',ridge='#66717c'):
     S=lambda s:np.sign(s)*0+s
@@ -351,7 +351,7 @@ for _ in range(9000):
     if z<-124.5 and abs(x)<16 and q.random()<.5: continue
     bamboo(x,z,q.uniform(7.5,12.5),d>13 or nb>300);nb+=1
     if nb>=700: break
-gate(0,65.6,0,24,pi,2); marks['gates']=[[0,0,63.1,'Central Station','central']]
+gate(0,65.6,0,24,pi,2); gate(0,-123.9,20,12,0,4); marks['gates']=[[0,0,63.1,'Central Station','central'],[0,20,-122.5,'Frost Peak','frost']]
 marks['stream']=[[round(float(SX(z)),2),z,round(float(SYy(z)),2),round(float(SW(z))+.9,2)] for z in np.arange(-3.4,74,2.)];marks['fall']=[17,FY-.25,-3.0,-1.7,5.4]
 # ---- far away: misty hills and the sea of trees
 def hh(x,z):
