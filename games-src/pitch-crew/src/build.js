@@ -70,10 +70,10 @@ export function makeHood(h,u){ const K=kit(),far=new T.Group,g=new T.Group,parts
  const court=new T.Group;court.position.set(h.p[0],0,h.p[1]);const pt=pitch(court,h,parts);g.add(court);
  PROPS[h.id]?.(g,h,parts); {const [x,z]=h.stop,s=z-3;parts.push(cyl(.05,.05,2.8,x-.9,1.4,s,'#23222e',6),bx(.1,.62,.62,x-.9,2.7,s,'#c8241f'),bx(.12,.2,.64,x-.9,2.7,s,'#f4f0e6'))}
  if(h.id==='hig'){const [x,z,r]=PROP.pond[0],w=new T.Mesh(new T.CircleGeometry(r-.1,36).rotateX(-PI/2),u.water);w.position.set(x,.10,z);g.add(w)} mesh(g,parts,K.solid,{cs:true});
- const out={h,far,g,near:pt.near,left:pt.left,nets:pt.nets,ground:map,det:null}; out.ready=load(h.id,gr,far).then(d=>{out.det=d});
+ const out={h,far,g,near:pt.near,left:pt.left,nets:pt.nets,ground:map,det:null}; out.load=()=>out.ready??=load(h.id,gr,far).then(d=>out.det=d||[]);
  const sp=PEOPLE_AT[h.id].map(([x,z,a])=>[h.m[0]+x,0,h.m[1]+z,a]);for(let i=0;i<7;i++)sp.push([h.p[0]-4.6+i*1.5,.02,h.p[1]+L+1.1,PI]);for(const s of [-1,1])for(let i=0;i<5;i++)sp.push([h.p[0]+s*(W+1),.02,h.p[1]-5+i*2.3+(i*7%3)*.3,-s*PI/2]); g.add(crowd(u,sp.length,sp));
  return out }
-let PK=null;export function packing(l,q){PK=packs(l,q)} export const load=(id,gr,to)=>PK('pc_'+id).then(k=>{to.add(k.G);gr.material.userData.sun(k.sun,k.rect);return k.det}).catch(e=>{console.warn('hood',id,e);return null});
+let PK=null;export function packing(l,q,li){PK=packs(l,q,li)} export const load=(id,gr,to)=>PK('pc_'+id).then(k=>{to.add(k.G);gr.material.userData.sun(k.sun,k.rect);return k.det}).catch(e=>{console.warn('hood',id,e);return null});
 // ---- streets, cars, the lake, the far edge of the city
 export function makeStreets(root,u){ const p=[],hot=[],K=kit(),line='#e9dfc8'; const flat=(w,d,x,z,c,y=-.035)=>p.push(tint(new T.PlaneGeometry(w,d).rotateX(-PI/2).translate(x,y,z),c));
  for(const i of [0,1,3]){const x=COL[i]+4.8;flat(9.2,191,x,-17.5,'#3a3743');for(let z=-110;z<76;z+=5)if(!(z>-60&&z<-48)&&!(z>13&&z<25))flat(.14,2.2,x,z,line,-.03)} for(const z of [-54,19]){flat(268,9.6,-36.6,z,'#3a3743',-.034);for(let x=-168;x<96;x+=5)if(!COL.some(c=>x>c-2&&x<c+12))flat(2.2,.14,x,z,line,-.029)}
@@ -87,3 +87,6 @@ export function makeStreets(root,u){ const p=[],hot=[],K=kit(),line='#e9dfc8'; c
  const m=new T.Mesh(mergeGeometries(p),K.solid);m.receiveShadow=true;root.add(m);root.add(new T.Mesh(mergeGeometries(hot),new T.MeshBasicMaterial({vertexColors:true,color:new T.Color(2.2,2.2,2.2)})));
  const lake=new T.Mesh(new T.PlaneGeometry(520,190).rotateX(-PI/2).translate(-36,-.75,173),u.water);root.add(lake) }
 export const makeWater=()=>{const w=water(-.75,0).material;w.color.set('#0f7fa8');w.envMapIntensity=.55;return w};
+
+// phones: plain light for everything that stands still
+const LM=new Map; export function plain(o){ o.traverse(k=>{const m=k.material;if(!k.isMesh||k.isSkinnedMesh||!m||m.type!=='MeshStandardMaterial')return;let n=LM.get(m);if(!n){n=new T.MeshLambertMaterial({color:m.color.clone().multiplyScalar(1.22),map:m.map,vertexColors:m.vertexColors,emissive:m.emissive,emissiveMap:m.emissiveMap,emissiveIntensity:m.emissiveIntensity,transparent:m.transparent,opacity:m.opacity,alphaTest:m.alphaTest,depthWrite:m.depthWrite,side:m.side});n.userData=m.userData;const f=m.onBeforeCompile,g=!!m.userData.sun,key=m.customProgramCacheKey();n.onBeforeCompile=(s,r)=>{if(g)s.fragmentShader=s.fragmentShader.replace('#include <specularmap_fragment>','#include <roughnessmap_fragment>\n#include <specularmap_fragment>');f.call(m,s,r)};n.customProgramCacheKey=()=>'L'+key;LM.set(m,n)}k.material=n}) }
