@@ -1,7 +1,7 @@
 // Who plays. Invented people, invented teams.
 const S=['#eab497','#d69c7c','#bb8060','#9c6344','#7a4a34','#583425'];
 export const TEAMS={me:['#ff6b1a','#12234a','#ffffff'],Owls:['#5a3fa0','#ffd23f','#ffffff'],Foxes:['#c8402a','#ffe2b8','#ffffff'],Bears:['#6b4a2f','#ffcf7a','#ffffff'],Wolves:['#4a5a70','#d9e4f0','#ffffff'],Eagles:['#0f6a4a','#ffffff','#ffffff'],Sharks:['#0a7f9c','#ffffff','#ffffff'],Lynx:['#d99a00','#1b1b2a','#1b1b2a'],Bulls:['#8c1024','#ffffff','#ffffff'],Ravens:['#1b1b2a','#ff6b1a','#ff6b1a'],Storm:['#101a3a','#4ad4ff','#ffffff']};
-export const kit=(team,home=true)=>{const [a,b,ink]=TEAMS[team]||TEAMS.me;return home?{a,b,ink,shorts:a,boots:b,socks:'#ffffff'}:{a:'#f6f8fb',b:a,ink:a,shorts:'#f6f8fb',boots:a,socks:'#ffffff'}};
+export const kit=(team,home=true)=>{const [a,b,ink]=TEAMS[team]||TEAMS.me;return home?{a,b,ink,shorts:a,boots:a,socks:'#ffffff'}:{a:'#f6f8fb',b:a,ink:a,shorts:'#f6f8fb',boots:a,socks:'#ffffff'}};
 const P=(name,kind,skin,hair,hairColor,face,o={})=>({name,kind,skin:S[skin],hair,hairColor,face,headS:1.06,...o});
 export const KIDS={
  You:P('You','M',2,'spikes','#15100e',{jaw:.2,eye:.5,chin:-.2,tip:.4},{band:'#ffffff',iris:'#5a3517',number:7}),
@@ -17,5 +17,5 @@ export const KIDS={
  Tia:P('Tia','F',2,'parted','#1a100c',{eye:.5,jaw:.3,lips:.3},{band:'#ffffff',iris:'#6b4a1e',number:11}),
  Max:P('Max','M',0,'spikes','#e07a1c',{jaw:-.4,eye:.6,tip:.9,chin:-.3},{iris:'#2f8fb0',number:5}),
  Coach:P('Coach','M',1,'parted','#c9ccd2',{jaw:.3,chin:.3},{beard:1,scale:1.04,iris:'#3c4650',number:0})};
-export const look=(who,team='me',home=true,o={})=>({...KIDS[who],...kit(team,home),style:'plain',...o});
+export const look=(who,team='me',home=true,o={})=>({...KIDS[who],...kit(team,home),style:'plain',tee:who!=='Coach'&&(team==='me'||'LeoZoeJayMeiTia'.includes(who)),...(KIDS[who].band?{band:team==='me'?'#12234a':'#ffffff'}:{}),...o});
 export const NAMES=Object.keys(KIDS).filter(n=>n!=='You'&&n!=='Coach');
