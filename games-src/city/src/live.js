@@ -6,16 +6,16 @@ const RED={a:'#e8402a',b:'#ffffff',shorts:'#1f2a44',socks:'#e8402a'},BLUE={a:'#2
 let capG=null;const cap=(b,c,k)=>{capG||=[new T.SphereGeometry(.128,18,10,0,PI*2,0,PI*.56),new T.TorusGeometry(.124,.014,6,20).rotateX(PI/2)];const m=new T.MeshStandardMaterial({color:c,roughness:k?.35:.55}),o=new T.Mesh(capG[0],m);o.castShadow=true;o.name='cap';o.position.set(0,.108,.006);o.rotation.x=-.12;return o};
 class Game{ constructor(X,f,root){this.X=X;this.f=f;this.root=root;this.p=[];this.todo=[];this.ex=[];this.t=0;this.sig=f?.id||''}
  get s(){return 1} // one more child, in his own clothes
- kid(i,kit,o={}){this.todo.push([{...someone(i),...kit,style:'plain',boots:'#ffffff',...o},i])} made(){}
+ kid(i,kit,o={}){this.todo.push([{...someone(i),...kit,style:'plain',boots:'#ffffff',...(this.X.COARSE?{tex:.5}:{}),...o},i])} made(){}
  born(){const [l,i]=this.todo.shift(),b=new this.X.Body(this.root,l);b.pl.detail(false);b.i=this.p.length;b.at(0,-99,0,0);this.p.push(b);this.made(b,this.p.length-1);if(!this.todo.length)this.go?.()}
  thing(o){o.position.y=-99;this.root.add(o);this.ex.push(o);return o}
  blob(k=.42){const X=this.X,s=new T.Mesh(X.Body.g||=new T.PlaneGeometry(1.15,1.15).rotateX(-PI/2),new T.MeshBasicMaterial({map:X.Body.shadow(),transparent:true,depthWrite:false,opacity:.8}));s.scale.setScalar(k);return this.thing(s)}
  snd(k){if(this.d<15)this.X.SND.fx(k)}
  // walk or run to a place
  to(b,x,z,v,dt,face){const dx=x-b.x,dz=z-b.z,d=hypot(dx,dz),w=min(v,d*3);b.v+=((d<.12?0:w)-b.v)*min(1,dt*7);if(d>.12){const s=min(d,b.v*dt);b.x+=dx/d*s;b.z+=dz/d*s}const y=face!==undefined&&(d<.5||b.v<.7)?face:d>.12?atan2(dx,dz):b.yaw;b.yaw+=ang(b.yaw,y)*min(1,dt*8);return d}
- body(b,dt,o){const m=this.X.me,e=hypot(m.x-b.x,m.z-b.z);b.pl.detail(e<(this.X.COARSE?8:16)?false:0);
+ body(b,dt,o){const m=this.X.me,e=hypot(m.x-b.x,m.z-b.z);b.pl.detail(e<(this.X.COARSE?6:16)?false:0);
   // far away, every second picture is enough
-  if(e>26){b.sum=(b.sum||0)+dt;if((this.fr+b.i)%2)return;dt=b.sum;b.sum=0}b.step(dt,o||{gy:b.y})}
+  if(e>(this.X.COARSE?11:26)||b.pl.tilt.visible===false){b.sum=(b.sum||0)+dt;if((this.fr+b.i)%2)return;dt=b.sum;b.sum=0}b.step(dt,o||{gy:b.y})}
  show(v){for(const b of this.p)b.hide(!v);for(const o of this.ex)o.visible=v}
  dispose(){for(const b of this.p){b.pl.group.traverse(o=>{if(o.name==='cap')o.material.dispose()});b.dispose()}for(const o of this.ex){o.removeFromParent();if(o.material&&!Array.isArray(o.material))o.material.dispose()}this.p=[];this.ex=[]} }
 // ---- football, with the brain of the real matches; and hockey, on the same brain, with skates

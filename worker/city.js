@@ -6,7 +6,7 @@
 import { cityName } from "./names.js";
 
 const HEROES = ["kian", "zuri", "mika", "ruby"], ZONES = ["central", "heights", "dojo", "hoop", "frost", "bay", "green", "homes", "docks"];
-const QUIET = 45000, STALL = 3500, MOST = 40;
+const QUIET = 45000, STALL = 8000, GRACE = 6500, MOST = 40;   // GRACE: how long a lost connection may take to come back to its place
 const secret = (n = 24) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, "0")).join("");
 const num = (v, m = 1000) => (Number.isFinite(v) ? Math.max(-m, Math.min(m, Math.round(v * 100) / 100)) : 0);
 const int = (v, a, b) => (Number.isInteger(v) && v >= a && v <= b ? v : a);
@@ -28,51 +28,66 @@ export class CityRoom {
       return Response.json({ ticket: t });
     }
     if (request.headers.get("Upgrade") !== "websocket") return new Response("websocket only", { status: 426 });
+    // a phone that lost its connection for a moment comes back with its own key, to the same place and the same match
+    const back = url.searchParams.get("k"), old = back && [...this.people.values()].find((q) => q.key === back);
+    if (back && !old) return new Response("too late", { status: 403 });
+    if (old) {
+      const pair = new WebSocketPair(); pair[1].accept(); const w = old.ws; this.bind(old, pair[1]);
+      try { w.close(4002, "moved"); } catch { /* gone */ }
+      const q = old.q; old.q = []; this.say(old, { o: "again", room: old.room ? old.room.f : null }); for (const m of q) this.say(old, m); this.tellRooms(old);
+      return new Response(null, { status: 101, webSocket: pair[0] });
+    }
     const key = "t:" + (url.searchParams.get("t") || ""), t = await this.ctx.storage.get(key);
     if (!t || t.until < Date.now()) return new Response("no ticket", { status: 403 });
     await this.ctx.storage.delete(key);
-    if (this.people.size >= MOST && !this.people.has(t.who.player)) return new Response("full", { status: 503 });
+    // one child may have two devices open at the same time; they do not push each other out
+    const dev = (url.searchParams.get("d") || "").replace(/[^a-z0-9]/g, "").slice(0, 12), id = t.who.player + ":" + dev;
+    const mine = [...this.people.values()].filter((q) => q.who === t.who.player && q.id !== id); if (mine.length > 2) { this.left(mine[0]); try { mine[0].ws.close(4001, "opened elsewhere"); } catch { /* gone */ } }
+    if (this.people.size >= MOST && !this.people.has(id)) return new Response("full", { status: 503 });
     const pair = new WebSocketPair();
-    pair[1].accept(); this.enter(t.who, pair[1]);
+    pair[1].accept(); this.enter(t.who, id, pair[1]);
     return new Response(null, { status: 101, webSocket: pair[0] });
   }
 
-  enter(who, ws) {
-    const was = this.people.get(who.player);
+  enter(who, id, ws) {
+    const was = this.people.get(id);
     if (was) { this.left(was); try { was.ws.close(4001, "opened elsewhere"); } catch { /* gone */ } }
-    const now = Date.now(), p = { id: who.player, ref: secret(5), name: who.card.name, real: who.card.name, av: avatar({}), ws, zone: "", at: [0, 0, 0, 0, 0], room: null, seen: now, since: now, count: 0 };
-    this.people.set(p.id, p); this.refs.set(p.ref, p);
+    const now = Date.now(), p = { id, who: who.player, key: secret(16), ref: secret(5), name: who.card.name, real: who.card.name, av: avatar({}), ws, zone: "", at: [0, 0, 0, 0, 0], room: null, seen: now, since: now, count: 0, off: 0, q: [] };
+    this.people.set(p.id, p); this.refs.set(p.ref, p); this.bind(p, ws); this.greet(p);
+  }
+  bind(p, ws) {
+    p.ws = ws; p.off = 0; p.seen = Date.now(); clearTimeout(p.timer);
     ws.addEventListener("message", (e) => {
-      if (this.people.get(p.id) !== p || typeof e.data !== "string" || e.data.length > 7000) return;
+      if (this.people.get(p.id) !== p || p.ws !== ws || typeof e.data !== "string" || e.data.length > 7000) return;
       const t = Date.now(); p.seen = t;
       if (t - p.since > 10000) { p.since = t; p.count = 0; }
       if (++p.count > 320) return;
       let m; try { m = JSON.parse(e.data); } catch { return; }
-      if (m && typeof m.o === "string") try { this.hear(p, m); } catch (err) { console.log("city", err && err.message); }
+      if (m && typeof m.o === "string") try { if (m.o === "bye") this.left(p); else this.hear(p, m); } catch (err) { console.log("city", err && err.message); }
     });
-    const bye = () => this.left(p);
+    const bye = () => { try { ws.close(); } catch { /* done */ } if (p.ws !== ws || p.off || this.people.get(p.id) !== p) return; p.off = Date.now(); p.timer = setTimeout(() => { if (p.off) this.left(p); }, GRACE); };
     ws.addEventListener("close", bye); ws.addEventListener("error", bye);
-    this.greet(p);
   }
 
   // the player this child made before, on whatever phone it was
   async greet(p) {
-    let a = null; try { a = await this.ctx.storage.get("a:" + p.id); } catch { /* none */ }
-    this.say(p, { o: "hello", ref: p.ref, name: p.name, a }); this.tellRooms(p);
+    let a = null; try { a = await this.ctx.storage.get("a:" + p.who); } catch { /* none */ }
+    this.say(p, { o: "hello", ref: p.ref, key: p.key, name: p.name, a }); this.tellRooms(p);
   }
   wear(p, a, keep) {
     const v = avatar(a); if (a && a.n && !v.n) this.say(p, { o: "noname" });
     p.av = v; p.name = v.n || p.real;
-    if (keep) this.ctx.storage.put("a:" + p.id, v);
+    if (keep) this.ctx.storage.put("a:" + p.who, v);
   }
-  say(p, d) { if (p) try { p.ws.send(typeof d === "string" ? d : JSON.stringify(d)); } catch { /* closing */ } }
+  // while a phone is away for a moment its news waits, except what is old at once: places, poses and thumbs
+  say(p, d) { if (!p) return; const s = typeof d === "string" ? d : JSON.stringify(d); if (p.off) { if (!/^\{"o":"[spi]"/.test(s) && p.q.length < 80) p.q.push(s); return; } try { p.ws.send(s); } catch { /* closing */ } }
   card(p) { return { r: p.ref, n: p.name, a: p.av, p: p.at }; }
   zone(p, d) { if (!p.zone) return; const s = JSON.stringify(d); for (const q of this.people.values()) if (q !== p && q.zone === p.zone) this.say(q, s); }
   mates(r, p, d) { const s = JSON.stringify(d); for (const x of r.seats.values()) if (x !== p) this.say(x, s); }
   sweep() { const t = Date.now(); for (const p of [...this.people.values()]) if (t - p.seen > QUIET) { this.left(p); try { p.ws.close(4000, "quiet"); } catch { /* gone */ } } }
   left(p) {
     if (this.people.get(p.id) !== p) return;
-    this.leave(p); this.zone(p, { o: "out", r: p.ref }); this.people.delete(p.id); this.refs.delete(p.ref);
+    clearTimeout(p.timer); this.leave(p); this.zone(p, { o: "out", r: p.ref }); this.people.delete(p.id); this.refs.delete(p.ref);
   }
 
   // the matches that are on, for everyone in the city
@@ -97,7 +112,7 @@ export class CityRoom {
   hear(p, m) {
     const r = p.room;
     if (m.o === "p") { if (Array.isArray(m.p)) { p.at = [0, 1, 2, 3, 4].map((i) => num(m.p[i])); this.zone(p, { o: "p", r: p.ref, p: p.at }); } }
-    else if (m.o === "ping") this.sweep();
+    else if (m.o === "ping") { this.say(p, '{"o":"pong"}'); if (Date.now() - (this.swept || 0) > 9000) { this.swept = Date.now(); this.sweep(); } }
     else if (m.o === "z" && ZONES.includes(m.z)) {
       this.leave(p); this.zone(p, { o: "out", r: p.ref });
       p.zone = m.z; this.wear(p, m.a, false);
