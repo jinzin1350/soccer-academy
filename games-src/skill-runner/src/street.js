@@ -1,7 +1,7 @@
 // A street without an end: sixty metres of a real Toronto quarter at a time (city/tools/kr_streets.py), put down in front of the child and picked up again behind.
 import * as T from 'three'; import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'; import {bx,cyl,tint} from '../../pitch-crew/src/town.js'; import {cv} from '../../street-3v3/src/world.js'; import {ground,skyDome,envFrom,TIME,water} from '../../shared/place.js'; import {rng,LANE} from './run.js';
 const {PI,sin,cos,max,min}=Math,LEN=60,N=3,QUARTER=300; export const ZONES=[['Kensington Market'],['Chinatown'],['Little Italy'],['Greektown'],['Distillery District'],['The Beaches']];
-const LT={sky:'sky',sun:[-.48,.70,-.53],off:.262-Math.atan2(-.48,.53)/(PI*2),hz:[.70,.84,.95],mo:[0,0,0],leaf:'leaf',gnd:'#8a8478'};
+const LT={sky:'sky',sun:[-.48,.70,-.53],off:.262-Math.atan2(-.48,.53)/(PI*2),hz:[.70,.84,.95],mo:[0,0,0],col:'#fff0d4',int:3.4,leaf:'leaf',gnd:'#8a8478'};
 export function makeStreet(scene,o={}){ const u={time:{value:0}},zoneOf=z=>Math.floor(max(0,z)/QUARTER)%ZONES.length;
  const dome=skyDome(LT);scene.add(dome);dome.userData.done=()=>{if(o.r){scene.environment=envFrom(o.r,LT).texture;scene.environmentIntensity=.62}}; scene.fog=new T.Fog('#cfe0ea',70,560);
  const D=new T.Vector3(...LT.sun).normalize(),key=new T.DirectionalLight('#fff0d4',3.4);key.castShadow=true;Object.assign(key.shadow.camera,{left:-9,right:9,top:24,bottom:-9,near:1,far:60});key.shadow.normalBias=.03;key.shadow.bias=-.0004;scene.add(key,key.target,new T.HemisphereLight('#e4eeff','#a08c70',.95));
