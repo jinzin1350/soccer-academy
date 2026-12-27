@@ -1,5 +1,6 @@
 import pickle,json,numpy as np,sys
 ZN=sys.argv[1]; D=pickle.load(open('/home/claude/world/out/'+ZN+'.pkl','rb')); LAY=[m for m in D['lay']+['lamp'] if any(q['m']==m for q in D['p'])]; CELL=float(D['marks'].get('cell',28)); B={}
+if D['marks'].get('lay'): L0=D['marks'].pop('lay');miss=[m for m in LAY if m not in L0 and m not in('lamp','leaf','glass','mesh')];assert not miss,miss;LAY=L0+['lamp']
 cnt={}
 for p in D['p']:
     m=p['m']; P=p['P'];F=p['F']; ext=np.ptp(P,axis=0); ex=float(ext.max()); wide=min(ext[0],ext[2])>320;low=P[:,1].max()<-38; far=float(np.hypot(P[:,0].mean()-D['marks'].get('mid',[-10,-30])[0],P[:,2].mean()-D['marks'].get('mid',[-10,-30])[1]))>D['marks'].get('farat',175) and not low
