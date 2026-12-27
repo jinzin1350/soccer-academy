@@ -80,7 +80,7 @@ const HEADSET={kian:{jaw:-.3,eye:.3,chin:-.2},mika:{wide:.3,eye:.1,nose:-.2,chin
 const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))%9973;return h};
 function person(o){ if(o.kind)return o; const k=o.girl?'F':'M',q=hash((o.name||'')+(o.head||'')+o.skin+o.hairColor+(o.name?'':o.number||'')); let face={};
  const [a,rest]=(o.head||(k==='F'?['zuri','ruby','lina']:['kian','mika','kofi','max'])[q%(k==='F'?3:4)]).split('+'),A=HEADSET[a]||{}; if(rest){const [b,w0]=rest.split('*'),B=HEADSET[b]||{},w=+w0||.5;for(const x of new Set([...Object.keys(A),...Object.keys(B)]))face[x]=(A[x]||0)*(1-w)+(B[x]||0)*w}else face={...A};
- const h=o.hair==='none'?'none':k==='F'?({short:'parted',side:'long',mop:'long',tail:'knot',puffs:'buns',curly:'curls',flat:'buzz'}[o.hair]||'long'):({short:o.head==='kian'&&/e3ae85/i.test(o.skin)?'spikes':['parted','buzz','parted','curls','spikes','long'][q%6],side:'parted',mop:['long','curls'][q%2],tail:'knot',puffs:'curls',curly:'curls',flat:'buzz'}[o.hair]||'parted');
+ const h=o.hairX||(o.hair==='none')?(o.hairX||'none'):k==='F'?({short:'parted',side:'long',mop:'long',tail:'knot',puffs:'buns',curly:'curls',flat:'buzz'}[o.hair]||'long'):({short:o.head==='kian'&&/e3ae85/i.test(o.skin)?'spikes':['parted','buzz','parted','curls','spikes','long'][q%6],side:'parted',mop:['long','curls'][q%2],tail:'knot',puffs:'curls',curly:'curls',flat:'buzz'}[o.hair]||'parted');
  const sk=new T.Color(o.skin||'#d69c7c'),m=Math.max(sk.r,sk.g,sk.b);if(m>.56)sk.multiplyScalar(.56/m+(1-.56/m)*.25); return {...o,skin:sk,kind:k,hair:h,face:Object.keys(face).length?face:null,beard:o.beard??(k==='M'&&!!o.name&&!o.hero&&q%7===3),headS:1.08} }
 const HT={parted:1,buzz:1,spikes:1,curls:1,long:2,buns:2,knot:2};
 export class Player{

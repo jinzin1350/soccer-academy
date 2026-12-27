@@ -1,12 +1,19 @@
 // Kickademy City online: one room per academy (a Durable Object). Children of the same academy see one
 // another walk through the city and play matches together on its fields. There is no chat: only ready
-// phrases by number. Others see a first name with the family name's first letter, and the chosen player.
+// phrases by number. Others see the player the child made and its nickname, checked in names.js (without one:
+// the first name with the family name's first letter).
 // One player's phone runs a match; this room passes its news on and finds a new one when that phone leaves.
+import { cityName } from "./names.js";
+
 const HEROES = ["kian", "zuri", "mika", "ruby"], ZONES = ["central", "heights", "dojo", "hoop", "frost", "bay", "green", "homes", "docks"];
 const QUIET = 45000, STALL = 3500, MOST = 40;
 const secret = (n = 24) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, "0")).join("");
 const num = (v, m = 1000) => (Number.isFinite(v) ? Math.max(-m, Math.min(m, Math.round(v * 100) / 100)) : 0);
 const int = (v, a, b) => (Number.isInteger(v) && v >= a && v <= b ? v : a);
+
+// a child's own player: small numbers only, and a name that is all right
+const HAIR = ["spikes", "parted", "curls", "buzz", "long", "knot", "none", "buns"];
+const avatar = (a) => { a = a && typeof a === "object" ? a : {}; return { g: a.g === "F" ? "F" : "M", f: int(a.f, 0, 3), s: int(a.s, 0, 6), h: HAIR.includes(a.h) ? a.h : "spikes", c: int(a.c, 0, 9), k: int(a.k, 0, 7), t: int(a.t, 0, 6), b: int(a.b, 0, 5), no: int(a.no, 1, 99), n: cityName(a.n) }; };
 
 export class CityRoom {
   constructor(ctx) { this.ctx = ctx; this.people = new Map(); this.refs = new Map(); this.rooms = new Map(); }
@@ -33,7 +40,7 @@ export class CityRoom {
   enter(who, ws) {
     const was = this.people.get(who.player);
     if (was) { this.left(was); try { was.ws.close(4001, "opened elsewhere"); } catch { /* gone */ } }
-    const now = Date.now(), p = { id: who.player, ref: secret(5), name: who.card.name, hero: who.card.hero, kit: 0, style: 0, ws, zone: "", at: [0, 0, 0, 0, 0], room: null, seen: now, since: now, count: 0 };
+    const now = Date.now(), p = { id: who.player, ref: secret(5), name: who.card.name, real: who.card.name, av: avatar({}), ws, zone: "", at: [0, 0, 0, 0, 0], room: null, seen: now, since: now, count: 0 };
     this.people.set(p.id, p); this.refs.set(p.ref, p);
     ws.addEventListener("message", (e) => {
       if (this.people.get(p.id) !== p || typeof e.data !== "string" || e.data.length > 3000) return;
@@ -45,11 +52,21 @@ export class CityRoom {
     });
     const bye = () => this.left(p);
     ws.addEventListener("close", bye); ws.addEventListener("error", bye);
-    this.say(p, { o: "hello", ref: p.ref, name: p.name }); this.tellRooms(p);
+    this.greet(p);
   }
 
+  // the player this child made before, on whatever phone it was
+  async greet(p) {
+    let a = null; try { a = await this.ctx.storage.get("a:" + p.id); } catch { /* none */ }
+    this.say(p, { o: "hello", ref: p.ref, name: p.name, a }); this.tellRooms(p);
+  }
+  wear(p, a, keep) {
+    const v = avatar(a); if (a && a.n && !v.n) this.say(p, { o: "noname" });
+    p.av = v; p.name = v.n || p.real;
+    if (keep) this.ctx.storage.put("a:" + p.id, v);
+  }
   say(p, d) { if (p) try { p.ws.send(typeof d === "string" ? d : JSON.stringify(d)); } catch { /* closing */ } }
-  card(p) { return { r: p.ref, n: p.name, h: p.hero, k: p.kit, s: p.style, p: p.at }; }
+  card(p) { return { r: p.ref, n: p.name, a: p.av, p: p.at }; }
   zone(p, d) { if (!p.zone) return; const s = JSON.stringify(d); for (const q of this.people.values()) if (q !== p && q.zone === p.zone) this.say(q, s); }
   mates(r, p, d) { const s = JSON.stringify(d); for (const x of r.seats.values()) if (x !== p) this.say(x, s); }
   sweep() { const t = Date.now(); for (const p of [...this.people.values()]) if (t - p.seen > QUIET) { this.left(p); try { p.ws.close(4000, "quiet"); } catch { /* gone */ } } }
@@ -83,10 +100,13 @@ export class CityRoom {
     else if (m.o === "ping") this.sweep();
     else if (m.o === "z" && ZONES.includes(m.z)) {
       this.leave(p); this.zone(p, { o: "out", r: p.ref });
-      p.zone = m.z; if (HEROES.includes(m.h)) p.hero = m.h; p.kit = int(m.k, 0, 7); p.style = int(m.s, 0, 6);
+      p.zone = m.z; this.wear(p, m.a, false);
       if (Array.isArray(m.p)) p.at = [0, 1, 2, 3, 4].map((i) => num(m.p[i]));
       this.zone(p, { o: "in", c: this.card(p) });
       this.say(p, { o: "here", l: [...this.people.values()].filter((q) => q !== p && q.zone === p.zone).map((q) => this.card(q)) });
+    } else if (m.o === "me") {
+      if (Date.now() - (p.wore || 0) < 700) return; p.wore = Date.now();
+      this.wear(p, m.a, true); this.zone(p, { o: "new", c: this.card(p) }); if (r) this.tellRooms();
     } else if (m.o === "say") this.zone(p, { o: "say", r: p.ref, i: int(m.i, 0, 9) });
     else if (m.o === "open") {
       if (typeof m.f !== "string" || !/^[a-z]{3,8}:[cf]\d$/.test(m.f)) return;
@@ -131,6 +151,6 @@ export async function cityRoute(request, env, url, { rpc, body, json }) {
   const d = await rpc(env, "pr_duel_pass", { p_code: String(b.code || ""), p_player: String(b.player || "") });
   const hero = HEROES.includes(d.hero) ? d.hero : "kian", card = { name: String(d.name || hero).slice(0, 24), hero };
   const id = env.CITY.idFromName("academy:" + d.academy);
-  const t = await (await env.CITY.get(id).fetch("https://city/ticket", { method: "POST", body: JSON.stringify({ player: String(b.player), card }) })).json();
+  const t = await (await env.CITY.get(id).fetch("https://city/ticket", { method: "POST", body: JSON.stringify({ player: String(d.player || b.player), card }) })).json();
   return json({ path: "/api/city?l=" + id.toString() + "&t=" + t.ticket });
 }

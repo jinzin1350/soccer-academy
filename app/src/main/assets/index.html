@@ -3025,6 +3025,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
       const d = addDays(now, -i), src = monthKey(d) === mk ? cur : prev;
       days.push({ d: d, iso: ymd(d), rec: src ? src.days[dayKey(d)] || null : null });
     }
+    if (!inAdminView()) body.appendChild(cityBanner(p, null));
     body.appendChild(progressChartCard(p, rep));
     body.appendChild(sleepChartCard(p, days));
     body.appendChild(eatingChartCard(p, days));
@@ -3814,7 +3815,16 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     "swim-free", "swim-back", "swim-breast", "swim-fly", "swim-race", "coach-eye", "swim-coach", "swim-relay", "swim-turns", "swim-medley"].concat(ALL_NEW_GAMES.map(function (g) { return g.id; }));
   // the 3D city, for every sport. Families see one another there and play matches on its fields; it gives no board points
   const CITY = { id: "city", title: "Kickademy City", sub: "Walk through a whole sports city. Step onto a football, basketball or hockey field and play a match right there, with friends from your academy or with computer players.",
-    src: "/game/city/index.html?v=15", img: "/game/city/cover.webp?v=1", pitch: "3D sports city", tryIt: "Walk through the city and try a match. Coaches play alone; families meet the others from the academy there." };
+    src: "/game/city/index.html?v=16", img: "/game/city/cover.webp?v=1", pitch: "3D sports city", tryIt: "Walk through the city and try a match. Coaches play alone; families meet the others from the academy there." };
+  // the way into the city: first thing on the Game tab in every sport, on the family's home page and on a child's own tablet
+  function cityBanner(p, wait) {
+    const coach = isCoach();
+    return photoBanner({ id: "cityBanner", img: CITY.img, eyebrow: "Kickademy City", title: "Enter the city",
+      text: coach ? "Try the 3D city the kids play in: fields, courts and ice, all in one place."
+        : wait ? "Make your player and play matches while you wait. You meet the others once the coach approves."
+        : "Make your own player, walk around and play football, basketball and hockey with friends from your academy.",
+      action: el("button", { class: "btn primary big", type: "button", "data-game": "city", onclick: function () { openDuel(CITY, p, wait); } }, [icon("i-game"), el("span", { text: "Go into the city" })]) });
+  }
   function games() { return isSwim() ? SWIM_GAMES : NEW_GAMES[sport().rules] || FOOTBALL_GAMES; }
   // what each game is worth comes from the server (public.game_rules): a new game shows up here
   // as soon as its row is added. Quiz games keep their own lines below.
@@ -3882,6 +3892,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
       }).catch(function () { if (alive(R)) held.replaceChildren(msgBox("warn", "Couldn't load the points. Check the connection and try again.")); });
     }
 
+    body.appendChild(cityBanner(p, wait));
     const me = el("div", { id: "gameMe" });
     if (p) {
       me.appendChild(el("div", { class: "card game-me" }, [el("p", { class: "loading", text: "Loading points…" })]));
@@ -3901,12 +3912,12 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
       if (isSoccer()) syncGrowth(p);
     }
 
-    [CITY].concat(games()).forEach(function (g) {
-      if (g === CITY || AWARD_CARDS.indexOf(g.id) >= 0) {
+    games().forEach(function (g) {
+      if (AWARD_CARDS.indexOf(g.id) >= 0) {
         const play = el("button", { class: "btn primary big block", type: "button", "data-game": g.id,
           onclick: function () { openDuel(g, p, wait); } }, [icon("i-game"), el("span", { text: (coach || wait ? "Try " : "Play ") + g.title })]);
         const desc = coach ? g.tryIt || "Try the shootout. Coach games are practice and don't go on the board."
-          : wait ? (g === CITY ? "Walk through the city and play matches while you wait. You meet the others once the coach approves." : "Play while you wait. Wins are saved and go on the board once the coach approves.") : g.sub;
+          : wait ? "Play while you wait. Wins are saved and go on the board once the coach approves." : g.sub;
         body.appendChild(el("div", { class: "card flush game-card" }, [
           el("img", { src: location.protocol === "file:" ? g.img.slice(1) : g.img, alt: "", class: "game-art", loading: "lazy", style: "background:#071327;object-position:center" }),
           el("div", { class: "game-info stack" }, [el("h2", { text: g.title }), el("p", { class: "lede", text: desc }), play])]));
@@ -4341,7 +4352,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     shade.appendChild(frame);
     wideGame(shade, bar);
     let port = null, done = false, scored = false, queue = Promise.resolve();
-    function current() { return !done && S.code === code && S.tab === "game" && (!linked || S.child === player); }
+    function current() { return !done && S.code === code && (g === CITY || S.tab === "game") && (!linked || S.child === player); }
     function shut() {
       if (done) return;
       const refresh = scored && current();
