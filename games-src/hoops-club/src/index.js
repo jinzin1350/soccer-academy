@@ -1,1 +1,1 @@
-import './main.js';
+import './base0.js'; import './main.js';

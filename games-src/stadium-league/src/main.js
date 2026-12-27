@@ -187,7 +187,7 @@ const near=(a,b)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),p=h(a)
 function crewKit(){ const n=K.KITS.length;let i=(Z.i*3+1)%n,t=0;while(near(K.KITS[i].a,Z.kit.a)&&t++<n)i=(i+1)%n;return K.KITS[i] }
 function crewFoe(){ const s=min(1,Z.foe.s/5),m=(a,b)=>a+(b-a)*s;return {id:'crew'+Z.i,i:Z.i+1,name:Z.foe.n,stars:Math.max(1,Math.round(Z.foe.s)),sp:m(.77,.985),think:m(.86,.40),tackle:m(.17,.54),aim:m(.22,.62),gk:m(.38,.85),press:m(.5,1)} }
 function crewHome(score){ try{localStorage.setItem(CK,JSON.stringify({v:1,i:Z.i,back:true,score:score||null}))}catch{} }
-const toCity=()=>{ if(TEST){window.__left=true;return}location.replace('../pitch-crew/index.html?v=31') };
+const toCity=()=>{ if(TEST){window.__left=true;return}location.replace('../pitch-crew/index.html?v=27') };
 function crewResult(){ const [a,b]=sim.score,w=a>b;crewHome([a,b]);if(w&&port){board='Saving board points…';try{port.postMessage({type:'win',ref:'stadium-'+(Z.i+1)})}catch{}}
  sheet(`<h2 class="${w?'win':''}">${w?(Z.i===5?'City Cup winners!':'You win!'):'So close!'}</h2><div class="fin"><b>${a}</b><i>–</i><b>${b}</b></div><p>${w?`${esc(Z.foe.n)} are out. Your team goes through.`:'Train a skill in the city or change your five, and come back.'}</p><div class="stat"><span><b>${sim.stats.shots}</b>shots</span><span><b>${sim.stats.passes}</b>passes</span><span><b>${sim.stats.steals}</b>steals</span></div>${w&&port?`<p id="board" role="status">${board}</p>`:''}${w?'<button class="big" data-a="city">Go on</button>':'<button class="big" data-a="again">Play again</button><button data-a="city">Back to the city</button>'}`) }
 // ---- the first minute: one thing at a time, the button to press glows, and a step that goes wrong simply starts again
