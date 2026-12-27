@@ -26,7 +26,7 @@ export function build(canvas,onOutcome,onFinish,tick){
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.NeutralToneMapping;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;
  const quality={shadows:true,shadowSize:2048,glow:(navigator.deviceMemory||8)>3};const W=buildWorld(renderer,quality,[['KICKADEMY','#1557d6','#ffffff'],['PENALTY DUEL','#ffd23f','#10142e'],['PLAY FAIR','#ff5d73','#ffffff'],['MATCH NIGHT','#10142e','#64ffe0']]),scene=W.scene;
- W.setSky('night');W.aimShadow(new V(0,0,6),11);
+ W.setSky('duel');W.aimShadow(new V(0,0,6),11);
  const fill=new T.DirectionalLight(0xfff3df,.55);fill.position.set(-3,4,6);scene.add(fill);
  const rim=new T.DirectionalLight(0x9fc8ff,1.5);rim.position.set(3,3,-5);scene.add(rim);
  const cam=new T.PerspectiveCamera(48,1,.05,600);
