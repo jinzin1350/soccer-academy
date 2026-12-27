@@ -68,6 +68,7 @@ export function kitTexture(o){
  const S=512,q=o.tex||1,c=document.createElement('canvas');c.width=S*2*q;c.height=S*q;const g=c.getContext('2d');g.scale(q,q);
  for(let k=0;k<2;k++){g.save();g.beginPath();g.rect(k*S,0,S,S);g.clip();g.translate(k*S,0);g.fillStyle=o.a;g.fillRect(0,0,S,S);g.fillStyle=o.b;
   if(o.style==='stripes')for(let i=-2;i<=2;i++)g.fillRect(S/2+i*84-20,0,40,S);
+  if(o.style==='yoke'){for(const s of [-1,1]){g.beginPath();g.moveTo(S/2+s*92,0);g.lineTo(S/2+s*256,0);g.lineTo(S/2+s*256,118);g.quadraticCurveTo(S/2+s*170,104,S/2+s*92,0);g.fill()}}
   if(o.style==='hoops')for(let i=0;i<5;i++)g.fillRect(0,70+i*104,S,46);
   if(o.style==='sash'){g.save();g.translate(S/2,S/2);g.rotate(k?.72:-.72);g.fillRect(-S,-42,S*2,84);g.restore()}
   if(o.style==='half')g.fillRect(k?0:S/2,0,S/2,S);

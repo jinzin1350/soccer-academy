@@ -67,7 +67,7 @@ class Play{ constructor(X,L){Object.assign(this,{X,L,n:0,ok:0,list:[],st:'x',use
   if(this.kind==='sig'&&this.u.m==='sign'&&this.u.t>1.9){this.u.sg=this.sk;this.u.t=0}
   if(this.mk.visible){const a=this.ma,p=this.pin;this.mk.position.set(a.x,.03,a.z);this.mk.scale.setScalar(1+.12*sin(X.time*5));p.scale.setScalar(.5);p.position.set(a.x,2.35+.14*sin(X.time*4),a.z);p.rotation.y=X.time*1.5}if(this.zn.visible)this.zn.material.opacity=.42+.2*sin(X.time*4);X.num(this.ok,'right')}
  shot(){const X=this.X,t=X.tall,c=this.cam,s=t?0:1,D=this.D,z=Z;/* the answers stand on the right */
-  if(c==='board')X.look([9,3,GOAL-22],[-5.5*s,t?1.5:4.6,GOAL+14],t?34:27,8);else if(c==='flag'){const a=this.h.a;X.look([a.x+(t?.6:.2),1.5,a.z+3.5],[a.x+(t?.45:1.35),t?.55:.86,a.z],t?46:38,8)}
+  if(c==='board'){const bx=X.place.bx;X.look([bx-6,3,GOAL-22],[bx-5.5*s,t?1.5:X.place.th.big?9:4,GOAL+16],t?34:27,8)}else if(c==='flag'){const a=this.h.a;X.look([a.x+(t?.6:.2),1.5,a.z+3.5],[a.x+(t?.45:1.35),t?.55:.86,a.z],t?46:38,8)}
   else if(c==='ref')X.look([0,1.5,20-4.3],[-.95*s,t?.75:1.08,20],t?42:36,8);else if(c==='man'){const a=this.mm.a,b=a.z>z;X.look([a.x+(b?-1.6:1.4),2.1,a.z+(b?-5.6:-5.2)],[a.x-1.5*s,t?.5:1.0,a.z],t?48:40,8)}
   else if(c==='qb')X.look([-3.6,1.7,z-7.4],[-1.1*s,t?.5:.9,z-2.6],t?50:42,8);else if(c==='rush'){const a=this.ma;X.look([-3,3.6,z-9],[-2.2*s,0,z+3],t?58:46,8)}
   else if(c==='play'){const w=D.st==='run'||this.go===2&&this.th?D.wr[this.tg].a:null;if(w)X.look([w.x*.6,3.2,w.z-(t?7.5:6.4)],[w.x-1.3*s,t?.2:.9,w.z],t?52:42,3);else X.look([0,4.6,z-(t?13:11)],[-2.6*s,t?-.8:.2,z+5],t?60:48,4)}
