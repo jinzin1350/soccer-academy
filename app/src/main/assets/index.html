@@ -947,11 +947,9 @@
   .rushBar { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: calc(env(safe-area-inset-top) + 3px) 10px 3px; }
   .rushBar .game-close { margin: 0; min-height: 42px; background: #123e79; border-color: #84d9ff; color: #fff; }
   .rushStatus { margin: 0; background: none; border: 0; min-height: 42px; color: #a5ffec; font: 800 15px/1.15 system-ui, sans-serif; text-align: left; }
-  .rushBar .game-turn { order: 2; min-width: 44px; justify-content: center; padding: 0; }
   .wide { flex-direction: row; }
   .wide .rushBar { order: 0; flex-direction: column; justify-content: flex-start; width: 50px; flex: none; padding: 8px 0 8px 4px; }
   .wide .rushBar .game-close { order: 0; width: 44px; min-height: 44px; padding: 0; justify-content: center; }
-  .wide .rushBar .game-turn { order: 2; }
   .wide .rushBar .game-close span { display: none; }
   .wide .rushStatus { order: 3; margin-top: auto; min-height: 0; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; white-space: nowrap; overflow: hidden; }
   .wide .game-frame { order: 1; width: auto; min-width: 0; height: 100%; }
@@ -4219,9 +4217,8 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
   // this page adds the sign-in to each request; the game itself never sees it. Coaches and families
   // still waiting play a practice copy saved on the phone.
   let activeGlory = null;
-  // The 3D games are wide games. The app itself stays upright, so the game is laid out sideways
+  // Every game is a wide game. The app itself stays upright, so the game is laid out sideways
   // and the child turns the phone; when the screen is already wide nothing is turned.
-  // The button on the rail puts it back upright, and that choice is remembered on the phone.
   function wideGame(shade, bar) {
     // the 3D games share one player per child: this tells them whose turn it is
     try { localStorage.setItem("kickademy.player", S.role === "parent" && S.child ? S.slug + "/" + S.child : "me"); } catch (e) { /* private mode */ }
@@ -4234,21 +4231,8 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     }
     const inner = shade.querySelector("iframe");
     inner.addEventListener("load", function () { try { inner.contentDocument.documentElement.style.touchAction = "pan-x pan-y"; } catch (e) { /* opened from a file */ } });
-    let wide = true;
-    try { wide = localStorage.getItem("pr.gameTurn") !== "tall"; } catch (e) { /* private mode */ }
-    const turn = el("button", { class: "game-close game-turn", type: "button" }, [icon("i-turn")]);
-    function paint() {
-      shade.classList.toggle("wide", wide);
-      turn.setAttribute("aria-label", wide ? "Play upright" : "Play sideways");
-    }
-    turn.onclick = function () {
-      wide = !wide;
-      try { localStorage.setItem("pr.gameTurn", wide ? "wide" : "tall"); } catch (e) { /* private mode */ }
-      paint();
-    };
-    bar.appendChild(turn);
-    paint();
-    if (wide && innerHeight > innerWidth) {
+    shade.classList.add("wide");
+    if (innerHeight > innerWidth) {
       const tip = el("div", { class: "turn-tip", role: "status" }, [icon("i-turn"), el("span", { text: "Turn your phone sideways" })]);
       shade.appendChild(tip);
       setTimeout(function () { tip.remove(); }, 3600);
@@ -4582,7 +4566,9 @@ siteApi("/api/duel", { code: code, player: player }).then(function (o) { give(o.
     const coach = isCoach();
     const frame = el("iframe", { src: g.src, title: g.title, allow: "autoplay; fullscreen", class: "game-frame" });
     const close = el("button", { type: "button", class: "game-close", "aria-label": "Close the game" }, [icon("i-x"), el("span", { text: "Close" })]);
-    const shade = el("div", { class: "game-over", role: "dialog", "aria-modal": "true", "aria-label": g.title }, [close, frame]);
+    const bar = el("div", { class: "rushBar" }, [close]);
+    const shade = el("div", { class: "game-over rushGame", role: "dialog", "aria-modal": "true", "aria-label": g.title }, [bar, frame]);
+    wideGame(shade, bar);
     let saved = false, earned = 0, streak7 = 0;    // points from answers saved one by one (Swim IQ)
     let queue = Promise.resolve();     // saves run one after another, in the order they were sent
     function reply(text) { try { frame.contentWindow.postMessage({ type: "kb-points", text: text }, location.origin); } catch (e) {} }

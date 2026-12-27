@@ -70,10 +70,10 @@
   let live = null;
   function open(id) {
     if (live || !GAMES[id]) return;
-    const me = who(), stage = document.createElement("div"); let port = null, won = 0, turn = true, chain = Promise.resolve();
-    try { turn = localStorage.getItem("pr.gameTurn") !== "tall"; localStorage.setItem("kickademy.player", me); } catch { /* private window */ }
-    stage.className = "stage" + (turn ? " turn" : ""); stage.setAttribute("role", "dialog"); stage.setAttribute("aria-modal", "true"); stage.setAttribute("aria-label", GAMES[id][0]);
-    stage.innerHTML = `<div class="rail"><button type="button" data-x aria-label="Close the game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" data-t aria-label="Turn the game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="12.5" width="17" height="8" rx="2"/><path d="M4.5 9.5a7.5 7.5 0 0 1 13-3.6M17.8 2.6v3.6h-3.6"/></svg></button><output></output></div>`;
+    const me = who(), stage = document.createElement("div"); let port = null, won = 0, chain = Promise.resolve();
+    try { localStorage.setItem("kickademy.player", me); } catch { /* private window */ }
+    stage.className = "stage turn"; stage.setAttribute("role", "dialog"); stage.setAttribute("aria-modal", "true"); stage.setAttribute("aria-label", GAMES[id][0]);
+    stage.innerHTML = `<div class="rail"><button type="button" data-x aria-label="Close the game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><output></output></div>`;
     const f = document.createElement("iframe"), say = $("output", stage); f.name = me; f.title = GAMES[id][0]; f.allow = "autoplay; fullscreen";
     const vp = $('meta[name="viewport"]'), was = vp.content; vp.content = was + ", maximum-scale=1, user-scalable=no";
     say.textContent = S.token ? S.me.name : "Wins earn points";
@@ -109,9 +109,8 @@
       chain.then(() => { sync(); if (won) board("week"); paint(); if (won && !S.token) nameSheet(guestPoints()); });
     }
     live = { shut }; $("[data-x]", stage).onclick = shut;
-    $("[data-t]", stage).onclick = () => { turn = !turn; stage.classList.toggle("turn", turn); try { localStorage.setItem("pr.gameTurn", turn ? "wide" : "tall"); } catch { /* fine */ } };
     addEventListener("message", hear); addEventListener("keydown", esc);
-    if (turn && innerHeight > innerWidth && innerWidth <= 820) { const t = Object.assign(document.createElement("div"), { className: "tip", textContent: "Turn your phone sideways" }); stage.append(t); setTimeout(() => t.remove(), 3400); }
+    if (innerHeight > innerWidth && innerWidth <= 820) { const t = Object.assign(document.createElement("div"), { className: "tip", textContent: "Turn your phone sideways" }); stage.append(t); setTimeout(() => t.remove(), 3400); }
     f.src = GAMES[id][1]; stage.append(f); document.body.append(stage); document.body.classList.add("on"); $("[data-x]", stage).focus({ preventScroll: true });
   }
   const MOST = { "pitch-crew": 8, "road-to-glory": 5 };
