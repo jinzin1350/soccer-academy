@@ -24,7 +24,7 @@ export const X={T,S,M,scene,cam,TEST,rnd:random,actors,FX:S.FX,get place(){retur
 let dtc=.016,tipT=0;const TV=new V,NV=new T.Vector2,RC=new T.Raycaster;
 // ---- a level
 function clear(){play0?.dispose?.();play0=null;for(const a of actors)a.dispose();actors.length=0;for(const b of balls)scene.remove(b);balls.length=0;for(const o of things)scene.remove(o);things.length=0;jobs.length=0;$('#gm').innerHTML='';$('#hand').hidden=true;$('#tip').hidden=true;slow=1;place?.board?.()}
-let themeOn='';function setPlace(n){if(themeOn===n)return;place?.dispose();place=makePlace(scene,n,lv);themeOn=n;size()}
+let themeOn='';function setPlace(n){if(themeOn===n)return;place?.dispose();place=makePlace(scene,n,lv,r);themeOn=n;size()}
 function play(i){ S.wake();S.V.hush();$('#menu').hidden=$('#sheet').hidden=true;$('#hud').hidden=false;clear();li=i;L=LEVELS[i];setPlace(L.place||'park');app.where(G.title.toLowerCase());$('#lv').textContent=`${i%PER+1}  ${L.t}`;X.num('','');$('#bar').innerHTML='';C.snap=true;play0=G.make(X,L);mode='play';tick(.016);if(L.coach){X.tip(L.coach,3.8);X.say(L.coach,3)} }
 function finish(res){ if(mode!=='play')return;mode='done';play0.over=true;X.res=res;const ok=L.goals[0][1](res);if(ok){X.cheer(1)}else S.FX.buzz();jobs.push({f:()=>card(res),t:TEST?0:1.5}) }
 const chapOf=i=>Math.floor(i/PER);

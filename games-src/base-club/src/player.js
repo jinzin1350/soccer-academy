@@ -42,7 +42,7 @@ const SKIN=`if(mittL>.5&&vRest.x>0.&&dot(vRest-hand0,vec3(.5736,-.8192,0.))>-.02
 const CLOTH=`#define sst smoothstep
  float z=floor(vZA.x+.5); vec3 p=vRest; vec3 c; float fw=fwidth(p.y)+fwidth(p.x)*.6+1e-5; float ax=abs(p.x); gRough=.74;
  if(z<1.5){ vec2 uv=vec2(clamp((p.x*(vRestN.z>0.?1.:-1.)+.30)/.60,0.,1.)*.5+(vRestN.z>0.?0.:.5),(p.y-.76)/.51); c=textureGrad(kit,uv,vec2(dFdx(p.x)*.83,dFdx(p.y)*1.96),vec2(dFdy(p.x)*.83,dFdy(p.y)*1.96)).rgb; c=mix(c,cA,sst(armX-.026,armX-.018,ax)); float t=dot(vec3(ax,p.y,p.z)-arm0,vec3(.5736,-.8192,0.)); if(ax>armX-.012&&t>-.02&&p.y>1.0&&dot(vec2(ax-arm0.x,p.y-arm0.y),vec2(.8192,.5736))>-.068)c=t>cuff?cB:cA; c*=.97+.03*sin(p.x*900.+p.y*900.)*sst(.0014,.0004,fw); }
- else if(z<2.5){ gRough=.76; c=cShorts; c=mix(c,cB,sst(.0,.003,.010-abs(p.z+.004))*step(.075,ax)); }
+ else if(z<2.5){ gRough=.76; c=cShorts; }
  else if(z<3.5){ gRough=.85; c=cSock; float b=0.; c=mix(c,cB==cSock?cA:cB,clamp(b,0.,1.)); c*=.93+.07*sin(p.y*1500.)*sst(.0012,.0004,fw); }
  else if(z<4.5){ gRough=.32; c=cBoot; float lx=ax-.088; float sw=p.y-(.030+.028*sin((p.z+.04)*22.)); c=mix(c,cSole,sst(.0,.0015,.0065-abs(sw))*step(.012,abs(lx))*step(-.05,p.z)*step(p.z,.09)); 
   if(bootK>-.5){ float zz=p.z, y=p.y, side=step(.012,abs(lx)); vec3 b=cBoot, dk=vec3(.03,.035,.07);
@@ -55,7 +55,7 @@ const CLOTH=`#define sst smoothstep
   } if(p.y>.086)c=cSock*.97,gRough=.85; }
  else if(z<5.5){ gRough=.4; c=bootK<-.5?cSole:bootK<.5?vec3(.07,.25,.85):bootK<1.5?vec3(1.,.72,.05):bootK<2.5?vec3(.9,.98,1.):bootK<3.5?vec3(.72,1.,.10):vec3(.05,.05,.09); }
  else if(z<6.5){ gRough=.7; c=vec3(.95); }
- else if(z>7.5&&z<8.5){ gRough=.42; c=vec3(.035,.032,.034); if(p.z>.0){vec2 q=abs(vec2(p.x,p.y-.872));float k=max(q.x/.022,q.y/.0135);c=mix(c,vec3(.75,.72,.62),step(k,1.)*step(.62,k));} }
+ else if(z>7.5&&z<8.5){ gRough=.42; c=cB*.85; if(p.z>.0){vec2 q=abs(vec2(p.x,p.y-.872));float k=max(q.x/.022,q.y/.0135);c=mix(c,vec3(.75,.72,.62),step(k,1.)*step(.62,k));} }
  else if(z>9.5&&z<11.5){ gRough=.82; bool br=p.z>.088-p.x*p.x*3.2&&p.y<eyeY+.064; c=br?cBr:cB; float a=atan(p.x,p.z+.005); if(!br){c*=1.-.30*sst(.018,.006,abs(fract(a/1.0472+.5)-.5)*1.0472)*step(eyeY+.05,p.y); vec2 q=vec2(p.x*(p.z>0.?1.:9.),p.y-eyeY-.088)/.030; float b=step(abs(q.x+.52),.24)*step(abs(q.y),1.); float d1=abs(q.y)-(q.x+.30)*1.05,d2=abs(d1)-.20; b=max(b,step(d2,.12)*step(-.32,q.x)*step(q.x,.78)*step(abs(q.y),1.)); c=mix(c,cInk,b*step(0.,p.z)); } }
  else if(z>11.5&&z<12.5){ gRough=.22; c=cB; vec2 q=vec2(p.x*(p.z>0.?1.:9.),p.y-eyeY-.095)/.032; float b=step(abs(q.x+.52),.24)*step(abs(q.y),1.); float d1=abs(q.y)-(q.x+.30)*1.05,d2=abs(d1)-.20; b=max(b,step(d2,.12)*step(-.32,q.x)*step(q.x,.78)*step(abs(q.y),1.)); c=mix(c,cInk,b*step(0.,p.z)); }
  else if(z>12.5){ gRough=.58; vec3 o=p-hand0; o.x=ax-hand0.x; float a=dot(o,vec3(.5736,-.8192,0.)),n=dot(o,vec3(-.8192,-.5736,0.)),b=o.z; c=cMitt*(.92+.16*vn(vec2(a,b)*90.)); float se=0.; for(int k=0;k<3;k++){float bb=-.064+.041*float(k);se=max(se,sst(.0045,.0018,abs(b-bb*(1.+a*.8)))*step(.10,a)*step(n,.030));} float web=step(.115,a)*step(.040,b)*step(b,.112); vec2 g=vec2(a-b*.5,a*.5+b)*62.; se=max(se,web*sst(.30,.18,min(abs(fract(g.x)-.5),abs(fract(g.y)-.5)))); se=max(se,sst(.006,.002,abs(a+.012))); c=mix(c,cMitt*.32,se*.85); if(n>.012)c*=1.08; }
@@ -68,6 +68,7 @@ export function kitTexture(o){
  const S=512,q=o.tex||1,c=document.createElement('canvas');c.width=S*2*q;c.height=S*q;const g=c.getContext('2d');g.scale(q,q);
  for(let k=0;k<2;k++){g.save();g.beginPath();g.rect(k*S,0,S,S);g.clip();g.translate(k*S,0);g.fillStyle=o.a;g.fillRect(0,0,S,S);g.fillStyle=o.b;
   if(o.style==='stripes')for(let i=-2;i<=2;i++)g.fillRect(S/2+i*84-20,0,40,S);
+  if(o.style==='pin'){g.globalAlpha=.85;for(let x=S/2-13-8*26;x<S;x+=26)g.fillRect(x-1.6,0,3.2,S);g.globalAlpha=1}
   if(o.style==='hoops')for(let i=0;i<5;i++)g.fillRect(0,70+i*104,S,46);
   if(o.style==='sash'){g.save();g.translate(S/2,S/2);g.rotate(k?.72:-.72);g.fillRect(-S,-42,S*2,84);g.restore()}
   if(o.style==='half')g.fillRect(k?0:S/2,0,S/2,S);

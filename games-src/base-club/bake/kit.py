@@ -18,11 +18,11 @@ def unlift(b,P,W):
 def drapes(kind,sport,h=.0125):
     b=Base(kind); P,T=b.body['P'],b.body['t']; W=b.body['W']; SH=b.B['armL']; g=1. if kind=='M' else .93; low=sum(W[:,I[k+s]] for s in 'LR' for k in ['fore','fore2','hand']+[f'{f}{i}' for f in FG for i in (1,2,3)]); a1=sum(W[:,I['arm'+s]] for s in 'LR')
     k1=(low[T].max(1)<.3)&(P[T][:,:,1].max(1)<1.30); f1=grid(P,T[k1],(-.40,.40,-.24),(.40,1.34,.26),.018); k0=k1&(a1[T].max(1)<.5); f0=grid(P,T[k0],(-.34,.0,-.24),(.34,1.34,.26),.018); o={}; Q=lambda p:np.stack([np.abs(p[...,0]),p[...,1],p[...,2]],-1)
-    hoop=sport=='hoops'; base=sport=='base'; hem=.505 if not hoop else .455
-    if base:                       # long trousers, close to the leg, open over the shoe
+    hoop=sport=='hoops'; base=sport in('base','flag'); flag=sport=='flag'; hem=.505 if not hoop else .455
+    if base and not flag:                       # long trousers, close to the leg, open over the shoe
         f0=grid(P,T[a1[T].max(1)<.5],(-.34,.0,-.24),(.34,1.34,.26),.016); hem=.125
     def sh(p):
-        if base:
+        if base and not flag:
             q=Q(p); y=p[...,1]; d=f0(p)-.012-.004*ss(.80,.60,y); leg=cone(q,(.082,.72,.0),(.088,hem-.05,-.012),.088*g,.058,1.06); d=su(d,leg,.03); return np.maximum(d,.008*ss(.72,.62,y)-np.abs(p[...,0])-.03*ss(.64,.72,y))
         q=Q(p); d=f0(p)-.012; leg=cone(q,(.080,.76,.0),(.098,hem,.004),.092*g,(.104 if not hoop else .112)*g,1.04); d=su(d,leg,.03); return np.maximum(d,.010*ss(.70,.62,p[...,1])-np.abs(p[...,0])-.03*ss(.62,.70,p[...,1]))
     v,t=iso(sh,(-.32,hem-.06,-.20),(.32,.97,.22),h); v,t=cut(v,t,lambda p:p[:,1]-(.905 if not base else .885)); v,t=cut(v,t,lambda p:hem+.004*np.sin(p[:,2]*34)-p[:,1]); v,t=border(v,t,8); o['shorts']=(drape(v,t,[(P,T)],ss(.850,.872,v[:,1]) if base else ss(.870,.890,v[:,1]),frames=26,grow=.05,bend=1.8),t)
@@ -74,7 +74,7 @@ def curls(b):                      # a round head of curls
         return d
     v,t=iso(f,tuple(P.min(0)-.05),tuple(P.max(0)+.05),.0062); v,t=simp(v,t,3600); m=merge((P,T),(v,t)); return m[0],m[1],np.vstack([N,vn(v,t)]),np.vstack([c['uv'],np.tile([[.5,.5]],(len(v),1))])
 def people(kind,sport):
-    b,o=drapes(kind,sport); B=dict(b.B); K={}; hoop=sport=='hoops'; base=sport=='base'; J=border(*relax(*o['jersey'],1),4); S=border(*relax(*o['shorts'],1),4); J=border(*simp(*J,5200),3); S=border(*simp(*S,3400 if not base else 4600),3)
+    b,o=drapes(kind,sport); B=dict(b.B); K={}; hoop=sport=='hoops'; base=sport in('base','flag'); flag=sport=='flag'; J=border(*relax(*o['jersey'],1),4); S=border(*relax(*o['shorts'],1),4); J=border(*simp(*J,5200),3); S=border(*simp(*S,3400 if not base else 4600),3)
     if not hoop:
         import copy; b2=copy.copy(b); b2.body=dict(b.body); b2.body['P']=lift(b,b.body['P'],b.body['W']); Jp=J; w=nearW(b2,Jp[0],True,6,Jp[1],12); AD=rotz(1)@ADIR; PN=np.array([-AD[1],AD[0],0]); q=np.stack([np.abs(Jp[0][:,0]),Jp[0][:,1],Jp[0][:,2]],1)-b.B['armL']; al=q@AD; k_=ss(.012,.070,al)*ss(-.13-.12*ss(.025,.06,al),-.10-.12*ss(.025,.06,al),q@PN)
         for sd,sg in (('L',1),('R',-1)): e=np.zeros(w.shape[1]); e[IA['arm'+sd]]=1; kk=(k_*(Jp[0][:,0]*sg>0))[:,None]; w=w*(1-kk)+e*kk
@@ -87,7 +87,7 @@ def people(kind,sport):
             Jp=relax(pj,Jp[1],1) if 0 else (pj,Jp[1])
         WU=w; J=(unlift(b,Jp[0],w),Jp[1])
     P,T=b.body['P'],b.body['t']; N=b.body['N']; W=b.body['W']; lw=sum(W[:,I[a+'L']] for a in ('thigh','shin','foot','toe')); lt=T[(lw[T].min(1)>.5)&(P[T][:,:,1].max(1)<.60)]; fl=grid(P,lt,(.0,-.01,-.13),(.20,.62,.20),.010); L=[]; mm=lambda m:(m[0]*[-1,1,1],m[1][:,::-1])
-    top=.360 if not hoop else .255; top=.215 if base else top
+    top=.360 if not hoop else .255; top=(.300 if flag else .215) if base else top
     def sock(p): y=p[...,1]; d=fl(p)-.0055-.0035*np.clip(1-np.abs(y-top+.016)/.017,0,1)**.3; 
     def sock(p):
         y=p[...,1]; h=fl(p); d=h-.0055; cu=np.maximum(h-.0095,np.abs(y-top+.017)-.017); d=np.minimum(d,cu)
@@ -127,7 +127,7 @@ def people(kind,sport):
         h=ct.ray_cast(tuple(P[i]-N[i]*.004),tuple(N[i]),.12); cov[i]=h[0] is not None and near[i]>.034
     if base:                       # everything well inside the clothes goes
         q=np.stack([np.abs(P[:,0]),P[:,1],P[:,2]],1); al=(q-b.B['armL'])@ADIR; up=sum(W[:,I['arm'+sd]] for sd in 'LR'); lowa=fw-up if hoop else fw
-        cov|=(P[:,1]>.17)&(P[:,1]<1.12)&(up+lowa<.25); cov|=(q[:,0]>.096)&(P[:,1]>1.0)&(P[:,1]<1.262)&(al<.105)&(lowa<.3); cov|=(up>.45)&(lowa<.3)&(al<(.142 if kind=='M' else .125)-.030)&(al>.0)
+        cov|=(P[:,1]>(.64 if flag else .17))&(P[:,1]<1.12)&(up+lowa<.25); cov|=(q[:,0]>.096)&(P[:,1]>1.0)&(P[:,1]<1.262)&(al<.105)&(lowa<.3); cov|=(up>.45)&(lowa<.3)&(al<(.142 if kind=='M' else .125)-.030)&(al>.0)
     KT=T[~cov[T].all(1)]; u=np.unique(KT); mp=np.full(len(P),-1); mp[u]=np.arange(len(u)); KT=mp[KT]; a=sh(P[u],N[u]); a=np.where(P[u][:,1]>1.27,.35+.65*a,.25+.75*a); SW=pad(W[u])
     if base:   # the upper arm turns little by little: near the shoulder it does not turn, at the elbow it does
         al3=(np.stack([np.abs(P[u][:,0]),P[u][:,1],P[u][:,2]],1)-b.B['armL'])@ADIR; tw=ss(.09,.225,al3)
@@ -135,7 +135,7 @@ def people(kind,sport):
     msave('skin'+kind,P[u],KT,N[u],SW,a,None,b.body['uv'][u],(('mid',5200),('far',1300)))
     c,r,H,info=shapes(b); K.update(info); e=b.eyes; msave('eyes'+kind,e['P'],e['t'],e['N'],pad(e['W']),np.ones(len(e['P'])),None,e['uv'],(('mid',300),('far',60))); hs=b.hat('Eyebrows_Regular' if kind=='M' else 'Eyebrows_Female'); msave('brows'+kind,hs['P'],hs['t'],hs['N'],pad(hs['W']),np.ones(len(hs['P'])),None,hs['uv'],(('mid',420),('far',90)))
     hairs=hair(b); hairs['curls']=curls(b)
-    if base: hats(kind,b,hairs,P,T,K)
+    if base: hats(kind,b,hairs,P,T,K,flag)
     for hn,(hv,ht,hN,huv) in hairs.items():
         w=np.zeros((len(hv),len(ALL))); w[:,IA['head']]=1; hs=Shade([(P,T),(hv,ht)]); msave(f'hair{kind}_{hn}',hv,ht,hN,w,.25+.75*hs(hv,hN),None,huv,(('mid',1500),('far',420)))
         bt=tree(*merge((P,T),(hv,ht))); C,s,Nn,_=ring(bt,K['eye'][1]+.052,-.16 if kind=='M' else -.12,40,.0015,.004,.012); rb=ribbon(C,s,Nn,.0125,0,.0035,True); w=np.zeros((len(rb[0]),len(ALL))); w[:,IA['head']]=1; nn=vn(*rb); save(f'band{kind}_{hn}',rb[0],rb[1],nn,w,.35+.65*hs(rb[0],nn),np.full(len(rb[0]),9))
@@ -150,7 +150,7 @@ def people(kind,sport):
 def big(v,t):                      # only the biggest piece
     from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components as cc
     e=np.vstack([t[:,[0,1]],t[:,[1,2]]]); _,l=cc(coo_matrix((np.ones(len(e)),(e[:,0],e[:,1])),shape=(len(v),)*2),False); k=np.bincount(l).argmax(); m=l==k; mp=np.cumsum(m)-1; t=t[m[t].all(1)]; return v[m],mp[t]
-def hats(kind,b,hairs,P,T,K):      # a cap, a batting helmet and a glove
+def hats(kind,b,hairs,P,T,K,flag=False):      # a cap, a batting helmet and a glove
     ey=K['eye'][1]; hd=P[:,1]>ey-.16; HT=T[hd[T].all(1)]; m=merge((P,HT),hairs['buzz'][:2]); top=m[0][:,1].max(); lo=(-.16,ey-.13,-.19); hi=(.16,top+.09,.26); f=grid(m[0],m[1],lo,hi,.008); cz=.02 if kind=='M' else .015
     def dome(p,off): return f(p)-off
     def cap(p):
@@ -161,8 +161,9 @@ def hats(kind,b,hairs,P,T,K):      # a cap, a batting helmet and a glove
         x,y,z=p[...,0],p[...,1],p[...,2]; X=np.abs(x); d=su(dome(p,.024),np.sqrt(x**2+((y-ey-.045)/1.04)**2+((z+.005)/1.15)**2)-.112,.03); br=np.where(z>.02,ey+.040,ey-.012-.0*z); br=np.where((z<=.050)&(z>-.045),ey-.075,br); d=np.maximum(d,(br-y)); ear=np.hypot((z+.005)/.030,(y-(ey-.035))/.034)-1; d=np.maximum(d,-np.maximum(ear*.03,.05-X)); d=np.maximum(d,-dome(p,.010))
         zz=z-.105; e=np.hypot(X/.082,np.maximum(zz,-.05)/.070)-1; vy=ey+.050-2.6*x*x-.25*np.maximum(zz,0); return su(d,np.maximum(np.maximum(e*.07,np.abs(y-vy)-.0055),-(z-.06)),.008)
     hw=np.zeros(len(ALL)); hw[IA['head']]=1
-    for nm,g,n,z in (('cap',cap,2600,10),('helmet',hel,3000,12)):
+    for nm,g,n,z in (('cap',cap,2600,10),('helmet',hel,3000,12))[:1 if flag else 2]:
         v,t=big(*iso(g,lo,hi,.0052)); v,t=simp(v,t,n); N_=vn(v,t); a=Shade([(P,T),(v,t)])(v,N_); vis=np.where((v[:,2]>.10)&(v[:,1]<ey+.062)&(z==10),11,z); msave(nm+kind,v,t,N_,np.tile(hw,(len(v),1)),.3+.7*a,vis,None,(('mid',1000),('far',300)))
+    if flag: return
     # the glove, on the left hand: a along the fingers, b to the thumb, n out of the palm
     H=np.array(b.B['handL']); A,B_,N2=np.array([.5736,-.8192,0]),np.array([0,0,1.]),np.array([-.8192,-.5736,0])
     def cp(q,a,c,r): a,c=np.array(a),np.array(c); h=np.clip(((q-a)@(c-a))/((c-a)@(c-a)),0,1); return np.linalg.norm(q-a-h[...,None]*(c-a),axis=-1)-r

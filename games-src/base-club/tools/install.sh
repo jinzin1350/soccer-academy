@@ -1,6 +1,7 @@
 set -e
 R=/home/claude/soccer-academy; AS=$R/app/src/main/assets; A=$AS/game; S=/home/claude/base; V=${1:-1}
 bash /tmp/bb.sh; mkdir -p $A/base-club; for f in game.js style.css player.bin moves.bin lilita.woff2 nunito.woff2 Lilita-LICENSE.txt Nunito-LICENSE.txt Three-LICENSE.txt; do cp $S/public/$f $A/base-club/; done
+mkdir -p $A/base-club/t; cp $S/public/t/* $A/base-club/t/; mkdir -p $R/games-src/shared/tools; cp /home/claude/shared/*.js $R/games-src/shared/; cp /home/claude/shared/tools/*.py $R/games-src/shared/tools/
 python3 $S/tools/pages.py $A $V
 python3 - <<'P'
 import json,shutil,os,glob
