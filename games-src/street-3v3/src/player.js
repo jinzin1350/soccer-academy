@@ -93,7 +93,7 @@ export class Player{
   const sm=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false}); this.shadow=add('',geo['low'+k],sm,true); this.mats.push(sm); this.mat=skin; const dis=skin.dispose.bind(skin); skin.dispose=()=>{dis();for(const m of this.mats)if(m!==skin)m.dispose()};
   this.headS=lk.headS||1; this.pose=defaultPose(); this.group.scale.setScalar(lk.scale||1); this.nextBlink=1+Math.random()*3; this.lv=2 }
  // hi: true a close look, false an ordinary one, 0 far away
- detail(hi){ const v=hi===0?0:hi?2:1; if(v===this.lv)return; this.lv=v; const t=['far','mid',''][v]; for(const [m,g,n] of this.parts)m.geometry=t&&n?with_(g,n,t):g; this.brows.visible=v>0; this.shadow.geometry=geo[(v?'low':'tiny')+this.kind] }
+ detail(hi){ const v=hi===0?0:hi?2:1; if(v===this.lv)return; this.lv=v; const t=['far','mid',''][v]; for(const [m,g,n] of this.parts)m.geometry=t&&n&&!/^hair/.test(n)?with_(g,n,t):g;/* thinner hair shows the scalp, so the hair stays whole */ this.brows.visible=v>0; this.shadow.geometry=geo[(v?'low':'tiny')+this.kind] }
  set(pose,x,z,yaw){ this.pose=pose; this.group.position.set(x,0,z); this.group.rotation.y=yaw; this.tilt.position.y=pose[F.ry]; this.tilt.rotation.set(pose[F.rpitch],0,pose[F.rroll]); this.bones[7].scale.setScalar(1);this.bones[10].scale.setScalar(1); applyPose(this.bones,pose,this.kind); this.bones[HEAD].scale.setScalar(this.headS) }
  face(t,dt){ this.nextBlink-=dt; const u=this.u; if(this.nextBlink<0){u.blink.value=Math.sin(Math.min(1,-this.nextBlink/.16)*Math.PI);if(this.nextBlink<-.16){this.nextBlink=1.5+Math.random()*4;u.blink.value=0}} }
 }
