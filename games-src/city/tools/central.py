@@ -184,7 +184,7 @@ for i in range(13): z=26-i*8;g.box('rough',XE+.3,YT-1,z-4,.7,3.6,8.02,'#ecdcb8',
 B(XE+.3,-26,.4,54)
 for z in(20,2,-14,-32,-50,-70):
     bed(33,z,5.4,7.5,YT); tree(33.3,YT+.4,z+.4,6.6+r.random(),2.9,[0,1,0] if z%4 else [0,10],150); [bush(g,33+r.uniform(-2,2),YT+.62,z+r.uniform(-3,3),.6,.32,.6,r.choice([[6],[8],[7],[14],[9]]),20,r) for _ in range(6)]
-for z in(11,-6,-23,-41,-60): bench(g,35.6,YT,z,-pi/2);B(35.6,z,.35,.9,0,YT-1,YT+1);tree(36.9,YT,z+2.6,6.4,.95,3,90,'cypress')
+for z in(11,-6,-23,-41): bench(g,35.6,YT,z,-pi/2);B(35.6,z,.35,.9,0,YT-1,YT+1);tree(36.9,YT,z+2.6,6.4,.95,3,90,'cypress')
 # the fountain
 fx,fz=27,-24; g.lathe('stone',fx,YT,fz,[(2.6,0),(2.6,.55),(2.75,.58),(2.75,.72),(2.3,.72),(2.3,.35)],24,STONE,uvs=6);g.lathe('stone',fx,YT,fz,[(.42,.2),(.30,.6),(.24,1.3),(.5,1.5),(1.15,1.75),(1.2,1.86),(1.05,1.84),(.3,1.7),(.16,1.75),(.14,2.3),(.42,2.5),(.46,2.58),(.1,2.52),(.08,2.8),(.001,2.95)],16,STONE,uvs=3); C((fx,fz,2.8,YT-1,YT+3)); marks['fountain']=[fx,YT+.5,fz]
 for a in range(8): x,z=fx+cos(a*pi/4+.4)*4.6,fz+sin(a*pi/4+.4)*4.6; C(tuple(pot(g,x,YT,z,.95,'low' if a%2 else 'ball',[[6],[10,2],[8],[10,2],[7],[2],[14],[10]][a],r)))
@@ -246,7 +246,7 @@ def tower(X,Z,y,w=5.6):
     marks['tower']=[X,y,Z]
 tower(float(cx(-110)),-110,float(H(-110)))
 # ================= the ends: gates to the next parts of the city
-gate(float(cx(-126)) if 0 else 0,-126,7,34,0,1); gate(-4,ZS-1,0,27,pi,2); marks['gates']=[[0,7,-124.6,'Stadium Heights'],[-4,0,ZS-2.6,'Blue Bay'],[-66,YB-.6,-95.2,'Dojo Hill'],[-66,YB-.6,28.2,'Hoop Town']]
+gate(float(cx(-126)) if 0 else 0,-126,7,34,0,1); gate(-4,ZS-1,0,27,pi,2); gate(37.38,-58,YT,10,-pi/2,7,6.4);marks['gates']=[[36.45,YT+5.95,-58,'Home Hills','homes',-pi/2],[0,7,-124.6,'Stadium Heights'],[-4,0,ZS-2.6,'Blue Bay'],[-66,YB-.6,-95.2,'Dojo Hill'],[-66,YB-.6,28.2,'Hoop Town']]
 B(-22,-124,6,3);B(21,-122,6,5)
 for x,z in((-18,-122),(17,-121),(-13,-104),(14,-119)): tree(x,7*1.0 if z<-111 else float(H(z)),z,7.2,2.7,[0,1],130)
 # ================= the other bank
