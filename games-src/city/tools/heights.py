@@ -171,7 +171,7 @@ for a,b in(((PX0-.7,PZ0-.4),(PX0-.7,PZ1+.4)),((PX1+.7,PZ0-.4),(PX1+.7,PZ1+.4)),(
 marks['fields'].append(dict(y=YTR+.06,x0=PX0-.4,x1=PX1+.4,z0=PZ0-.1,z1=PZ1+.1,axis='x',goals=[[PX0+.5,zm,-1],[PX1-.5,zm,1]],gw=3.6,gh=2.1,n='Training pitch'))
 parapet([(XR,Zt0+.3),(XR,-28),(XR,-38),(XR,-48),(XR,-58),(XR,Zt1)],.95,.4,y=YTR,deep=-8,mat='rough');parapet([(xs2+.6,-19.4),(28,-19.4),(XR,-19.4)],.95,.4,y=YTR,deep=-8,mat='rough');B(18,-67.2,24,.5,0,-5,TOP+.0)
 for x,z in((30,-24),(30,-33),(30,-42)): tree(x,YTR,z,6,2.4,[0,1,10],120);bed(x,z,2,2,YTR)
-for x,z,a in((35.5,-28,-pi/2),(35.5,-38,-pi/2),(26,-47.6,pi)): bench(g,x,YTR,z,a);B(x,z,.4,.9)
+for x,z,a in((35.5,-28,-pi/2),(35.5,-49,-pi/2),(26,-47.6,pi)): bench(g,x,YTR,z,a);B(x,z,.4,.9)
 # ================= the place in front of the stadium
 g.quad('slabs',(-36,TOP,-65.9),(XR+.4,TOP,-65.9),(XR+.4,TOP,-97),(-36,TOP,-97),'#ecdfc8',sub=.9);g.p[-1]['k']=2;floor('flat',[(-36,-65.5),(XR,-65.5),(XR,-96),(-36,-96)],TOP)
 g.box('rough',(XR+xw(-66))/2,YTR-2,-66.6,XR-xw(-66),TOP-YTR+2,.8,'#ecdcb8',skip='u');parapet([(xw(-66)+.4,-66.6),(20,-66.6),(30,-66.6),(XR,-66.6)],.95,.4,y=TOP,deep=-.2,mat='rough');parapet([(XR,-66.6),(XR,-76),(XR,-86),(XR,-96)],.95,.4,y=TOP,deep=-9,mat='rough')
@@ -274,7 +274,7 @@ def cloth(i,p,d):
 for z in(50,28,-3,-27,-50): y=float(hr(z));rope((float(cr(z))-WW-.3,y+6.2,z+2),(float(cr(z))+WW+.6,y+(6.2 if z in(50,-3) else 4.6),z-3),18,flag,.9)
 for z in(41,20): y=float(hr(z));rope((float(cr(z))-WW+.0,y+5.4,z-2.6),(float(cr(z))-WW+.3,y+5.3,z+2.6),9,cloth,.25)
 for z,y in((28,0),(-27,0),(-50,0)): x=float(cr(z-3))+WW+.6; g.box('metal',x,float(hr(z-3)),z-3,.12,4.8,.12,IRON,sub=3)
-gate(0,65.4,0,27,pi,2); marks['gates']=[[0,0,62.9,'Central Station','central']]
+gate(0,65.4,0,27,pi,2); gate(40.1,-37.5,YTR,11,-pi/2,6,6.4);marks['gates']=[[0,0,62.9,'Central Station','central'],[39.2,YTR+5.95,-37.5,'College Green','green',-pi/2]]
 # ================= far around
 rs=np.random.RandomState(12); Kn=[(rs.uniform(.008,.03),rs.uniform(0,6.28),rs.uniform(0,6.28),rs.uniform(.5,1)) for _ in range(9)]
 def fn(x,z): return sum(a*np.sin(f*(x*np.cos(t)+z*np.sin(t))+p)*(.02/f)**.7 for f,t,p,a in Kn)

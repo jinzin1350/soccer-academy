@@ -1,9 +1,9 @@
 # Building pieces for the city: flat patches with a fine grid, so that light can be worked out at every point.
 import numpy as np, math
 from math import sin,cos,pi,sqrt
-LAY=['plain','stone','rough','brick','plaster','cobble','pave','slabs','roof','window','shutter','door','shopA','inside','clay','wood','copper','forest','grass','metal','clock','screen','wing','winB','sand','mural','court','pitch','clad','seat','trainA','trainB','stadA','sedum','gtile','shoji','pdoor','moss','lwin','steel','conc','hwood','seam','seatb','hmural','hfloor','snow','cliff','ice','fstone','psnow','ptile','bmetal']
+LAY=['plain','stone','rough','brick','plaster','cobble','pave','slabs','roof','window','shutter','door','shopA','inside','clay','wood','copper','forest','grass','metal','clock','screen','wing','winB','sand','mural','court','pitch','clad','seat','trainA','trainB','stadA','sedum','gtile','shoji','pdoor','moss','lwin','steel','conc','hwood','seam','seatb','hmural','hfloor','snow','cliff','ice','fstone','psnow','ptile','bmetal','slate','lead','cdoor','cwing']
 L={n:i for i,n in enumerate(LAY)}
-SIZE=dict(plain=1,stone=2.6,rough=1.9,brick=1.25,plaster=3,cobble=2.5,pave=2.2,slabs=2.4,roof=1.9,clay=2.4,wood=2,copper=2,forest=14,grass=4,metal=1,sand=3,mural=1,clad=2.4,seat=2.4,mesh=.5,sedum=3,gtile=1.9,moss=2.2,steel=1.75,conc=3.2,hwood=4,seam=2.4,seatb=2.4,snow=4,cliff=6,ice=9,fstone=2.4,psnow=3.4,ptile=3,bmetal=2.4)
+SIZE=dict(plain=1,stone=2.6,rough=1.9,brick=1.25,plaster=3,cobble=2.5,pave=2.2,slabs=2.4,roof=1.9,clay=2.4,wood=2,copper=2,forest=14,grass=4,metal=1,sand=3,mural=1,clad=2.4,seat=2.4,mesh=.5,sedum=3,gtile=1.9,moss=2.2,steel=1.75,conc=3.2,hwood=4,seam=2.4,seatb=2.4,snow=4,cliff=6,ice=9,fstone=2.4,psnow=3.4,ptile=3,bmetal=2.4,slate=2.6,cwing=8)
 def hexc(h):
     if isinstance(h,str): h=h.lstrip('#'); return np.array([int(h[i:i+2],16)/255 for i in (0,2,4)])
     return np.array(h,float)
