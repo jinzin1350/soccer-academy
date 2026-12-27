@@ -17,9 +17,11 @@ import { sendCode } from "./email.js";
 import { ask } from "./ask.js";
 import { play, tidyPlay } from "./play.js";
 import { duelRoute, DuelLobby } from "./duel.js";
+import { cityRoute, CityRoom } from "./city.js";
 import { newsRoute } from "./news.js";
 import { scoresRoute, scoresTick } from "./scores.js";
 export { DuelLobby };   // Penalty Duel online: one lobby per academy
+export { CityRoom };     // Kickademy City online: one city per academy
 
 const SUPABASE_URL = "https://pklgynkyabqfyazmzuvu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_oT5pYRHhOP98QzbHu7fCsw_CyRCTKMC";   // public by design
@@ -103,6 +105,10 @@ export default {
     if (url.pathname === "/api/duel" && request.method === "GET") {
       try { return await duelRoute(request, env, url, { rpc, body, json, fail }); } catch (e) { return json({ error: "bad_lobby" }, 400); }
     }
+    // Kickademy City online: the same, for the academy's own city
+    if (url.pathname === "/api/city" && request.method === "GET") {
+      try { return await cityRoute(request, env, url, { rpc, body, json, fail }); } catch (e) { return json({ error: "bad_lobby" }, 400); }
+    }
     if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/v/")) {
       if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
       try {
@@ -153,6 +159,7 @@ async function route(request, env, ctx, url) {
     const r = json(await scoresRoute(env, url)); r.headers.set("cache-control", "public, max-age=300"); return r;
   }
   if (p[0] === "api" && p[1] === "duel" && p.length === 2) return duelRoute(request, env, url, { rpc, body, json, fail });
+  if (p[0] === "api" && p[1] === "city" && p.length === 2) return cityRoute(request, env, url, { rpc, body, json, fail });
   // a sign-in code by email
   if (p[0] === "api" && p[1] === "email" && p[2] === "code" && p.length === 3 && m === "POST") {
     const out = await sendCode(env, rpc, await body(request));

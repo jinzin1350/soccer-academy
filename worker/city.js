@@ -1,0 +1,136 @@
+// Kickademy City online: one room per academy (a Durable Object). Children of the same academy see one
+// another walk through the city and play matches together on its fields. There is no chat: only ready
+// phrases by number. Others see a first name with the family name's first letter, and the chosen player.
+// One player's phone runs a match; this room passes its news on and finds a new one when that phone leaves.
+const HEROES = ["kian", "zuri", "mika", "ruby"], ZONES = ["central", "heights", "dojo", "hoop", "frost", "bay", "green", "homes", "docks"];
+const QUIET = 45000, STALL = 3500, MOST = 40;
+const secret = (n = 24) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, "0")).join("");
+const num = (v, m = 1000) => (Number.isFinite(v) ? Math.max(-m, Math.min(m, Math.round(v * 100) / 100)) : 0);
+const int = (v, a, b) => (Number.isInteger(v) && v >= a && v <= b ? v : a);
+
+export class CityRoom {
+  constructor(ctx) { this.ctx = ctx; this.people = new Map(); this.refs = new Map(); this.rooms = new Map(); }
+
+  async fetch(request) {
+    const url = new URL(request.url);
+    if (url.pathname === "/ticket") {      // only the site's worker can reach this, after the family is checked
+      const t = secret(), now = Date.now(), old = await this.ctx.storage.list({ prefix: "t:", limit: 200 });
+      const gone = [...old].filter(([, v]) => v.until < now).map(([k]) => k);
+      if (gone.length) await this.ctx.storage.delete(gone.slice(0, 128));
+      await this.ctx.storage.put("t:" + t, { who: await request.json(), until: now + 60000 });
+      return Response.json({ ticket: t });
+    }
+    if (request.headers.get("Upgrade") !== "websocket") return new Response("websocket only", { status: 426 });
+    const key = "t:" + (url.searchParams.get("t") || ""), t = await this.ctx.storage.get(key);
+    if (!t || t.until < Date.now()) return new Response("no ticket", { status: 403 });
+    await this.ctx.storage.delete(key);
+    if (this.people.size >= MOST && !this.people.has(t.who.player)) return new Response("full", { status: 503 });
+    const pair = new WebSocketPair();
+    pair[1].accept(); this.enter(t.who, pair[1]);
+    return new Response(null, { status: 101, webSocket: pair[0] });
+  }
+
+  enter(who, ws) {
+    const was = this.people.get(who.player);
+    if (was) { this.left(was); try { was.ws.close(4001, "opened elsewhere"); } catch { /* gone */ } }
+    const now = Date.now(), p = { id: who.player, ref: secret(5), name: who.card.name, hero: who.card.hero, kit: 0, style: 0, ws, zone: "", at: [0, 0, 0, 0, 0], room: null, seen: now, since: now, count: 0 };
+    this.people.set(p.id, p); this.refs.set(p.ref, p);
+    ws.addEventListener("message", (e) => {
+      if (this.people.get(p.id) !== p || typeof e.data !== "string" || e.data.length > 3000) return;
+      const t = Date.now(); p.seen = t;
+      if (t - p.since > 10000) { p.since = t; p.count = 0; }
+      if (++p.count > 320) return;
+      let m; try { m = JSON.parse(e.data); } catch { return; }
+      if (m && typeof m.o === "string") try { this.hear(p, m); } catch (err) { console.log("city", err && err.message); }
+    });
+    const bye = () => this.left(p);
+    ws.addEventListener("close", bye); ws.addEventListener("error", bye);
+    this.say(p, { o: "hello", ref: p.ref, name: p.name }); this.tellRooms(p);
+  }
+
+  say(p, d) { if (p) try { p.ws.send(typeof d === "string" ? d : JSON.stringify(d)); } catch { /* closing */ } }
+  card(p) { return { r: p.ref, n: p.name, h: p.hero, k: p.kit, s: p.style, p: p.at }; }
+  zone(p, d) { if (!p.zone) return; const s = JSON.stringify(d); for (const q of this.people.values()) if (q !== p && q.zone === p.zone) this.say(q, s); }
+  mates(r, p, d) { const s = JSON.stringify(d); for (const x of r.seats.values()) if (x !== p) this.say(x, s); }
+  sweep() { const t = Date.now(); for (const p of [...this.people.values()]) if (t - p.seen > QUIET) { this.left(p); try { p.ws.close(4000, "quiet"); } catch { /* gone */ } } }
+  left(p) {
+    if (this.people.get(p.id) !== p) return;
+    this.leave(p); this.zone(p, { o: "out", r: p.ref }); this.people.delete(p.id); this.refs.delete(p.ref);
+  }
+
+  // the matches that are on, for everyone in the city
+  tellRooms(only) {
+    const l = [...this.rooms.values()].map((r) => ({ f: r.f, z: r.size, n: [...r.seats.values()].map((p) => p.name), full: r.seats.size >= r.size * 2, host: r.host.ref }));
+    const s = JSON.stringify({ o: "rooms", l });
+    if (only) this.say(only, s); else for (const p of this.people.values()) this.say(p, s);
+  }
+  leave(p) {
+    const r = p.room; if (!r) return;
+    p.room = null; for (const [i, x] of r.seats) if (x === p) { r.seats.delete(i); this.mates(r, p, { o: "gone", i }); }
+    if (!r.seats.size) this.rooms.delete(r.f); else if (r.host === p) this.host(r, [...r.seats.values()][0]);
+    this.tellRooms();
+  }
+  host(r, p) { r.host = p; r.beat = Date.now(); this.say(p, { o: "host", f: r.f }); }
+  sit(r, p) {   // the team with fewer children gets the next one; a computer player gives up the place
+    const n = [0, 0]; for (const i of r.seats.keys()) n[i >= r.per ? 1 : 0]++;
+    for (const t of n[0] <= n[1] ? [0, 1] : [1, 0]) for (let s = 0; s < r.size; s++) { const i = t * r.per + s; if (!r.seats.has(i)) { r.seats.set(i, p); p.room = r; return i; } }
+    return -1;
+  }
+
+  hear(p, m) {
+    const r = p.room;
+    if (m.o === "p") { if (Array.isArray(m.p)) { p.at = [0, 1, 2, 3, 4].map((i) => num(m.p[i])); this.zone(p, { o: "p", r: p.ref, p: p.at }); } }
+    else if (m.o === "ping") this.sweep();
+    else if (m.o === "z" && ZONES.includes(m.z)) {
+      this.leave(p); this.zone(p, { o: "out", r: p.ref });
+      p.zone = m.z; if (HEROES.includes(m.h)) p.hero = m.h; p.kit = int(m.k, 0, 7); p.style = int(m.s, 0, 6);
+      if (Array.isArray(m.p)) p.at = [0, 1, 2, 3, 4].map((i) => num(m.p[i]));
+      this.zone(p, { o: "in", c: this.card(p) });
+      this.say(p, { o: "here", l: [...this.people.values()].filter((q) => q !== p && q.zone === p.zone).map((q) => this.card(q)) });
+    } else if (m.o === "say") this.zone(p, { o: "say", r: p.ref, i: int(m.i, 0, 9) });
+    else if (m.o === "open") {
+      if (typeof m.f !== "string" || !/^[a-z]{3,8}:[cf]\d$/.test(m.f)) return;
+      if (r) this.leave(p);
+      if (this.rooms.has(m.f)) return this.say(p, { o: "taken", f: m.f });
+      const size = int(m.n, 1, 3), q = { f: m.f, size, per: size + (m.k ? 1 : 0), seats: new Map(), host: p, beat: Date.now() };
+      this.rooms.set(m.f, q); q.seats.set(0, p); p.room = q; this.tellRooms();
+    } else if (m.o === "join") {
+      const q = this.rooms.get(m.f); if (r && r !== q) this.leave(p);
+      if (!q || q === r) return this.say(p, { o: "nojoin" });
+      if (Date.now() - q.beat > STALL) this.leave(q.host);
+      if (!this.rooms.has(m.f)) return this.say(p, { o: "nojoin" });
+      const i = this.sit(q, p); if (i < 0) return this.say(p, { o: "nojoin" });
+      this.say(p, { o: "seat", f: q.f, n: q.size, i }); this.mates(q, p, { o: "came", i, c: this.card(p) });
+      for (const x of q.seats.values()) if (x !== p) this.say(p, { o: "who", c: this.card(x) });
+      this.tellRooms();
+    } else if (m.o === "quit") this.leave(p);
+    else if (r && r.host === p) {
+      if (m.o === "s" && m.m) { r.beat = Date.now(); this.mates(r, p, { o: "s", m: m.m }); }
+      else if (m.o === "v" && m.e) this.mates(r, p, { o: "v", e: m.e });
+      else if (m.o === "beat") r.beat = Date.now();
+      else if (m.o === "over") { for (const x of r.seats.values()) x.room = null; this.mates(r, p, { o: "over" }); this.rooms.delete(r.f); this.tellRooms(); }
+    } else if (r && (m.o === "i" || m.o === "a")) {
+      if (Date.now() - r.beat > STALL) { const h = r.host; this.say(h, { o: "drop" }); this.leave(h); return; }
+      for (const [i, x] of r.seats) if (x === p) this.say(r.host, m.o === "i" ? { o: "i", i, d: [num(m.d && m.d[0], 1), num(m.d && m.d[1], 1), m.d && m.d[2] ? 1 : 0] } : { o: "a", i, k: String(m.k || "").slice(0, 6) });
+    }
+  }
+}
+
+// POST /api/city {code, player}: checks the family with the database and hands back a one-minute ticket.
+// GET /api/city?l=<room>&t=<ticket>: the city's connection.
+export async function cityRoute(request, env, url, { rpc, body, json }) {
+  if (!env.CITY) return json({ error: "unavailable" }, 503);
+  if (request.method === "GET") {
+    if (request.headers.get("Origin") && new URL(request.headers.get("Origin")).host !== url.host) return json({ error: "origin" }, 403);
+    const l = url.searchParams.get("l") || "";
+    if (!/^[0-9a-f]{64}$/.test(l)) return json({ error: "bad_lobby" }, 400);
+    return env.CITY.get(env.CITY.idFromString(l)).fetch(request);
+  }
+  if (request.method !== "POST") return json({ error: "method" }, 405);
+  const b = await body(request);
+  const d = await rpc(env, "pr_duel_pass", { p_code: String(b.code || ""), p_player: String(b.player || "") });
+  const hero = HEROES.includes(d.hero) ? d.hero : "kian", card = { name: String(d.name || hero).slice(0, 24), hero };
+  const id = env.CITY.idFromName("academy:" + d.academy);
+  const t = await (await env.CITY.get(id).fetch("https://city/ticket", { method: "POST", body: JSON.stringify({ player: String(b.player), card }) })).json();
+  return json({ path: "/api/city?l=" + id.toString() + "&t=" + t.ticket });
+}
