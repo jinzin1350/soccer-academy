@@ -22,4 +22,4 @@ export function turf(p,l,W,L,lines,opt={}){ const S={gA:{value:null},gN:{value:n
   .replace('#include <normal_fragment_maps>',`if(on>.5){float fd=smoothstep(30.,4.,length(vViewPosition));vec2 n2=(texture2D(gN,vW.xz*sc).xy-.5)*.9*fd;${p.bump?'{vec2 q=vW.xz*1.15;float e=.22,h0=nn(q)*.7+nn(q*2.1)*.3;n2+=vec2(h0-(nn(q+vec2(e,0.))*.7+nn((q+vec2(e,0.))*2.1)*.3),-(h0-(nn(q+vec2(0.,e))*.7+nn((q+vec2(0.,e))*2.1)*.3)))*'+p.bump.toFixed(2)+'*smoothstep(60.,8.,length(vViewPosition));}':''}normal=normalize((viewMatrix*vec4(n2.x,1.,-n2.y,0.)).xyz);}`)};s0(m);m.customProgramCacheKey=()=>'turf'+(l.open||0)+(p.bump||0);
  Promise.all([pic(p.tex||'grass'),pic((p.tex||'grass')+'_n',0)]).then(([x,y])=>{S.gA.value=x;S.gN.value=y;m.userData.g=1;if(S.sm.value)S.on.value=1}); m.userData.sun=(t,r)=>{S.sm.value=t;S.rc.value.set(r[0],r[1],1/r[2],1/r[3]);if(m.userData.g)S.on.value=1}; return m }
 const s0=m=>{const f=m.onBeforeCompile;m.onBeforeCompile=s=>{f(s);s.fragmentShader=s.fragmentShader.replace('#include <emissivemap_fragment>','totalEmissiveRadiance+=lnG;')}};
-export {TIME,COARSE,pic};
+export {TIME,COARSE,pic,water};
