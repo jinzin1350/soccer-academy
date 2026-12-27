@@ -1,0 +1,5 @@
+// The movements, frame by frame (moves.bin). Made from the clips of "claudeball" by Taylor Beeston (MIT, see licenses/claudeball.txt), fitted to our players.
+import meta from './clips.json'; import {F} from './rig.js'; let A=null; const N=meta.n,L=meta.f,S=1/4096,{floor,max,min}=Math;
+export const loadClips=b=>{A=new Int16Array(b)}; export const FPS=24; export const len=n=>(meta.c[n][1]-1)/FPS;
+// writes the pose at time t; bat: where the knob is and where the barrel points
+export function sample(P,name,t,loop=false,bat=null){ const [o,n]=meta.c[name];let f=t*FPS;const m=n-1;if(loop){f%=m;if(f<0)f+=m}else f=max(0,min(m,f));const i=min(m-1,floor(f)),u=f-i,w=k=>o+(loop?(k+m)%m:max(0,min(m,k))),a=w(i-1),b=w(i),c=loop&&i+1===m?o:w(i+1),d=w(i+2),u2=u*u,u3=u2*u,h0=-.5*u3+u2-.5*u,h1=1.5*u3-2.5*u2+1,h2=-1.5*u3+2*u2+.5*u,h3=.5*u3-.5*u2; const at=j=>(A[j*L+a]*h0+A[j*L+b]*h1+A[j*L+c]*h2+A[j*L+d]*h3)*S; for(let j=0;j<F.N;j++)P[j]=at(j);if(bat)for(let j=0;j<6;j++)bat[j]=at(F.N+j);P.bat=null;P.ball=null;return P }

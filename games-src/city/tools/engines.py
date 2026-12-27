@@ -51,3 +51,31 @@ s=sub(s,"this.R=R.map((n,i)=>new Man(X,look(n,'me'),0,0,0));this.B=B.map((n,i)=>
 s=sub(s,"for(const m of this.all)if(m!==me)this.ai(m,dt);","for(const m of this.all)if(m!==me)m.hum?this.steer(m,m.hum,dt):this.ai(m,dt);"); s=sub(s,"if(m===this.me&&hypot(...this.joy)>.35)s+=2.2*(dx*this.joy[1]+dz*this.joy[0])/l","const J=m.hum||(m===this.me?this.joy:null);if(J&&hypot(...J)>.35)s+=2.2*(dx*J[1]+dz*J[0])/l")
 s=sub(s,"step(dt){const X=this.X,L=this.L,b=this.b,me=this.me,","step(dt){if(this.fix)this.me=this.R[0];const X=this.X,L=this.L,b=this.b,me=this.me,"); s=sub(s,"if(!me.b&&!this.pt&&me.m!=='poke')","if(!this.fix&&!me.b&&!this.pt&&me.m!=='poke')"); s=sub(s,"else if(this.press_)","") if "else if(this.press_)" in s else s
 wr(D+'cup.js',s)
+
+# ---- flag football
+def quiet(s): s=re.sub(r"import \* as SND from '[^']*';",'',s); s=s.replace('export const V=SND;','export const V={};'); s=re.sub(r"const mus=A\.createGain\(\);mus\.connect\(M\);SND\.attach\(A,mus\);SND\.tune\(\.\d+\)",'',s); return s.replace(';SND.soundOn(v)','')
+S=H+'flag/src/';D=E+'flag/'; os.makedirs(D,exist_ok=True)
+for f in ['actor','anim','ball','clips','drive','looks','moves','player','rig','world','sfx']:
+    s=rd(S+f+'.js').replace("'./games/","'./").replace("'hero-'","'flag-'"); wr(D+f+'.js',quiet(s) if f=='sfx' else s)
+for f in os.listdir(S):
+    if f.endswith('.json'): shutil.copy(S+f,D+f)
+s=rd(D+'actor.js'); s=sub(s,'.applyMatrix4(H.matrixWorld)','.applyMatrix4(H.matrixWorld);this.scene.worldToLocal(TV)'); wr(D+'actor.js',s)
+wr(D+'place.js',"// The flag field of the city, in yards of the game\nexport const YD=.9144,W=24.76,HW=W/2,GOAL=50*YD,MID=25*YD,EZ=5.71,NR=5*YD;\n")
+wr(D+'common.js',rd(S+'games/common.js').replace("'../","'./"))
+wr(D+'plays.js',rd(S+'games/plays.js').replace("'../","'./"))
+s=rd(S+'games/cup.js').replace("'../","'./"); s=sub(s,"class Play{","export class Play{",1); s=re.sub(r"export default \{.*",'',s)
+s=sub(s,"scr(s){return this.X.cam.matrixWorld.elements[0]*s>0?'R':'L'}","scr(s){return this.X.screen(s,1,this.z)[0]>this.X.screen(0,1,this.z)[0]?'R':'L'}")
+s=sub(s,"if(!b||this.over)return;const D=this.D;","if(!b||this.over)return;if(b==='G'){this.grab();return}const D=this.D;"); s=sub(s,'<div class="ring" hidden>','<div class="ring gr" data-b="G" hidden>')
+wr(D+'cup.js',s)
+s=rd(D+'drive.js'); s=sub(s,"new Man(X,look(n,t,true,ex),0,0,0)","new Man(X,n==='You'&&X.dress?.(0,0)||look(n,t,true,ex),0,0,0)"); wr(D+'drive.js',s)
+# ---- karate
+S=H+'karate/src/';D=E+'karate/'; os.makedirs(D+'fight',exist_ok=True)
+for f in ['actor','anim','clips','looks','moves','player','rig','sfx']:
+    s=rd(S+f+'.js').replace("'hero-'","'gi-'"); wr(D+f+'.js',quiet(s) if f=='sfx' else s)
+for f in os.listdir(S):
+    if f.endswith('.json'): shutil.copy(S+f,D+f)
+s=rd(D+'actor.js'); s=sub(s,"import {Robot} from './fight/robot.js'; import {dress} from './fight/gear.js'; ",''); s=sub(s,"look.robot?new Robot(look):new Player(look);if(look.acc)dress(this.pl,look.acc,look.b||look.boots,look.a);","new Player(look);"); wr(D+'actor.js',s)
+for f in ['core','fx','pad','pose','show','win','winhands']: wr(D+'fight/'+f+'.js',rd(S+'fight/'+f+'.js'))
+s=rd(D+'fight/show.js'); s=sub(s,"import {Magic,MC} from './magic.js';","const Magic=class{},MC=()=>'#fff';"); s=sub(s,'.applyMatrix4(p.tilt.matrixWorld)}','.applyMatrix4(p.tilt.matrixWorld);return this.S.X.scene.worldToLocal(o)}'); s=sub(s,'return o.copy(','o.copy('); wr(D+'fight/show.js',s)
+s=rd(S+'games/common.js').replace("'../","'./"); wr(D+'common.js',s)
+s=rd(S+'games/match.js').replace("'../","'./"); s=sub(s,"side('You',red?'red':'blue')","X.dress?.(0,0)||side('You',red?'red':'blue')"); wr(D+'match.js',s)
