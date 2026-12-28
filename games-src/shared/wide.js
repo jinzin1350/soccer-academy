@@ -2,6 +2,16 @@
 // frame that always lies on its side; the child turns the phone. Inside the app the frame is already there.
 (() => {
   const W = window; let top = false; try { top = W.top === W; } catch { /* framed by another site */ }
+  // opened from a door in the city: a yellow button leads back. It is large at first, then a small tab at the edge
+  if (/[?&]city=1/.test(location.search) && !(top && W.matchMedia && matchMedia("(pointer: coarse)").matches)) document.addEventListener("DOMContentLoaded", () => {
+    const b = document.createElement("button"); b.type = "button"; b.id = "toCity"; b.setAttribute("aria-label", "Back to the city");
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>City</span>';
+    b.style.cssText = "position:fixed;z-index:2147483000;left:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:4px;min-height:48px;margin:0;padding:0 14px 0 calc(6px + env(safe-area-inset-left));border:0;border-radius:0 15px 15px 0;background:#ffd23f;color:#10223a;font:800 18px/1 system-ui,sans-serif;box-shadow:0 0 0 3px #fff,0 4px 14px #0006;cursor:pointer;touch-action:manipulation";
+    const s = b.querySelector("span"); s.textContent = "Back to the city";
+    setTimeout(() => { s.textContent = "City"; b.style.fontSize = "14px"; b.style.minHeight = "44px"; b.style.padding = "0 9px 0 calc(1px + env(safe-area-inset-left))"; b.style.opacity = ".88"; }, 7000);
+    for (const n of ["pointerdown", "pointerup", "touchstart", "mousedown"]) b.addEventListener(n, (e) => e.stopPropagation());
+    b.onclick = () => { location.href = "/game/city/index.html"; }; document.body.append(b);
+  });
   if (!top || !W.matchMedia || !matchMedia("(pointer: coarse)").matches || location.hash === "#test") return;
   const url = location.href; document.write('<plaintext style="display:none">');   // the rest of this page is not needed out here
   const go = () => {

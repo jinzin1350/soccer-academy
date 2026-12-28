@@ -6,9 +6,14 @@ ARGS=["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","
 class W:
     def __init__(s,p,w=960,h=540,port=8870,q=1,touch=False,z='central'):
         serve(port); s.er=[]; s.b=p.chromium.launch(args=ARGS); c=s.b.new_context(viewport={'width':w,'height':h},has_touch=touch,is_mobile=touch); s.g=c.new_page(); s.g.on('pageerror',lambda e:s.er.append(str(e)[:600])); s.g.on('console',lambda m:s.er.append(m.text[:900]) if m.type in('error','warning') else 0); s.g.goto(f'http://127.0.0.1:{port}/game/city/index.html#test&q{q}&z={z}')
-        try: s.g.wait_for_function('window.__w',timeout=120000)
-        except Exception: print('ERR',s.er[:4]); raise SystemExit
+        try: s.wait('!!window.__w')
+        except Exception as x: print('ERR',str(x)[:300],s.er[:4]); raise SystemExit
         s.i=[]
+    def wait(s,q,t=120):
+        import time;e=time.time()+t
+        while not s.g.evaluate('()=>!!('+q+')'):
+            if time.time()>e: raise Exception('waited for '+q)
+            time.sleep(.2)
     def js(s,c,a=None): return s.g.evaluate(c,a)
     def free(s,p,t,f=56): s.js("([p,t,f])=>__w.free(p,t,f)",[p,t,f]); s.snap(0)
     def snap(s,d=1):
