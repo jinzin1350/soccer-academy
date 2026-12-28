@@ -12,15 +12,16 @@ import * as V from "../../shared/sound.js";
 import {makeShopArt,tier,NAMES} from './shop.js';
 import {online} from './online.js';
 import {spotOf,wallOf,judge,total,KICKS,TIME} from './duel.js';
-import {rush,catalog,fresh,owns,intent,simulate,apply,gear,charges,aimOf,world,goalie,stage,TOP,BEND} from './rules.js';
+import {makeSparks} from './sparks.js';import {dressRoom} from './locker.js';
+import {rush,catalog,SHOTS,BOOTS,COMBO,coinsOf,renew,fresh,owns,intent,simulate,apply,gear,aimOf,world,goalie,stage,TOP,BEND} from './rules.js';
 const linked=window.parent!==window&&window.name?.startsWith('glory/');
 const open=!linked&&window.parent!==window&&!!window.name?.startsWith('play/');   // the free games page: each player name has its own save there
 const KEY='kickademy.roadToGlory.v1.'+(linked||open?window.name:'local');
 function read(key){try{return JSON.parse(localStorage.getItem(KEY+key))}catch{return null}}
 function write(key,data){try{localStorage.setItem(KEY+key,JSON.stringify(data));return true}catch{return false}}
-let save=Object.assign(fresh(),linked?{}:read('.player')||{}),clips=read('.clips')||[],sound=read('.sound')!==false;
+const old_=linked?null:read('.player');let save=Object.assign(fresh(),old_&&!old_.v?{v:0}:{},old_||{}),gift=linked?0:renew(save),sound=read('.sound')!==false;
 let port=null,connected=!linked,busy=false,board=[],news=[],request=0,receive,issue='',pending=read('.pending');
-setSound(sound);
+setSound(sound);try{localStorage.removeItem(KEY+'.clips')}catch{}
 // a coach at your side: every line was recorded before
 const speak=t=>{const say=t.startsWith('Coach reward')?'You have a reward from your coach!':t.replace(/ [+]\d+$/,'').replace(/^GOAL!/,'Goal!'),fin=say.endsWith('! What a finish!');if(fin)V.goalCall(true,'');else if(V.has('g.'+say))V.say('g.'+say,2)};
 function skill(i){return !!save.kit['skill'+i]}
@@ -45,7 +46,7 @@ async function commit(cmd){
    let data=await ask(pending||{type:'read'});
    // the profile moved on (another phone, a coach's reward): the same kicks are sent once more on top of it
    if(data.conflict&&pending&&pending.type==='round'&&data.player.rev!==pending.rev){pending={...pending,rev:data.player.rev,key:crypto.randomUUID()};write('.pending',pending);data=await ask(pending)}
-   save=data.player;board=data.board||[];news.push(...(data.news||[]));connected=true;
+   save=data.player;gift+=data.back||0;board=data.board||[];news.push(...(data.news||[]));connected=true;
    pending=null;write('.pending',null);
    if(data.conflict){issue='Profile changed. Retry this action.';return false}
   }
@@ -95,6 +96,7 @@ function resize() {
   lens = camera.aspect > 1.2 ? 1.5 : 1;
   camera.fov = lens > 1 ? 29 : Math.max(42, Math.min(72, vf));
   camera.updateProjectionMatrix();
+  sparks?.resize(h*quality.ratio);roomSparks?.resize(h*quality.ratio);
   swipe.width = w * Math.min(2, window.devicePixelRatio || 1); swipe.height = h * Math.min(2, window.devicePixelRatio || 1);
 }
 const swipe = document.getElementById("swipe");
@@ -107,6 +109,7 @@ const ballMesh = makeBallMesh(); scene.add(ballMesh);
 const trail = makeTrail(); scene.add(trail.mesh);
 const guide = makeGuide(); scene.add(guide.mesh);
 const burst = makeBurst(); scene.add(burst.mesh);
+const sparks = makeSparks(scene);
 
 function dispose(root){
  root.removeFromParent();root.traverse(m=>{
@@ -126,31 +129,12 @@ const target=new THREE.Mesh(new THREE.TorusGeometry(.57,.055,8,48),new THREE.Mes
 scene.add(target);
 const room=new THREE.Scene(),roomCam=new THREE.PerspectiveCamera(35,1,.1,45);
 room.background=new THREE.Color(0x111e3b);
-const roomSky=new THREE.HemisphereLight(0xe8faff,0x829ad5,1.7);room.add(roomSky);
+const roomSky=new THREE.HemisphereLight(0xfff0dc,0xb0763a,.9);room.add(roomSky);
 // a coloured spotlight behind whatever is for sale
 const halo=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{c:{value:new THREE.Color(0x2f6fd6)},t:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform vec3 c;uniform float t;void main(){float r=length(u),a=atan(u.y,u.x);float ray=.5+.5*sin(a*9.+t*.5);float k=smoothstep(1.,.05,r);gl_FragColor=vec4(c*(1.1+.5*ray*k)+vec3(.35)*smoothstep(.45,.0,r),k*(.62+.22*ray));}'}));halo.position.z=-.8;halo.visible=false;room.add(halo);
-const keyLight=new THREE.DirectionalLight(0xfff4e5,2.1);keyLight.position.set(2,3,4);room.add(keyLight);
-const rim=new THREE.DirectionalLight(0x3dffff,2);rim.position.set(-2,1,-3);room.add(rim);
-function box(x,y,z,w,h,d,c,glow=false){
- const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),glow?new THREE.MeshBasicMaterial({color:c,toneMapped:false}):new THREE.MeshStandardMaterial({color:c}));
- m.position.set(x,y,z);room.add(m);return m;
-}
-box(0,-.05,0,18,.1,10,0x213560);
-for(let j=-5;j<=5;j++){
- box(j*1.46,1,-1.62,1.44,5,.14,0x132953);
- box(j*1.46+.72,1,-1.32,.05,5,.57,0x080f24);
- box(j*1.46+.72,1,-1.02,.018,5,.02,0x57dffb,true);
- for(let i=0;i<4;i++)box(j*1.46,1.98+i*.052,-1.54,.62,.015,.05,0x081326);
- if(j)for(let y of [.25,1.16,2.08])box(j*1.46,y,-1.22,1.4,.06,.64,0x354365);
-}
-const cups=[];
-for(let i=0;i<6;i++){
- const cup=new THREE.Group(),mat=new THREE.MeshStandardMaterial({color:0xffb614,roughness:.32,metalness:.24});
- for(const [top,bottom,h,y] of [[.17,.08,.24,.29],[.036,.05,.14,.12],[.13,.145,.05,.035],[.18,.17,.03,.42]]){
- const m=new THREE.Mesh(new THREE.CylinderGeometry(top,bottom,h,20),mat);m.position.y=y;cup.add(m)}
- for(const x of [-.16,.16]){const handle=new THREE.Mesh(new THREE.TorusGeometry(.085,.014,6,18),mat);handle.position.set(x,.31,0);cup.add(handle)}
- cup.position.set((i%2?1:-1)*(i<4?1.14:1.77),i<2?.28:1.19,-1.08);room.add(cup);cups.push(cup);
-}
+const keyLight=new THREE.DirectionalLight(0xffe9cc,2.3);keyLight.position.set(2.2,5.5,4.5);room.add(keyLight);
+const rim=new THREE.DirectionalLight(0xffc27a,1.5);rim.position.set(-3,4,-4);room.add(rim);
+let roomOn=false;
 const spot=new THREE.Vector3(),look=[0,0,4];
 let kit={},turn=0;
 // everything the player has on, for a set of choices
@@ -159,14 +143,13 @@ function outfit(kit){
  return {shirt,trim:['#ffffff','#ffffff','#c4fa46','#ff3d6e','#10142e'][n],style:['stripes','sash','chev','fade','bolt'][n],shorts:['#101d52','#ffffff','#19213b','#10142e','#10142e'][n],socks:shirt,boots:val('Boots'),bootKind:kit.Boots||0,...pickedHero().look,hair:kit.Hair?val('Hair'):pickedHero().look.hairColor,cut:pickedHero().look.hair,gloves:val('Gloves')||undefined,band:kit.Bands?val('Bands'):undefined,number:save.number,name:save.tag};
 }
 const art=makeShopArt(renderer,outfit);
-function picture(c,i){const row=catalog[c][i],me=c==='Shots'||c==='Balls'||c==='Skills'?'':pickedHero().id+save.number+save.tag+(c==='Kits'?'':c==='Moves'||c==='Gloves'?save.kit.Kits||0:''),key=(c+i+me).replace(/[^\w]/g,'_');
+function picture(c,i){const row=c==='Shots'?[SHOTS[i][0],[0,250,900,400,600,750,2000][i],SHOTS[i][1]]:catalog[c][i],me=c==='Shots'||c==='Balls'||c==='Skills'?'':pickedHero().id+save.number+save.tag+(c==='Kits'?'':c==='Moves'||c==='Gloves'?save.kit.Kits||0:''),key=(c+i+me).replace(/[^\w]/g,'_');
  const src=art.get(key,{cat:c,i,cost:row[1],kit:c==='Shots'?{color:row[2]}:{...save.kit,Bands:c==='Hair'?0:save.kit.Bands,[c]:i}});return '<img class="art'+(src?' in':'')+'" data-art="'+key+'" alt="" '+(src?'src="'+src+'"':'')+'>'}
 function dress(preview=null){
  kit={...save.kit,...preview};
  if(kicker)kicker.free();
  kicker=makePlayer(outfit(kit));
- if(page==='Shop'&&cat==='Shots'&&G.state==='hub')tint(pick);else dressBall();
- cups.forEach((m,i)=>m.visible=!!save.stars[finals[i]-1]);
+ if(page==='Locker'&&cat==='Shots'&&G.state==='hub')tint(pick);else dressBall();
 }
 function colorCycle(){ballMesh.material.userData.t.value=time;if(kit.Balls===5&&ballMesh.material.userData.skin.value===5)trail.mesh.material.uniforms.color.value.setHSL(time*.5%1,1,.6)}
 function view(cam,centerX,centerY,height){
@@ -175,38 +158,42 @@ function view(cam,centerX,centerY,height){
  cam.setViewOffset(w,h,w/2-centerX,h/2-centerY,w,h);cam.updateProjectionMatrix();
 }
 let heroRect;
+let glad=0;
 function drawRoom(dt){
  const {x,y,width:w,height:h}=heroRect;
- const home=page==='Journey',cam=roomCam;
- const Z={Kits:[1.18,1.35],Boots:[.13,.62],Hair:[1.66,.86],Bands:[1.66,.86],Gloves:[1.12,1.25],Balls:[.15,.5],Shots:[.42,1.15],Skills:[.98,2.27],Moves:[1.05,2.75]}[page==='Shop'?cat:'']||[.94,2.27],height=window.innerHeight*Z[1]/Math.max(100,h),orbOnly=page==='Shop'&&(cat==='Balls'||cat==='Shots');
+ const home=page==='Journey',lk=page==='Locker',cam=roomCam,C=lk?cat:'';
+ const Z={Kits:[1.12,1.75],Boots:[.20,.86],Hair:[1.60,1.12],Bands:[1.60,1.12],Gloves:[1.10,1.55],Balls:[.62,1.5],Shots:[.80,1.7],Moves:[1.05,2.75]}[C]||[.98,2.35],height=window.innerHeight*Z[1]/Math.max(100,h),orbOnly=C==='Balls'||C==='Shots';
  view(cam,x+w*(home?.765:.5),y+h*.51,height);
- cam.position.set(0,cat==='Boots'&&page==='Shop'?.75:1.16,4);cam.lookAt(0,Z[0],0);
+ cam.position.set(0,C==='Boots'?.75:1.16,4);cam.lookAt(0,Z[0],0);
  kickerIdle(kicker,spot,look,time,save.foot);
- const face=turn+(home?-.52:page==='Shop'&&cat==='Boots'?-.95:-.3)+.17*Math.sin(time*1.3);kicker.root.rotation.y=face;smile(kicker,.55,.05);blink(kicker,dt);
- if(page==='Shop'&&cat==='Moves')celebrate(kicker,kit.Moves||0,(time%2)/2,spot.x,spot.z,face);
- kicker.root.visible=!orbOnly;halo.visible=page==='Shop';roomSky.intensity=page==='Shop'?2.7:1.7;keyLight.position.x=page==='Shop'?-1.2:2;
- if(halo.visible){halo.position.y=Z[0];halo.scale.setScalar(Z[1]*1.75);halo.material.uniforms.t.value=time;halo.material.uniforms.c.value.set(['#2f6fd6','#1fa57a','#8b46e0','#f0a51c','#12b7d8'][cat==='Skin'?0:tier(catalog[cat][pick][1])])}
- ballMesh.visible=page!=='Shop'||orbOnly||cat==='Skills'||cat==='Moves';
+ const face=turn+(home?-.52:C==='Boots'?-.95:-.3)+.17*Math.sin(time*1.3);kicker.root.rotation.y=face;smile(kicker,.55,.05);blink(kicker,dt);
+ if(glad>0){glad-=dt;celebrate(kicker,kit.Moves||0,1-Math.max(0,glad)/1.5,spot.x,spot.z,face)}else if(C==='Moves')celebrate(kicker,kit.Moves||0,(time%2)/2,spot.x,spot.z,face);
+ kicker.root.visible=!orbOnly;halo.visible=orbOnly||C==='Skills';
+ if(halo.visible){halo.position.set(0,C==='Skills'?1.05:Z[0],-.8);halo.scale.setScalar(Z[1]*(C==='Skills'?1.9:1.25));halo.material.uniforms.t.value=time;halo.material.uniforms.c.value.set(C==='Shots'?SHOTS[pick][1]:C==='Balls'?['#2f6fd6','#1fa57a','#8b46e0','#f0a51c','#12b7d8'][tier(catalog.Balls[pick][1])]:'#f0a51c')}
+ ballMesh.visible=!lk||orbOnly||cat==='Skills'||cat==='Moves'||cat==='Skin'||cat==='Cups';
  ballMesh.position.set(-.37,.143,.19);ballMesh.scale.setScalar(1.3);ballMesh.rotation.y=time*.75;
- trail.mesh.visible=page==='Shop'&&cat==='Shots';
- if(orbOnly&&cat==='Balls'){ballMesh.position.set(0,.16,0);ballMesh.rotation.x=.3}
- if(orbOnly&&cat==='Shots'){ // the shot, flown again and again
-  const q=time%2.1/1.25,u=Math.min(1,q),b=ballMesh.position,W=.42;if(q<(drawRoom.q||0))trail.clear();drawRoom.q=q;
-  const X=-W+2*W*u,Y=.14;b.set(X,Y+.5*u,0);
-  if(pick===1)b.set(-W*.6+1.0*W*u-Math.sin(Math.PI*u)*.34,Y+.62*u,0);
+ trail.mesh.visible=C==='Shots';
+ if(C==='Balls'){ballMesh.position.set(0,.62+.04*Math.sin(time*2),0);ballMesh.scale.setScalar(4.2);ballMesh.rotation.x=.3}
+ if(C==='Shots'){ // the shot, flown again and again
+  const q=time%2.1/1.25,u=Math.min(1,q),b=ballMesh.position,W=.5;if(q<(drawRoom.q||0)){trail.clear();if(roomSparks)roomSparks.boom(pick,{x:-W,y:.55,z:0},26)}drawRoom.q=q;
+  const X=-W+2*W*u,Y=.5;b.set(X,Y+.5*u,0);
+  if(pick===1)b.set(-W*.6+1.0*W*u-Math.sin(Math.PI*u)*.4,Y+.66*u,0);
   if(pick===2){const v=Math.min(1,q*2.2);b.set(-W+2*W*v,Y+.55*v,0)}
-  if(pick===3)b.set(X,Y+Math.sin(Math.PI*Math.pow(u,.62))*.62,0);
-  if(pick===4)b.set(X+.07*Math.sin(u*22),Y+.52*u+.06*Math.cos(u*19),0);
+  if(pick===3)b.set(X,Y+Math.sin(Math.PI*Math.pow(u,.62))*.66,0);
+  if(pick===4)b.set(X+.07*Math.sin(u*22),Y+.52*u+.07*Math.cos(u*19),0);
   if(pick>4){const v=Math.min(1,q*1.8);b.set(-W+2*W*v,Y+.34*v+.1*Math.sin(v*3),0)}
-  ballMesh.scale.setScalar(1.05);ballMesh.rotation.x=-time*9;for(let i=0;i<1;i++)trail.push(b);trail.fade=1;trail.update(cam);
- }
+  ballMesh.scale.setScalar(1.35);ballMesh.rotation.x=-time*9;trail.push(b);trail.fade=1;trail.update(cam);
+  if(roomSparks){if(q<1)roomSparks.trail(pick,b,null,dt*.6);roomSparks.step(dt,cam)}
+ }else if(roomSparks)roomSparks.clear(),roomSparks.step(0,cam);
  colorCycle();
  if(home){
   kicker.root.position.z=16;ballMesh.position.z+=16;
   cam.position.z+=16;
   W.update(time,dt);W.render(scene,cam);
- }else W.render(room,cam);
+ }else{const ex=renderer.toneMappingExposure;renderer.toneMappingExposure=1.18;W.render(room,cam);renderer.toneMappingExposure=ex}
 }
+let roomSparks=null;
+function openRoom(){if(roomOn)return;roomOn=true;roomSparks=makeSparks(room,160,.42);roomSparks.resize(window.innerHeight*quality.ratio);dressRoom(room,renderer)}
 
 let wallMeshes = [];
 
@@ -354,9 +341,10 @@ function shotFromSwipe(pts, final) {
     else if(G.L.empty&&!G.L.sheet&&!G.L.ring||G.L.aid>=2){tx=clamp(tx,-3.21,3.21);ty=clamp(ty,.22,2.09)}
     else if(G.L.aid&&(G.L.n<16||G.miss>0)){ty=clamp(ty,.17,2.23);tx=clamp(tx,-3.48,3.48)}
   }
+  if(!G.L.mate&&!G.L.swing){tx=clamp(tx,-3.45,3.45);ty=clamp(ty,.17,2.22)}
   if(G.L.long)speed=Math.max(speed,27.5); if(G.L.swing)speed=Math.max(27,speed); if(G.L.mate)speed=Math.max(23.5,speed);
   const at=Math.round(((G.clock||0)+KICK_AT)*1000)/1000,moving=G.wall.some(m=>m.mv);
-  return intent(G.L,[tx,ty,speed,wy,top,G.power&&!fair()?G.power:0,moving?at:0]);
+  return intent(G.L,[tx,ty,speed,wy,top,G.power||0,moving?at:0]);
 }
 
 function drawSwipe(fade = 1) {
@@ -414,7 +402,7 @@ function updateGuide() {
 function startKick(shot) {
   G.shot = shot; G.state = "runup"; G.kickT = 0; G.rec = [];
   G.plan = fitPlan(kicker, planKick(G.L.ball, shot, footNow(), G.kickFrom), G.L.ball, shot);
-  if(shot.s){G.left--;G.power=0;toast(catalog.Shots[shot.s][0]+'!','super')}else toast(STRIKE_NAME[G.plan.type], "tag");
+  if(shot.s){if(!(G.mode==='duel'&&duel.who==='rival'))G.used.add(shot.s);G.power=0}else toast(STRIKE_NAME[G.plan.type], "tag");
   drawPower();G.S=stage(G.L,shot);G.ball=G.S.b;G.K=G.S.world.keeper||G.K;G.meet=G.headAt=null;
   if(G.L.mate){const q=stage(G.L,shot);for(let i=0;i<900&&!q.result&&!q.flags.head;i++)P.step(q,1/240);if(q.flags.head){G.meet=q.time;G.headAt=[...q.b.p]}}
   sfx.tension();
@@ -426,6 +414,7 @@ function launch() {
   const b = G.ball;
   b.v = [...G.shot.v]; b.w = [...G.shot.w]; b.knuckle = G.shot.knuckle; b.blast = G.shot.blast; b.t = 0; tint(G.shot.s);
   sfx.kick(G.shot.speed / 28);
+  if(G.shot.s){const p=ballMesh.position;sparks.boom(G.shot.s,{x:p.x,y:Math.max(.06,p.y-.05),z:p.z});shake=.45;superName(G.shot.s);flash(SHOTS[G.shot.s][1]);sfx.thud(1)}
   G.state = "flight"; G.flightT = 0; G.timeScale = SLOW_RATE;
   trail.clear();
 }
@@ -452,17 +441,19 @@ function spinBall(dt) {
 }
 
 // ---- super shots
-function tint(s){const c=s?catalog.Shots[s][2]:null;ballMesh.scale.setScalar(s?1.12:1);if(c){trail.mesh.material.uniforms.color.value.set(c).multiplyScalar(1.7);ballMesh.material.userData.skin.value=0;ballMesh.material.color.set(c).lerp(new THREE.Color(0xffffff),.35)}else dressBall()}
+function tint(s){const c=s?SHOTS[s][1]:null;ballMesh.scale.setScalar(s?1.12:1);if(c){trail.mesh.material.uniforms.color.value.set(c).multiplyScalar(1.7);ballMesh.material.userData.skin.value=0;ballMesh.material.color.set(c).lerp(new THREE.Color(0xffffff),.35)}else dressBall()}
 function dressBall(){const n=kit.Balls||0;ballMesh.material.userData.skin.value=n;ballMesh.material.color.setHex(0xffffff);trail.mesh.material.uniforms.color.value.set(catalog.Balls[n][2])}
 function knock(i,v){const m=wallMeshes[i];if(m&&!m.down){const l=Math.hypot(v[0],v[2]);m.down={t:0,x:v[0]/l,z:v[2]/l,s:(i%2?1:-1)*(.5+i*.2)}}}
 function tumble(m,dt){const d=m.down;d.t+=dt;const k=Math.min(1,d.t/.75),q=1-(1-k)*(1-k),o=m.root;o.rotation.order='YXZ';o.position.x+=d.x*2.6*q-d.z*d.s*q;o.position.z+=d.z*2.6*q+d.x*d.s*q;o.position.y+=Math.sin(Math.PI*k)*.85+.12*k;o.rotation.x=-1.52*Math.min(1,k*1.25);o.rotation.y+=d.s*q*.9}
 const free=()=>G.mode==='practice';
+// the super shots of this round: every one works once
+const noSuper=()=>!!(G.L.mate||G.L.swing||G.L.sheet||G.L.ring);
 function drawPower(){
- const e=$('#power'),own=catalog.Shots.map((_,i)=>i).filter(i=>i&&(free()||owns(save,'Shots',i)));
- e.hidden=G.state!=='aim'||fair()||!!G.L.mate||!!G.L.swing||!!G.L.sheet||!!G.L.ring;if(e.hidden)return;
- if(!own.length){e.innerHTML=G.wall.length>1?btn('shots','<i class="orb" style="--c:#ffe23d">✦</i><span>Get super shots</span>','get'):'';return}
- e.innerHTML='<small>'+(free()?'TRY ANY':G.left>0?'SUPER SHOT · '+G.left+' LEFT':'USED THIS ROUND')+'</small><div>'+own.map(i=>btn('super'+i,'<i class="orb" style="--c:'+catalog.Shots[i][2]+'">'+orbs[i]+'</i><span>'+catalog.Shots[i][0]+'</span>',G.power===i?'on':'',(!free()&&G.left<=0?'disabled ':'')+'aria-pressed="'+(G.power===i)+'"')).join('')+'</div>';
+ const e=$('#power');e.hidden=G.state!=='aim'||noSuper()||G.mode==='duel'&&duel&&duel.who==='rival';if(e.hidden)return;
+ e.innerHTML='<small>SUPER SHOTS</small><div>'+SHOTS.map((x,i)=>i?btn('super'+i,'<i class="orb" style="--c:'+x[1]+'">'+orbs[i]+'</i><span>'+x[0]+'</span>',(G.power===i?'on':'')+(G.used.has(i)&&!free()?' gone':''),(G.used.has(i)&&!free()?'disabled ':'')+'aria-pressed="'+(G.power===i)+'"'):'').join('')+'</div>';
 }
+function superName(i){const e=$('#super');e.hidden=false;e.style.setProperty('--c',SHOTS[i][1]);e.innerHTML='<b>'+SHOTS[i][0]+'!</b>';e.className='';void e.offsetWidth;e.className='go';clearTimeout(superName.t);superName.t=setTimeout(()=>e.hidden=true,1500)}
+function flash(c){const e=$('#flash');e.style.setProperty('--c',c);e.className='';void e.offsetWidth;e.className='go'}
 const orb=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>',orbs=['',orb('M5 21C3 12 9 4 19 4m-5-2 5 2-3 5'),orb('M13 2L5 14h6l-1 8 9-13h-6z'),orb('M3 19C6 4 14 3 17 15m-4-2 4 4 3-5'),orb('M6 21V10a6 6 0 0112 0v11l-3-2-3 2-3-2zM10 10v1m4-1v1'),orb('M3 5h7v5H3zM14 5h7v5h-7zM3 14h5l2 3-2 3H3zM21 14h-4l-2 3 2 3h4z'),orb('M4 18L3 7l5 4 4-7 4 7 5-4-1 11z')];
 let shake = 0;
 function onEvent(ev) {
@@ -488,12 +479,12 @@ const STRIKE_NAME = { inside: "Inside of the foot", outside: "Outside of the foo
 const WORDS = { goal: "GOAL!", save: "Saved!", wall: "Hit the wall", post: "Off the post!", over: "Over the bar", wide: "Wide", short: "Too soft", sheet: "Hit the sheet", noring: "Through the hoop first!" };
 
 function readyKick() {
-  G.state = "aim"; G.power=G.L.mate||G.L.swing||G.L.sheet||G.L.ring?0:G.want||0; G.want=0; tint(0); touch = null; kicker.mood=null; drawSwipe();
+  G.state = "aim"; G.power=noSuper()?0:G.want||0; G.want=0; tint(G.power); touch = null; kicker.mood=null; drawSwipe();
   G.ball = P.makeBall(G.L.ball); G.S = null;
   G.K = goalie(G.L);
   ballMesh.position.set(...G.L.ball); ballMesh.quaternion.identity();
   kicker.root.position.copy(G.kickFrom); kicker.root.visible = true;
-  trail.clear(); guide.hide(); W.cheer.value = 0;
+  trail.clear(); sparks.clear(); guide.hide(); W.cheer.value = 0;
   aimCamera(false);
   hudUpdate();drawPower();
   document.body.dataset.state = "play";
@@ -514,6 +505,7 @@ function frame(now) {
   if(G.state==='over'){return}
   if(G.state==='dance'){dance(dt);return}
   if(G.state==='aim'&&target.visible)target.rotation.z=time;
+  if(G.power&&(G.state==='aim'))sparks.charge(G.power,ballMesh.position,dt);
   if(G.state==='aim'){aimCamera(true);if(!G.paused)G.clock=(G.clock+dt)%(G.wall[0]&&G.wall[0].mv?G.wall[0].mv[2]*8:20)}
   autoQuality(dt);
   if(G.mode==='duel')duelClock();
@@ -526,7 +518,7 @@ function frame(now) {
     if (G.kickT >= KICK_AT) { impactFrame = true; acc = 0; launch(); }
   } else if (G.state === "aim" || G.state === "idle") {
     if (G.L) kickerIdle(kicker, G.kickFrom, G.L.ball, time, footNow());
-  } else if (G.plan && G.state !== "replay") {
+  } else if (G.plan) {
     G.kickT += dt * (G.state === "flight" || G.state === "result" ? G.timeScale : 1);
     kickerAt(kicker, G.plan, G.kickT, time);
   }
@@ -542,15 +534,14 @@ function frame(now) {
     G.flightT += sdt;
     const was=ballMesh.position.clone();ballMesh.position.set(...b.p);
     trail.push(ballMesh.position);
+    if(G.shot.s&&!G.S.result)sparks.trail(G.shot.s,b.p?{x:b.p[0],y:b.p[1],z:b.p[2]}:ballMesh.position,b.v,Math.max(sdt,dt*.35));
     keeperPose(keeper, G.K, time, G.flightT, b, G.S.result&&G.S.result.kind==="goal");if(G.K.caught)ballMesh.position.copy(was).lerp(keeper.ballAt,1-Math.exp(-dt*G.timeScale*18));
     if (G.state === "flight" && G.S.result) finish(G.S.result);
     if (G.state === "result") {
       G.resultT += dt;
       trail.fade = Math.max(0, 1 - G.resultT / 2);
-      if (G.resultT > (G.S.result.kind === "goal" ? 1.45 : 1.35)) { hideBig(); afterResult(); }
+      if (G.resultT > (G.S.result.kind === "goal" ? 1.9 : 1.35)) { hideBig(); afterResult(); }
     }
-  } else if (G.state === "replay") {
-    replayStep(dt);
   } else {
     keeperPose(keeper, G.K || { bx: 0, by: 0, th: 0, z: 0.45, mode: "ready", crouch: 0 }, time, G.state==="runup"?G.kickT-KICK_AT:-9, G.ball||(G.L&&{p:G.L.ball}));
   }
@@ -560,14 +551,14 @@ function frame(now) {
   if(hoopMesh){const u=hoopMesh.userData;hoopMesh.visible=G.state==='aim'||G.state==='runup'||camera.position.distanceTo(hoopMesh.position)>7;u.hit=Math.max(0,u.hit-dt*1.2);u.ring.material.color.setHex(u.hit||G.S&&G.S.flags.ring?0x7dff4a:0xffb01f);u.ring.scale.setScalar(1+.12*Math.sin(u.hit*18)*u.hit+(G.state==='aim'?.025*Math.sin(time*4):0))}
   mark.visible=!!(G.L&&G.L.mate&&(G.state==='aim'||G.state==='runup'));if(mark.visible){mark.position.set(pal.root.position.x,2.75+.12*Math.sin(time*5),pal.root.position.z);mark.rotation.y=time*2;mark.children[1].position.y=.03-mark.position.y}
   if(sheetMesh)shakeSheet(sheetMesh,dt*(G.timeScale||1));
-  if(pal&&G.state!=='replay'){friend(pal,palAt(G.L,G.headAt),time,G.state==='runup'?G.kickT-KICK_AT:since<0?-9:since,G.meet??null,G.state==='flight'&&!G.S.flags.head?G.ball.p:G.S&&G.S.flags.head?[0,0,0]:G.L.ball);blink(pal,dt);smile(pal,G.S&&G.S.result&&G.S.result.kind==='goal'?1:.3,.05)}
-  wallMeshes.forEach((m,i)=>{if(G.state!=='replay'){const w=G.wall[i];if(w&&(w.mv||w.jump)&&!m.down){const q=P.manAt(w,at,since);m.at[0]=q[0];m.at[1]=q[1];m.up=q[2]}}if(m.thing){if(m.down)tumble(m,dt*(G.timeScale||1));return}blink(m,dt);wallAt(m,...m.at,time,i,m.down?1:brace);if(m.up)m.root.position.y=m.up;if(m.down)tumble(m,dt*(G.timeScale||1))});blink(kicker,dt);blink(keeper,dt);
+  if(pal){friend(pal,palAt(G.L,G.headAt),time,G.state==='runup'?G.kickT-KICK_AT:since<0?-9:since,G.meet??null,G.state==='flight'&&!G.S.flags.head?G.ball.p:G.S&&G.S.flags.head?[0,0,0]:G.L.ball);blink(pal,dt);smile(pal,G.S&&G.S.result&&G.S.result.kind==='goal'?1:.3,.05)}
+  wallMeshes.forEach((m,i)=>{{const w=G.wall[i];if(w&&(w.mv||w.jump)&&!m.down){const q=P.manAt(w,at,since);m.at[0]=q[0];m.at[1]=q[1];m.up=q[2]}}if(m.thing){if(m.down)tumble(m,dt*(G.timeScale||1));return}blink(m,dt);wallAt(m,...m.at,time,i,m.down?1:brace);if(m.up)m.root.position.y=m.up;if(m.down)tumble(m,dt*(G.timeScale||1))});blink(kicker,dt);blink(keeper,dt);
   updateCamera(dt);
   updateGuide();
   if (touch) { if (touch.done) { touch.fade -= dt * 3; drawSwipe(Math.max(0, touch.fade)); if (touch.fade <= 0) { touch = null; drawSwipe(); } } else drawSwipe(); }
   W.cheer.value = Math.max(0, W.cheer.value - dt * 0.22);
   W.update(time, dt);
-  burst.update(dt * (G.timeScale || 1), time);
+  burst.update(dt * (G.timeScale || 1), time);sparks.step(dt,camera);
   trail.update(camera);
   W.render(scene, camera);
 }
@@ -655,12 +646,12 @@ const btn=(action,body,cls='',attr='')=>`<button type="button" class="${cls}" da
 const ico=(action,id)=>btn(action,icon(id),'icon','aria-label="'+id+'"');
 const stars=n=>[1,2,3].map(i=>'<span class="'+(i<=n?'lit':'dim')+'">★</span>').join('');
 const amount=n=>coin+' '+n;
-const tabs=['Journey','Shop','Locker','Cup'];
+const tabs=['Journey','Locker','Cup'],TAB={Journey:'Play',Locker:'Locker',Cup:'Weekly Cup'};
 let net=null,duel=null,D=null,asking=null,hallOpen=false;
-let page=location.hash==='#shop'?'Shop':'Journey',cat='Shots',pick=1,selected=save.unlocked-1,region=level(selected).r,playing=false;
+let page=location.hash==='#shop'?'Locker':'Journey',cat='Kits',pick=save.kit.Kits||0,selected=save.unlocked-1,region=level(selected).r,playing=false;
 function home(where='Journey',reset=true){V.tune(.45);duel=null;$('#vs').hidden=$('#clock').hidden=true;
  G.mode='menu';G.state='hub';G.paused=false;G.plan=null;touch=null;drawSwipe();guide.hide();trail.clear();target.visible=false;
- hideBig();hideHint();overlay.hidden=hudBar.hidden=true;hub.hidden=false;
+ hideBig();hideHint();overlay.hidden=hudBar.hidden=true;hub.hidden=false;$('#power').hidden=true;G.power=0;
  page=where;turn=0;playing=false;
  if(reset){selected=save.unlocked-1;region=level(selected).r}
  render();net?.state();
@@ -670,22 +661,22 @@ function render(){
  const ease=easeOf(save,selected),L=level(selected,save.age,false,0,0,ease),xp=save.xp,rank=1+Math.floor(xp/250);
  const total=save.stars.reduce((a,b)=>a+(b||0),0);
  const home=page==='Journey';
- const banner=home?`<div class="brand"><small>★ &nbsp; FREE KICK &nbsp; ★</small><h1>ROAD TO<br><em>GLORY</em></h1><div class="subtitle">From rookie to football legend</div></div>`:`<div class="side"><small>${page==='Shop'?'TRY ON':page==='Locker'?'MY PLAYER':'WEEKLY'}</small><h2>${page}</h2><b>${page==='Shop'?cat:save.tag+' #'+save.number}</b></div>${ico('flip','flip')}`;
- hub.dataset.page=page;
- hub.innerHTML=`<div id="head"><div class="top"><b class="badge">${rank}</b><div class="xp"><strong>${save.tag}</strong> <small>${xp%250} / 250 XP</small><div><i style="width:${xp%250/2.5}%"></i></div></div>${btn('Shop',amount(save.coins),'wallet')}${ico('settings','settings')}${linked?ico('exit','exit'):''}</div>
- <div id="hero">${banner}</div></div>
- <div id="body"><div class="inner">${issue?'<div class="notice">'+issue+'</div>':''}
- ${!connected?'<h2>Academy sync</h2><p>Waiting for your player profile.</p>'+btn('sync','Try again','primary'):
- home?journey(L,total):page==='Shop'?shop():page==='Locker'?locker(total):cup()}</div></div>
- <nav>${tabs.map(name=>btn(name,icon(name)+name,name===page?'active':'')).join('')}</nav>`;
+ hub.dataset.page=page;const wait=!connected?'<h2>Academy sync</h2><p>Waiting for your player profile.</p>'+btn('sync','Try again','primary'):'';
+ if(home)hub.innerHTML=`<div id="head"><div class="top"><b class="badge">${rank}</b><div class="xp"><strong>${save.tag}</strong> <small>${xp%250} / 250 XP</small><div><i style="width:${xp%250/2.5}%"></i></div></div>${btn('Coins',amount(save.coins),'wallet')}${ico('settings','settings')}${linked?ico('exit','exit'):''}</div>
+ <div id="hero"><div class="brand"><small>★ &nbsp; FREE KICK &nbsp; ★</small><h1>ROAD TO<br><em>GLORY</em></h1><div class="subtitle">From rookie to football legend</div></div></div></div>
+ <div id="body"><div class="inner">${issue?'<div class="notice">'+issue+'</div>':''}${wait||journey(L,total)}</div></div>
+ <nav>${tabs.map(name=>btn(name,icon(name)+TAB[name],name===page?'active':'')).join('')}</nav>`;
+ else{openRoom();hub.innerHTML=`<div id="hero"></div><div class="ltop">${btn('Journey','‹','back','aria-label="Back"')}<div class="plate"><b>${save.tag}</b><i>${save.number}</i></div>${page==='Locker'&&!['Balls','Shots'].includes(cat)?ico('flip','flip'):''}</div>
+ <section class="panel">${wait?'<div class="pg">'+wait+'</div>':page==='Locker'?locker(total):cup()}</section>`}
  heroRect=$('#hero').getBoundingClientRect();
- dress(page==='Shop'&&cat!=='Skills'?{[cat]:pick}:null);
+ dress(page==='Locker'&&!['Skills','Shots','Skin','Cups'].includes(cat)?{[cat]:pick}:null);
  const place=home?scene:room;place.add(kicker.root,ballMesh);(home?scene:room).add(trail.mesh);trail.clear();keeper.root.visible=false;wallMeshes.forEach(m=>m.root.visible=false);for(const m of [hoopMesh,sheetMesh,pal&&pal.root,mark])if(m)m.visible=false;
  if(home){fill.intensity=.9;W.setSky(L.place);W.wind(0);$('#wind').hidden=true;W.crowd.forEach(m=>{m.visible=true;m.userData.share(1)});W.aimShadow(new THREE.Vector3(0,0,16),10)}
  if($('#cats')){const c=$('#cats'),on=c.querySelector('.active');c.scrollLeft=left;if(on&&(on.offsetLeft<c.scrollLeft||on.offsetLeft+on.offsetWidth>c.scrollLeft+c.clientWidth))c.scrollLeft=on.offsetLeft-40}
  if($('.cards')){const c=$('.cards'),on=c.querySelector('.on');c.dataset.c=cat;c.scrollLeft=sl;if(on&&(on.offsetLeft<sl||on.offsetLeft+on.offsetWidth>sl+c.clientWidth))c.scrollLeft=on.offsetLeft-60}
  if(!home&&hub.dataset.last===page)$('#body').scrollTop=sc;hub.dataset.last=page;
  if($('#road .selected')){const b=$('#road .selected');$('#road').scrollLeft=b.offsetLeft-$('#road').clientWidth*.5+b.offsetWidth*.5}
+ if(gift){const n=gift;gift=0;setTimeout(()=>modal('<h2>Super shots are free now!</h2><p>All six belong to you, in every match. You get back what you paid for them:</p><h3>'+amount('+'+n)+'</h3>'+btn('close','Great!','primary')),300)}
  if(news.length){const msg='Coach reward • '+news.join(' + ');news=[];toast(msg);speak(msg)}
 }
 window.addEventListener('resize',()=>{if(G.state==='hub'&&$('#hero'))heroRect=$('#hero').getBoundingClientRect()});
@@ -698,42 +689,35 @@ function journey(L,total){
   const n=j+start+1;
   return btn('level'+(n-1),`<b>${n>save.unlocked?icon('lock'):n}</b><div>${stars(save.stars[n-1]||0)}</div>`,(n===L.n?'selected ':'')+(n===end?'final':''),'aria-label="Level '+n+'"')
  }).join('')}</div>
- <div class="mission"><div class="between"><small>LEVEL ${L.n} &nbsp; / &nbsp; ${LEVEL_COUNT}</small><b class="sub">${L.ease?'EASIER NOW':L.boss?'BOSS':'3 kicks, 3 spots'}</b></div><h3>${L.title}</h3><p>${L.tip}</p></div>
+ <div class="mission"><div class="between"><small>LEVEL ${L.n} &nbsp; / &nbsp; ${LEVEL_COUNT}</small><b class="sub">${L.ease?'EASIER NOW':L.boss?'BOSS':(save.pts||[])[L.n-1]?'BEST '+save.pts[L.n-1]:'3 kicks, 3 spots'}</b></div><h3>${L.title}</h3><p>${L.tip}</p></div>
  ${locked?btn('current','Back to level '+save.unlocked,'primary'):btn('play',icon('play')+(resume('career',selected)?' Continue: kick '+(resume('career',selected).length+1)+' of 3':' Play level '+L.n),'primary')}
  ${linked&&net&&!net.barred?btn('o-hall','<b>Play a friend</b><span id="now">'+nowText()+'</span>','rush live'):''}
  <div class="between foot">${btn('practice','Practice','text')}<span>3 kicks · 2 goals to pass</span>${btn('help','How to play','text')}</div>
  ${btn('rush','<b>⚡ Wall Rush</b><span>0 → 4 defenders &nbsp; ›</span>','rush')}`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hero]');if(!b)return;pickHero(b.dataset.hero);unlock();sfx.click();render()});
-function shop(){
- if(cat==='Skin')return `<div id="cats">${['Skin',...Object.keys(catalog).filter(k=>k!=='Skin')].map(k=>btn('cat'+k,k==='Skin'?'Player':k,k===cat?'active':'')).join('')}</div><div class="between product"><h3>${pickedHero().name}</h3><small>LEVEL ${powers().level}</small></div><p>Your player in every Kickademy 3D game.</p>${heroPicker()}`;
- const row=catalog[cat][pick],isOwned=owns(save,cat,pick);
- const wearing=i=>cat==='Skills'?!!save.kit['skill'+i]:(save.kit[cat]||0)===i;
- const locked=!isOwned&&(row[1]<0||row[1]>save.coins);
- const label=isOwned&&cat==='Shots'?'Yours! Pick it before a kick':isOwned?(cat==='Skills'?(wearing(pick)?'Turn off':'Activate'):wearing(pick)?'Equipped':'Equip'):row[1]<0?'Coach reward':locked?'Earn '+(row[1]-save.coins)+' more coins':(cat==='Shots'||cat==='Skills'?'Buy ':'Buy & equip ')+amount(row[1]);
- return `<div id="cats">${['Skin',...Object.keys(catalog).filter(k=>k!=='Skin')].map(k=>btn('cat'+k,k==='Skin'?'Player':k,k===cat?'active':'')).join('')}</div>
- <div class="between product"><h3>${row[0]}</h3><small class="t${tier(row[1])}">${isOwned?'Yours':NAMES[tier(row[1])]}</small></div>
- <p>${row[3]|| (cat==='Moves'?'Your celebration after a goal.':cat==='Boots'&&pick===1?'Also unlock with Shooting 4/5.':'Try it on before you buy.')}</p>
- ${btn('buy',label,'primary',locked||label==='Equipped'||isOwned&&cat==='Shots'?'disabled':'')}${cat==='Shots'&&pick?btn('try',icon('play')+' Try it free','trybtn'):''}
- <div class="cards">${catalog[cat].map(([name,cost],i)=>btn('pick'+i,`${picture(cat,i)}<b>${name}</b><span>${wearing(i)?'✓ On':owns(save,cat,i)?'Owned':cost<0?'From coach':amount(cost)}</span>${owns(save,cat,i)?'':cost>save.coins?'<u>'+icon('lock')+'</u>':''}`,'t'+tier(cost)+(i===pick?' on':''),'aria-pressed="'+(i===pick)+'"')).join('')}</div>
- <p>Coins come from play. Super shots, boots and skills are off in the Weekly Cup.</p>`;
-}
+// ---- the locker: everything the player wears and owns, tried on at once
+const LK=[['Shots','Super shots','M12 3l2.200 6.200L21 9.500l-5.200 4.200L17.500 20 12 16.300 6.500 20l1.700-6.300L3 9.500l6.800-.3z'],['Kits','Shirts','M8 3L2.500 6l1.800 5L7 10v11h10V10l2.700 1 1.800-5L16 3a4 4 0 01-8 0z'],['Boots','Boots','M4 5v11h16c1 0 1-4-2-4.500L12 10 9 5zM5 19h2m4 0h2m4 0h2'],['Balls','Balls','M12 3a9 9 0 100 18 9 9 0 000-18zm0 5l4 3-1.500 4.500h-5L8 11zM12 3v5M20 10l-4 1M17.500 19l-3-3.500M6.500 19l3-3.500M4 10l4 1'],['Skin','Player','M12 3a4 4 0 100 8 4 4 0 000-8zM4.500 21c0-9 15-9 15 0'],['Hair','Hair','M5 13C3 3 21 3 19 13M5 13c3 0 5-2 6-4 2 3 5 4 8 4M7 13v2a5 5 0 0010 0v-2'],['Bands','Headbands','M4 9c3-3 13-3 16 0v4c-3-3-13-3-16 0zM18 13l3 5m-5-5l1 6'],['Gloves','Gloves','M7 21v-6L4.500 10l2-1L9 12V4.500a1.500 1.500 0 013 0V10 4a1.500 1.500 0 013 0v6-4a1.500 1.500 0 013 0v9l-1 6z'],['Moves','Dances','M13 3a2 2 0 100 4 2 2 0 000-4zM6 7l5 3v5l-3 6m3-6l5 6M11 10l7-3'],['Skills','Skills','M13 2L5 14h6l-1 8 9-13h-6z'],['Cups','Trophies','M7 3h10v6c0 8-10 8-10 0zM7 5H3q0 6 5 6m9-6h4q0 6-5 6m-4 4v5m-5 1h10']];
+const pips=(t,n)=>'<span class="pip">'+t+' '+[1,2,3,4].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</span>';
 function locker(total){
- return `<div class="between"><h2>Locker room</h2>${btn('settings','Edit player','text')}</div>
- <div class="stats"><b>${save.goals}<small>GOALS</small></b><b>${total}<small>STARS</small></b><b>${save.owned.length}<small>UNLOCKS</small></b></div>
- <h3>Best goals</h3>${clips.length?clips.map((x,i)=>btn('replay'+i,icon('play')+' Level '+(x.L.index+1)+' · '+x.label+' · '+x.points,'row')).join(''):'<p>Score a goal to save your first replay on this device.</p>'}
- <h3>Trophy shelf</h3>${finals.map((n,i)=>`<div class="row ${save.stars[n-1]?'gold':''}">${icon('Cup')} ${regions[i]} <span>${save.stars[n-1]?'Won':'Level '+n}</span></div>`).join('')}
- <p>Perfect rounds · ${save.stars.filter(x=>x===3).length} gold medals</p>
- <h3>Coach rewards</h3><p>${linked?'Academy grades refresh in the lobby.':(open?'For players in a Kickademy academy: the coach’s grades unlock these.':'Available through a linked academy profile.')}</p>
- ${[['Boots1','Shooting 4 · Fire Boots'],['Balls6','Control 5 · Coach Star'],['Kits4','Passing 4 · Academy kit'],['Skills3','Focus 5 · Focus mode'],['growth','Improve 3 skills · 300 coins'],['academy','Course complete · Trophy']].map(([id,t])=>'<div class="row">'+(save.bonus.includes(id)?'✓ ':'○ ')+t+'</div>').join('')}`;
+ const chips=`<div id="cats">${LK.map(([k,t,d])=>btn('cat'+k,'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'+t,k===cat?'active':'')).join('')}</div>`,top=`<div class="ph"><h2>${LK.find(q=>q[0]===cat)[1]}</h2><b class="purse">${amount(save.coins)}</b></div>`;
+ if(cat==='Skin')return top+chips+`<div id="body" class="pg">${heroPicker()}</div><footer class="act"><div><h3>${save.tag}, number ${save.number}</h3><p>Your player in every Kickademy game.</p></div>${btn('settings','Name and number','wear')}</footer>`;
+ if(cat==='Cups')return top+chips+`<div id="body" class="pg"><div class="nums"><b>${save.goals}<small>goals</small></b><b>${total}<small>stars</small></b><b>${save.stars.filter(x=>x===3).length}<small>perfect levels</small></b><b>${Math.max(0,...(save.pts||[0]))}<small>best round</small></b></div>
+  <div class="shelf">${finals.map((n,i)=>`<div class="${(save.stars[n-1]||0)>=PASS?'won_':''}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6c0 8-10 8-10 0zM7 5H3q0 6 5 6m9-6h4q0 6-5 6"/><path class="ft" d="M11 15h2v4h3v2H8v-2h3z"/></svg><b>${regions[i]}</b><small>${(save.stars[n-1]||0)>=PASS?'Won':'Beat level '+n}</small></div>`).join('')}</div>
+  <h3>From your coach</h3><p>${linked?'Good grades at training unlock these.':open?'For players in a Kickademy academy: the coach’s grades unlock these.':'For players in an academy.'}</p><div class="coachy">${[['Boots1','Shooting 4','Fire Boots'],['Balls6','Control 5','Coach Star ball'],['Kits4','Passing 4','Academy shirt'],['Skills3','Focus 5','Focus skill'],['growth','3 skills better','300 coins'],['academy','Course finished','Academy trophy']].map(([id,a,b])=>`<div class="${save.bonus.includes(id)?'ok':''}"><b>${b}</b><small>${save.bonus.includes(id)?'You have it':a}</small></div>`).join('')}</div></div>`;
+ const sh=cat==='Shots',rows=sh?SHOTS.slice(1):catalog[cat],o=sh?1:0,row=sh?SHOTS[pick]:catalog[cat][pick],wearing=i=>cat==='Skills'?!!save.kit['skill'+i]:(save.kit[cat]||0)===i,mine=sh||owns(save,cat,pick),lack=!mine&&row[1]>save.coins;
+ const cards=rows.map((r,j)=>{const i=j+o,has=sh||owns(save,cat,i);return btn('pick'+i,picture(cat,i)+`<b>${r[0]}</b>`+(sh?'':`<span>${wearing(i)?'<em>On</em>':has?'Yours':r[1]<0?'Coach':amount(r[1])}</span>`),(sh?'t'+[1,1,3,1,2,2,3][i]:'t'+tier(r[1]))+(i===pick?' on':'')+(has?'':r[1]>save.coins?' far':''),'aria-pressed="'+(i===pick)+'"')}).join('');
+ const text=sh?row[2]+'. Works once in every round.':cat==='Boots'?pips('Power',BOOTS[pick][0])+pips('Curve',BOOTS[pick][1]):cat==='Moves'?'You do it after a goal.':row[3]||(mine?'':'Try it on. Do you like it?');
+ const act=sh?btn('try',icon('play')+'Try it','wear'):mine?(cat==='Skills'?btn('buy',wearing(pick)?'Turn off':'Turn on','wear'):wearing(pick)?'<b class="onme">✓ Wearing it</b>':btn('buy','Wear it','wear')):row[1]<0?'<b class="onme">From your coach</b>':lack?'<b class="onme">'+amount(row[1]-save.coins)+' more</b>':btn('buy','Buy for '+amount(row[1]),'wear gold');
+ return top+chips+`<div id="body" class="pg"><div class="cards">${cards}</div></div><footer class="act"><div><h3>${row[0]}</h3><p>${text}</p></div>${act}</footer>`;
 }
 function cup(){
- const run=save.cup.week===week()?save.cup:{best:0,age:save.age};
- return `<small>${run.age} &nbsp; • &nbsp; NEW ON MONDAYS</small><h2>Weekly Cup</h2><p>Three different kicks. Same conditions for everyone. Your best score counts. No boosts or coins.</p>
- <div class="stats"><b>${run.best}<small>BEST SCORE</small></b>${[0,1,2].map(i=>'<b>'+classic(weekly(week(),i)).wallCount+'<small>WALL '+(i+1)+'</small></b>').join('')}</div>
- ${btn('cup',icon('play')+' Play cup','primary')}
- <h3>${linked?'Academy standings':'Personal challenge'}</h3>
- ${board.map((x,i)=>'<div class="row">'+(i+1)+' · '+x.alias+(x.me?' (you)':'')+'<span>'+x.score+'</span></div>').join('')||'<p>'+(linked?'No entries in your division yet.':(open?'Beat your own best score every week.':'Link through the academy to compete using a generated player alias.'))+'</p>'}`;
+ const run=save.cup.week===week()?save.cup:{best:0,age:save.age},half=resume('cup',0);
+ return `<div class="ph"><h2>Weekly Cup</h2><b class="purse">Best ${run.best}</b></div>
+ <div id="body" class="pg"><p>Three kicks, the same for everybody. A new cup starts on Monday. Boots and skills are off, your super shots work.</p>
+ <div class="how">${[['Goal','100'],['Corner of the goal','+50'],['Bend, or over the wall','+50'],['No super shot','+50'],['2 or 3 goals in a row','+50, +100']].map(([a,b])=>'<span>'+a+' <b>'+b+'</b></span>').join('')}</div>
+ <h3>${linked?'Your academy':'You'}</h3><div class="table">${board.map((x,i)=>'<div class="'+(x.me?'me':'')+'"><i>'+(i+1)+'</i><b>'+x.alias+(x.me?' (you)':'')+'</b><span>'+x.score+'</span></div>').join('')||'<p>'+(linked?'Nobody has played this week. Be the first!':open?'Beat your own best score every week.':'Join an academy to play against others.')+'</p>'}</div></div>
+ <footer class="act"><div><h3>${run.age} group</h3><p>Your best round counts.</p></div>${btn('cup',icon('play')+(half?'Go on, kick '+(half.length+1):'Play the cup'),'wear')}</footer>`;
 }
 function modal(body){overlay.hidden=false;overlay.innerHTML='<article>'+body+'</article>'}
 function settings(){
@@ -746,11 +730,11 @@ function settings(){
  ${btn('sound','Sound · '+(sound?'On':'Off'),'row','id="sound"')}${btn('vox','Voices · '+(V.voiceOn()?'On':'Off'),'row')}${btn('save','Save player','primary')}${btn('close','Cancel','text')}`)
 }
 // a round left in the middle is kept on the phone, kick by kick
-function resume(mode,i){const q=read('.round');return q&&q.v===2&&mode!=='practice'&&q.mode===mode&&q.week===week()&&(mode==='cup'||q.i===i)&&q.age===save.age&&Array.isArray(q.shots)&&q.shots.length>0&&q.shots.length<3?q.shots:null}
+function resume(mode,i){const q=read('.round');return q&&q.v===3&&mode!=='practice'&&q.mode===mode&&q.week===week()&&(mode==='cup'||q.i===i)&&q.age===save.age&&Array.isArray(q.shots)&&q.shots.length>0&&q.shots.length<3?q.shots:null}
 function begin(mode){V.tune(.15);
  if(busy||!connected)return;
- playing=true;G.mode=mode;setTimeout(()=>net?.state());G.levelIndex=selected;G.kick=G.goals=G.score=G.miss=0;G.shots=[];G.week=week();G.left=charges(save);
- const half=resume(mode,selected);if(half)for(const a of half){const res=simulate(kickOf(mode,G.week,selected,G.kick,G.miss),a);G.shots.push(a);G.kick++;if(a[5])G.left--;if(res.goal){G.goals++;G.score+=res.points;G.miss=0}else G.miss++}
+ playing=true;G.mode=mode;setTimeout(()=>net?.state());G.levelIndex=selected;G.kick=G.goals=G.score=G.miss=G.row=0;G.best=0;G.used=new Set;G.shots=[];G.week=week();
+ const half=resume(mode,selected);if(half)for(const a of half){const res=simulate(kickOf(mode,G.week,selected,G.kick,G.miss),a);G.shots.push(a);G.kick++;if(a[5])G.used.add(a[5]);if(res.goal){G.goals++;G.score+=res.points+COMBO(G.row++);G.miss=0}else{G.miss++;G.row=0}}
  G.paused=false;G.plan=null;hub.hidden=overlay.hidden=true;hudBar.hidden=false;dress();setup();
  if(G.kick)toast('Kick '+(G.kick+1)+' of 3. Your round was kept!');
  speak(mode==='cup'?'Weekly cup. Three kicks.':G.L.tip);G.told=G.L.kind;
@@ -769,22 +753,21 @@ function hideHint(){hud.hint.hidden=true}
 function hudUpdate(){
  hud.level.textContent=G.mode==='rush'?'Rush '+(rush.indexOf(G.levelIndex)+1)+'/5':G.mode==='cup'?'Weekly Cup':G.mode==='practice'?'Practice':(G.L.boss?'VS '+G.L.boss:'Level '+G.L.n);
  hud.balls.innerHTML=stars(G.goals)+' <small>'+G.kick+' / 3</small>';
- hud.score.innerHTML=['career','rush'].includes(G.mode)?amount(G.score):G.score+' pts';
+ countUp(G.score);
 }
+let shown=0,ct=0;function countUp(to){clearInterval(ct);if(to<shown)shown=to;const f=()=>{shown=Math.min(to,shown+Math.max(5,Math.ceil((to-shown)/6/5)*5));hud.score.innerHTML='<b class="pts">'+shown+'</b>';if(shown>=to)clearInterval(ct)};ct=setInterval(f,45);f()}
 function hideBig(){hud.big.hidden=true}
 function finish(res){
  if(G.mode==='duel')return duelFinish(res);
  G.state='result';G.resultT=0;
  const r=simulate(G.L,G.shot.a),goal=r.goal;
- G.shots.push(G.shot.a);G.kick++;if(G.mode!=='practice')write('.round',G.kick<3?{v:2,mode:G.mode,i:G.levelIndex,week:G.week,age:save.age,shots:G.shots}:null);G.didScore=goal;kicker.mood=goal?'jump':'sad';smile(keeper,goal?0:.9,goal?-.25:.1);
+ G.shots.push(G.shot.a);G.kick++;if(G.mode!=='practice')write('.round',G.kick<3?{v:3,mode:G.mode,i:G.levelIndex,week:G.week,age:save.age,shots:G.shots}:null);G.didScore=goal;kicker.mood=goal?'jump':'sad';smile(keeper,goal?0:.9,goal?-.25:.1);
  if(goal){
-  G.goals++;G.score+=r.points;G.miss=0;
-  const clip={L:G.L,a:G.shot.a,foot:save.foot,label:r.label,points:r.points};
-  clips=[clip,...clips].sort((a,b)=>b.points-a.points).slice(0,5);write('.clips',clips);
- }else G.miss++;
- const line=goal?r.label+' +'+r.points:WORDS[res.kind]||'Try again';
- hud.big.hidden=false;hud.big.innerHTML='<h2>'+(goal?'GOAL!':line)+'</h2>'+(goal?line:'Next kick, new chance');
- if(goal)V.goalCall(true,r.label==='Goal'?pickedHero().name:'','',[G.goals,0]);else speak(line);hudUpdate();
+  const parts=[...r.parts];if(G.row)parts.push([G.row>1?'3 in a row':'2 in a row',COMBO(G.row)]);G.goals++;G.score+=r.points+COMBO(G.row++);G.miss=0;
+  hud.big.hidden=false;hud.big.innerHTML='<h2>GOAL!</h2><div class="parts">'+parts.map(([t,n],k)=>'<span style="--d:'+(k*.16)+'s">'+t+' <b>'+n+'</b></span>').join('')+'</div>';
+  V.goalCall(true,r.label==='Goal'?pickedHero().name:'','',[G.goals,0]);hudUpdate();return;
+ }
+ G.miss++;G.row=0;const line=WORDS[res.kind]||'Try again';hud.big.hidden=false;hud.big.innerHTML='<h2>'+line+'</h2>'+(noSuper()||G.used.size>5?'Next kick, new chance':'Try a super shot!');speak(line);hudUpdate();
 }
 function afterResult(){
  if(G.mode==='duel')return duelNext();
@@ -804,13 +787,12 @@ async function advance(){
  if(G.kick<3){setup();return}
  G.state='over';hudBar.hidden=true;playing=false;
  const cmd={type:'round',i:G.mode==='cup'?0:G.levelIndex,mode:G.mode,shots:G.shots,week:G.week};
- let prize=0,extra='';
+ let prize=null,extra='';const bestWas=(save.pts||[])[G.levelIndex]||0,cupWas=save.cup.week===week()?save.cup.best||0:0;
  if(G.mode!=='practice'){
   const preview=JSON.parse(JSON.stringify(save));
-  try{prize=apply(preview,cmd).score}catch(e){console.error(e);home();toast('That round could not be counted. Please play it again.');return}
+  try{prize=apply(preview,cmd)}catch(e){console.error(e);home();toast('That round could not be counted. Please play it again.');return}
   if(['career','rush'].includes(G.mode)){
-   if(G.goals===3)extra+='Hat trick +75 · ';
-   if(prize-G.score>=500)extra+=(G.L.boss?'Boss +200 · ':'')+'Trophy +500';
+   if(prize.coins-coinsOf(G.score)>=500)extra='You won the trophy of '+regions[G.L.r]+'!'
   }
   modal('<h2>Saving round…</h2>');
   const before=(save.stars[G.levelIndex]||0)>=PASS||save.unlocked>G.levelIndex+1,easeWas=easeOf(save,G.levelIndex);G.easeWas=easeWas;
@@ -821,11 +803,13 @@ async function advance(){
  const passed=G.mode==='career'&&G.goals>=PASS,failed=G.mode==='career'&&!passed,open_=save.unlocked>G.levelIndex+1&&!passed&&G.mode==='career';
  const left=3-((save.tries||{})[G.levelIndex]||0),note=failed&&(save.stars[G.levelIndex]||0)<PASS?(easeOf(save,G.levelIndex)>(G.easeWas||0)?'We made this level a little easier. You can do it!':(G.goals?'So close! One more goal opens the next level.':'Two goals open the next level.')+(left>0?'':' Keep going!')):'';if(note)speak(note);
  const title=G.mode==='rush'?(!G.goals?'Try again':G.levelIndex===35?'Wall champion!':'Wall cleared!'):G.mode==='cup'?'Cup complete':G.mode==='practice'?'Practice complete':!passed?(G.goals?'So close!':'Try again'):G.L.n===LEVEL_COUNT?'Football legend!':G.L.boss?'Boss beaten!':'Level clear!';
+ const was=G.mode==='cup'?cupWas:bestWas,record=G.mode!=='rush'&&G.mode!=='practice'&&G.score>was&&G.score>0;
  modal(`<small>${G.L.title}</small><h2>${title}</h2><div class="won">${stars(G.goals)}</div>
- <p>${extra}</p>${note?'<p class="note"><b>'+note+'</b></p>':''}<h3>${['career','rush'].includes(G.mode)?amount(prize)+' earned · '+(G.goals*30+10)+' XP':G.score+' points'}</h3>
+ <div class="total"><b>${G.score}</b><span>${record?'New best!':was&&G.mode!=='rush'?'Best: '+was:'points'}</span></div>
+ ${extra?'<p><b>'+extra+'</b></p>':''}${note?'<p class="note"><b>'+note+'</b></p>':''}${prize&&prize.coins?'<h3>'+amount('+'+prize.coins)+' <small>COINS</small></h3>':''}
  ${G.mode==='rush'&&G.goals&&G.levelIndex!==35?btn('moreRush','Next wall','primary'):''}
- ${(failed||!G.goals)&&G.wall.length>1&&!catalog.Shots.some((_,i)=>i&&owns(save,'Shots',i))?btn('shots','Get a super shot to beat the wall','row'):''}${(passed||open_)&&G.L.n<LEVEL_COUNT?btn('continue','Next level',passed?'primary':'row'):''}${btn('again','Play again',(passed&&G.L.n<LEVEL_COUNT||G.mode==='rush'&&G.goals)?'row':'primary')}
- ${btn('return','Back to '+(G.mode==='cup'?'Cup':'journey'),'text')} ${btn('Shop','Shop','text')} ${btn('Locker','Locker','text')}`);
+ ${(passed||open_)&&G.L.n<LEVEL_COUNT?btn('continue','Next level',passed?'primary':'row'):''}${btn('again','Play again',(passed&&G.L.n<LEVEL_COUNT||G.mode==='rush'&&G.goals)?'row':'primary')}
+ ${btn('return','Back to '+(G.mode==='cup'?'Cup':'journey'),'text')}`);
 }
 /* ---------------- two players, live ----------------
    Each has a ball of his own on his own phone. Both get the same spot, the same wall and the same twelve seconds.
@@ -864,9 +848,9 @@ function heard(type,d){
 function heardMatch(d){
  D=d;
  if(!duel){asking=null;hallOpen=false;playing=true;overlay.hidden=true;hub.hidden=hudBar.hidden=true;$('#vs').hidden=false;
-  duel={seen:[d.history.length,d.history.length],mine:{},series:d.series};G.mode='duel';G.paused=false;V.tune(.15);G.state='wait';if(d.stage!=='aim')duel.free=true;
+  duel={seen:[d.history.length,d.history.length],mine:{},series:d.series};G.used=new Set(d.used||[]);G.mode='duel';G.paused=false;V.tune(.15);G.state='wait';if(d.stage!=='aim')duel.free=true;
   if(!d.turn)speak('Two players. Five free kicks.')}
- if(d.series!==duel.series){duel.series=d.series;duel.seen=[0,0];duel.mine={};duel.key=duel.done='';overlay.hidden=true}
+ if(d.series!==duel.series){duel.series=d.series;G.used=new Set;duel.seen=[0,0];duel.mine={};duel.key=duel.done='';overlay.hidden=true}
  const key=d.series+'.'+d.turn;
  if(d.stage==='aim'){
   if(duel.key!==key){duel.key=key;duel.end=performance.now()+d.left;duel.out=null;duel.seen=[d.turn,d.turn];if(d.shot[d.seat]){duel.free=true;duel.who='me';layout(wallOf(d.spot));G.state='wait'}else duelKick()}
@@ -891,7 +875,7 @@ function duelClock(){
  const c=$('#clock'),left=(duel.end-performance.now())/1000,on=G.state==='aim'&&duel.who==='me';c.hidden=!on;if(!on)return;
  const n=Math.max(0,Math.min(TIME,Math.ceil(left)));if(c.textContent!==''+n){c.textContent=n;c.className=n<=4?'low':'';if(n<=3&&n)sfx.click()}
  if(left<(touch&&!touch.done?-1.2:0)){ // no kick this time
-  touch=null;drawSwipe();guide.hide();G.state='wait';duel.go=false;duel.mine[duel.k]=0;duel.seen[0]=duel.k+1;duel.out={op:'shot',a:null,foot:save.foot,turn:D.turn,series:D.series};net.send(duel.out);
+  touch=null;drawSwipe();guide.hide();G.state='wait';$('#power').hidden=true;duel.go=false;duel.mine[duel.k]=0;duel.seen[0]=duel.k+1;duel.out={op:'shot',a:null,foot:save.foot,turn:D.turn,series:D.series};net.send(duel.out);
   big('Time is up!','Shoot before the clock is at 0');duel.free=false;setTimeout(()=>{if(duel&&G.state==='wait'){hideBig();duelNext()}},1300);duelBoard();
  }
 }
@@ -915,7 +899,7 @@ function duelReveal(){
  if(!a){duel.seen[1]=D.turn;G.state='wait';big(mate(),'did not shoot in time');duelBoard();setTimeout(()=>{if(duel&&G.state==='wait'&&duel.who==='rival'){hideBig();duelDone()}},1500);return}
  const h=HEROES.find(x=>x.id===(D.rival&&D.rival.hero))||HEROES[0],shirt=(save.kit.Kits||0)===1?'#ff9312':'#ef243e';
  kicker.free();kicker=makePlayer({shirt,trim:'#ffffff',style:'sash',shorts:'#ffffff',socks:shirt,boots:'#ffffff',...h.look,hair:h.look.hairColor,cut:h.look.hair,number:9,name:mate().split(' ')[0].toUpperCase().slice(0,8)});
- G.shot=null;G.S=null;layout(wallOf(last.spot));G.K=goalie(G.L);G.power=0;tint(0);updateCamera(0);camera.updateMatrixWorld();
+ G.shot=null;G.S=null;layout(wallOf(last.spot));G.K=goalie(G.L);G.power=0;tint(0);$('#power').hidden=true;updateCamera(0);camera.updateMatrixWorld();
  startKick(intent(G.L,a));toast(mate()+'’s kick','super');
 }
 function duelDone(){
@@ -948,32 +932,6 @@ function duelButton(id,b){
  if(id==='again'){net.send({op:'ready',turn:D.turn,series:D.series});return}
  if(id==='leave'){net.send({op:'leave'});home('Journey')}
 }
-let replay;
-function watch(i,angle=0){
- const clip=clips[i],frames=[],L=clip.L;G.mode='replay';setTimeout(()=>net?.state());dress();layout({...L});target.visible=false;
- const shot=simulate(L,clip.a,(b,k)=>frames.push({p:[...b.p],k:{...k},t:b.t})).shot;
- const from=waitSpot(L.ball,forward(L.ball),clip.foot);
- const plan=fitPlan(kicker,planKick(L.ball,shot,clip.foot,from),L.ball,shot);
- let meet=null,head=null;if(L.mate){const q=stage(L,shot);for(let i=0;i<900&&!q.result&&!q.flags.head;i++)P.step(q,1/240);if(q.flags.head){meet=q.time;head=[...q.b.p]}}
- replay={i,frames,plan,angle,meet,head,at:shot.at,t:-KICK_AT,blast:shot.blast,v:shot.v};tint(shot.s);
- G.state='replay';hub.hidden=true;hudBar.hidden=false;$('#pauseBtn').hidden=true;
- hud.level.textContent='Replay';hud.balls.innerHTML=btn('view',['Behind','Side','Net'][angle]+' ↻');hud.score.innerHTML=btn('Locker','Done');
- speak(clip.label+'! What a finish!');
-}
-function replayStep(dt){
- const R=replay;R.t+=dt*.52;
- const idx=Math.min(R.frames.length-1,Math.max(0,Math.floor(R.t*60))),fr=R.frames[idx];
- kickerAt(kicker,R.plan,KICK_AT+R.t,time);keeperPose(keeper,fr.k,time,R.t,{p:fr.p},R.t>R.frames.length/60-.2);
- const b=ballMesh.position;b.set(...fr.p);ballMesh.rotation.x=-R.t*20;trail.push(b);
- wallMeshes.forEach((m,i)=>{const w=G.wall[i];if(w&&(w.mv||w.jump)&&!m.down){const q=P.manAt(w,(R.at||0)+Math.max(0,R.t),R.t);m.at[0]=q[0];m.at[1]=q[1];m.up=q[2]}});
- if(pal)friend(pal,palAt(G.L,R.head),time,R.t,R.meet,R.t<(R.meet??0)?fr.p:[0,0,0]);
- if(R.blast)wallMeshes.forEach((m,i)=>{if(!m.down&&Math.hypot(m.at[0]-b.x,m.at[1]-b.z)<.5)knock(i,R.v)});
- if(R.angle===0)camPos.set(b.x+1,2.2,b.z+6*lens);
- if(R.angle===1)camPos.set(b.x+6*lens,1.7,b.z+1);
- if(R.angle===2)camPos.set(-3.2,1.4,-1.75);
- camLook.copy(b);camLook.y=Math.max(.62,b.y);
- if(R.t>R.frames.length/60+.38){R.t=-KICK_AT;trail.clear()}
-}
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button[data-do]');if(!b||b.disabled)return;
  const id=b.dataset.do;unlock();sfx.click();
@@ -991,7 +949,7 @@ document.addEventListener('click',async e=>{
   if(!tag||!Number.isInteger(number)||number<1||number>99){toast('Use A–Z and a number from 1 to 99');return}
   await commit({type:'profile',age:$('#age').value,foot:+$('#foot').value,tag,number});overlay.hidden=true;render();return
  }
- if(id==='help'){modal('<h2>How to play</h2><p>Swipe up from the ball. A longer swipe goes higher. Swipe faster for power. Draw a curve to bend the ball.</p><p>Finish all three kicks to bank coins. Every kick is from a new place. Two goals open the next level. If it does not work after three tries, the level gets easier. Three goals earn a 75-coin bonus.</p><div class="row">Goal 20 · Corner 35 · Curl 40 · Over the wall 50</div><p>Practice any level for free. Practice scores stay out of your wallet.</p>'+btn('close','Got it','primary'));return}
+ if(id==='help'){modal('<h2>How to play</h2><p>Swipe up from the ball. A longer swipe goes higher. Swipe faster for power. Draw a curve to bend the ball.</p><p>Finish all three kicks to bank coins. Every kick is from a new place. Two goals open the next level. If it does not work after three tries, the level gets easier. </p><p>Super shots are on the left. Tap one, then swipe. Every super shot works once in a round.</p><div class="row">Goal 100. Corner, bend, over the wall or without a super shot: 50 more each. Goals in a row: 50, then 100 more.</div><p>Practice any level for free. Practice scores stay out of your wallet.</p>'+btn('close','Got it','primary'));return}
  if(id==='pause'){G.paused=true;touch=null;guide.hide();drawSwipe();modal('<h2>Time out</h2><p>Your kicks are kept. You can finish this round later.</p>'+btn('close','Resume','primary')+btn('return','Leave round','text'));return}
  if(id==='close'){overlay.hidden=true;G.paused=false;return}
  if(id==='return'){home(G.mode==='cup'?'Cup':'Journey');return}
@@ -1005,19 +963,18 @@ document.addEventListener('click',async e=>{
  if(id==='moreRush'||/^wall\d$/.test(id)){
  selected=rush[id==='moreRush'?rush.indexOf(G.levelIndex)+1:+id.slice(4)];region=level(selected).r;begin('rush');return
  }
- if(id.startsWith('super')){const n=+id.slice(5);if(G.state!=='aim')return;G.power=G.power===n?0:n;tint(G.power);drawPower();if(G.power)toast(catalog.Shots[n][3]);return}
- if(id==='shots'){cat='Shots';pick=1;home('Shop');return}
+ if(id.startsWith('super')){const n=+id.slice(5);if(G.state!=='aim')return;G.power=G.power===n?0:n;tint(G.power);drawPower();if(G.power){toast(SHOTS[n][2]);sfx.star(0)}return}
+ if(id==='shots'){cat='Shots';pick=1;home('Locker');return}
+ if(id==='Coins'){cat='Kits';pick=save.kit.Kits||0;home('Locker');return}
  if(id==='try'){G.want=pick;selected=30;begin('practice');return}
  if(id==='play'||id==='practice'||id==='cup'){begin(id==='play'?'career':id);return}
  if(id==='flip'){turn=turn?0:Math.PI;return}
  if(id==='current'){home();return}
  if(id==='prev'||id==='next'){region+=id==='prev'?-1:1;selected=region?finals[region-1]:0}
  if(id.startsWith('level'))selected=+id.slice(5);
- if(id.startsWith('cat')){cat=id.slice(3);pick=cat==='Skills'?0:1}
+ if(id.startsWith('cat')){cat=id.slice(3);pick=cat==='Shots'?1:cat==='Skills'?0:save.kit[cat]||0}
  if(id.startsWith('pick'))pick=+id.slice(4);
- if(id==='buy'){if(await commit({type:'item',c:cat,i:pick})){sfx.star(1);toast(cat==='Shots'?catalog.Shots[pick][0]+' is yours!':cat==='Skills'?'Skill updated':'Equipped!')}}
- if(id.startsWith('replay')){watch(+id.slice(6));return}
- if(id==='view'){watch(replay.i,(replay.angle+1)%3);return}
+ if(id==='buy'){if(await commit({type:'item',c:cat,i:pick})){sfx.star(1);glad=cat==='Moves'?0:1.5;toast(cat==='Skills'?'Skill updated':'Looks great!')}}
  render();
 });
 net=linked?online({pass:()=>port?.postMessage({type:'online'}),hero:()=>pickedHero().id,here:()=>G.state==='hub',on:heard}):null;

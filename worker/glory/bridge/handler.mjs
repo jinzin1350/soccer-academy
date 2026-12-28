@@ -1,4 +1,4 @@
-import {fresh,coach,apply} from '../source/src/rules.js';
+import {fresh,coach,apply,renew} from '../source/src/rules.js';
 import {week,PASS} from '../source/src/levels.js';
 const response=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store'}});
 export async function glory(request,env){
@@ -30,7 +30,7 @@ export async function glory(request,env){
   const course=await query('SELECT completed FROM glory_courses WHERE academy=? AND player=?',academy,child).first();
   for(let n=0;n<3;n++){
    const r=await query('SELECT * FROM glory_profiles WHERE academy=? AND player=?',academy,child).first();
-   const p=JSON.parse(r.state),news=coach(p,rpt.grades,course?.completed===1);
+   const p=JSON.parse(r.state),back=renew(p),news=coach(p,rpt.grades,course?.completed===1);
    let action=r.last_action,conflict=false,cleared=0;
    if(cmd.type!=='read'&&cmd.key!==action){
     if(cmd.rev!==r.revision||typeof cmd.key!=='string'||!/^[a-f0-9-]{36}$/.test(cmd.key))conflict=true;
@@ -49,13 +49,13 @@ export async function glory(request,env){
     if(!result.meta.changes)continue;
    }
    const age=p.cup.week===week()?p.cup.age:p.age;
-   const {results}=await query("SELECT nickname AS alias, json_extract(state,'$.cup.best') AS score, player=? AS me FROM glory_profiles WHERE academy=? AND json_extract(state,'$.cup.week')=? AND json_extract(state,'$.cup.age')=? ORDER BY score DESC,nickname LIMIT 20",child,academy,week(),age).all();
+   const {results}=await query("SELECT nickname AS alias, json_extract(state,'$.cup.best') AS score, player=? AS me FROM glory_profiles WHERE academy=? AND json_extract(state,'$.cup.week')=? AND json_extract(state,'$.cup.age')=? AND json_extract(state,'$.cup.v')=2 ORDER BY score DESC,nickname LIMIT 20",child,academy,week(),age).all();
    let academy_points=0;
    if(cleared){
     try{const a=await rpc('pr_game_award',{p_code:code,p_player:player,p_game:'road-to-glory',p_ref:'level-'+cleared});if(a&&a.counted)academy_points=a.points||0}
     catch{} // the level is saved either way; board points are a bonus
    }
-   return response({player:p,news,conflict,board:results,academy_points});
+   return response({player:p,news,back,conflict,board:results,academy_points});
   }
   return response({},409);
  }catch(e){console.log('road-to-glory error',e&&e.message);return response({},503)}

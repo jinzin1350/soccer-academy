@@ -73,7 +73,7 @@ export function level(i,age='U12',ranked=false,miss=0,kick=0,ease=0){
  const n=i+1,r=Math.floor(i/10),c=ROAD[r][i%10],u=USE[i],boss=bosses[n],aid=Math.max(0,2-groups.indexOf(age))+Math.min(2,miss),place=PLACE[r];
  const t=Math.min(1,i/99)*[1,.5,.25,0][ease],kind=boss?BOSS[r][kick]:c==='x'?X[r][kick]:c,s=(i%2?-1:1)*(kick===1?-1:1);
  const man=place==='snow'?{k:'snow',r:.34,h:1.7}:place==='beach'?{k:'beach',r:.4,h:1.5}:{k:'dummy',r:.2,h:1.8};
- const m=MAKE[kind](t,s,kick,c==='x'||boss?2:u,man),e=Math.max(0,Math.min(1,.08+.62*t+(boss&&!ease?.12:0)-aid*.085));
+ const m=MAKE[kind](t,s,kick,c==='x'||boss?2:u,man),e=Math.max(0,Math.min(1,.02+.48*t+(boss&&!ease?.12:0)-aid*.085));
  const keeper={react:.36-.12*e,reach:.45+.31*e,read:.30+.48*e,track:.4+.38*e,quick:.58+.24*e,early:.24+.11*e};
  if(m.slow){keeper.react+=.10;keeper.reach-=.10;keeper.quick*=.82}
  if(m.giant){keeper.reach+=.12;keeper.react+=.10;keeper.quick*=.80;}
@@ -96,12 +96,12 @@ export function level(i,age='U12',ranked=false,miss=0,kick=0,ease=0){
 // ---- Wall Rush and the Weekly Cup keep their own fifty walls
 const F=[3,8,15,25,35,50];
 export function classic(i,age='U12',ranked=false,miss=0){
- const n=i+1,r=F.findIndex(x=>n<=x),boss=[8,15,25,35,50].includes(n),aid=ranked?0:Math.max(0,2-groups.indexOf(age))+Math.min(2,miss);
- const raw=(i-3)/49,t=Math.max(0,Math.min(1,(raw>.42?.42+(raw-.42)*.3:raw)+(boss?.12:0)-aid*.085));
+ const n=i+1,r=F.findIndex(x=>n<=x),boss=[8,15,25,35,50].includes(n),aid=ranked?1:Math.max(0,2-groups.indexOf(age))+Math.min(2,miss);
+ const raw=(i-3)/49,t=Math.max(0,Math.min(1,(raw>.42?.42+(raw-.42)*.3:raw)+(boss?.12:0)-aid*.085))*.6;
  const angle=(i<3?[0,-5,7][i]:n===50?0:((i*7)%13-6)*(1.4+r*.84))*D,dist=i<3?14+i:17.5+(r-1)*1.55+((i*3)%5)*.66;
  const ball=[Math.sin(angle)*dist,.11,Math.max(i<3?13:17.2,Math.cos(angle)*dist)],color=[0xef3754,0x8e44f8,0xff7426,0xe62641,0x00a28e,0x322784][i%6];
  return {index:i,n,r,kind:'w',main:'w',aid,title:'The wall',tip:KIND[r>1?'w':i<3?'o':'s'][1],place:['day','day','night',['day','sunset','night'][i%3],'sunset','night'][r],ball,empty:i<3,wallCount:Math.max(0,r-1),wallDist:9.15+(i%3-1)*.46,wallSide:Math.sign(ball[0])||1,
- keeper:{react:.34-.12*t,reach:.45+.33*t,read:.30+.5*t,track:.4+.4*t,quick:.58+.25*t,early:.24+.11*t},kit:{shirt:color,socks:color,shorts:0xffffff},kicks:3,guide:i<8||aid>0?'full':i<25?'short':'none'};
+ keeper:{react:.34-.12*t,reach:.45+.33*t,read:.30+.5*t,track:.4+.4*t,quick:.58+.25*t,early:.24+.11*t},kit:{shirt:color,socks:color,shorts:0xffffff},kicks:3,guide:ranked?'short':i<8||aid>0?'full':'short'};
 }
 export const men=L=>L.men||layWall(L.ball,L.wallCount,L.wallDist,L.wallSide).players;
 export const week=()=>Math.floor((Date.now()-345600000)/604800000);

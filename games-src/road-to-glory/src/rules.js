@@ -1,8 +1,9 @@
 import * as P from './physics.js';
 import {level,classic,men,groups,finals,week,weekly,LEVEL_COUNT,PASS,easeOf} from './levels.js';
+// Super shots belong to everybody, from the first minute and in every kind of match. Each one works once in a round,
+// so the question is only which one to take now. The number in a kick is the shot's id.
+export const SHOTS=[['Classic','#ffffff','Your own kick'],['Banana','#ffe23d','Bends right around the wall'],['Rocket','#ff7a1c','So fast that the keeper is late'],['Dipper','#3fe0ff','Over the wall, then it falls'],['Ghost','#c08bff','It wobbles and fools the keeper'],['Wall Breaker','#ff3d5c','Blasts a hole in the wall'],['Legend','#ffc21a','Rocket and Wall Breaker in one']];
 export const catalog={
- // super shots: picked before a kick, one a round (two with Extra Charge). The number is the shot's id
- Shots:[['Classic',0,'#ffffff','Your own swipe. Always ready.'],['Banana',250,'#ffe23d','A huge bend. Goes right around the wall.'],['Rocket',900,'#ff7a1c','So fast the keeper is late.'],['Dipper',400,'#3fe0ff','Up over the wall, then it drops like a stone.'],['Ghost',600,'#c08bff','It wobbles in the air and fools the keeper.'],['Wall Breaker',750,'#ff3d5c','Blasts a hole through the wall!'],['Legend',2000,'#ffc21a','Rocket speed that breaks the wall too.']],
  Boots:[['Rookie',0,'#ffffff','Your first pair.'],['Fire Boots',300,'#ff481b','Power +2. Also a coach reward for Shooting 4.'],['Ice Boots',500,'#75f4ff','Curve +2.'],['Lightning',800,'#cbff20','Power +2, Curve +2.'],['Gold Boots',2000,'#ffb507','Power +4, Curve +4.']],
  Balls:[['Classic',0,'#ffffff'],['Dragon',220,'#39fc89'],['Galaxy',400,'#bc79ff'],['Lava',550,'#ff572c'],['Frozen',600,'#6efffe'],['Rainbow',850,'#ff71ca'],['Coach Star',-1,'#ffdc42','Ball Control 5/5']],
  Kits:[['Blue Wave',0,'#285eff'],['Maple',150,'#ef243e'],['Midnight',250,'#19213b'],['Sunburst',400,'#ff9312'],['Academy',-1,'#12ce9b','Passing 4/5']],
@@ -11,15 +12,14 @@ export const catalog={
  Skin:['#ffdab9','#e3a879','#b57648','#955634','#613517','#462510'].map((v,i)=>['Tone '+(i+1),0,v]),
  Gloves:[['Bare',0],['Arctic',80,'#eaffff'],['Volt',110,'#d2ff11']],
  Bands:[['Off',0],['Sky',60,'#54ecff'],['Red',60,'#ff3344'],['Gold',120,'#ffcc23']],
- Skills:[['Precision',180,null,'Full flight guide'],['Curve Master',250,null,'Bend with a smaller swipe'],['Power Shot',200,null,'Power +3 on every kick'],['Focus',300,null,'Extra slow motion'],['Goal Vision',200,null,'See an open corner'],['Extra Charge',600,null,'Two super shots every round']]
+ Skills:[['Precision',180,null,'Full flight guide'],['Curve Master',250,null,'Bend with a smaller swipe'],['Power Shot',200,null,'Power +3 on every kick'],['Focus',300,null,'Extra slow motion'],['Goal Vision',200,null,'See an open corner']]
 };
 export const BOOTS=[[0,0],[2,0],[0,2],[2,2],[4,4]]; // power and curve
-export const charges=p=>p.owned.includes('Skills5')?2:1;
 // what the player's things add to a swipe: metres a second and a share of extra bend
 export const gear=k=>({speed:BOOTS[k.Boots||0][0]*.6+(k.skill2?1.8:0),curve:1+BOOTS[k.Boots||0][1]*.07+(k.skill1?.32:0)});
 export const TOP=36,BEND=78;
 export const rush=[0,8,15,25,35];
-export const fresh=()=>({rush:0,walls:[],coins:0,xp:0,goals:0,unlocked:1,stars:[],owned:[],kit:{Skin:1},age:'U10',number:10,tag:'ACE',foot:1,bonus:[],cup:{},rev:0});
+export const fresh=()=>({v:2,rush:0,walls:[],coins:0,xp:0,goals:0,unlocked:1,stars:[],owned:[],kit:{Skin:1},age:'U10',number:10,tag:'ACE',foot:1,bonus:[],cup:{},rev:0});
 export function owns(p,c,i){return catalog[c][i][1]===0||p.owned.includes(c+i)}
 // what the finger points at: the goal line, or a line through a friend (or through the goal mouth, seen from the corner flag).
 // to() and back() turn the pitch so that this line lies where the goal line normally is
@@ -71,17 +71,31 @@ export function simulate(L,a,record){
  }
  if(!S.result)throw Error('Incomplete shot');
  const c=S.result.cross,goal=S.result.kind==='goal',F=S.flags,W=S.result.wall;
- let points=goal?20:0,label=goal?'Goal':S.result.kind;
- const better=(p,l)=>{if(p>points){points=p;label=l}};
+ // what a kick is worth: 100 for the goal, and more for everything that was good about it
+ const parts=[],add=(t,n=50)=>parts.push([t,n]),corner=goal&&Math.abs(c.x)>2.52&&(c.y>1.55||c.y<.6);
  if(goal){
-   if(Math.abs(c.x)>2.52&&(c.y>1.55||c.y<.6))better(35,'Corner');
-   if(Math.abs(shot.wy)>27)better(40,'Curl');
-   if(L.sheet)better(L.sheet.length<2?50:35,'Through the hole');
-   if(L.long)better(45,'Long shot'); if(L.out&&K&&!F.keeper)better(45,'Chip'); if(F.ring)better(45,'Through the hoop'); if(F.head)better(45,'Header'); if(L.swing)better(60,'From the corner flag');
-   if(above&&!W)better(50,'Over the wall'); if(under&&!W)better(50,'Under the wall');
-   if(shot.s)better(40,catalog.Shots[shot.s][0]);
+   add('Goal',100);
+   if(corner)add('Corner');
+   if(Math.abs(shot.wy)>27&&!shot.s)add('Bend');
+   if(L.sheet)add('Through the hole',L.sheet.length<2?100:50);
+   if(L.long)add('Long shot'); if(L.out&&K&&!F.keeper)add('Chip'); if(F.ring)add('Through the hoop'); if(F.head)add('Header'); if(L.swing)add('From the corner flag',100);
+   if(above&&!W)add('Over the wall'); if(under&&!W)add('Under the wall');
+   if(!shot.s&&!L.empty)add('No super shot');
  }
- return {points,label,goal,shot,kind:S.result.kind,corner:goal&&Math.abs(c.x)>2.52&&(c.y>1.55||c.y<.6)};
+ return {parts,points:parts.reduce((t,x)=>t+x[1],0),label:goal?(parts.slice(1).sort((a,b)=>b[1]-a[1])[0]||parts[0])[0]:S.result.kind,goal,shot,kind:S.result.kind,corner};
+}
+// goals one after the other: the second gives 50 more, the third 100 more
+export const COMBO=n=>50*Math.min(2,n);
+export const coinsOf=score=>Math.round(score/5);
+// what was bought before super shots were free comes back as coins
+const PAID=[0,250,900,400,600,750,2000];
+export function renew(p){
+ if(p.v===2)return 0;p.v=2;let back=0;
+ for(let i=1;i<7;i++)if(p.owned.includes('Shots'+i))back+=PAID[i];
+ if(p.owned.includes('Skills5'))back+=600;
+ p.owned=p.owned.filter(x=>!/^Shots|^Skills5$/.test(x));delete p.kit.skill5;p.coins+=back;
+ if(p.cup&&p.cup.best)p.cup={};   // points are counted in a new way
+ return back;
 }
 export function apply(p,cmd){
  const {c,i}=cmd;
@@ -91,36 +105,37 @@ export function apply(p,cmd){
    const cost=catalog[c][i][1];if(cost<0||p.coins<cost)throw Error('Locked item');
    p.coins-=cost;p.owned.push(c+i);
   }
-  if(c==='Skills')p.kit['skill'+i]=!p.kit['skill'+i];else if(c!=='Shots')p.kit[c]=i;
+  if(c==='Skills')p.kit['skill'+i]=!p.kit['skill'+i];else p.kit[c]=i;
  }else if(cmd.type==='profile'){
   if(!groups.includes(cmd.age)||![-1,1].includes(cmd.foot)||!Number.isInteger(cmd.number)||cmd.number<1||cmd.number>99||typeof cmd.tag!=='string'||!/^[A-Z0-9]{1,8}$/.test(cmd.tag))throw Error('Check player settings');
   for(const k of ['age','foot','number','tag'])p[k]=cmd[k];
  }else if(cmd.type==='round'){
   const cup=cmd.mode==='cup',fast=cmd.mode==='rush',w=week();
   if(!['cup','career','rush'].includes(cmd.mode)||!Number.isInteger(i)||i<0||(fast?(!rush.includes(i)||rush.indexOf(i)>(p.rush||0)):i>=Math.min(LEVEL_COUNT,p.unlocked))||!Array.isArray(cmd.shots)||cmd.shots.length!==3||cup&&cmd.week!==w)throw Error('Round unavailable');
-  let score=0,goals=0,miss=0,supers=0;const ease=easeOf(p,i);
+  let score=0,goals=0,miss=0,row=0;const used=new Set();const ease=easeOf(p,i);
   cmd.shots.forEach((a,k)=>{
-   if(a[5]&&(cup||!owns(p,'Shots',a[5])||++supers>charges(p)))throw Error('No charge left');
+   if(a[5]){if(used.has(a[5]))throw Error('Used already');used.add(a[5])}
    if(cup&&a[2]>31.51)throw Error('No boosts in the cup');
    const L=cup||fast?classic(cup?weekly(w,k):i,p.age,cup,miss):level(i,p.age,false,miss,k,ease);
    const res=simulate(L,a);
-   if(res.goal){goals++;score+=res.points;miss=0}else miss++;
+   if(res.goal){goals++;score+=res.points+COMBO(row++);miss=0}else{miss++;row=0}
   });
   if(cup){
-   if(p.cup.week!==w)p.cup={week:w,age:p.age,best:0};
+   if(p.cup.week!==w)p.cup={week:w,age:p.age,best:0,v:2};
    p.cup.best=Math.max(p.cup.best,score);
   }else{
-   if(goals===3)score+=75;
+   let coins=coinsOf(score)+(goals===3?50:0);
    if(fast){const r=rush.indexOf(i);p.walls=p.walls||[];p.walls[r]=Math.max(p.walls[r]||0,goals);if(goals)p.rush=Math.max(p.rush||0,r+1)}else{
-   const before=p.stars[i]||0,open=p.unlocked>i+1;if(goals>=PASS&&before<PASS&&!open&&finals.includes(i+1))score+=500;
-   p.stars[i]=Math.max(p.stars[i]||0,goals);
+   const before=p.stars[i]||0,open=p.unlocked>i+1;if(goals>=PASS&&before<PASS&&!open&&finals.includes(i+1))coins+=500;
+   p.stars[i]=Math.max(p.stars[i]||0,goals);p.pts=p.pts||[];p.pts[i]=Math.max(p.pts[i]||0,score);
    if(goals>=PASS)p.unlocked=Math.min(LEVEL_COUNT,Math.max(p.unlocked,i+2));
    // rounds that did not pass, so the level can help; forgotten once it is passed
    p.tries=p.tries||{};if(p.stars[i]>=PASS)delete p.tries[i];else p.tries[i]=Math.min(9,(p.tries[i]||0)+1);
    }
-   p.goals+=goals;p.coins+=score;p.xp+=goals*30+10;
+   p.goals+=goals;p.coins+=coins;p.xp+=goals*30+10;
+   return {score,goals,coins};
   }
-  return {score,goals};
+  return {score,goals,coins:0};
  }else throw Error('Unsupported action');
 }
 export function coach(p,grades,completed=false){
