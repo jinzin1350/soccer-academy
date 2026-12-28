@@ -1,7 +1,11 @@
 import * as P from './physics.js';
 import {level,classic,men,groups,finals,week,weekly,LEVEL_COUNT,PASS,easeOf} from './levels.js';
-// Super shots belong to everybody, from the first minute and in every kind of match. Each one works once in a round,
-// so the question is only which one to take now. The number in a kick is the shot's id.
+// Super shots belong to everybody, but they need power. A round starts with one bar of three. A kick of your own
+// fills one, a goal of your own two, a super shot costs one, two or three. So there is always something to decide:
+// a small one now or the big one later, and whoever misses is on the way to a super shot.
+export const FULL=3,START=1,COST=[0,1,2,2,1,2,3];
+export const powerAfter=(e,s,goal)=>s?e-COST[s]:Math.min(FULL,e+(goal?2:1));
+// The number in a kick is the shot's id.
 export const SHOTS=[['Classic','#ffffff','Your own kick'],['Banana','#ffe23d','Bends right around the wall'],['Rocket','#ff7a1c','So fast that the keeper is late'],['Dipper','#3fe0ff','Over the wall, then it falls'],['Ghost','#c08bff','It wobbles and fools the keeper'],['Wall Breaker','#ff3d5c','Blasts a hole in the wall'],['Legend','#ffc21a','Rocket and Wall Breaker in one']];
 export const catalog={
  Boots:[['Rookie',0,'#ffffff','Your first pair.'],['Fire Boots',300,'#ff481b','Power +2. Also a coach reward for Shooting 4.'],['Ice Boots',500,'#75f4ff','Curve +2.'],['Lightning',800,'#cbff20','Power +2, Curve +2.'],['Gold Boots',2000,'#ffb507','Power +4, Curve +4.']],
@@ -112,13 +116,13 @@ export function apply(p,cmd){
  }else if(cmd.type==='round'){
   const cup=cmd.mode==='cup',fast=cmd.mode==='rush',w=week();
   if(!['cup','career','rush'].includes(cmd.mode)||!Number.isInteger(i)||i<0||(fast?(!rush.includes(i)||rush.indexOf(i)>(p.rush||0)):i>=Math.min(LEVEL_COUNT,p.unlocked))||!Array.isArray(cmd.shots)||cmd.shots.length!==3||cup&&cmd.week!==w)throw Error('Round unavailable');
-  let score=0,goals=0,miss=0,row=0;const used=new Set();const ease=easeOf(p,i);
+  let score=0,goals=0,miss=0,row=0,power=START;const ease=easeOf(p,i);
   cmd.shots.forEach((a,k)=>{
-   if(a[5]){if(used.has(a[5]))throw Error('Used already');used.add(a[5])}
+   if(a[5]&&!(COST[a[5]]<=power))throw Error('Not enough power');
    if(cup&&a[2]>31.51)throw Error('No boosts in the cup');
    const L=cup||fast?classic(cup?weekly(w,k):i,p.age,cup,miss):level(i,p.age,false,miss,k,ease);
    const res=simulate(L,a);
-   if(res.goal){goals++;score+=res.points+COMBO(row++);miss=0}else{miss++;row=0}
+   power=powerAfter(power,a[5],res.goal);if(res.goal){goals++;score+=res.points+COMBO(row++);miss=0}else{miss++;row=0}
   });
   if(cup){
    if(p.cup.week!==w)p.cup={week:w,age:p.age,best:0,v:2};

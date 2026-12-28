@@ -13,7 +13,7 @@ import {makeShopArt,tier,NAMES} from './shop.js';
 import {online} from './online.js';
 import {spotOf,wallOf,judge,total,KICKS,TIME} from './duel.js';
 import {makeSparks} from './sparks.js';import {dressRoom} from './locker.js';
-import {rush,catalog,SHOTS,BOOTS,COMBO,coinsOf,renew,fresh,owns,intent,simulate,apply,gear,aimOf,world,goalie,stage,TOP,BEND} from './rules.js';
+import {rush,catalog,SHOTS,FULL,START,COST,powerAfter,BOOTS,COMBO,coinsOf,renew,fresh,owns,intent,simulate,apply,gear,aimOf,world,goalie,stage,TOP,BEND} from './rules.js';
 const linked=window.parent!==window&&window.name?.startsWith('glory/');
 const open=!linked&&window.parent!==window&&!!window.name?.startsWith('play/');   // the free games page: each player name has its own save there
 const KEY='kickademy.roadToGlory.v1.'+(linked||open?window.name:'local');
@@ -402,7 +402,7 @@ function updateGuide() {
 function startKick(shot) {
   G.shot = shot; G.state = "runup"; G.kickT = 0; G.rec = [];
   G.plan = fitPlan(kicker, planKick(G.L.ball, shot, footNow(), G.kickFrom), G.L.ball, shot);
-  if(shot.s){if(!(G.mode==='duel'&&duel.who==='rival'))G.used.add(shot.s);G.power=0}else toast(STRIKE_NAME[G.plan.type], "tag");
+  if(shot.s)G.power=0;else toast(STRIKE_NAME[G.plan.type], "tag");
   drawPower();G.S=stage(G.L,shot);G.ball=G.S.b;G.K=G.S.world.keeper||G.K;G.meet=G.headAt=null;
   if(G.L.mate){const q=stage(G.L,shot);for(let i=0;i<900&&!q.result&&!q.flags.head;i++)P.step(q,1/240);if(q.flags.head){G.meet=q.time;G.headAt=[...q.b.p]}}
   sfx.tension();
@@ -446,11 +446,12 @@ function dressBall(){const n=kit.Balls||0;ballMesh.material.userData.skin.value=
 function knock(i,v){const m=wallMeshes[i];if(m&&!m.down){const l=Math.hypot(v[0],v[2]);m.down={t:0,x:v[0]/l,z:v[2]/l,s:(i%2?1:-1)*(.5+i*.2)}}}
 function tumble(m,dt){const d=m.down;d.t+=dt;const k=Math.min(1,d.t/.75),q=1-(1-k)*(1-k),o=m.root;o.rotation.order='YXZ';o.position.x+=d.x*2.6*q-d.z*d.s*q;o.position.z+=d.z*2.6*q+d.x*d.s*q;o.position.y+=Math.sin(Math.PI*k)*.85+.12*k;o.rotation.x=-1.52*Math.min(1,k*1.25);o.rotation.y+=d.s*q*.9}
 const free=()=>G.mode==='practice';
-// the super shots of this round: every one works once
+// super shots need power: the bar over the buttons, and what each one costs
+const can=i=>free()||COST[i]<=G.en,bolt='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg>';
 const noSuper=()=>!!(G.L.mate||G.L.swing||G.L.sheet||G.L.ring);
 function drawPower(){
  const e=$('#power');e.hidden=G.state!=='aim'||noSuper()||G.mode==='duel'&&duel&&duel.who==='rival';if(e.hidden)return;
- e.innerHTML='<small>SUPER SHOTS</small><div>'+SHOTS.map((x,i)=>i?btn('super'+i,'<i class="orb" style="--c:'+x[1]+'">'+orbs[i]+'</i><span>'+x[0]+'</span>',(G.power===i?'on':'')+(G.used.has(i)&&!free()?' gone':''),(G.used.has(i)&&!free()?'disabled ':'')+'aria-pressed="'+(G.power===i)+'"'):'').join('')+'</div>';
+ e.innerHTML=(free()?'<small>Super shots</small>':'<section class="'+(G.en===FULL?'full':'')+'" aria-label="Power '+G.en+' of '+FULL+'">'+bolt+[1,2,3].map(i=>'<i class="'+(i<=G.en?'on':'')+(i>(G.shown??G.en)&&i<=G.en?' new':'')+'"></i>').join('')+(G.en===FULL?'<b>Pick any!</b>':'')+'</section>')+'<div>'+SHOTS.map((x,i)=>i?btn('super'+i,'<i class="orb" style="--c:'+x[1]+'">'+orbs[i]+'</i>'+(free()?'':'<em>'+bolt.repeat(COST[i])+'</em>')+'<span>'+x[0]+'</span>',(G.power===i?'on':'')+(can(i)?'':' gone'),'aria-pressed="'+(G.power===i)+'"'):'').join('')+'</div>';G.shown=G.en;
 }
 function superName(i){const e=$('#super');e.hidden=false;e.style.setProperty('--c',SHOTS[i][1]);e.innerHTML='<b>'+SHOTS[i][0]+'!</b>';e.className='';void e.offsetWidth;e.className='go';clearTimeout(superName.t);superName.t=setTimeout(()=>e.hidden=true,1500)}
 function flash(c){const e=$('#flash');e.style.setProperty('--c',c);e.className='';void e.offsetWidth;e.className='go'}
@@ -486,7 +487,7 @@ function readyKick() {
   kicker.root.position.copy(G.kickFrom); kicker.root.visible = true;
   trail.clear(); sparks.clear(); guide.hide(); W.cheer.value = 0;
   aimCamera(false);
-  hudUpdate();drawPower();
+  hudUpdate();if(G.en===FULL&&(G.shown??0)<FULL&&!noSuper()&&!free()){sfx.star(3);toast('Power full! Pick any super shot','super')}drawPower();
   document.body.dataset.state = "play";
   showHint();
   if(G.kick&&G.L.how&&G.L.kind!==G.told){G.told=G.L.kind;speak(G.L.how[1])}
@@ -707,14 +708,14 @@ function locker(total){
   <h3>From your coach</h3><p>${linked?'Good grades at training unlock these.':open?'For players in a Kickademy academy: the coach’s grades unlock these.':'For players in an academy.'}</p><div class="coachy">${[['Boots1','Shooting 4','Fire Boots'],['Balls6','Control 5','Coach Star ball'],['Kits4','Passing 4','Academy shirt'],['Skills3','Focus 5','Focus skill'],['growth','3 skills better','300 coins'],['academy','Course finished','Academy trophy']].map(([id,a,b])=>`<div class="${save.bonus.includes(id)?'ok':''}"><b>${b}</b><small>${save.bonus.includes(id)?'You have it':a}</small></div>`).join('')}</div></div>`;
  const sh=cat==='Shots',rows=sh?SHOTS.slice(1):catalog[cat],o=sh?1:0,row=sh?SHOTS[pick]:catalog[cat][pick],wearing=i=>cat==='Skills'?!!save.kit['skill'+i]:(save.kit[cat]||0)===i,mine=sh||owns(save,cat,pick),lack=!mine&&row[1]>save.coins;
  const cards=rows.map((r,j)=>{const i=j+o,has=sh||owns(save,cat,i);return btn('pick'+i,picture(cat,i)+`<b>${r[0]}</b>`+(sh?'':`<span>${wearing(i)?'<em>On</em>':has?'Yours':r[1]<0?'Coach':amount(r[1])}</span>`),(sh?'t'+[1,1,3,1,2,2,3][i]:'t'+tier(r[1]))+(i===pick?' on':'')+(has?'':r[1]>save.coins?' far':''),'aria-pressed="'+(i===pick)+'"')}).join('');
- const text=sh?row[2]+'. Works once in every round.':cat==='Boots'?pips('Power',BOOTS[pick][0])+pips('Curve',BOOTS[pick][1]):cat==='Moves'?'You do it after a goal.':row[3]||(mine?'':'Try it on. Do you like it?');
+ const text=sh?row[2]+'. Costs '+COST[pick]+' of '+FULL+' power.':cat==='Boots'?pips('Power',BOOTS[pick][0])+pips('Curve',BOOTS[pick][1]):cat==='Moves'?'You do it after a goal.':row[3]||(mine?'':'Try it on. Do you like it?');
  const act=sh?btn('try',icon('play')+'Try it','wear'):mine?(cat==='Skills'?btn('buy',wearing(pick)?'Turn off':'Turn on','wear'):wearing(pick)?'<b class="onme">✓ Wearing it</b>':btn('buy','Wear it','wear')):row[1]<0?'<b class="onme">From your coach</b>':lack?'<b class="onme">'+amount(row[1]-save.coins)+' more</b>':btn('buy','Buy for '+amount(row[1]),'wear gold');
  return top+chips+`<div id="body" class="pg"><div class="cards">${cards}</div></div><footer class="act"><div><h3>${row[0]}</h3><p>${text}</p></div>${act}</footer>`;
 }
 function cup(){
  const run=save.cup.week===week()?save.cup:{best:0,age:save.age},half=resume('cup',0);
  return `<div class="ph"><h2>Weekly Cup</h2><b class="purse">Best ${run.best}</b></div>
- <div id="body" class="pg"><p>Three kicks, the same for everybody. A new cup starts on Monday. Boots and skills are off, your super shots work.</p>
+ <div id="body" class="pg"><p>Three kicks, the same for everybody. A new cup starts on Monday. Boots and skills are off. Super shots need power: fill the bar with your own kicks.</p>
  <div class="how">${[['Goal','100'],['Corner of the goal','+50'],['Bend, or over the wall','+50'],['No super shot','+50'],['2 or 3 goals in a row','+50, +100']].map(([a,b])=>'<span>'+a+' <b>'+b+'</b></span>').join('')}</div>
  <h3>${linked?'Your academy':'You'}</h3><div class="table">${board.map((x,i)=>'<div class="'+(x.me?'me':'')+'"><i>'+(i+1)+'</i><b>'+x.alias+(x.me?' (you)':'')+'</b><span>'+x.score+'</span></div>').join('')||'<p>'+(linked?'Nobody has played this week. Be the first!':open?'Beat your own best score every week.':'Join an academy to play against others.')+'</p>'}</div></div>
  <footer class="act"><div><h3>${run.age} group</h3><p>Your best round counts.</p></div>${btn('cup',icon('play')+(half?'Go on, kick '+(half.length+1):'Play the cup'),'wear')}</footer>`;
@@ -730,11 +731,11 @@ function settings(){
  ${btn('sound','Sound · '+(sound?'On':'Off'),'row','id="sound"')}${btn('vox','Voices · '+(V.voiceOn()?'On':'Off'),'row')}${btn('save','Save player','primary')}${btn('close','Cancel','text')}`)
 }
 // a round left in the middle is kept on the phone, kick by kick
-function resume(mode,i){const q=read('.round');return q&&q.v===3&&mode!=='practice'&&q.mode===mode&&q.week===week()&&(mode==='cup'||q.i===i)&&q.age===save.age&&Array.isArray(q.shots)&&q.shots.length>0&&q.shots.length<3?q.shots:null}
+function resume(mode,i){const q=read('.round');return q&&q.v===4&&mode!=='practice'&&q.mode===mode&&q.week===week()&&(mode==='cup'||q.i===i)&&q.age===save.age&&Array.isArray(q.shots)&&q.shots.length>0&&q.shots.length<3?q.shots:null}
 function begin(mode){V.tune(.15);
  if(busy||!connected)return;
- playing=true;G.mode=mode;setTimeout(()=>net?.state());G.levelIndex=selected;G.kick=G.goals=G.score=G.miss=G.row=0;G.best=0;G.used=new Set;G.shots=[];G.week=week();
- const half=resume(mode,selected);if(half)for(const a of half){const res=simulate(kickOf(mode,G.week,selected,G.kick,G.miss),a);G.shots.push(a);G.kick++;if(a[5])G.used.add(a[5]);if(res.goal){G.goals++;G.score+=res.points+COMBO(G.row++);G.miss=0}else{G.miss++;G.row=0}}
+ playing=true;G.mode=mode;setTimeout(()=>net?.state());G.levelIndex=selected;G.kick=G.goals=G.score=G.miss=G.row=0;G.best=0;G.en=G.shown=START;G.shots=[];G.week=week();
+ const half=resume(mode,selected);if(half)for(const a of half){const res=simulate(kickOf(mode,G.week,selected,G.kick,G.miss),a);G.shots.push(a);G.kick++;G.en=powerAfter(G.en,a[5],res.goal);if(res.goal){G.goals++;G.score+=res.points+COMBO(G.row++);G.miss=0}else{G.miss++;G.row=0}}
  G.paused=false;G.plan=null;hub.hidden=overlay.hidden=true;hudBar.hidden=false;dress();setup();
  if(G.kick)toast('Kick '+(G.kick+1)+' of 3. Your round was kept!');
  speak(mode==='cup'?'Weekly cup. Three kicks.':G.L.tip);G.told=G.L.kind;
@@ -761,13 +762,14 @@ function finish(res){
  if(G.mode==='duel')return duelFinish(res);
  G.state='result';G.resultT=0;
  const r=simulate(G.L,G.shot.a),goal=r.goal;
- G.shots.push(G.shot.a);G.kick++;if(G.mode!=='practice')write('.round',G.kick<3?{v:3,mode:G.mode,i:G.levelIndex,week:G.week,age:save.age,shots:G.shots}:null);G.didScore=goal;kicker.mood=goal?'jump':'sad';smile(keeper,goal?0:.9,goal?-.25:.1);
+ G.shots.push(G.shot.a);G.kick++;if(G.mode!=='practice')write('.round',G.kick<3?{v:4,mode:G.mode,i:G.levelIndex,week:G.week,age:save.age,shots:G.shots}:null);G.didScore=goal;kicker.mood=goal?'jump':'sad';smile(keeper,goal?0:.9,goal?-.25:.1);
+ const was=G.en;if(!free())G.en=powerAfter(G.en,G.shot.s,goal);const gain=noSuper()||free()?0:Math.max(0,G.en-was);
  if(goal){
   const parts=[...r.parts];if(G.row)parts.push([G.row>1?'3 in a row':'2 in a row',COMBO(G.row)]);G.goals++;G.score+=r.points+COMBO(G.row++);G.miss=0;
-  hud.big.hidden=false;hud.big.innerHTML='<h2>GOAL!</h2><div class="parts">'+parts.map(([t,n],k)=>'<span style="--d:'+(k*.16)+'s">'+t+' <b>'+n+'</b></span>').join('')+'</div>';
+  hud.big.hidden=false;hud.big.innerHTML='<h2>GOAL!</h2><div class="parts">'+parts.map(([t,n],k)=>'<span style="--d:'+(k*.16)+'s">'+t+' <b>'+n+'</b></span>').join('')+(gain?'<span class="pw" style="--d:'+(parts.length*.16)+'s">'+bolt+' Power <b>+'+gain+'</b></span>':'')+'</div>';
   V.goalCall(true,r.label==='Goal'?pickedHero().name:'','',[G.goals,0]);hudUpdate();return;
  }
- G.miss++;G.row=0;const line=WORDS[res.kind]||'Try again';hud.big.hidden=false;hud.big.innerHTML='<h2>'+line+'</h2>'+(noSuper()||G.used.size>5?'Next kick, new chance':'Try a super shot!');speak(line);hudUpdate();
+ G.miss++;G.row=0;const line=WORDS[res.kind]||'Try again';hud.big.hidden=false;hud.big.innerHTML='<h2>'+line+'</h2>'+(!gain?'Next kick, new chance':G.en===FULL?'Power full: pick any super shot!':'Power +'+gain);speak(line);hudUpdate();
 }
 function afterResult(){
  if(G.mode==='duel')return duelNext();
@@ -848,9 +850,9 @@ function heard(type,d){
 function heardMatch(d){
  D=d;
  if(!duel){asking=null;hallOpen=false;playing=true;overlay.hidden=true;hub.hidden=hudBar.hidden=true;$('#vs').hidden=false;
-  duel={seen:[d.history.length,d.history.length],mine:{},series:d.series};G.used=new Set(d.used||[]);G.mode='duel';G.paused=false;V.tune(.15);G.state='wait';if(d.stage!=='aim')duel.free=true;
+  duel={seen:[d.history.length,d.history.length],mine:{},series:d.series};G.en=G.shown=d.power??START;G.mode='duel';G.paused=false;V.tune(.15);G.state='wait';if(d.stage!=='aim')duel.free=true;
   if(!d.turn)speak('Two players. Five free kicks.')}
- if(d.series!==duel.series){duel.series=d.series;G.used=new Set;duel.seen=[0,0];duel.mine={};duel.key=duel.done='';overlay.hidden=true}
+ if(d.series!==duel.series){duel.series=d.series;G.en=G.shown=START;duel.seen=[0,0];duel.mine={};duel.key=duel.done='';overlay.hidden=true}
  const key=d.series+'.'+d.turn;
  if(d.stage==='aim'){
   if(duel.key!==key){duel.key=key;duel.end=performance.now()+d.left;duel.out=null;duel.seen=[d.turn,d.turn];if(d.shot[d.seat]){duel.free=true;duel.who='me';layout(wallOf(d.spot));G.state='wait'}else duelKick()}
@@ -863,7 +865,7 @@ function heardMatch(d){
 }
 function duelKick(){
  Object.assign(duel,{who:'me',free:false,go:true,k:D.turn});hideBig();overlay.hidden=true;dress();G.kick=D.turn;G.miss=0;G.shot=null;G.S=null;G.plan=null;G.want=0;
- layout(wallOf(D.spot));readyKick();updateCamera(0);camera.updateMatrixWorld();
+ layout(wallOf(D.spot));G.en=D.power??START;readyKick();updateCamera(0);camera.updateMatrixWorld();
  toast(D.turn>=KICKS?'Golden kick! Most points wins.':!D.turn?'You against '+mate()+'!':'Kick '+(D.turn+1),'super');
 }
 function duelHint(){
@@ -949,7 +951,7 @@ document.addEventListener('click',async e=>{
   if(!tag||!Number.isInteger(number)||number<1||number>99){toast('Use A–Z and a number from 1 to 99');return}
   await commit({type:'profile',age:$('#age').value,foot:+$('#foot').value,tag,number});overlay.hidden=true;render();return
  }
- if(id==='help'){modal('<h2>How to play</h2><p>Swipe up from the ball. A longer swipe goes higher. Swipe faster for power. Draw a curve to bend the ball.</p><p>Finish all three kicks to bank coins. Every kick is from a new place. Two goals open the next level. If it does not work after three tries, the level gets easier. </p><p>Super shots are on the left. Tap one, then swipe. Every super shot works once in a round.</p><div class="row">Goal 100. Corner, bend, over the wall or without a super shot: 50 more each. Goals in a row: 50, then 100 more.</div><p>Practice any level for free. Practice scores stay out of your wallet.</p>'+btn('close','Got it','primary'));return}
+ if(id==='help'){modal('<h2>How to play</h2><p>Swipe up from the ball. A longer swipe goes higher. Swipe faster for power. Draw a curve to bend the ball.</p><p>Finish all three kicks to bank coins. Every kick is from a new place. Two goals open the next level. If it does not work after three tries, the level gets easier. </p><p>Super shots are on the left. Tap one, then swipe. They need power: a kick of your own fills one part of the bar, a goal of your own two. When the bar is full you can pick any of them.</p><div class="row">Goal 100. Corner, bend, over the wall or without a super shot: 50 more each. Goals in a row: 50, then 100 more.</div><p>Practice any level for free. Practice scores stay out of your wallet.</p>'+btn('close','Got it','primary'));return}
  if(id==='pause'){G.paused=true;touch=null;guide.hide();drawSwipe();modal('<h2>Time out</h2><p>Your kicks are kept. You can finish this round later.</p>'+btn('close','Resume','primary')+btn('return','Leave round','text'));return}
  if(id==='close'){overlay.hidden=true;G.paused=false;return}
  if(id==='return'){home(G.mode==='cup'?'Cup':'Journey');return}
@@ -963,7 +965,7 @@ document.addEventListener('click',async e=>{
  if(id==='moreRush'||/^wall\d$/.test(id)){
  selected=rush[id==='moreRush'?rush.indexOf(G.levelIndex)+1:+id.slice(4)];region=level(selected).r;begin('rush');return
  }
- if(id.startsWith('super')){const n=+id.slice(5);if(G.state!=='aim')return;G.power=G.power===n?0:n;tint(G.power);drawPower();if(G.power){toast(SHOTS[n][2]);sfx.star(0)}return}
+ if(id.startsWith('super')){const n=+id.slice(5);if(G.state!=='aim')return;if(!can(n)){toast('You need '+COST[n]+' power. Your own kicks fill the bar.');return}G.power=G.power===n?0:n;tint(G.power);drawPower();if(G.power){toast(SHOTS[n][2]);sfx.star(0)}return}
  if(id==='shots'){cat='Shots';pick=1;home('Locker');return}
  if(id==='Coins'){cat='Kits';pick=save.kit.Kits||0;home('Locker');return}
  if(id==='try'){G.want=pick;selected=30;begin('practice');return}
