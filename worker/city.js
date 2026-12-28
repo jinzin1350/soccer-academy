@@ -5,7 +5,7 @@
 // One player's phone runs a match; this room passes its news on. When that phone leaves, each goes on alone.
 import { cityName } from "./names.js";
 
-const HEROES = ["kian", "zuri", "mika", "ruby"], ZONES = ["central", "heights", "dojo", "hoop", "frost", "bay", "green", "homes", "docks"];
+const HEROES = ["kian", "zuri", "mika", "ruby"], ZONES = ["central", "heights", "dojo", "hoop", "frost", "bay", "green", "homes", "docks", "store"];
 const QUIET = 45000, STALL = 8000, GRACE = 6500, MOST = 40;   // GRACE: how long a lost connection may take to come back to its place
 const secret = (n = 24) => [...crypto.getRandomValues(new Uint8Array(n))].map((b) => b.toString(16).padStart(2, "0")).join("");
 const num = (v, m = 1000) => (Number.isFinite(v) ? Math.max(-m, Math.min(m, Math.round(v * 100) / 100)) : 0);
