@@ -10,6 +10,8 @@ import { sfx, unlock, setSound } from "./audio.js";
 import * as V from "../../shared/sound.js";
 
 import {makeShopArt,tier,NAMES} from './shop.js';
+import {online} from './online.js';
+import {spotOf,wallOf,judge,total,KICKS,TIME} from './duel.js';
 import {rush,catalog,fresh,owns,intent,simulate,apply,gear,charges,aimOf,world,goalie,stage,TOP,BEND} from './rules.js';
 const linked=window.parent!==window&&window.name?.startsWith('glory/');
 const open=!linked&&window.parent!==window&&!!window.name?.startsWith('play/');   // the free games page: each player name has its own save there
@@ -52,7 +54,7 @@ async function commit(cmd){
 }
 window.addEventListener('message',e=>{
  if(!linked||port||e.source!==window.parent||e.origin!==location.origin||e.data!=='glory-connect-v1'||!e.ports[0])return;
- port=e.ports[0];port.onmessage=e=>receive?.(e.data);refresh();
+ port=e.ports[0];port.onmessage=e=>{if(e.data&&e.data.type==='online')net?.gotPass(e.data);else receive?.(e.data)};refresh();setTimeout(()=>net?.dial(),700);
 });
 async function refresh(){
  if(!linked||busy||G.state!=='hub')return;
@@ -224,12 +226,14 @@ const goalC = new THREE.Vector3(0, 1.2, 0);
 function forward(b) { const f = new THREE.Vector3(-b[0], 0, -b[2]); return f.normalize(); }
 function rightOf(f) { return new THREE.Vector3(-f.z, 0, f.x); }
 
+const fair=()=>G.mode==='cup'||G.mode==='duel';   // no boosts
+const footNow=()=>G.mode==='duel'&&duel&&duel.who==='rival'?duel.foot:save.foot;
 function layout(L) {
   G.L=L;fill.intensity=.5;
-  if(G.mode!=='cup'&&(skill(0)||L.mate||L.swing||L.ring||L.wind&&L.main==='i'))L.guide='full';
+  if(!fair()&&(skill(0)||L.mate||L.swing||L.ring||L.wind&&L.main==='i'))L.guide='full';
   W.crowd.forEach(m=>{m.visible=true;m.userData.share([.30,.42,.55,.66,.74,.82,.92,1,1,1][L.r])});
   keeper.root.visible=!L.empty;
-  target.visible=skill(4)&&G.mode!=='cup'&&!L.sheet&&!L.mate&&!L.swing;
+  target.visible=skill(4)&&!fair()&&!L.sheet&&!L.mate&&!L.swing;
   target.position.set(2.6*L.wallSide,1.61,.1);
   const shirt=[0x9a5a2c,0xef6834,0x9fe8ff,0xffea35,0x7b3ff0,0xff5a3c,0x8a5a30,0xf11487,0xffb40c,0xe8ecff][L.boss?L.r:0]&&(L.boss?[0x9a5a2c,0xef6834,0x9fe8ff,0xffea35,0x7b3ff0,0xff5a3c,0x8a5a30,0xf11487,0xffb40c,0xe8ecff][L.r]:0x26f598);
   if(keeper.shirt!==shirt){keeper.free();tall.remove(keeper.root);keeper=makeKeeper(shirt);}
@@ -258,8 +262,8 @@ function layout(L) {
   ballMesh.position.set(...L.ball); ballMesh.quaternion.identity();
   const f = L.mate ? new THREE.Vector3(L.mate.x-L.ball[0],0,L.mate.z-L.ball[2]).normalize() : forward(L.ball), r = rightOf(f);
   const b = new THREE.Vector3(...L.ball);
-  G.kickFrom = waitSpot(L.ball, f, save.foot);
-  kickerIdle(kicker, G.kickFrom, L.ball, 0, save.foot);
+  G.kickFrom = waitSpot(L.ball, f, footNow());
+  kickerIdle(kicker, G.kickFrom, L.ball, 0, footNow());
   kicker.root.visible = true;
   trail.clear(); guide.hide();
   W.aimShadow(new THREE.Vector3(L.ball[0] * 0.5, 0, L.ball[2] * 0.5), Math.max(18, L.ball[2] * 0.65 + 6));
@@ -343,7 +347,7 @@ function shotFromSwipe(pts, final) {
       if (ratio > 1.8) top = clamp((ratio - 1.8) / 1.5, 0.35, 1);
     }
   }
-  if(G.mode!=='cup'){
+  if(!fair()){
     const grown=Math.max(0,powers().shot);up=gear(save.kit);wy=clamp(wy*(1+.25*grown)*up.curve,-BEND,BEND);speed=Math.min(TOP,speed+1.6*grown+up.speed); // the player's own shot, brought on in every game
     if(G.L.mate){tx*=.7;ty=clamp(ty+(1.9-ty)*(G.L.aid?.65:.4),.6,3)}
     else if(G.L.swing){const s=-Math.sign(G.L.ball[0]);if(wy*s>-12)wy=s*Math.max(58,Math.abs(wy));const z=clamp(tx*s*.6,-2.2,2.4);tx=s*z;ty=clamp(ty,.7,2)}
@@ -352,7 +356,7 @@ function shotFromSwipe(pts, final) {
   }
   if(G.L.long)speed=Math.max(speed,27.5); if(G.L.swing)speed=Math.max(27,speed); if(G.L.mate)speed=Math.max(23.5,speed);
   const at=Math.round(((G.clock||0)+KICK_AT)*1000)/1000,moving=G.wall.some(m=>m.mv);
-  return intent(G.L,[tx,ty,speed,wy,top,G.power&&G.mode!=='cup'?G.power:0,moving?at:0]);
+  return intent(G.L,[tx,ty,speed,wy,top,G.power&&!fair()?G.power:0,moving?at:0]);
 }
 
 function drawSwipe(fade = 1) {
@@ -371,7 +375,7 @@ function drawSwipe(fade = 1) {
 
 canvas.addEventListener("pointerdown", e => {
   unlock();
-  if (G.state !== "aim"||G.paused||touch&&!touch.done) return;
+  if (G.state !== "aim"||duel&&!duel.go||G.paused||touch&&!touch.done) return;
   touch = { id: e.pointerId, pts: [{ x: e.clientX, y: e.clientY, t: performance.now() }] };
   canvas.setPointerCapture(e.pointerId);
   hideHint();
@@ -409,12 +413,13 @@ function updateGuide() {
 
 function startKick(shot) {
   G.shot = shot; G.state = "runup"; G.kickT = 0; G.rec = [];
-  G.plan = fitPlan(kicker, planKick(G.L.ball, shot, save.foot, G.kickFrom), G.L.ball, shot);
+  G.plan = fitPlan(kicker, planKick(G.L.ball, shot, footNow(), G.kickFrom), G.L.ball, shot);
   if(shot.s){G.left--;G.power=0;toast(catalog.Shots[shot.s][0]+'!','super')}else toast(STRIKE_NAME[G.plan.type], "tag");
   drawPower();G.S=stage(G.L,shot);G.ball=G.S.b;G.K=G.S.world.keeper||G.K;G.meet=G.headAt=null;
   if(G.L.mate){const q=stage(G.L,shot);for(let i=0;i<900&&!q.result&&!q.flags.head;i++)P.step(q,1/240);if(q.flags.head){G.meet=q.time;G.headAt=[...q.b.p]}}
   sfx.tension();
   hud.hint.hidden = true;
+  if(G.mode==='duel')duelSent();
 }
 
 function launch() {
@@ -454,7 +459,7 @@ function tumble(m,dt){const d=m.down;d.t+=dt;const k=Math.min(1,d.t/.75),q=1-(1-
 const free=()=>G.mode==='practice';
 function drawPower(){
  const e=$('#power'),own=catalog.Shots.map((_,i)=>i).filter(i=>i&&(free()||owns(save,'Shots',i)));
- e.hidden=G.state!=='aim'||G.mode==='cup'||!!G.L.mate||!!G.L.swing||!!G.L.sheet||!!G.L.ring;if(e.hidden)return;
+ e.hidden=G.state!=='aim'||fair()||!!G.L.mate||!!G.L.swing||!!G.L.sheet||!!G.L.ring;if(e.hidden)return;
  if(!own.length){e.innerHTML=G.wall.length>1?btn('shots','<i class="orb" style="--c:#ffe23d">✦</i><span>Get super shots</span>','get'):'';return}
  e.innerHTML='<small>'+(free()?'TRY ANY':G.left>0?'SUPER SHOT · '+G.left+' LEFT':'USED THIS ROUND')+'</small><div>'+own.map(i=>btn('super'+i,'<i class="orb" style="--c:'+catalog.Shots[i][2]+'">'+orbs[i]+'</i><span>'+catalog.Shots[i][0]+'</span>',G.power===i?'on':'',(!free()&&G.left<=0?'disabled ':'')+'aria-pressed="'+(G.power===i)+'"')).join('')+'</div>';
 }
@@ -511,6 +516,7 @@ function frame(now) {
   if(G.state==='aim'&&target.visible)target.rotation.z=time;
   if(G.state==='aim'){aimCamera(true);if(!G.paused)G.clock=(G.clock+dt)%(G.wall[0]&&G.wall[0].mv?G.wall[0].mv[2]*8:20)}
   autoQuality(dt);
+  if(G.mode==='duel')duelClock();
 
   let impactFrame = false;
   if (G.state === "runup") {
@@ -519,7 +525,7 @@ function frame(now) {
     kickerAt(kicker, G.plan, G.kickT, time);
     if (G.kickT >= KICK_AT) { impactFrame = true; acc = 0; launch(); }
   } else if (G.state === "aim" || G.state === "idle") {
-    if (G.L) kickerIdle(kicker, G.kickFrom, G.L.ball, time, save.foot);
+    if (G.L) kickerIdle(kicker, G.kickFrom, G.L.ball, time, footNow());
   } else if (G.plan && G.state !== "replay") {
     G.kickT += dt * (G.state === "flight" || G.state === "result" ? G.timeScale : 1);
     kickerAt(kicker, G.plan, G.kickT, time);
@@ -529,7 +535,7 @@ function frame(now) {
     // slow motion as the ball arrives at the goal
     const b = G.ball;
     const near = b.p[2] < 4.5 && b.p[2] > -1.2 && b.v[2] < 0 && Math.abs(b.p[0]) < P.HALF + 1.5 && b.p[1] < P.GOAL_H + 1 && !G.S.flags.wall;
-    const want = skill(3)&&G.mode!=="cup"&&!G.S.result ? 0.31 : G.flightT < 0.16 && !G.S.result ? SLOW_RATE : near && !G.S.result ? 0.28 : (G.S.result && G.S.result.kind === "goal" && G.resultT < 0.6 ? 0.45 : 1);
+    const want = skill(3)&&!fair()&&!G.S.result ? 0.31 : G.flightT < 0.16 && !G.S.result ? SLOW_RATE : near && !G.S.result ? 0.28 : (G.S.result && G.S.result.kind === "goal" && G.resultT < 0.6 ? 0.45 : 1);
     G.timeScale += (want - G.timeScale) * Math.min(1, dt * 10);
     const sdt = impactFrame ? 0 : dt * G.timeScale;
     physics(sdt);
@@ -574,8 +580,8 @@ function updateCamera(dt) {
     // drift to the kicking foot's side and closer, to watch the strike
     const f = forward(G.L.ball), r = new THREE.Vector3(-f.z, 0, f.x);
     const bp = new THREE.Vector3(G.L.ball[0], 0, G.L.ball[2]);
-    const tp = bp.clone().addScaledVector(f, -3.75 * lens).addScaledVector(r, save.foot * 1.72 * lens); tp.y = lens > 1 ? 1.5 : 1.28;
-    const tl = bp.clone().addScaledVector(f, 0.32).addScaledVector(r, -save.foot * 0.20); tl.y = 0.75;
+    const tp = bp.clone().addScaledVector(f, -3.75 * lens).addScaledVector(r, footNow() * 1.72 * lens); tp.y = lens > 1 ? 1.5 : 1.28;
+    const tl = bp.clone().addScaledVector(f, 0.32).addScaledVector(r, -footNow() * 0.20); tl.y = 0.75;
     const kk = 1 - Math.exp(-dt * 2.2);
     camPos.lerp(tp, kk); camLook.lerp(tl, kk);
   } else if (G.state === "flight" || G.state === "result") {
@@ -585,7 +591,7 @@ function updateCamera(dt) {
     const tp = new THREE.Vector3(b.x, 0, b.z).addScaledVector(f, -6.5 * lens);
     // keep to the kicking foot's side early on, so the camera doesn't pass through the kicker
     const gone = Math.min(1, Math.hypot(b.x - G.L.ball[0], b.z - G.L.ball[2]) / 12);
-    tp.addScaledVector(new THREE.Vector3(-f.z, 0, f.x), save.foot * 0.9 * (1 - gone));
+    tp.addScaledVector(new THREE.Vector3(-f.z, 0, f.x), footNow() * 0.9 * (1 - gone));
     tp.y = 2.4 + b.y * 0.35;
     if (tp.z < 9 * lens) tp.z = 9 * lens;
     const goalView = G.S.result && G.S.result.kind === "goal";
@@ -650,13 +656,14 @@ const ico=(action,id)=>btn(action,icon(id),'icon','aria-label="'+id+'"');
 const stars=n=>[1,2,3].map(i=>'<span class="'+(i<=n?'lit':'dim')+'">★</span>').join('');
 const amount=n=>coin+' '+n;
 const tabs=['Journey','Shop','Locker','Cup'];
+let net=null,duel=null,D=null,asking=null,hallOpen=false;
 let page=location.hash==='#shop'?'Shop':'Journey',cat='Shots',pick=1,selected=save.unlocked-1,region=level(selected).r,playing=false;
-function home(where='Journey',reset=true){V.tune(.45);
+function home(where='Journey',reset=true){V.tune(.45);duel=null;$('#vs').hidden=$('#clock').hidden=true;
  G.mode='menu';G.state='hub';G.paused=false;G.plan=null;touch=null;drawSwipe();guide.hide();trail.clear();target.visible=false;
  hideBig();hideHint();overlay.hidden=hudBar.hidden=true;hub.hidden=false;
  page=where;turn=0;playing=false;
  if(reset){selected=save.unlocked-1;region=level(selected).r}
- render();
+ render();net?.state();
 }
 function render(){
  const sc=$('#body')?.scrollTop||0,left=$('#cats')?.scrollLeft||0,strip=$('.cards'),sl=strip&&strip.dataset.c===cat?strip.scrollLeft:0;
@@ -693,7 +700,7 @@ function journey(L,total){
  }).join('')}</div>
  <div class="mission"><div class="between"><small>LEVEL ${L.n} &nbsp; / &nbsp; ${LEVEL_COUNT}</small><b class="sub">${L.ease?'EASIER NOW':L.boss?'BOSS':'3 kicks, 3 spots'}</b></div><h3>${L.title}</h3><p>${L.tip}</p></div>
  ${locked?btn('current','Back to level '+save.unlocked,'primary'):btn('play',icon('play')+(resume('career',selected)?' Continue: kick '+(resume('career',selected).length+1)+' of 3':' Play level '+L.n),'primary')}
- 
+ ${linked&&net&&!net.barred?btn('o-hall','<b>Play a friend</b><span id="now">'+nowText()+'</span>','rush live'):''}
  <div class="between foot">${btn('practice','Practice','text')}<span>3 kicks · 2 goals to pass</span>${btn('help','How to play','text')}</div>
  ${btn('rush','<b>⚡ Wall Rush</b><span>0 → 4 defenders &nbsp; ›</span>','rush')}`;
 }
@@ -742,7 +749,7 @@ function settings(){
 function resume(mode,i){const q=read('.round');return q&&q.v===2&&mode!=='practice'&&q.mode===mode&&q.week===week()&&(mode==='cup'||q.i===i)&&q.age===save.age&&Array.isArray(q.shots)&&q.shots.length>0&&q.shots.length<3?q.shots:null}
 function begin(mode){V.tune(.15);
  if(busy||!connected)return;
- playing=true;G.mode=mode;G.levelIndex=selected;G.kick=G.goals=G.score=G.miss=0;G.shots=[];G.week=week();G.left=charges(save);
+ playing=true;G.mode=mode;setTimeout(()=>net?.state());G.levelIndex=selected;G.kick=G.goals=G.score=G.miss=0;G.shots=[];G.week=week();G.left=charges(save);
  const half=resume(mode,selected);if(half)for(const a of half){const res=simulate(kickOf(mode,G.week,selected,G.kick,G.miss),a);G.shots.push(a);G.kick++;if(a[5])G.left--;if(res.goal){G.goals++;G.score+=res.points;G.miss=0}else G.miss++}
  G.paused=false;G.plan=null;hub.hidden=overlay.hidden=true;hudBar.hidden=false;dress();setup();
  if(G.kick)toast('Kick '+(G.kick+1)+' of 3. Your round was kept!');
@@ -755,6 +762,7 @@ function setup(){
  readyKick();updateCamera(0);camera.updateMatrixWorld();
 }
 function showHint(){
+ if(G.mode==='duel')return duelHint();
  hud.hint.hidden=false;hud.hint.innerHTML='<b>'+ (G.L.boss&&!G.kick?G.L.tip:G.L.how?G.L.how[1]:G.kick?G.miss?'Try a different angle':'Keep it going!':G.L.tip)+'</b><div>Swipe up to shoot · Curve to bend</div>';
 }
 function hideHint(){hud.hint.hidden=true}
@@ -765,6 +773,7 @@ function hudUpdate(){
 }
 function hideBig(){hud.big.hidden=true}
 function finish(res){
+ if(G.mode==='duel')return duelFinish(res);
  G.state='result';G.resultT=0;
  const r=simulate(G.L,G.shot.a),goal=r.goal;
  G.shots.push(G.shot.a);G.kick++;if(G.mode!=='practice')write('.round',G.kick<3?{v:2,mode:G.mode,i:G.levelIndex,week:G.week,age:save.age,shots:G.shots}:null);G.didScore=goal;kicker.mood=goal?'jump':'sad';smile(keeper,goal?0:.9,goal?-.25:.1);
@@ -778,6 +787,7 @@ function finish(res){
  if(goal)V.goalCall(true,r.label==='Goal'?pickedHero().name:'','',[G.goals,0]);else speak(line);hudUpdate();
 }
 function afterResult(){
+ if(G.mode==='duel')return duelNext();
  if(G.didScore){
   G.state='dance';G.dt=0;target.visible=false;kicker.root.visible=true;trail.clear();
  }else advance();
@@ -817,9 +827,130 @@ async function advance(){
  ${(failed||!G.goals)&&G.wall.length>1&&!catalog.Shots.some((_,i)=>i&&owns(save,'Shots',i))?btn('shots','Get a super shot to beat the wall','row'):''}${(passed||open_)&&G.L.n<LEVEL_COUNT?btn('continue','Next level',passed?'primary':'row'):''}${btn('again','Play again',(passed&&G.L.n<LEVEL_COUNT||G.mode==='rush'&&G.goals)?'row':'primary')}
  ${btn('return','Back to '+(G.mode==='cup'?'Cup':'journey'),'text')} ${btn('Shop','Shop','text')} ${btn('Locker','Locker','text')}`);
 }
+/* ---------------- two players, live ----------------
+   Each has a ball of his own on his own phone. Both get the same spot, the same wall and the same twelve seconds.
+   When both have kicked, each one watches the other's kick, and the points come up. The server decides them. */
+const plain=t=>String(t??'').replace(/[<>&"']/g,''),face=h=>'<img class="face" src="../street-3v3/hero-'+(HEROES.some(x=>x.id===h)?h:'kian')+'.webp" alt="">';
+const mate=()=>plain(D&&D.rival?D.rival.name:'Your friend');
+const nowText=()=>{const n=net?net.free():0;return n?n+(n===1?' friend is':' friends are')+' here now &nbsp; ›':'Live, 5 free kicks &nbsp; ›'};
+function hallView(){
+ hallOpen=true;const list=net&&net.up?net.hall:null;
+ modal('<h2>Play a friend</h2><p>Same spot, same wall, 5 kicks each.<br>A goal: 1 point. The corner: 2 points.</p>'+(!list?'<div class="run"></div><p>Connecting…</p>'
+ :list.length?'<div class="people">'+list.map(p=>btn('o-ask',face(p.hero)+'<b>'+plain(p.name)+'<small>'+(p.free?'Level '+Number(p.level):'Playing now')+'</small></b><i>'+(p.free?'Invite':'')+'</i>','',(p.free?'':'disabled ')+'data-ref="'+plain(p.ref)+'"')).join('')+'</div>'
+ :'<p><b>No one from your academy is here right now.</b> A friend shows up in this list when Road to Glory is open on their phone too.</p>')+btn('o-close','Back','text'));
+}
+function askView(d){
+ modal(asking==='in'?'<div class="ask">'+face(d.hero)+'<h2>'+plain(d.name)+' wants to play!</h2><p>5 free kicks each, at the same time.</p></div>'+btn('o-yes','Play','primary','data-ref="'+plain(d.ref)+'"')+btn('o-no','Not now','text','data-ref="'+plain(d.ref)+'"')
+ :'<div class="ask">'+face(d.hero)+'<h2>Waiting for '+plain(d.name)+'</h2></div><div class="run"></div>'+btn('o-unask','Cancel','text'));
+}
+function shutAsk(){if(asking||hallOpen){asking=null;hallOpen=false;overlay.hidden=true}}
+function heard(type,d){
+ if(type==='busy')return !!duel;
+ if(type==='lobby'||type==='up'||type==='down'||type==='barred'){
+  if(duel){if(type==='down')toast('Reconnecting…');return}
+  if(type==='down'&&asking)shutAsk();
+  if(type==='barred')shutAsk();
+  if(hallOpen&&!asking)hallView();const e=$('#now');if(e)e.innerHTML=nowText();return;
+ }
+ if(type==='asking'){asking='out';askView(d);return}
+ if(type==='asked'){if(G.state!=='hub')return net.send({op:'no',to:d.ref});asking='in';askView(d);sfx.tension();sfx.whistle();return}
+ if(type==='unasked'){if(asking){asking=null;hallOpen?hallView():overlay.hidden=true}if(d.why)toast(d.why);return}
+ if(type==='closed'||type==='lost'||type==='elsewhere'){
+  const why=type==='closed'?d.why:type==='lost'?'Can’t reach the online game. Check the connection.':'Road to Glory was opened somewhere else.';
+  if(duel){home('Journey')}else shutAsk();if(why)toast(why);return;
+ }
+ if(type==='match')heardMatch(d);
+}
+function heardMatch(d){
+ D=d;
+ if(!duel){asking=null;hallOpen=false;playing=true;overlay.hidden=true;hub.hidden=hudBar.hidden=true;$('#vs').hidden=false;
+  duel={seen:[d.history.length,d.history.length],mine:{},series:d.series};G.mode='duel';G.paused=false;V.tune(.15);G.state='wait';if(d.stage!=='aim')duel.free=true;
+  if(!d.turn)speak('Two players. Five free kicks.')}
+ if(d.series!==duel.series){duel.series=d.series;duel.seen=[0,0];duel.mine={};duel.key=duel.done='';overlay.hidden=true}
+ const key=d.series+'.'+d.turn;
+ if(d.stage==='aim'){
+  if(duel.key!==key){duel.key=key;duel.end=performance.now()+d.left;duel.out=null;duel.seen=[d.turn,d.turn];if(d.shot[d.seat]){duel.free=true;duel.who='me';layout(wallOf(d.spot));G.state='wait'}else duelKick()}
+  else if(duel.out&&!d.shot[d.seat])net.send(duel.out);
+  if(duel.free&&!d.shot[1-d.seat])duelHint();
+ }else if(duel.done!==key){
+  if(duel.free)duelReveal();else if(G.state==='aim'){touch=null;drawSwipe();guide.hide();duelReveal()}
+ }else if(d.stage==='final'&&!overlay.hidden)duelFinal();
+ duelBoard();
+}
+function duelKick(){
+ Object.assign(duel,{who:'me',free:false,go:true,k:D.turn});hideBig();overlay.hidden=true;dress();G.kick=D.turn;G.miss=0;G.shot=null;G.S=null;G.plan=null;G.want=0;
+ layout(wallOf(D.spot));readyKick();updateCamera(0);camera.updateMatrixWorld();
+ toast(D.turn>=KICKS?'Golden kick! Most points wins.':!D.turn?'You against '+mate()+'!':'Kick '+(D.turn+1),'super');
+}
+function duelHint(){
+ hud.hint.hidden=false;
+ hud.hint.innerHTML=G.state==='aim'?'<b>'+(D.turn?'Same wall for both of you':'Goal: 1 point · Corner: 2 points')+'</b><div>Swipe up to shoot</div>':'<b>'+mate()+' is still aiming…</b>';
+}
+function duelSent(){if(duel.who!=='me')return;duel.go=false;duel.out={op:'shot',a:G.shot.a,foot:save.foot,turn:D.turn,series:D.series};net.send(duel.out);$('#clock').hidden=true}
+function duelClock(){
+ const c=$('#clock'),left=(duel.end-performance.now())/1000,on=G.state==='aim'&&duel.who==='me';c.hidden=!on;if(!on)return;
+ const n=Math.max(0,Math.min(TIME,Math.ceil(left)));if(c.textContent!==''+n){c.textContent=n;c.className=n<=4?'low':'';if(n<=3&&n)sfx.click()}
+ if(left<(touch&&!touch.done?-1.2:0)){ // no kick this time
+  touch=null;drawSwipe();guide.hide();G.state='wait';duel.go=false;duel.mine[duel.k]=0;duel.seen[0]=duel.k+1;duel.out={op:'shot',a:null,foot:save.foot,turn:D.turn,series:D.series};net.send(duel.out);
+  big('Time is up!','Shoot before the clock is at 0');duel.free=false;setTimeout(()=>{if(duel&&G.state==='wait'){hideBig();duelNext()}},1300);duelBoard();
+ }
+}
+function big(a,b){hud.big.hidden=false;hud.big.innerHTML='<h2>'+a+'</h2>'+(b||'')}
+function duelFinish(res){
+ const me=duel.who==='me',r=judge(G.L,G.shot.a);G.state='result';G.resultT=0;G.didScore=r.pts>0;kicker.mood=r.pts?'jump':'sad';smile(keeper,r.pts?0:.9,r.pts?-.25:.1);
+ if(me){duel.mine[duel.k]=r.pts;duel.seen[0]=duel.k+1}else duel.seen[1]=D.turn;
+ const t=r.pts===2?'Corner! +2 points':r.pts?'+1 point':WORDS[r.kind]||'No goal';
+ big(me?(r.pts?'GOAL!':t):mate()+': '+(r.pts?'GOAL!':t),r.pts?t:'');
+ if(r.pts){if(me)V.goalCall(true,pickedHero().name)}else if(me)speak(t);duelBoard();
+}
+// my kick, or the other one's, is over
+function duelNext(){
+ hideBig();
+ if(duel.who==='rival')return duelDone();
+ duel.free=true;G.state='wait';if(D.stage==='aim')duelHint();else duelReveal();
+}
+function duelReveal(){
+ const last=D.last,o=1-D.seat,a=last&&last.shots[o];hud.hint.hidden=true;duel.free=false;duel.who='rival';duel.foot=last?last.foot[o]:1;duel.done=D.series+'.'+D.turn;duel.go=false;$('#clock').hidden=true;
+ if(!last)return duelDone();
+ if(!a){duel.seen[1]=D.turn;G.state='wait';big(mate(),'did not shoot in time');duelBoard();setTimeout(()=>{if(duel&&G.state==='wait'&&duel.who==='rival'){hideBig();duelDone()}},1500);return}
+ const h=HEROES.find(x=>x.id===(D.rival&&D.rival.hero))||HEROES[0],shirt=(save.kit.Kits||0)===1?'#ff9312':'#ef243e';
+ kicker.free();kicker=makePlayer({shirt,trim:'#ffffff',style:'sash',shorts:'#ffffff',socks:shirt,boots:'#ffffff',...h.look,hair:h.look.hairColor,cut:h.look.hair,number:9,name:mate().split(' ')[0].toUpperCase().slice(0,8)});
+ G.shot=null;G.S=null;layout(wallOf(last.spot));G.K=goalie(G.L);G.power=0;tint(0);updateCamera(0);camera.updateMatrixWorld();
+ startKick(intent(G.L,a));toast(mate()+'’s kick','super');
+}
+function duelDone(){
+ hideBig();duel.seen=[D.turn,D.turn];duel.free=true;duel.who='me';G.state='wait';duelBoard();
+ if(D.stage==='final')return duelFinal();
+ if(D.stage==='aim')return;
+ net.send({op:'ready',turn:D.turn,series:D.series});hud.hint.hidden=false;hud.hint.innerHTML='<b>Next kick…</b>';
+}
+function duelFinal(){
+ const [a,b]=total(D.history),me=D.seat?b:a,him=D.seat?a:b,won=D.winner===D.seat,w=D.ready;hud.hint.hidden=true;
+ if(overlay.hidden){if(won)sfx.fanfare();speak(won?'You win!':D.winner===2?'A draw!':'Good game!')}
+ modal('<small>PLAY A FRIEND</small><h2>'+(D.winner===2?'A draw! Great match.':won?'You win!':mate()+' wins!')+'</h2><div class="duo"><div>'+face(pickedHero().id)+'<b>You</b></div><strong>'+me+' – '+him+'</strong><div>'+face(D.rival&&D.rival.hero)+'<b>'+mate()+'</b></div></div>'
+ +(w?'<p>Waiting for '+mate()+'…</p><div class="run"></div>':btn('o-again','Play again','primary'))+btn('o-leave','Leave','text'));
+}
+// the score at the top: a dot for every kick, gold for a corner. The other one's kick counts once you have seen it
+function duelBoard(){
+ if(!duel||!D)return;const past=(who,n)=>Array.from({length:n},(_,i)=>D.history[i]?D.history[i][who]:duel.mine[i]||0),o=1-D.seat,mine=past(D.seat,duel.seen[0]),his=past(o,Math.min(duel.seen[1],D.history.length));
+ const sum=x=>x.reduce((a,b)=>a+b,0),from=Math.max(0,Math.max(mine.length,his.length,D.turn+(D.stage==='aim'?1:0))-KICKS),dots=x=>Array.from({length:KICKS},(_,i)=>'<i class="'+(x[i+from]===undefined?'':['no','ok','two'][x[i+from]])+'"></i>').join('');
+ $('#vs').innerHTML='<div><b>You</b><span>'+dots(mine)+'</span></div><strong>'+sum(mine)+' – '+sum(his)+'</strong><div><b>'+mate()+'</b><span>'+dots(his)+'</span></div>'+btn('o-out','×','x','aria-label="Leave the match"')+(D.connected?'':'<em>'+mate()+' lost the connection…</em>');
+}
+function duelButton(id,b){
+ const to=b.dataset.ref;
+ if(id==='hall'){hallView();net.dial();net.state();return}
+ if(id==='close'){hallOpen=false;overlay.hidden=true;return}
+ if(id==='ask'){net.send({op:'ask',to});return}
+ if(id==='unask'){net.send({op:'unask'});asking=null;hallView();return}
+ if(id==='yes'||id==='no'){net.send({op:id,to});asking=null;if(id==='no'){hallOpen=false;overlay.hidden=true}return}
+ if(!duel)return;
+ if(id==='out'){modal('<h2>Leave the match?</h2><p>'+mate()+' is still playing.</p>'+btn('close','Keep playing','primary')+btn('o-leave','Leave','text'));return}
+ if(id==='again'){net.send({op:'ready',turn:D.turn,series:D.series});return}
+ if(id==='leave'){net.send({op:'leave'});home('Journey')}
+}
 let replay;
 function watch(i,angle=0){
- const clip=clips[i],frames=[],L=clip.L;G.mode='replay';dress();layout({...L});target.visible=false;
+ const clip=clips[i],frames=[],L=clip.L;G.mode='replay';setTimeout(()=>net?.state());dress();layout({...L});target.visible=false;
  const shot=simulate(L,clip.a,(b,k)=>frames.push({p:[...b.p],k:{...k},t:b.t})).shot;
  const from=waitSpot(L.ball,forward(L.ball),clip.foot);
  const plan=fitPlan(kicker,planKick(L.ball,shot,clip.foot,from),L.ball,shot);
@@ -847,6 +978,7 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('button[data-do]');if(!b||b.disabled)return;
  const id=b.dataset.do;unlock();sfx.click();
  if(id==='exit'){port?.postMessage({type:'close'});return}
+ if(id.startsWith('o-')){duelButton(id.slice(2),b);return}
  if(busy){toast('Saving…');return}
  if(id==='sync'){refresh();return}
  if(!connected)return;
@@ -888,7 +1020,8 @@ document.addEventListener('click',async e=>{
  if(id==='view'){watch(replay.i,(replay.angle+1)%3);return}
  render();
 });
+net=linked?online({pass:()=>port?.postMessage({type:'online'}),hero:()=>pickedHero().id,here:()=>G.state==='hub',on:heard}):null;
 resize();home(page);requestAnimationFrame(frame);
 
 
-if(location.hash==='#test')window.__glory={simulate,begin,setup,shotFromSwipe,resize,set selected(v){selected=v;region=level(Math.min(99,v)).r},still(v){quality.still=v},G,W,ball:ballMesh,camera,scene,renderer,home,frame:dt=>{last=performance.now()-dt*1000;frame(performance.now())},get kicker(){return kicker},get keeper(){return keeper},keeperPose,time:()=>time,get wall(){return wallMeshes},P,intent,startKick,planKick,pose:(k,q)=>kickerAt(kicker,k,KICK_AT+q),from:()=>G.kickFrom,get plan(){return G.plan}};
+if(location.hash==='#test')window.__glory={get duel(){return duel},get D(){return D},get net(){return net},simulate,begin,setup,shotFromSwipe,resize,set selected(v){selected=v;region=level(Math.min(99,v)).r},still(v){quality.still=v},G,W,ball:ballMesh,camera,scene,renderer,home,frame:dt=>{last=performance.now()-dt*1000;frame(performance.now())},get kicker(){return kicker},get keeper(){return keeper},keeperPose,time:()=>time,get wall(){return wallMeshes},P,intent,startKick,planKick,pose:(k,q)=>kickerAt(kicker,k,KICK_AT+q),from:()=>G.kickFrom,get plan(){return G.plan}};

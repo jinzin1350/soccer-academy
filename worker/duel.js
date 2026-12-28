@@ -2,6 +2,7 @@
 // is here, invite one another by tapping a name, and the lobby runs the shootout and decides every kick itself.
 // There is no chat; others see a first name with the family name's first letter, and the chosen player.
 import { duel, legal, score } from "../games-src/penalty-duel/src/match.js";
+import { glory } from "./glory-duel.js";
 
 const HEROES = ["kian", "zuri", "mika", "ruby"];
 const RUN_UP = 2400, REACT = 3400, IDLE = 45000, READ = 14000, BACK = 25000, ANSWER = 25000, REST = 60000, QUIET = 60000;   // ms
@@ -37,7 +38,11 @@ export class DuelLobby {
     return new Response(null, { status: 101, webSocket: pair[0] });
   }
 
+  round() { return round(); }
+
   enter(who, ws) {
+    // the free-kick lobby (Road to Glory) shares the list, the invitations and the reconnecting, and has its own match
+    if (who.game === "glory" && !this.glory) { this.glory = true; Object.assign(this, glory); }
     let p = this.people.get(who.player);
     if (p) { const was = p.ws; p.ws = ws; p.card = who.card; if (was) try { was.close(4001, "opened elsewhere"); } catch { /* gone */ } }
     else this.people.set(who.player, p = { id: who.player, card: who.card, ws, room: null, ref: secret().slice(0, 12), away: false, ask: null, asked: null, no: new Map() });
@@ -85,7 +90,7 @@ export class DuelLobby {
   open(a, b) {
     this.unask(a); this.unask(b);
     let code; do code = pick(1e9); while (this.rooms.has(code));
-    const r = { ...round(), code, series: 1, who: [a, b] };
+    const r = { ...this.round(), code, series: 1, who: [a, b] };
     this.rooms.set(code, r); a.room = b.room = r;
     return r;
   }
@@ -115,6 +120,7 @@ export class DuelLobby {
     if (m.op === "leave") { const o = r.who[1 - seat]; r.who[seat] = null; p.room = null; r.who = [o || null, null]; this.close(r, "Your rival left the match."); this.lobby(); return; }
     if (m.op === "sync") return this.tell(r, seat);
     if (m.turn !== turn || m.series !== r.series) return;
+    if (this.glory) return this.play(r, seat, m);
     if (m.op === "start" && r.stage === "choose" && seat === shooter && [0, 1, 2].includes(m.style) && [1, -1].includes(m.foot)) {
       r.run = { contact: now + RUN_UP, style: m.style, foot: m.foot, seed: 1 + pick(4294967294), at: null };
       r.stage = "run"; this.tell(r); this.later(r, RUN_UP + 6500, () => { r.stage = "choose"; r.run = null; r.plays = [null, null]; this.start(r); });
@@ -176,7 +182,8 @@ export async function duelRoute(request, env, url, { rpc, body, json, fail }) {
   const d = await rpc(env, "pr_duel_pass", { p_code: String(b.code || ""), p_player: String(b.player || "") });
   const hero = HEROES.includes(d.hero) ? d.hero : "kian";
   const card = { name: String(d.name || hero).slice(0, 24), hero, level: Number(d.level) || 1 };
-  const id = env.DUEL.idFromName("academy:" + d.academy);
-  const t = await (await env.DUEL.get(id).fetch("https://duel/ticket", { method: "POST", body: JSON.stringify({ player: String(d.player || b.player), card }) })).json();
+  const game = b.game === "glory" ? "glory" : "";      // each game has a lobby of its own
+  const id = env.DUEL.idFromName((game || "academy") + ":" + d.academy);
+  const t = await (await env.DUEL.get(id).fetch("https://duel/ticket", { method: "POST", body: JSON.stringify({ player: String(d.player || b.player), card, game }) })).json();
   return json({ path: "/api/duel?l=" + id.toString() + "&t=" + t.ticket });
 }

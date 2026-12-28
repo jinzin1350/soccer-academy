@@ -81,7 +81,7 @@ export function simulate(L,a,record){
    if(above&&!W)better(50,'Over the wall'); if(under&&!W)better(50,'Under the wall');
    if(shot.s)better(40,catalog.Shots[shot.s][0]);
  }
- return {points,label,goal,shot,kind:S.result.kind};
+ return {points,label,goal,shot,kind:S.result.kind,corner:goal&&Math.abs(c.x)>2.52&&(c.y>1.55||c.y<.6)};
 }
 export function apply(p,cmd){
  const {c,i}=cmd;
