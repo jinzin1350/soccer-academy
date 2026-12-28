@@ -18,7 +18,7 @@ export class Matches{ constructor(X,fun,zone,root,mk){ this.X=X;this.fun=fun;thi
   // a sign over every field, seen from far
   for(const f of this.L){f.sg=fieldSign(NAME[f.F.sport]);f.sg.position.set(k_(f)[0],f.y+4.6,k_(f)[1]);root.add(f.sg)}
   if(!ui){ui=document.createElement('div');ui.id='mt';ui.hidden=true;ui.innerHTML=HTML;$('#ui').append(ui);const pill=document.createElement('button');pill.id='play';pill.hidden=true;$('#ui').append(pill)}
-  $('#play').onclick=()=>this.ask();$('#mx').onclick=()=>this.leave();
+  $('#play').onclick=e=>{if(e.target.closest('[data-x]')){X.SND.fx('tap');$('#play').hidden=true;this.no=this.pk;return}this.ask()};$('#mx').onclick=()=>this.leave();
   $('#res').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;X.SND.fx('tap');if(this.A){const f=this.f,g=b.dataset.m==='again';this.leave();if(g)this.play(f);return}} }
  inside(m,f,r=.6){const [x0,x1,z0,z1]=f.rect;return m.x>x0-r&&m.x<x1+r&&m.z>z0-r&&m.z<z1+r&&abs(m.y-f.y)<1.2}
  // the walkers of the city keep off the field while a match is on
@@ -36,5 +36,5 @@ export class Matches{ constructor(X,fun,zone,root,mk){ this.X=X;this.fun=fun;thi
  card(win,tie,a,b,l0,l1,duel){const V=this.X.SV,r=$('#res');r.hidden=false;r.innerHTML=`<div class="bx"><h2>${win?'You won!':tie?'A draw':'Good game!'}</h2><div class="fs"><b class="t0">${a}</b><i>to</i><b class="t1">${b}</b></div><p>${duel?(win?`Well done! ${V.wins} ${V.wins===1?'win':'wins'} so far.`:'Bow to your friend, and play once more?'):win?(l1>l0?`Your rivals are now level ${l1} of 10.`:'You beat the best rivals of the city.')+` ${V.wins} ${V.wins===1?'win':'wins'} so far.`:tie?'So close. Play once more?':'They were strong today. Next time they are a little easier.'}</p><div class="pl"><button data-m="again">Play again</button><button data-m="out" class="q">Back to the city</button></div></div>`}
  // when nobody plays: is the child on a field?
  idle(){const X=this.X,m=X.me;let f=null,D=9;const go=X.mode==='play'&&!X.ride&&!X.sled;for(const q of this.L){const [x0,x1,z0,z1]=q.rect,dx=max(x0-m.x,0,m.x-x1),dz=max(z0-m.z,0,m.z-z1),d=hypot(dx,dz),far=hypot(q.o[0]-m.x,q.o[1]-m.z);q.sg.visible=!X.match&&far>7&&far<95;q.sg.position.y=q.y+4.6+sin(this.fun.t*2)*.12;q.sg.scale.setScalar(max(1,min(2.6,far/16)));q.sg.scale.x*=4.4;q.sg.scale.y*=1.1;if(go&&abs(m.y-q.y)<4.5&&d<D){D=d;f=q}}if(D>7)f=null;
-  const r=f&&X.net?.room(f.id),k=f?f.id+(r?'j':''):'';const e=$('#play');if(k!==this.pk){this.pk=k;this.at=f||this.at;e.hidden=!f;if(f){e.innerHTML=X.guide?X.guide.field(f,r):'Play';e.className='card';this.ct=performance.now()+9000;X.guide?.alarm()}}else if(f&&this.ct&&performance.now()>this.ct){this.ct=0;e.className=''}}
+  const r=f&&X.net?.room(f.id),k=f?f.id+(r?'j':''):'';const e=$('#play');if(k!==this.pk){this.pk=k;this.no='';this.at=f||this.at;e.hidden=!f;if(f){e.innerHTML=X.guide?X.guide.field(f,r):'Play';e.className='card';this.ct=performance.now()+9000;X.guide?.alarm()}}else if(f&&this.no)e.hidden=true;else if(f&&this.ct&&performance.now()>this.ct){this.ct=0;e.className=''}}
 }
