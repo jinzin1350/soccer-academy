@@ -83,7 +83,7 @@ for a,b in zip(T,T[1:]):   # brick ring around the fan window
     R0=4.4;c0=8.45;p,q=nave(a),nave(b);u,v=(R0*cos(a),c0+R0*sin(a)*.98),(R0*cos(b),c0+R0*sin(b)*.98);g.quad('brick',(q[0],q[1]+.1,ZB),(v[0],v[1],ZB),(u[0],u[1],ZB),(p[0],p[1]+.1,ZB),BR,sub=1.2)
 g.arch('stone',0,8.45,4.35,4.75,ZB-.2,ZB+.12,n=20,col=CS);fan(0,8.45,4.35,ZB-.05)
 bx('stone',0,8.25,ZB+.1,10,.25,.5,CS,sub=2)
-poster(0,6.35,ZB+.55,0,9.2,3.3,'big');bx('metal',0,4.5,ZB+.3,9.8,3.75,.4,DG2,sub=1.5)
+poster(0,9.45,-20.62,0,8.6,3.0,'big');bx('metal',0,7.78,-20.86,9.1,3.35,.4,DG2,sub=1.5);[g.bar('metal',(t*3.6,11.1,-20.8),(t*3.6,SY+RN*math.sqrt(1-.09),-20.8),.07,col=DG) for t in(-1,1)]
 B(0,ZB-.2,X1,.5)
 # ================= the sports on the left: soccer, swim, hoops, tennis
 def sign(k,x,y,z,ry,w,rod=0):
