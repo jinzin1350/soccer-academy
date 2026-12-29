@@ -933,6 +933,7 @@
   .rp-sec p { line-height: 1.5; }
   .rp-sec h4 { font-size: 15px; font-weight: 800; margin: 4px 0 0; }
   .rp svg text { font-family: var(--body); font-weight: 700; fill: var(--muted); }
+  .rp svg .in { fill: var(--on-accent); font-weight: 800; }
   .rp svg .v { fill: var(--ink); font-weight: 800; }
   .rp-chart { width: 100%; height: auto; display: block; }
   .rp-key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; color: var(--muted); }
@@ -967,6 +968,36 @@
   .rp-goal { background: var(--accent); color: var(--on-accent); border-radius: 20px; padding: 18px; }
   .rp-goal h3 { font: italic 800 23px/1.1 var(--display); letter-spacing: -.02em; } .rp-goal p { font-size: 18px; font-weight: 700; line-height: 1.35; margin-top: 7px; }
   .rp-kid { text-align: center; padding: 10px 14px 4px; } .rp-kid p { font: italic 800 23px/1.3 var(--display); letter-spacing: -.02em; } .rp-kid .shirt { margin: 0 auto 10px; }
+  .rp-cover .buddy { position: absolute; right: -26px; bottom: -14px; height: 208px; width: auto; filter: drop-shadow(0 8px 14px rgba(20,40,0,.35)); }
+  .rp-cover.on { padding-right: 172px; min-height: 226px; } .rp-cover.on .hl { font-size: 18px; } .rp-cover.on h2 { font-size: clamp(34px, 11vw, 60px); }
+  .rp-cover .face { width: 58px; height: 58px; border-width: 3px; margin-bottom: 8px; }
+  .rp-med { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .rp-med > div { position: relative; background: var(--raised); border-radius: 16px; padding: 12px 8px 11px; text-align: center; font-size: 13.5px; line-height: 1.28; }
+  .rp-med svg, .rp-star > svg { display: block; width: 74px; height: 88px; margin: 0 auto 5px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+  .rp-med b { display: block; font-size: 15.5px; } .rp-med em { display: block; font-style: normal; font-weight: 700; } .rp-med span { color: var(--muted); display: block; margin-top: 3px; }
+  .rp-med .no { background: none; box-shadow: inset 0 0 0 2px var(--line); } .rp-med .no svg { opacity: .38; filter: grayscale(1); }
+  .rp svg .mt { font: italic 800 25px/1 var(--display); fill: #5b3a02; } .rp svg .mt.silver { fill: #33414b; }
+  .rp-star > svg { width: 52px; height: 62px; margin: 0; }
+  .rp-power { position: relative; overflow: hidden; border-radius: 18px; padding: 16px 12px 14px; background: radial-gradient(circle at 74% 44%, #7a5cff 0, #38208f 42%, #170c46 100%); color: #fff; }
+  .rp-power .rays { position: absolute; width: 520px; height: 520px; left: 74%; top: 44%; margin: -260px; opacity: .16; }
+  .rp-power .duo { position: relative; display: grid; grid-template-columns: 1fr 74px 1.65fr; align-items: end; text-align: center; font-weight: 700; font-size: 14px; }
+  .rp-power .duo img { display: block; margin: 0 auto 6px; width: auto; max-width: none; } .rp-power .duo b { display: block; font: italic 800 30px/1 var(--display); }
+  .rp-power .up { align-self: center; } .rp-power .up svg { width: 46px; height: 60px; } .rp-power .up b { font-size: 25px; color: #ffe14d; }
+  .rp-power .duo > div:last-child { justify-self: center; margin-left: -18px; margin-right: -14px; }
+  .rp-power .tank { position: relative; height: 20px; border-radius: 10px; background: rgba(0,0,0,.42); margin-top: 13px; overflow: hidden; } .rp-power .tank i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 10px; }
+  .rp-power .tank .n { background: linear-gradient(#fff08a, #ffb300); animation: rpfill 1.3s cubic-bezier(.2,.8,.2,1) both .3s; } .rp-power .tank .f { background: #b9a7ff; }
+  .rp-power p { position: relative; font-size: 14px; margin-top: 7px; text-align: center; }
+  @keyframes rpfill { from { width: 0; } }
+  .rp-skill { grid-template-columns: minmax(0, 1fr) 34px 124px !important; padding: 5px 0; } .rp-skill em { font: italic 800 15px/1 var(--display); background: #ffc93a; color: #4a3000; border-radius: 9px; padding: 4px 0; text-align: center; }
+  .rp-night { position: relative; height: 158px; border-radius: 18px; overflow: hidden; background: linear-gradient(#0d1a4a, #3a3f9a); }
+  .rp-night img { position: absolute; left: 14%; top: 22px; height: 236px; width: auto; transform: rotate(-13deg); } .rp-night svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .rp svg .zz { fill: #fff; font: italic 800 26px/1 var(--display); }
+  .rp-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .rp-head img { height: 112px; width: auto; margin: -6px -4px -8px 0; flex: none; }
+  .rp-goal { display: grid; grid-template-columns: 1fr 92px; gap: 10px; align-items: center; } .rp-goal svg { width: 92px; height: 100px; }
+  .rp-kid { position: relative; } .rp-kid .say { position: relative; background: #fff; border-radius: 22px; padding: 17px 18px; margin-bottom: 20px; } .rp-kid .say::after { content: ""; position: absolute; left: 50%; bottom: -13px; margin-left: -14px; border: 14px solid transparent; border-top-color: #fff; border-bottom: 0; }
+  .rp-kid .say p { color: #14241B; font-size: 21px; } .rp-kid img { position: relative; height: 270px; width: auto; max-width: 100%; display: block; margin: 0 auto; } .rp-kid > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  @media (min-width: 640px) { .rp-med { grid-template-columns: repeat(4, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .rp-power .tank .n { animation: none; } }
   .rp-door { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 20px; padding: 17px 18px; text-align: left; width: 100%; }
   .rp-door b { display: block; font: italic 800 23px/1.1 var(--display); letter-spacing: -.02em; } .rp-door span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.35; } .rp-door svg { width: 26px; height: 26px; }
   @media (min-width: 640px) { .rp-score { grid-template-columns: repeat(4, 1fr); } }
@@ -976,9 +1007,9 @@
     body.reporting header.bar, body.reporting .tabs, body.reporting .no-print, body.reporting .toast { display: none !important; }
     body.reporting .pad { padding: 0 !important; max-width: none !important; }
     body.reporting * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    body.reporting .rp { display: block; zoom: .84; } body.reporting .rp-sec, body.reporting .rp-kid { break-inside: avoid; } body.reporting .rp-sec h4 { break-after: avoid; } body.reporting .rp > * { margin-bottom: 12px; }
-    body.reporting .rp-score { grid-template-columns: repeat(4, 1fr); } body.reporting .rp-cal { max-width: 330px; } body.reporting .rp-chart { max-width: 480px; }
-    body.reporting .rp-cover, body.reporting .rp-score, body.reporting .rp-goal, body.reporting .rp-star, body.reporting .rp-skill, body.reporting .rp-cal, body.reporting .rp-rings, body.reporting .rp-chart, body.reporting .rp-game { break-inside: avoid; }
+    body.reporting .rp { display: block; zoom: .8; } body.reporting .rp-sec, body.reporting .rp-kid { break-inside: avoid; } body.reporting .rp-sec h4 { break-after: avoid; } body.reporting .rp > * { margin-bottom: 12px; }
+    body.reporting .rp-score { grid-template-columns: repeat(4, 1fr); } body.reporting .rp-med { grid-template-columns: repeat(4, 1fr); } body.reporting .rp-power .tank .n { animation: none; } body.reporting .rp-kid img { height: 120px; } body.reporting .rp-kid .say { padding: 6px; margin: 0; } body.reporting .rp-head img { height: 76px; } body.reporting .rp-star p { font-size: 14px; } body.reporting .rp-cal { max-width: 330px; } body.reporting .rp-chart { max-width: 480px; }
+    body.reporting .rp-cover, body.reporting .rp-score, body.reporting .rp-goal, body.reporting .rp-star, body.reporting .rp-power, body.reporting .rp-night, body.reporting .rp-med > div, body.reporting .rp-skill, body.reporting .rp-cal, body.reporting .rp-rings, body.reporting .rp-chart, body.reporting .rp-game { break-inside: avoid; }
     body.reporting .rp-sec > h3 { break-after: avoid; }
   }
   .home-chart .chart-say { font-size: 17px; font-weight: 700; line-height: 1.4; }
@@ -3905,7 +3936,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     "swim-free", "swim-back", "swim-breast", "swim-fly", "swim-race", "coach-eye", "swim-coach", "swim-relay", "swim-turns", "swim-medley"].concat(ALL_NEW_GAMES.map(function (g) { return g.id; }));
   // the 3D city, for every sport. Families see one another there and play matches on its fields; it gives no board points
   const CITY = { id: "city", title: "Kickademy City", sub: "Walk through a whole sports city. Step onto a football, basketball, hockey or karate field and play a match right there, with friends from your academy or with computer players.",
-    src: "/game/city/index.html?v=281", img: "/game/city/b1.webp?v=1", pitch: "3D sports city", tryIt: "Walk through the city and try a match. Coaches play alone; families meet the others from the academy there." };
+    src: "/game/city/index.html?v=29", img: "/game/city/b1.webp?v=1", pitch: "3D sports city", tryIt: "Walk through the city and try a match. Coaches play alone; families meet the others from the academy there." };
   // the way into the city: first thing on the Game tab in every sport, on the family's home page and on a child's own tablet
   const CITY_VIEWS = [["b1", "Street football"], ["b2", "Hoop Town"], ["b3", "Karate at Dojo Hill"], ["b4", "Hockey on the lake"], ["b5", "Slides at Blue Bay"]];
   function cityBanner(p, wait) {
@@ -4535,7 +4566,9 @@ siteApi(g === CITY ? "/api/city" : "/api/duel", { code: code, player: player }).
       if (g.id === "stadium-league") clubWork({ type: "club" });
       frame.contentWindow.postMessage("kickademy-connect-v1", location.protocol === "file:" ? "*" : location.origin, [pair.port2]);
     };
-    frame.src = location.protocol === "file:" ? "game/" + g.id + "/index.html" : g.src;
+    // the city's store wears the logo of the academy, when it has one
+    const wears = g === CITY ? "&a=" + (S.brand && S.brand.logo && S.slug ? encodeURIComponent(S.slug) : "-") : "";
+    frame.src = location.protocol === "file:" ? "game/" + g.id + "/index.html" : g.src + wears;
     trGame(g.title);
     document.body.appendChild(shade); document.body.classList.add("gaming"); close.focus();
   }
@@ -7025,6 +7058,44 @@ siteApi(g === CITY ? "/api/city" : "/api/duel", { code: code, player: player }).
     body.appendChild(reportPage(p, mk, r.facts, r.body, r.made));
   }
 
+  // Bolt for the report: "start", "strong" (bigger arms, cape and medal) or "sleep"
+  function reportBolt(mood, h) {
+    const name = (isSoccer() ? SPORTS[pageSport()] : sport()).bolt[0].replace(/^media\//, "").replace(/-300\.webp.*$/, "");
+    return el("img", { src: asset("media/" + name + "-" + mood + ".webp"), alt: "", height: String(h), style: "height:" + h + "px", decoding: "async" });
+  }
+  function drawn(box, html, cls, label) {
+    const s = sv("svg", label ? { viewBox: box, role: "img", "aria-label": label } : { viewBox: box, "aria-hidden": "true" }); if (cls) s.setAttribute("class", cls);
+    if (cls === "rpfit") s.setAttribute("preserveAspectRatio", "none");
+    s.innerHTML = html;   // only drawings written here, never anything typed by a person
+    return s;
+  }
+  const METAL = { gold: ["#fff0a0", "#f5b81e", "#a86406", "#fbd052", "#7a4a02"], silver: ["#ffffff", "#c3ccd4", "#76838f", "#dfe5ea", "#46525d"], bronze: ["#ffd9b0", "#d2813c", "#7c3f12", "#e9a566", "#5f2d08"] };
+  function medalArt(metal, inner) {
+    const c = METAL[metal] || METAL.silver, g = "rpm-" + metal;
+    return drawn("0 0 84 100", '<defs><linearGradient id="' + g + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".45" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></linearGradient></defs>'
+      + '<path d="M14 2h20l16 36-14 10z" fill="#1c5fe0"/><path d="M70 2H50L34 38l14 10z" fill="#3f86ff"/><path d="M21 2h6l16 37-5 4zM63 2h-6L41 39l5 4z" fill="#fff"/>'
+      + '<circle cx="42" cy="66" r="32" fill="url(#' + g + ')"/><circle cx="42" cy="66" r="25.500" fill="' + c[3] + '" stroke="' + c[4] + '" stroke-opacity=".55" stroke-width="1.600"/>'
+      + inner + '<path d="M15 57a29 29 0 0116-17" stroke="#fff" stroke-opacity=".85" stroke-width="3.500" stroke-linecap="round" fill="none"/>');
+  }
+  const medalIcon = function (id, metal) { return '<svg x="26" y="50" width="32" height="32" viewBox="0 0 24 24" style="color:' + METAL[metal][4] + '"><use href="#' + id + '" width="24" height="24"/></svg>'; };
+  const TROPHY = '<path d="M26 12h48v22c0 24-8 36-24 36S26 58 26 34z" fill="#ffc93a" stroke="#7a4a02" stroke-width="3.500" stroke-linejoin="round"/><path d="M26 20H9c0 19 8 28 20 30M74 20h17c0 19-8 28-20 30" fill="none" stroke="#7a4a02" stroke-width="10"/><path d="M26 20H10c0 18 8 27 19 29M74 20h16c0 18-8 27-19 29" fill="none" stroke="#ffc93a" stroke-width="5"/><path d="M34 19c0 21 4 33 12 40" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75"/><path d="M43 69h14v13H43z" fill="#e59a10" stroke="#7a4a02" stroke-width="3.500"/><rect x="28" y="81" width="44" height="17" rx="5" fill="#1d3b2a" stroke="#0c1f15" stroke-width="3"/><path d="M50 24l4 8.500 9.300 1.200-6.800 6.400 1.800 9.200L50 44.700l-8.300 4.600 1.800-9.200-6.800-6.400 9.300-1.200z" fill="#fff"/>';
+  // what a child can win in a month. [name, icon, value, bronze, silver, gold, how it reads, what is still needed]
+  function reportMedals(f, came, skills, graded) {
+    const beds = f.evenings.filter(function (e) { return typeof e.bed === "number"; }), early = beds.filter(function (e) { return e.bed <= GOOD_BED; }).length, home = f.evenings.filter(function (e) { return e.practice; }).length;
+    const days = Math.max(1, Number(String(f.until).slice(8)) || 30), up = skills.filter(function (x) { return x.z > x.a; }), pct = function (a, b) { return b ? Math.round(a / b * 100) : 0; };
+    const jump = up.slice().sort(function (m, n) { return (n.z - n.a) - (m.z - m.a); })[0], L = [];
+    if (graded.length > 1) L.push(["Skills up", "i-trend", up.length, 1, 3, 5, up.length + (up.length === 1 ? " skill" : " skills") + " went up", " skills"]);
+    if (graded.length > 1) L.push(["Big jump", "i-star", jump ? jump.z - jump.a : 0, 1, 1.5, 2, jump ? jump.sk.name + ", " + jump.a + " to " + jump.z : "No skill moved yet", ""]);
+    if (f.sessions.length) L.push(["Always there", "i-check", pct(came.length, f.sessions.length), 60, 80, 100, came.length + " of " + f.sessions.length + " sessions", "% of sessions"]);
+    if (beds.length) L.push(["Early nights", "i-moon", pct(early, beds.length), 40, 60, 80, early + " of " + beds.length + " by 9:30", "% of nights"]);
+    if (f.evenings.length) { L.push(["Home practice", "i-home", home, 4, 8, 12, home + (home === 1 ? " day" : " days") + " at home", " days"]);
+      L.push(["Team family", "i-chat", pct(f.evenings.length, days), 50, 70, 90, f.evenings.length + " of " + days + " check-ins", "% of evenings"]); }
+    if (f.games.length) L.push(["Game star", "i-game", f.game_days, 5, 10, 15, "Played on " + f.game_days + (f.game_days === 1 ? " day" : " days"), " days"]);
+    if (f.videos) L.push(["Video student", "i-play", f.videos, 2, 4, 6, f.videos + (f.videos === 1 ? " video" : " videos") + " to the end", " videos"]);
+    return L.map(function (m) { const v = m[2], k = v >= m[5] ? 3 : v >= m[4] ? 2 : v >= m[3] ? 1 : 0; return { name: m[0], icon: m[1], k: k, text: m[6], next: k < 3 && m[7] ? ["Bronze", "Silver", "Gold"][k] + " at " + m[3 + k] + m[7] : "" }; })
+      .sort(function (a, z) { return z.k - a.k; });
+  }
+
   function reportPage(p, mk, f, b, made) {
     const name = firstName(p.name), mon = MONTHS[Number(mk.slice(5)) - 1], say = function (t) { return String(t || "").replace(/\{child\}/g, name); };
     const out = el("article", { class: "rp", id: "reportPage" }), sec = function (title, kids) { const s = el("section", { class: "rp-sec" }, [el("h3", { text: title })].concat(kids)); out.appendChild(s); return s; };
@@ -7038,37 +7109,49 @@ siteApi(g === CITY ? "/api/city" : "/api/duel", { code: code, player: player }).
     // the cover
     const lines = sv("svg", { viewBox: "0 0 300 300", class: "lines", "aria-hidden": "true" });
     [["circle", { cx: 150, cy: 150, r: 92 }], ["circle", { cx: 150, cy: 150, r: 4 }], ["path", { d: "M0 150H300M20 20H280V280H20Z" }]].forEach(function (q) { lines.appendChild(sv(q[0], q[1])); });
-    out.appendChild(el("div", { class: "rp-cover" }, [el("div", { class: "who" }, [
-      el("div", {}, [el("p", { class: "mon", text: mon + " " + mk.slice(0, 4) }), el("h2", { text: name })]),
-      el("div", { class: "face" }, [p.photo ? el("img", { src: p.photo, alt: "" }) : shirt(p, 66, true)])]),
-      el("p", { class: "hl", text: say(b.headline) })]));
+    const avg1 = graded.length ? meanOf(gradesOf(graded[0])) : 0, avg2 = graded.length ? meanOf(gradesOf(graded[graded.length - 1])) : 0, grew = graded.length > 1 && avg2 - avg1 >= .05;
+    out.appendChild(el("div", { class: "rp-cover on" }, [p.photo ? el("div", { class: "face" }, [el("img", { src: p.photo, alt: "" })]) : null,
+      el("p", { class: "mon", text: mon + " " + mk.slice(0, 4) }), el("h2", { text: name }), el("p", { class: "hl", text: say(b.headline) }), reportBolt(grew ? "strong" : "start", 208)]));
+    out.firstChild.lastChild.className = "buddy";
     lines.classList.add("lines"); out.firstChild.insertBefore(lines, out.firstChild.firstChild);
 
     // four numbers
     const score = el("div", { class: "rp-score" }), num = function (kids, t) { score.appendChild(el("div", {}, [el("b", {}, kids), el("span", { text: t })])); }, sm = function (t) { return el("small", { text: t }); };
     if (f.sessions.length) num([String(came.length), sm("of " + f.sessions.length)], "training sessions");
     if (graded.length) { const a = meanOf(gradesOf(graded[0])), z = meanOf(gradesOf(graded[graded.length - 1]));
-      num(graded.length > 1 ? [sm(avgText(a) + " to"), avgText(z)] : [avgText(z)], graded.length > 1 ? "average grade, first and newest session" : "average grade out of 5"); }
+      num(graded.length > 1 ? [el("small", { style: "margin-left:0", text: avgText(a) + " to" }), avgText(z)] : [avgText(z)], graded.length > 1 ? "average grade, first and newest session" : "average grade out of 5"); }
     if (beds.length) num([String(early), sm("of " + beds.length)], "nights in bed by 9:30");
     if (f.evenings.length) num([String(practice), sm(practice === 1 ? "day" : "days")], "with home practice");
     out.appendChild(score);
+    const medals = reportMedals(f, came, skills, graded), won = medals.filter(function (m) { return m.k; }).length;
+    if (medals.length) sec(won ? name + "'s medals" : "Medals to win", [el("p", { class: "small muted", text: won ? won === medals.length ? "All " + won + " won this month." + (medals.some(function (m) { return m.k < 3; }) ? " Next goal: turn them gold." : "") : won + " of " + medals.length + " won this month. The others are waiting." : "None yet this month. Each one shows how to win it." }),
+      el("div", { class: "rp-med" }, medals.map(function (m) { const metal = ["silver", "bronze", "silver", "gold"][m.k];
+        return el("div", { class: m.k ? "" : "no" }, [medalArt(metal, medalIcon(m.icon, metal)), el("b", { text: m.name }), m.k ? el("em", { text: ["", "Bronze", "Silver", "Gold"][m.k] }) : null, el("span", { text: m.text }), m.next ? el("span", { text: m.next }) : null]); }))]);
     sec("The month in short", [el("p", { text: say(b.summary) })]);
 
     // the grades
     if (graded.length) {
-      const W = 340, H = 196, L = 6, bw = Math.min(46, (W - 12) / f.sessions.length - 8), step = (W - L * 2) / f.sessions.length, y = function (v) { return 164 - v / TOP * 138; };
+      const W = 340, H = 236, L = 6, bw = Math.min(46, (W - 12) / f.sessions.length - 8), step = (W - L * 2) / f.sessions.length, y = function (v) { return 204 - v / TOP * 138; };
       const s = sv("svg", { viewBox: "0 0 " + W + " " + H, class: "rp-chart", role: "img", "aria-label": "Average grade in each session: " + graded.map(function (x) { return shortDate(x.d) + " " + avgText(meanOf(gradesOf(x))); }).join(", ") });
       [1, 2, 3, 4, 5].forEach(function (v) { s.appendChild(sv("line", { x1: L, x2: W - L, y1: y(v), y2: y(v), style: "stroke:var(--line);stroke-width:1;stroke-dasharray:3 5" })); });
       const pts = [];
       f.sessions.forEach(function (x, i) {
         const cx = L + step * i + step / 2, g = gradesOf(x), v = g.length ? meanOf(g) : 0, on = came.indexOf(x) >= 0;
         const put = function (t, yy, cls, size) { const n = sv("text", { x: cx, y: yy, "text-anchor": "middle", class: cls || null, "font-size": size || 12 }); n.textContent = t; s.appendChild(n); };
-        if (v) { s.appendChild(sv("path", { d: "M" + (cx - bw / 2) + " 164V" + (y(v) + 7) + "q0 -7 7 -7h" + (bw - 14) + "q7 0 7 7V164Z", style: "fill:var(--accent);opacity:" + (i === f.sessions.indexOf(graded[graded.length - 1]) ? 1 : .55) })); put(avgText(v), y(v) - 8, "v", 16); pts.push(i); }
-        else { s.appendChild(sv("rect", { x: cx - bw / 2, y: y(1.2), width: bw, height: 164 - y(1.2), rx: 7, style: "fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:4 4" })); put(on ? "no grade" : "away", y(1.2) - 7); }
-        put(shortDate(x.d), 184);
+        if (v) { s.appendChild(sv("path", { d: "M" + (cx - bw / 2) + " 204V" + (y(v) + 7) + "q0 -7 7 -7h" + (bw - 14) + "q7 0 7 7V204Z", style: "fill:var(--accent);opacity:" + (i === f.sessions.indexOf(graded[graded.length - 1]) ? 1 : .55) })); put(avgText(v), y(v) + 21, "in", 16); pts.push(i);
+          if (x === graded[graded.length - 1] && graded.length > 1) { const im = sv("image", { x: Math.min(cx - 37, W - 74), y: y(v) - 71, width: 74, height: 74 }); im.setAttribute("href", reportBolt(grew ? "strong" : "start", 74).src); s.appendChild(im); } }
+        else { s.appendChild(sv("rect", { x: cx - bw / 2, y: y(1.2), width: bw, height: 204 - y(1.2), rx: 7, style: "fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:4 4" })); put(on ? "no grade" : "away", y(1.2) - 7); }
+        put(shortDate(x.d), 224);
       });
       const gs = groupsOf(list).map(function (g) { const v = skills.filter(function (x) { return (x.sk.group || "Other") === g; }); return v.length ? { g: g, a: meanOf(v.map(function (x) { return x.a; })), z: meanOf(v.map(function (x) { return x.z; })) } : null; }).filter(Boolean);
       const kids = [el("p", { text: say(b.growth) }), el("h4", { text: "Average grade in each session, out of 5" }), s];
+      if (grew) { const rays = drawn("-100 -100 200 200", Array.from({ length: 12 }, function (_, i) { return '<path d="M0 0L-13 -100H13Z" fill="#fff" transform="rotate(' + i * 30 + ')"/>'; }).join(""), "rays");
+        kids.splice(1, 0, el("div", { class: "rp-power" }, [rays, el("div", { class: "duo" }, [
+          el("div", {}, [reportBolt("start", 92), el("b", { text: avgText(avg1) }), shortDate(graded[0].d)]),
+          el("div", { class: "up" }, [drawn("0 0 46 60", '<path d="M28 2L4 34h15l-5 24 28-36H26z" fill="#ffd83a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>'), el("b", { text: "+" + avgText(Math.round(avg2 * 10) / 10 - Math.round(avg1 * 10) / 10) })]),
+          el("div", {}, [reportBolt("strong", 172), el("b", { text: avgText(avg2) }), shortDate(graded[graded.length - 1].d)])]),
+          el("div", { class: "tank" }, [el("i", { class: "n", style: "width:" + avg2 / TOP * 100 + "%" }), el("i", { class: "f", style: "width:" + avg1 / TOP * 100 + "%" })]),
+          el("p", { text: name + "'s power, out of 5: first session and newest session" })])); }
       if (gs.length > 1) kids.push(el("h4", { text: "Where the newest grades stand" }), el("div", { class: "rp-rings" }, gs.slice(0, 6).map(function (x) {
         const c = 2 * Math.PI * 40, ring = sv("svg", { viewBox: "0 0 100 100", role: "img", "aria-label": x.g + " " + avgText(x.z) + " out of 5" });
         ring.appendChild(sv("circle", { cx: 50, cy: 50, r: 40, style: "fill:none;stroke:var(--soft);stroke-width:12" }));
@@ -7087,9 +7170,9 @@ siteApi(g === CITY ? "/api/city" : "/api/duel", { code: code, player: player }).
           if (x.a !== x.z) { g.appendChild(sv("line", { x1: X(x.a), x2: X(x.z), y1: 13, y2: 13, style: "stroke:var(--accent);stroke-width:5" })); g.appendChild(sv("circle", { cx: X(x.a), cy: 13, r: 6, style: "fill:var(--card);stroke:var(--muted);stroke-width:3" })); }
           g.appendChild(sv("circle", { cx: X(x.z), cy: 13, r: 9, style: "fill:var(--accent)" }));
           const t = sv("text", { x: X(x.z), y: 17, "text-anchor": "middle", "font-size": 12, style: "fill:var(--on-accent);font-weight:800" }); t.textContent = x.z; g.appendChild(t);
-          return el("div", { class: "rp-skill" + (x.z > x.a ? " up" : "") }, [el("span", { text: x.sk.name }), g]); }))]);
+          return el("div", { class: "rp-skill" + (x.z > x.a ? " up" : "") }, [el("span", { text: x.sk.name }), x.z > x.a ? el("em", { text: "+" + (x.z - x.a) }) : el("span"), g]); }))]);
       if (b.strengths.length) sec("What " + name + " does well", b.strengths.map(function (x) { const q = skills.find(function (k) { return k.sk.id === x.skill; });
-        return el("div", { class: "rp-star" }, [el("i", { text: q ? String(q.z) : "" }), el("div", {}, [el("b", { text: nameOf(x.skill) }), el("p", { text: say(x.why) })])]); }));
+        const metal = q && q.z > q.a ? "gold" : "silver"; return el("div", { class: "rp-star" }, [medalArt(metal, '<text class="mt ' + metal + '" x="41" y="75" text-anchor="middle">' + (q ? Number(q.z) : "") + "</text>"), el("div", {}, [el("b", { text: nameOf(x.skill) }), el("p", { text: say(x.why) })])]); }));
     }
 
     // the evenings
@@ -7099,7 +7182,10 @@ siteApi(g === CITY ? "/api/city" : "/api/duel", { code: code, player: player }).
       for (let i = (new Date(y, m - 1, 1).getDay() + 6) % 7; i > 0; i--) cal.appendChild(el("div", { class: "d out" }));
       for (let d = 1; d <= new Date(y, m, 0).getDate(); d++) { const iso = mk + "-" + pad(d), e = f.evenings.find(function (x) { return x.d === iso; }), tr = came.some(function (x) { return x.d === iso; });
         cal.appendChild(el("div", { class: "d" + (e && typeof e.bed === "number" ? e.bed <= GOOD_BED ? " g" : e.bed <= 600 ? " m" : " l" : "") + (tr ? " t" : "") + (e && e.practice ? " h" : ""), text: String(d) })); }
-      sec("Evenings and sleep", [el("p", { text: say(b.sleep) }), cal, el("div", { class: "rp-key" }, [["g", "By 9:30"], ["m", "Around 10"], ["l", "After 10"], ["t", "Training day"], ["h", "Home practice"]].map(function (k) { return el("span", {}, [el("i", { class: k[0] }), k[1]]); }))]);
+      const stars = [[24, 26], [70, 14], [130, 22], [214, 16], [262, 40], [330, 74], [16, 70]].map(function (q) { return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="1.800" fill="#fff"/>'; }).join("");
+      const night = el("div", { class: "rp-night" }, [drawn("0 0 340 158", stars + '<path d="M300 20a22 22 0 1018 34 18 18 0 01-18-34z" fill="#ffe680"/><rect x="18" y="84" width="230" height="70" rx="30" fill="#e9ecff"/>', "rpfit"), reportBolt("sleep", 236),
+        drawn("0 0 340 158", '<path d="M0 158V130Q70 112 130 126T236 78Q290 84 340 100V158Z" fill="#4f5fe0"/><g fill="none" stroke="#7f8dff" stroke-width="7"><path d="M0 151Q70 136 130 150T238 108Q290 113 340 128M150 158Q200 150 244 134Q290 138 340 152"/></g><path d="M0 130Q70 112 130 126T236 78Q290 84 340 100v12Q290 97 238 91T132 138 0 143Z" fill="#fff"/><text class="zz" x="216" y="66">Z</text><text class="zz" x="240" y="44" style="font-size:19px">z</text><text class="zz" x="258" y="28" style="font-size:14px">z</text>', "rpfit")]);
+      sec("Evenings and sleep", [night, el("p", { text: say(b.sleep) }), cal, el("div", { class: "rp-key" }, [["g", "By 9:30"], ["m", "Around 10"], ["l", "After 10"], ["t", "Training day"], ["h", "Home practice"]].map(function (k) { return el("span", {}, [el("i", { class: k[0] }), k[1]]); }))]);
       const seg = function (label, k, words) { const c = [3, 2, 1].map(function (v) { return f.evenings.filter(function (e) { return e[k] === v; }).length; }), all = c[0] + c[1] + c[2]; if (!all) return null;
         return el("div", { class: "rp-hab" }, [el("span", { text: label }), el("div", { class: "rp-seg" }, c.map(function (n, i) { return n ? el("i", { class: "gml"[i], style: "flex:" + n, text: words[2 - i] + " " + n }) : null; }))]); };
       sec("Habits at home", [el("p", { text: say(b.habits) }), seg("Eating", "eat", CHECKS[0].opts), seg("Keen on training", "keen", CHECKS[1].opts),
@@ -7111,10 +7197,11 @@ siteApi(g === CITY ? "/api/city" : "/api/duel", { code: code, player: player }).
         return el("div", { class: "rp-game" }, [info && info.img ? el("img", { src: info.img, alt: "", loading: "eager" }) : el("span"), el("div", {}, [el("span", { text: info ? info.title : g.id.replace(/-/g, " ") }), el("div", { class: "gb" }, [el("i", { style: "width:" + Math.round(g.pts / max * 100) + "%" })])]), el("em", { text: g.pts + " points" })]); }))); }
 
     // what comes next
-    if (b.next.length) sec("Ten minutes at home", [el("p", { text: "Three things to work on next month, with a drill for each." })].concat(b.next.map(function (x, i) {
+    if (b.next.length) sec("Ten minutes at home", [el("div", { class: "rp-head" }, [el("p", { text: b.next.length + " to work on next month, with a drill for each." }), reportBolt("start", 112)])].concat(b.next.map(function (x, i) {
       return el("div", { class: "rp-star" }, [el("i", { text: String(i + 1) }), el("div", {}, [el("b", { text: nameOf(x.skill) }), el("p", { text: say(x.why) }), el("p", { text: say(x.at_home) })])]); })));
-    out.appendChild(el("div", { class: "rp-goal" }, [el("h3", { text: "The goal for " + MONTHS[Number(mk.slice(5)) % 12] }), el("p", { text: say(b.goal) })]));
-    out.appendChild(el("div", { class: "rp-kid" }, [shirt(p, 74), el("p", { text: say(b.for_child) })]));
+    out.appendChild(el("div", { class: "rp-goal" }, [el("div", {}, [el("h3", { text: "The goal for " + MONTHS[Number(mk.slice(5)) % 12] }), el("p", { text: say(b.goal) })]), drawn("0 0 100 108", TROPHY)]));
+    out.appendChild(el("div", { class: "rp-kid" }, [drawn("0 0 340 460", Array.from({ length: 34 }, function (_, i) { const x = 8 + i * 97 % 326, y = 150 + i * 61 % 290, c = ["#ffc93a", "#3f86ff", "#ff5a6e", "#c8f135", "#a86bff"][i % 5]; return i % 3 ? '<rect x="' + x + '" y="' + y + '" width="8" height="13" rx="2" fill="' + c + '" transform="rotate(' + i * 47 + " " + x + " " + y + ')"/>' : '<circle cx="' + x + '" cy="' + y + '" r="4.500" fill="' + c + '"/>'; }).join("")),
+      el("div", { class: "say" }, [el("p", { text: say(b.for_child) })]), reportBolt(won ? "strong" : "start", 270)]));
     out.appendChild(el("p", { class: "small muted", style: "text-align:center", text: "Written automatically from the coach's marks and the family's evening check-ins, " + prettyDate(String(made).slice(0, 10)) + "." }));
     out.appendChild(el("button", { class: "btn block no-print", type: "button", id: "printReport", text: "Print it or save it as a PDF", onclick: function () { window.print(); } }));
     return out;
