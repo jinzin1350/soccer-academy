@@ -15,6 +15,7 @@ import { glory } from "./glory/bridge/handler.mjs";
 import { runPush, dbKey, sendTest, VAPID_PUBLIC_KEY } from "./push.js";
 import { sendCode } from "./email.js";
 import { ask } from "./ask.js";
+import { runReports } from "./report.js";
 import { play, tidyPlay } from "./play.js";
 import { duelRoute, DuelLobby } from "./duel.js";
 import { cityRoute, CityRoom } from "./city.js";
@@ -128,6 +129,7 @@ export default {
   async scheduled(event, env, ctx) {
     if (new Date(event.scheduledTime).toISOString().slice(11, 16) === "08:07") ctx.waitUntil(tidyPlay(env).catch((e) => console.log("tidy failed", e && e.message)));
     ctx.waitUntil(scoresTick(env, new Date(event.scheduledTime)).catch((e) => console.log("scores failed", e && e.message)));
+    ctx.waitUntil(runReports(env, { rpc, dbKey }).catch((e) => console.log("report failed", e && e.message)));
     ctx.waitUntil(runPush(env, rpc).then(
       (r) => { if (r && (r.sent || r.gone || r.failed)) console.log("push", JSON.stringify(r)); },
       (e) => console.log("push run failed", e && e.message)));
@@ -168,6 +170,11 @@ async function route(request, env, ctx, url) {
   // the coach's Ask tab
   if (p[0] === "api" && p[1] === "ask" && p.length === 2 && m === "POST") {
     return ask(request, env, ctx, { rpc, dbKey, body, json, fail });
+  }
+  // a coach has just asked for a monthly report (pr_report_make): start now instead of at the next minute
+  if (p[0] === "api" && p[1] === "report" && p[2] === "run" && p.length === 3 && m === "POST") {
+    ctx.waitUntil(runReports(env, { rpc, dbKey }).catch((e) => console.log("report failed", e && e.message)));
+    return json({ ok: true });
   }
   // the admin deletes an academy for good, with its videos' files
   if (p[0] === "api" && p[1] === "admin" && p[2] === "delete-academy" && p.length === 3 && m === "POST") {
