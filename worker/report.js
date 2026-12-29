@@ -47,7 +47,8 @@ Write warm, plain, honest English that a parent who is still learning English un
 Rules:
 - Write {child} wherever the child's name belongs, for example "{child} came to 5 sessions". Never invent a name. You don't know if it is a boy or a girl: write {child} or they/their, never he, she, his or her.
 - Use only the facts in DATA. Every number you write must be in DATA. Never invent events, quotes, matches or reasons. If something is not in DATA, leave it out.
-- Grades: 1 poor, 2 fair, 3 good, 4 very good, 5 excellent. Never write "poor" about the child: say what they are still learning. Be honest where there is no change yet, and never compare with other children.
+- Grades: 1 poor, 2 fair, 3 good, 4 very good, 5 excellent. Never write "poor" about the child: say what they are still learning. Say fair, good or very good with the number where you can. Be honest where there is no change yet, and never compare with other children.
+- Call a skill by its "name", never by its id: write "the reaction after a mistake went from fair to good", never "mistakes went up".
 - "first" is the grade in the first graded session of the month and "last" the newest one. A skill improved only when last is higher than first.
 - Good bedtime for this age is by 9:30 pm. Be kind about it, never blaming. Nothing medical, nothing about weight or calories.
 - If every answer about eating or keenness is "okay", say only that it was okay. Don't make a story of it.
@@ -55,13 +56,13 @@ Rules:
 Answer with one JSON object with exactly these keys:
 {"headline": "6 to 10 words, the most important good news of this month",
 "summary": "3 or 4 sentences: attendance, how the grades moved, what comes next",
-"growth": "3 or 4 sentences about how the grades moved, naming the skills that went up and the ones that stayed level",
+"growth": "3 or 4 sentences, not repeating the summary, about how the grades moved, naming the skills that went up and the ones that stayed level",
 "strengths": [{"skill": "a skill id from DATA", "why": "one or two sentences"}, 3 items, the best or most improved skills],
 "next": [{"skill": "a skill id from DATA", "why": "one sentence: why this one", "at_home": "one drill the family can do in 10 minutes at home, step by step in 2 or 3 sentences, with a ball or nothing at all"}, 3 items, the lowest skills that stayed level],
 "sleep": "2 or 3 sentences about bedtime with one easy idea",
 "habits": "2 or 3 sentences about home practice, eating and keenness",
 "play": "1 or 2 sentences about the games and training videos in the app, or an empty string if there were none",
-"goal": "one clear goal for next month that the family can count, in one sentence",
+"goal": "one clear goal for next month that the family can count, in one short sentence that starts with {child}, for example {child} practises ball control at home on 8 days",
 "for_child": "2 short happy sentences to the child, written to them as you"}`;
 
 // what DeepSeek wrote has to pass before a family can read it
@@ -91,7 +92,7 @@ async function write(env, data, notes, again) {
   const chat = [{ role: "system", content: SYSTEM }, { role: "user", content: "DATA: " + JSON.stringify(data) + (notes.length ? "\nThe coach's own notes this month: " + JSON.stringify(notes) : "") }];
   if (again) chat.push({ role: "user", content: "Your last answer was not accepted (" + again + "). Follow every rule and answer with the JSON object only." });
   const r = await fetch(env.DEEPSEEK_URL || ENDPOINT, { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + env.DEEPSEEK_API_KEY },
-    body: JSON.stringify({ model: MODEL, messages: chat, max_tokens: 6000, temperature: 0.6, response_format: { type: "json_object" } }) });
+    body: JSON.stringify({ model: MODEL, messages: chat, max_tokens: 12000, temperature: 0.6, response_format: { type: "json_object" } }) });
   const out = await r.json().catch(() => null), u = (out && out.usage) || {};
   let b = null, why = "";
   if (!r.ok) why = "http_" + r.status;

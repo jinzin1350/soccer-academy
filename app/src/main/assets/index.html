@@ -913,6 +913,74 @@
 .slot-row input{padding-inline:8px;font-size:15px;letter-spacing:-.01em}.slot-row{grid-template-columns:38px minmax(0,1fr) auto minmax(0,1fr);gap:6px}
 
   /* the parent's home charts: one sentence, one chart, tap a day */
+  /* ---- the monthly report: a match programme for one child */
+  .rp { display: flex; flex-direction: column; gap: 14px; }
+  .rp-cover { position: relative; overflow: hidden; border-radius: 22px; background: var(--accent); color: var(--on-accent); padding: 20px 20px 18px; isolation: isolate; }
+  .rp-cover > svg.lines { position: absolute; right: -70px; top: -34px; width: 300px; height: 300px; z-index: -1; stroke: var(--on-accent); stroke-width: 3; fill: none; opacity: .13; }
+  .rp-cover .who { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .rp-cover .face { width: 92px; height: 92px; border-radius: 50%; overflow: hidden; background: var(--on-accent); display: grid; place-items: center; flex: none; border: 4px solid var(--on-accent); }
+  .rp-cover .face img { width: 100%; height: 100%; object-fit: cover; }
+  .rp-cover .mon { font: italic 800 17px/1.1 var(--display); }
+  .rp-cover h2 { font: italic 800 clamp(40px, 13vw, 60px)/.95 var(--display); letter-spacing: -.04em; overflow-wrap: anywhere; }
+  .rp-cover .hl { font-size: 20px; font-weight: 700; line-height: 1.25; margin-top: 14px; max-width: 26ch; }
+  .rp-score { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .rp-score > div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 13px 15px; }
+  .rp-score b { display: block; font: italic 800 34px/1 var(--display); letter-spacing: -.03em; }
+  .rp-score b small { font-size: 18px; color: var(--muted); font-weight: 700; margin: 0 5px; letter-spacing: 0; } .rp-score b small:first-child { margin-left: 0; }
+  .rp-score span { display: block; font-size: 14px; color: var(--muted); margin-top: 5px; line-height: 1.3; }
+  .rp-sec { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px 16px; display: flex; flex-direction: column; gap: 13px; }
+  .rp-sec > h3 { font: italic 800 23px/1.1 var(--display); letter-spacing: -.02em; }
+  .rp-sec p { line-height: 1.5; }
+  .rp-sec h4 { font-size: 15px; font-weight: 800; margin: 4px 0 0; }
+  .rp svg text { font-family: var(--body); font-weight: 700; fill: var(--muted); }
+  .rp svg .v { fill: var(--ink); font-weight: 800; }
+  .rp-chart { width: 100%; height: auto; display: block; }
+  .rp-key { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13.5px; color: var(--muted); }
+  .rp-key span { display: inline-flex; align-items: center; gap: 6px; }
+  .rp-key i { width: 13px; height: 13px; border-radius: 4px; flex: none; }
+  .rp-rings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; font-size: 14px; font-weight: 700; line-height: 1.2; }
+  .rp-rings svg { width: 100%; max-width: 104px; }
+  .rp-skill { display: grid; grid-template-columns: minmax(0, 1fr) 124px; gap: 10px; align-items: center; min-height: 34px; font-size: 14.5px; line-height: 1.2; }
+  .rp-skill svg { width: 124px; height: 26px; }
+  .rp-skill.up { font-weight: 800; }
+  .rp-star { display: grid; grid-template-columns: 46px 1fr; gap: 12px; align-items: start; }
+  .rp-star + .rp-star { border-top: 1px solid var(--line); padding-top: 13px; }
+  .rp-star > i { width: 46px; height: 46px; border-radius: 14px; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font: italic 800 23px/1 var(--display); }
+  .rp-star b { display: block; font-size: 17px; margin-bottom: 2px; }
+  .rp-star p + p { margin-top: 8px; padding: 11px 13px; border-radius: 13px; background: var(--raised); }
+  .rp-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .rp-cal .hd { text-align: center; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .rp-cal .d { position: relative; aspect-ratio: 1; border-radius: 11px; background: var(--raised); color: var(--muted); display: grid; place-items: center; font-size: 14px; font-weight: 700; }
+  .rp-cal .out { background: none; }
+  .rp-cal .g { background: var(--good); color: #10240c; } .rp-cal .m { background: var(--late); color: #2b2405; } .rp-cal .l { background: var(--absent); color: #331010; }
+  .rp-cal .t { box-shadow: inset 0 0 0 3px var(--ink); }
+  .rp-cal .h::after { content: ""; position: absolute; right: 5px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .rp-key .g { background: var(--good); } .rp-key .m { background: var(--late); } .rp-key .l { background: var(--absent); } .rp-key .t { box-shadow: inset 0 0 0 3px var(--ink); } .rp-key .h { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+  .rp-hab { display: grid; grid-template-columns: 108px 1fr; gap: 10px; align-items: center; font-size: 15px; font-weight: 700; }
+  .rp-seg { display: flex; gap: 2px; height: 30px; }
+  .rp-seg i { min-width: 3px; border-radius: 6px; display: grid; place-items: center; font: 800 13px/1 var(--body); color: #14220f; overflow: hidden; white-space: nowrap; }
+  .rp-seg .g { background: var(--good); } .rp-seg .m { background: var(--late); } .rp-seg .l { background: var(--absent); } .rp-seg .o { background: var(--soft); color: var(--muted); }
+  .rp-game { display: grid; grid-template-columns: 58px 1fr auto; gap: 11px; align-items: center; font-size: 15px; font-weight: 700; }
+  .rp-game img, .rp-game > span:first-child { width: 58px; height: 40px; border-radius: 10px; object-fit: cover; background: var(--soft); display: block; }
+  .rp-game .gb { height: 9px; border-radius: 5px; background: var(--soft); margin-top: 6px; overflow: hidden; } .rp-game .gb i { display: block; height: 100%; border-radius: 5px; background: var(--accent); }
+  .rp-game em { font-style: normal; color: var(--muted); font-size: 14px; }
+  .rp-goal { background: var(--accent); color: var(--on-accent); border-radius: 20px; padding: 18px; }
+  .rp-goal h3 { font: italic 800 23px/1.1 var(--display); letter-spacing: -.02em; } .rp-goal p { font-size: 18px; font-weight: 700; line-height: 1.35; margin-top: 7px; }
+  .rp-kid { text-align: center; padding: 10px 14px 4px; } .rp-kid p { font: italic 800 23px/1.3 var(--display); letter-spacing: -.02em; } .rp-kid .shirt { margin: 0 auto 10px; }
+  .rp-door { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 20px; padding: 17px 18px; text-align: left; width: 100%; }
+  .rp-door b { display: block; font: italic 800 23px/1.1 var(--display); letter-spacing: -.02em; } .rp-door span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.35; } .rp-door svg { width: 26px; height: 26px; }
+  @media (min-width: 640px) { .rp-score { grid-template-columns: repeat(4, 1fr); } }
+  @page { size: A4 portrait; margin: 12mm; }
+  @media print {
+    body.reporting { --paper: #fff; --paper-top: #fff; --card: #fff; --raised: #EFF4EC; --soft: #DFE8DB; --line: #C9D6C6; --ink: #14241B; --muted: #4C6055; background: #fff !important; padding: 0 !important; }
+    body.reporting header.bar, body.reporting .tabs, body.reporting .no-print, body.reporting .toast { display: none !important; }
+    body.reporting .pad { padding: 0 !important; max-width: none !important; }
+    body.reporting * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body.reporting .rp { display: block; zoom: .84; } body.reporting .rp-sec, body.reporting .rp-kid { break-inside: avoid; } body.reporting .rp-sec h4 { break-after: avoid; } body.reporting .rp > * { margin-bottom: 12px; }
+    body.reporting .rp-score { grid-template-columns: repeat(4, 1fr); } body.reporting .rp-cal { max-width: 330px; } body.reporting .rp-chart { max-width: 480px; }
+    body.reporting .rp-cover, body.reporting .rp-score, body.reporting .rp-goal, body.reporting .rp-star, body.reporting .rp-skill, body.reporting .rp-cal, body.reporting .rp-rings, body.reporting .rp-chart, body.reporting .rp-game { break-inside: avoid; }
+    body.reporting .rp-sec > h3 { break-after: avoid; }
+  }
   .home-chart .chart-say { font-size: 17px; font-weight: 700; line-height: 1.4; }
   .mchart { width: 100%; height: auto; display: block; overflow: visible; touch-action: manipulation; }
   .mc-grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
@@ -2644,7 +2712,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     if (tab === "players") S.open = "";
     // tapping Sessions again goes back to the list; coming back from a player keeps the session open
     if (tab === "sessions" && S.tab === "sessions") { setSession(""); S.sessionView = ""; }
-    S.tab = tab; S.sub = "month"; S.academyView = ""; NEWS.sec = "";
+    S.tab = tab; S.sub = "month"; S.academyView = ""; S.report = ""; NEWS.sec = "";
     forget();   // a tab is always opened with fresh data: the coach or a family may have changed something
     render(); window.scrollTo(0, 0);
     recheck(tab);
@@ -2734,7 +2802,7 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
     if (activeDuel && !activeDuel.current()) activeDuel.shut();
     const R = ++S.rid;
     view.textContent = "";
-    document.body.classList.remove("chatting");
+    document.body.classList.remove("chatting", "reporting");
     if (!S.ready) return;
     syncAddress();
     if (S.bootError) {
@@ -3043,6 +3111,10 @@ button.nb:active .nb-art { transform: scale(1.05); } button.nb:active .nb-bg { t
       const d = addDays(now, -i), src = monthKey(d) === mk ? cur : prev;
       days.push({ d: d, iso: ymd(d), rec: src ? src.days[dayKey(d)] || null : null });
     }
+    // the report: this month's in its last week, last month's until the 14th
+    const rmk = now.getDate() > 14 ? mk : monthKey(new Date(now.getFullYear(), now.getMonth() - 1, 1));
+    if (!S.kid) { const slot = el("div", { hidden: true }); body.appendChild(slot);
+      loadReport(p.id, rmk).then(function (r) { if (alive(R) && r && r.body) { slot.hidden = false; const d = reportDoor(p, rmk, r); d.onclick = function () { S.tab = "progress"; S.month = rmk; openReport(rmk); }; slot.appendChild(d); } }).catch(function () { /* the home page works without it */ }); }
     if (!inAdminView()) body.appendChild(cityBanner(p, null));
     body.appendChild(progressChartCard(p, rep));
     body.appendChild(sleepChartCard(p, days));
@@ -6703,6 +6775,7 @@ siteApi(g === CITY ? "/api/city" : "/api/duel", { code: code, player: player }).
     const p = S.players.find(function (x) { return x.id === id; });
     if (!p) { S.open = ""; return render(); }
     const coach = isCoach();
+    if (S.report) return renderReport(R, p, S.report);
     view.appendChild(header({
       title: p.name || "Player", player: p, sub: playerMeta(p) || null, role: coach ? "Coach" : "Parent",
       back: coach ? function () { S.open = ""; render(); window.scrollTo(0, 0); } : null, backLabel: "All players"
@@ -6729,16 +6802,18 @@ siteApi(g === CITY ? "/api/city" : "/api/duel", { code: code, player: player }).
     host.appendChild(el("p", { class: "loading", text: "Loading…" }));
     if (S.sub === "games") return gamesPanel(host, p, R);
     const y = Number(mk.slice(0, 4)), m = Number(mk.slice(5));
-    let cur, prev, hist;
+    let cur, prev, hist, rep;
     try {
-      [cur, prev, hist] = await Promise.all([monthData(p.id, mk), monthData(p.id, monthKey(new Date(y, m - 2, 1))),
-        S.sub === "skills" ? playerReport(p.id) : null]);
+      [cur, prev, hist, rep] = await Promise.all([monthData(p.id, mk), monthData(p.id, monthKey(new Date(y, m - 2, 1))),
+        S.sub === "skills" ? playerReport(p.id) : null, S.sub === "month" && !S.kid ? loadReport(p.id, mk).catch(function () { return null; }) : null]);
     }
     catch (e) { if (alive(R)) { host.textContent = ""; host.appendChild(msgBox("warn", friendly(e))); } return; }
     if (!alive(R)) return;
     host.textContent = "";
     if (S.sub === "skills") return host.appendChild(skillsPanel(p, cur.earned, hist || {}));   // hist: the season report
     if (S.sub === "notes") return host.appendChild(notesPanel(p, cur));
+    const card = rep && reportCard(p, mk, rep, R);
+    if (card) host.appendChild(card);
     host.appendChild(monthPanel(p, mk, cur, prev));
   }
 
@@ -6870,6 +6945,178 @@ siteApi(g === CITY ? "/api/city" : "/api/duel", { code: code, player: player }).
         eveningList(cur.days, mk)
       ]));
     }
+    return out;
+  }
+
+  /* ================= the monthly report =================
+     The numbers come from the database (facts), the words were written for this child (body, with {child} where the name goes). */
+  async function loadReport(id, mk, fresh) {
+    const key = "report|" + id + "|" + mk;
+    if (fresh || !(key in S.cache)) S.cache[key] = await rpc("pr_report", { p_code: S.code, p_player: id, p_month: mk });
+    return S.cache[key];
+  }
+  function openReport(mk) { S.report = mk; render(); window.scrollTo(0, 0); }
+  function reportDoor(p, mk, r) {
+    const mon = MONTHS[Number(mk.slice(5)) - 1];
+    return el("button", { class: "rp-door", type: "button", id: "openReport", onclick: function () { openReport(mk); } }, [
+      el("div", {}, [el("b", { text: mon + " report" }), el("span", { text: r.body.headline.replace(/\{child\}/g, firstName(p.name)) })]), icon("i-chev")]);
+  }
+  // on the player's month: open the report, and for the coach also make it and share it
+  function reportCard(p, mk, r, R) {
+    const mon = MONTHS[Number(mk.slice(5)) - 1], name = firstName(p.name);
+    if (!isCoach()) return r && r.body ? reportDoor(p, mk, r) : null;
+    const box = el("div", { class: "stack tight", id: "reportCard" });
+    const again = async function (btn) {
+      btn.disabled = true;
+      try { await rpc("pr_report_make", { p_code: S.code, p_player: p.id, p_month: mk }); }
+      catch (e) { btn.disabled = false; toast(e.message === "report_limit" ? "That's the most reports for one day." : friendly(e)); return; }
+      paint({ status: "queued" });
+      siteApi("/api/report/run").catch(function () { /* the site picks it up within a minute anyway */ });
+      wait(0);
+    };
+    const wait = function (n) {
+      setTimeout(async function () {
+        if (!alive(R)) return;
+        let x = null; try { x = await loadReport(p.id, mk, true); } catch (e) { /* try once more */ }
+        if (!alive(R)) return;
+        if (x && (x.status === "ready" || x.status === "failed" || x.status === "none")) return paint(x);
+        if (n < 60) wait(n + 1); else paint({ status: "failed" });
+      }, 5000);
+    };
+    const paint = function (x) {
+      box.textContent = "";
+      const busy = x.status === "queued" || x.status === "working";
+      if (x.body && !busy) {
+        box.appendChild(reportDoor(p, mk, x));
+        const share = el("button", { class: "btn" + (x.shared ? "" : " primary") + " block", type: "button", id: "shareReport", text: x.shared ? "The family can see it. Hide it again" : "Share it with the family" });
+        share.onclick = async function () {
+          share.disabled = true;
+          try { await rpc("pr_report_share", { p_code: S.code, p_player: p.id, p_month: mk, p_on: !x.shared }); x.shared = !x.shared; delete S.cache["report|" + p.id + "|" + mk]; paint(x);
+            toast(x.shared ? "Shared with " + name + "'s family." : "Hidden from the family."); }
+          catch (e) { share.disabled = false; toast(friendly(e)); }
+        };
+        box.appendChild(share);
+        const b = el("button", { class: "btn quiet small", type: "button", text: "Make it again with the newest marks" }); b.onclick = function () { again(b); }; box.appendChild(b);
+        return;
+      }
+      const card = el("div", { class: "card stack tight" }, [el("h3", { text: mon + " report" }),
+        el("p", { class: "small muted", text: busy ? name + "'s report is being written. It takes about half a minute."
+          : x.status === "failed" ? "The report couldn't be made just now. Try again in a few minutes."
+          : "Charts, strengths and home drills from this month's marks and evening check-ins. You read it first, then share it with the family." })]);
+      if (busy) card.appendChild(el("p", { class: "loading", text: "Writing…" }));
+      else { const b = el("button", { class: "btn primary block", type: "button", id: "makeReport", text: "Make " + name + "'s report" }); b.onclick = function () { again(b); }; card.appendChild(b); }
+      box.appendChild(card);
+    };
+    paint(r || { status: "none" });
+    if (r && (r.status === "queued" || r.status === "working")) wait(0);
+    return box;
+  }
+
+  async function renderReport(R, p, mk) {
+    const name = firstName(p.name), mon = MONTHS[Number(mk.slice(5)) - 1];
+    view.appendChild(header({ title: mon + " report", sub: p.name, role: isCoach() ? "Coach" : "Parent", back: function () { S.report = ""; render(); window.scrollTo(0, 0); }, backLabel: "Back" }));
+    const body = el("div", { class: "pad stack" }, [el("p", { class: "loading", text: "Loading…" })]);
+    view.appendChild(body);
+    let r; try { r = await loadReport(p.id, mk, true); } catch (e) { if (alive(R)) { body.textContent = ""; body.appendChild(msgBox("warn", friendly(e))); } return; }
+    if (!alive(R)) return;
+    body.textContent = "";
+    if (!r || !r.body) return body.appendChild(msgBox("info", "This report isn't ready yet."));
+    document.body.classList.add("reporting");
+    body.appendChild(reportPage(p, mk, r.facts, r.body, r.made));
+  }
+
+  function reportPage(p, mk, f, b, made) {
+    const name = firstName(p.name), mon = MONTHS[Number(mk.slice(5)) - 1], say = function (t) { return String(t || "").replace(/\{child\}/g, name); };
+    const out = el("article", { class: "rp", id: "reportPage" }), sec = function (title, kids) { const s = el("section", { class: "rp-sec" }, [el("h3", { text: title })].concat(kids)); out.appendChild(s); return s; };
+    const came = f.sessions.filter(function (x) { return x.att === "P" || x.att === "L"; });
+    const gradesOf = function (x) { return Object.keys(x.g || {}).map(function (k) { return Number(x.g[k]); }).filter(Boolean); };
+    const graded = came.filter(function (x) { return gradesOf(x).length; });
+    const list = Array.isArray(f.skills) && f.skills.length ? f.skills : skillList(), nameOf = function (id) { const s = list.find(function (x) { return x.id === id; }); return s ? s.name : id; };
+    const skills = list.map(function (sk) { const v = graded.map(function (x) { return Number(x.g[sk.id]) || 0; }).filter(Boolean); return { sk: sk, a: v[0], z: v[v.length - 1], n: v.length }; }).filter(function (x) { return x.n; });
+    const beds = f.evenings.filter(function (e) { return typeof e.bed === "number"; }), early = beds.filter(function (e) { return e.bed <= GOOD_BED; }).length, practice = f.evenings.filter(function (e) { return e.practice; }).length;
+
+    // the cover
+    const lines = sv("svg", { viewBox: "0 0 300 300", class: "lines", "aria-hidden": "true" });
+    [["circle", { cx: 150, cy: 150, r: 92 }], ["circle", { cx: 150, cy: 150, r: 4 }], ["path", { d: "M0 150H300M20 20H280V280H20Z" }]].forEach(function (q) { lines.appendChild(sv(q[0], q[1])); });
+    out.appendChild(el("div", { class: "rp-cover" }, [el("div", { class: "who" }, [
+      el("div", {}, [el("p", { class: "mon", text: mon + " " + mk.slice(0, 4) }), el("h2", { text: name })]),
+      el("div", { class: "face" }, [p.photo ? el("img", { src: p.photo, alt: "" }) : shirt(p, 66, true)])]),
+      el("p", { class: "hl", text: say(b.headline) })]));
+    lines.classList.add("lines"); out.firstChild.insertBefore(lines, out.firstChild.firstChild);
+
+    // four numbers
+    const score = el("div", { class: "rp-score" }), num = function (kids, t) { score.appendChild(el("div", {}, [el("b", {}, kids), el("span", { text: t })])); }, sm = function (t) { return el("small", { text: t }); };
+    if (f.sessions.length) num([String(came.length), sm("of " + f.sessions.length)], "training sessions");
+    if (graded.length) { const a = meanOf(gradesOf(graded[0])), z = meanOf(gradesOf(graded[graded.length - 1]));
+      num(graded.length > 1 ? [sm(avgText(a) + " to"), avgText(z)] : [avgText(z)], graded.length > 1 ? "average grade, first and newest session" : "average grade out of 5"); }
+    if (beds.length) num([String(early), sm("of " + beds.length)], "nights in bed by 9:30");
+    if (f.evenings.length) num([String(practice), sm(practice === 1 ? "day" : "days")], "with home practice");
+    out.appendChild(score);
+    sec("The month in short", [el("p", { text: say(b.summary) })]);
+
+    // the grades
+    if (graded.length) {
+      const W = 340, H = 196, L = 6, bw = Math.min(46, (W - 12) / f.sessions.length - 8), step = (W - L * 2) / f.sessions.length, y = function (v) { return 164 - v / TOP * 138; };
+      const s = sv("svg", { viewBox: "0 0 " + W + " " + H, class: "rp-chart", role: "img", "aria-label": "Average grade in each session: " + graded.map(function (x) { return shortDate(x.d) + " " + avgText(meanOf(gradesOf(x))); }).join(", ") });
+      [1, 2, 3, 4, 5].forEach(function (v) { s.appendChild(sv("line", { x1: L, x2: W - L, y1: y(v), y2: y(v), style: "stroke:var(--line);stroke-width:1;stroke-dasharray:3 5" })); });
+      const pts = [];
+      f.sessions.forEach(function (x, i) {
+        const cx = L + step * i + step / 2, g = gradesOf(x), v = g.length ? meanOf(g) : 0, on = came.indexOf(x) >= 0;
+        const put = function (t, yy, cls, size) { const n = sv("text", { x: cx, y: yy, "text-anchor": "middle", class: cls || null, "font-size": size || 12 }); n.textContent = t; s.appendChild(n); };
+        if (v) { s.appendChild(sv("path", { d: "M" + (cx - bw / 2) + " 164V" + (y(v) + 7) + "q0 -7 7 -7h" + (bw - 14) + "q7 0 7 7V164Z", style: "fill:var(--accent);opacity:" + (i === f.sessions.indexOf(graded[graded.length - 1]) ? 1 : .55) })); put(avgText(v), y(v) - 8, "v", 16); pts.push(i); }
+        else { s.appendChild(sv("rect", { x: cx - bw / 2, y: y(1.2), width: bw, height: 164 - y(1.2), rx: 7, style: "fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:4 4" })); put(on ? "no grade" : "away", y(1.2) - 7); }
+        put(shortDate(x.d), 184);
+      });
+      const gs = groupsOf(list).map(function (g) { const v = skills.filter(function (x) { return (x.sk.group || "Other") === g; }); return v.length ? { g: g, a: meanOf(v.map(function (x) { return x.a; })), z: meanOf(v.map(function (x) { return x.z; })) } : null; }).filter(Boolean);
+      const kids = [el("p", { text: say(b.growth) }), el("h4", { text: "Average grade in each session, out of 5" }), s];
+      if (gs.length > 1) kids.push(el("h4", { text: "Where the newest grades stand" }), el("div", { class: "rp-rings" }, gs.slice(0, 6).map(function (x) {
+        const c = 2 * Math.PI * 40, ring = sv("svg", { viewBox: "0 0 100 100", role: "img", "aria-label": x.g + " " + avgText(x.z) + " out of 5" });
+        ring.appendChild(sv("circle", { cx: 50, cy: 50, r: 40, style: "fill:none;stroke:var(--soft);stroke-width:12" }));
+        ring.appendChild(sv("circle", { cx: 50, cy: 50, r: 40, "stroke-dasharray": (x.z / TOP * c) + " " + c, transform: "rotate(-90 50 50)", style: "fill:none;stroke:var(--accent);stroke-width:12;stroke-linecap:round" }));
+        const t = sv("text", { x: 50, y: 60, "text-anchor": "middle", class: "v", "font-size": 28 }); t.textContent = avgText(x.z); ring.appendChild(t);
+        return el("div", {}, [ring, el("div", { text: x.g })]); })));
+      sec("How the grades moved", kids);
+
+      const up = skills.filter(function (x) { return x.z > x.a; }), order = skills.slice().sort(function (m, n) { return (n.z - n.a) - (m.z - m.a) || n.z - m.z; });
+      sec("Skill by skill", [el("p", { text: graded.length > 1 ? up.length + " of " + skills.length + " skills went up this month." : "The first grades this month." }),
+        el("div", { class: "rp-key" }, (graded.length > 1 ? [el("span", {}, [el("i", { style: "border-radius:50%;border:3px solid var(--muted)" }), "First session"])] : []).concat([el("span", {}, [el("i", { style: "border-radius:50%;background:var(--accent)" }), "Newest"]), el("span", { text: "1 poor, 2 fair, 3 good, 4 very good, 5 excellent" })])),
+        el("div", {}, order.map(function (x) {
+          const g = sv("svg", { viewBox: "0 0 124 26", role: "img", "aria-label": LEVELS[x.a] + (x.a !== x.z ? ", now " + LEVELS[x.z] : "") }), X = function (v) { return 10 + (v - 1) * 26; };
+          g.appendChild(sv("line", { x1: X(1), x2: X(5), y1: 13, y2: 13, style: "stroke:var(--soft);stroke-width:4;stroke-linecap:round" }));
+          [1, 2, 3, 4, 5].forEach(function (v) { g.appendChild(sv("circle", { cx: X(v), cy: 13, r: 3.5, style: "fill:var(--line)" })); });
+          if (x.a !== x.z) { g.appendChild(sv("line", { x1: X(x.a), x2: X(x.z), y1: 13, y2: 13, style: "stroke:var(--accent);stroke-width:5" })); g.appendChild(sv("circle", { cx: X(x.a), cy: 13, r: 6, style: "fill:var(--card);stroke:var(--muted);stroke-width:3" })); }
+          g.appendChild(sv("circle", { cx: X(x.z), cy: 13, r: 9, style: "fill:var(--accent)" }));
+          const t = sv("text", { x: X(x.z), y: 17, "text-anchor": "middle", "font-size": 12, style: "fill:var(--on-accent);font-weight:800" }); t.textContent = x.z; g.appendChild(t);
+          return el("div", { class: "rp-skill" + (x.z > x.a ? " up" : "") }, [el("span", { text: x.sk.name }), g]); }))]);
+      if (b.strengths.length) sec("What " + name + " does well", b.strengths.map(function (x) { const q = skills.find(function (k) { return k.sk.id === x.skill; });
+        return el("div", { class: "rp-star" }, [el("i", { text: q ? String(q.z) : "" }), el("div", {}, [el("b", { text: nameOf(x.skill) }), el("p", { text: say(x.why) })])]); }));
+    }
+
+    // the evenings
+    if (f.evenings.length) {
+      const cal = el("div", { class: "rp-cal", role: "img", "aria-label": "Bedtime each evening: by 9:30 on " + early + " of " + beds.length + " nights" }), y = Number(mk.slice(0, 4)), m = Number(mk.slice(5));
+      ["M", "T", "W", "T", "F", "S", "S"].forEach(function (d) { cal.appendChild(el("div", { class: "hd", text: d })); });
+      for (let i = (new Date(y, m - 1, 1).getDay() + 6) % 7; i > 0; i--) cal.appendChild(el("div", { class: "d out" }));
+      for (let d = 1; d <= new Date(y, m, 0).getDate(); d++) { const iso = mk + "-" + pad(d), e = f.evenings.find(function (x) { return x.d === iso; }), tr = came.some(function (x) { return x.d === iso; });
+        cal.appendChild(el("div", { class: "d" + (e && typeof e.bed === "number" ? e.bed <= GOOD_BED ? " g" : e.bed <= 600 ? " m" : " l" : "") + (tr ? " t" : "") + (e && e.practice ? " h" : ""), text: String(d) })); }
+      sec("Evenings and sleep", [el("p", { text: say(b.sleep) }), cal, el("div", { class: "rp-key" }, [["g", "By 9:30"], ["m", "Around 10"], ["l", "After 10"], ["t", "Training day"], ["h", "Home practice"]].map(function (k) { return el("span", {}, [el("i", { class: k[0] }), k[1]]); }))]);
+      const seg = function (label, k, words) { const c = [3, 2, 1].map(function (v) { return f.evenings.filter(function (e) { return e[k] === v; }).length; }), all = c[0] + c[1] + c[2]; if (!all) return null;
+        return el("div", { class: "rp-hab" }, [el("span", { text: label }), el("div", { class: "rp-seg" }, c.map(function (n, i) { return n ? el("i", { class: "gml"[i], style: "flex:" + n, text: words[2 - i] + " " + n }) : null; }))]); };
+      sec("Habits at home", [el("p", { text: say(b.habits) }), seg("Eating", "eat", CHECKS[0].opts), seg("Keen on training", "keen", CHECKS[1].opts),
+        el("div", { class: "rp-hab" }, [el("span", { text: "Home practice" }), el("div", { class: "rp-seg" }, [practice ? el("i", { class: "g", style: "flex:" + practice, text: "Yes " + practice }) : null, el("i", { class: "o", style: "flex:" + Math.max(.01, f.evenings.length - practice), text: "No " + (f.evenings.length - practice) })])])]);
+    }
+
+    if (b.play && f.games.length) { const top = f.games.slice(0, 5), max = Math.max.apply(null, top.map(function (g) { return g.pts; }));
+      sec("Games and videos", [el("p", { text: say(b.play) })].concat(top.map(function (g) { const info = FOOTBALL_GAMES.concat(SWIM_GAMES, ALL_NEW_GAMES).find(function (x) { return x.id === g.id; });
+        return el("div", { class: "rp-game" }, [info && info.img ? el("img", { src: info.img, alt: "", loading: "eager" }) : el("span"), el("div", {}, [el("span", { text: info ? info.title : g.id.replace(/-/g, " ") }), el("div", { class: "gb" }, [el("i", { style: "width:" + Math.round(g.pts / max * 100) + "%" })])]), el("em", { text: g.pts + " points" })]); }))); }
+
+    // what comes next
+    if (b.next.length) sec("Ten minutes at home", [el("p", { text: "Three things to work on next month, with a drill for each." })].concat(b.next.map(function (x, i) {
+      return el("div", { class: "rp-star" }, [el("i", { text: String(i + 1) }), el("div", {}, [el("b", { text: nameOf(x.skill) }), el("p", { text: say(x.why) }), el("p", { text: say(x.at_home) })])]); })));
+    out.appendChild(el("div", { class: "rp-goal" }, [el("h3", { text: "The goal for " + MONTHS[Number(mk.slice(5)) % 12] }), el("p", { text: say(b.goal) })]));
+    out.appendChild(el("div", { class: "rp-kid" }, [shirt(p, 74), el("p", { text: say(b.for_child) })]));
+    out.appendChild(el("p", { class: "small muted", style: "text-align:center", text: "Written automatically from the coach's marks and the family's evening check-ins, " + prettyDate(String(made).slice(0, 10)) + "." }));
+    out.appendChild(el("button", { class: "btn block no-print", type: "button", id: "printReport", text: "Print it or save it as a PDF", onclick: function () { window.print(); } }));
     return out;
   }
 
