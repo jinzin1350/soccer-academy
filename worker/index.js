@@ -173,8 +173,9 @@ async function route(request, env, ctx, url) {
   }
   // a coach has just asked for a monthly report (pr_report_make): start now instead of at the next minute
   if (p[0] === "api" && p[1] === "report" && p[2] === "run" && p.length === 3 && m === "POST") {
-    ctx.waitUntil(runReports(env, { rpc, dbKey }).catch((e) => console.log("report failed", e && e.message)));
-    return json({ ok: true });
+    // the phone waits for the answer: work left for after it would be cut off after 30 seconds
+    const out = await runReports(env, { rpc, dbKey }).catch((e) => { console.log("report failed", e && e.message); return "failed"; });
+    return json({ ok: true, out });
   }
   // the admin deletes an academy for good, with its videos' files
   if (p[0] === "api" && p[1] === "admin" && p[2] === "delete-academy" && p.length === 3 && m === "POST") {
