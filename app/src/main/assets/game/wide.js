@@ -12,6 +12,11 @@
     for (const n of ["pointerdown", "pointerup", "touchstart", "mousedown"]) b.addEventListener(n, (e) => e.stopPropagation());
     b.onclick = () => { location.href = "/game/city/index.html"; }; document.body.append(b);
   });
+  // football games and the city: the coach of the child's academy (see coach.js), when the app has said there is one
+  if (/\/game\/(stadium-league|street-3v3|pitch-crew|keep-ball|penalty-duel|draw-the-play|dream-draft|skill-runner|road-to-glory|city)\//.test(location.pathname)) {
+    let c = new URLSearchParams(location.search).get("c"); try { if (c !== null) sessionStorage.setItem("kc.coach", c); else c = sessionStorage.getItem("kc.coach"); } catch { /* private window */ }
+    if (c && c !== "-" && !(top && W.matchMedia && matchMedia("(pointer: coarse)").matches && location.hash !== "#test")) { const s = document.createElement("script"); s.src = "/game/coach.js?v=1"; document.head.append(s); }
+  }
   if (!top || !W.matchMedia || !matchMedia("(pointer: coarse)").matches || location.hash === "#test") return;
   const url = location.href; document.write('<plaintext style="display:none">');   // the rest of this page is not needed out here
   const go = () => {

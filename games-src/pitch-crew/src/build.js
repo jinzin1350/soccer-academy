@@ -1,7 +1,7 @@
 // Draws the neighbourhoods: ground, buildings, the pitch and what makes each place itself. Built one at a time while the game starts.
 import * as T from 'three'; import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {cv,rng,mesh4,boards,crowd,makeGoals,SKY} from '../../street-3v3/src/world.js'; import {W,L,GW,GH,WALL} from '../../street-3v3/src/sim.js';
-import {front,tint,bx,cyl,maples,leaf,std} from './town.js'; import {packs,water} from '../../shared/place.js'; import {HOODS,BUILD,SIGNS,TREES,LAMPS,CARS,PROP,COL,ROW,SPEC,at} from './hoods.js';
+import {front,tint,bx,cyl,maples,leaf,std} from './town.js'; import {coachBoards} from '../../shared/coach.js'; import {packs,water} from '../../shared/place.js'; import {HOODS,BUILD,SIGNS,TREES,LAMPS,CARS,PROP,COL,ROW,SPEC,at} from './hoods.js';
 const {PI,sin,cos,max,min,abs,hypot}=Math,FONT='Lilita One, Arial Black, sans-serif';
 let shared=null;
 function kit(){ if(shared)return shared; const q=(brick,trim,sign,awn,seed,frame)=>({m:front({w:12,h:11,P:38,brick,trim,sign:['',sign,'#fff'],seed,frame}),brick,trim,awning:awn});
@@ -49,6 +49,7 @@ function pitch(g,h,parts){ const K=kit(),add=(ge,m,o={})=>{const k=new T.Mesh(ge
  const wall=(w,x,z,ry,n)=>{const p=add(new T.PlaneGeometry(w,WALL),bm);p.position.set(x,WALL/2,z);p.rotation.y=ry;const q=add(new T.PlaneGeometry(w,WALL),bm);q.position.set(x-sin(ry)*.04,WALL/2,z-cos(ry)*.04);q.rotation.y=ry+PI;const f=add(new T.PlaneGeometry(w,3),fence(w,3),{rs:false});f.position.set(x,WALL+1.5,z);f.rotation.y=ry;f.renderOrder=3;if(n)near.push(p,f);if(x===-W)left.push(p,q,f)};
  wall(L*2,W,0,-PI/2);wall(L*2,-W,0,PI/2);const sw=W-GW;for(const k of [1,-1])for(const s of [1,-1])wall(sw,s*(GW+sw/2),k*L,k>0?PI:0,k<0); const put=q=>parts.push(q.translate(h.p[0],0,h.p[1]));
  for(const x of [-W-.06,W+.06]){for(let z=-L;z<=L+.01;z+=3){const c=cyl(.055,.055,4.15,x,2.07,z,post,6);x<0?lg.push(c):put(c)}const q=new T.CylinderGeometry(.05,.05,L*2,6);q.rotateX(PI/2);q.translate(x,4.12,0);x<0?lg.push(tint(q,post)):put(tint(q,post))} left.push(add(mergeGeometries(lg),std({vertexColors:true,roughness:.6}),{cs:true})); for(const z of [-L-.08,L+.08]){for(const x of [-W,-GW-1.4,GW+1.4,W])put(cyl(.055,.055,4.15,x,2.07,z,post,6));const q=new T.CylinderGeometry(.05,.05,W*2,6);q.rotateZ(PI/2);q.translate(0,4.12,z);put(tint(q,post))}
+ g.add(coachBoards([[W-.12,-L*.42,-PI/2,'w',.5,3.8],[W-.12,L*.42,-PI/2,'w',.5,3.8],[GW+(W-GW)/2,L-.12,PI,'s',.5,1.4]]));
  const nets=makeGoals(g,add),hot=[]; for(const [x,z] of [[W+1.5,L+1.4],[-W-1.5,-L+3]]){put(cyl(.09,.14,8,x,4,z,'#2a2f4f',6));const a=Math.atan2(-x,-z*.6);put(tint(new T.BoxGeometry(1.7,.9,.2).rotateX(.45).rotateY(a).translate(x,8.2,z),'#2a2f4f'));for(let i=0;i<3;i++)for(let j=0;j<2;j++)hot.push(tint(new T.CircleGeometry(.17,8).translate((i-1)*.5,(j-.5)*.42,.12).rotateX(.45).rotateY(a).translate(x,8.2,z),'#fff8e8'))}
  add(mergeGeometries(hot),new T.MeshBasicMaterial({color:new T.Color(4,3.8,3.4)}),{rs:false}); return {nets,near,left} }
 // ---- small things made of boxes and cylinders

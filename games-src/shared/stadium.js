@@ -1,3 +1,4 @@
+import {coachBoards} from './coach.js';
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import {EffectComposer} from 'three/examples/jsm/postprocessing/EffectComposer.js'; import {RenderPass} from 'three/examples/jsm/postprocessing/RenderPass.js'; import {UnrealBloomPass} from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'; import {OutputPass} from 'three/examples/jsm/postprocessing/OutputPass.js';
@@ -164,6 +165,8 @@ export function buildWorld(renderer, quality) {
   scene.add(sun, sun.target);
   const lines = lineQuads(); scene.add(lines);
   const goal = makeGoal(); scene.add(goal);
+  // the coach stands beside the goal, on both sides, and along the touch line
+  scene.add(coachBoards([[-7.4, -3.2, .34, 'w', .3, 4.6], [7.4, -3.2, -.34, 'w', .3, 4.6], [-13, 7, 1.1, 's', .3, 2.2], [13, 7, -1.1, 's', .3, 2.2]]));
   const cheer = { value: 0 }, u = { time: { value: 0 }, hype: { value: .1 } }, fw = new THREE.Vector3; let place = null, name0 = "", share = 1, eye = null, glow = null;
   const crowd = [{ visible: true, userData: { share(f) { share = f; const o = place && place.G; if (o && o.fan) o.fan.geometry.instanceCount = Math.floor(o.fan.userData.n * f); } } }];
 
