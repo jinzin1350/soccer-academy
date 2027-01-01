@@ -49,6 +49,12 @@ html,body{overflow-x:clip}
 .strip figcaption{position:absolute;left:12px;bottom:10px;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(8,19,29,.72)}
 @keyframes slide{to{transform:translateX(-50%)}}
 
+/* the free games */
+.play{padding:84px 0 20px}.play .box{position:relative;border-radius:28px;overflow:hidden;background:#0b102e;isolation:isolate;padding:44px 40px 40px}.play .box>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;z-index:-2}.play .box:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b102ef2 20%,#0b102e99 60%,#0b102e40),linear-gradient(0deg,#0b102ee6 0,#0b102e00 60%)}
+.play h2{max-width:12ch}.play p{max-width:46ch;margin:16px 0 24px;font-size:19px;color:#e3ebf5}
+.play ul{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:12px}.play li a{display:block;border-radius:16px;overflow:hidden;background:#16204a;color:#fff;text-decoration:none;font-weight:800;font-size:16px;line-height:1.2}.play li a:hover,.play li a:focus-visible{outline:3px solid #ffc23a}.play li img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.play li span{display:block;padding:10px 12px 12px}
+@media(max-width:980px){.play ul{grid-template-columns:repeat(4,1fr)}}@media(max-width:620px){.play .box:after{background:linear-gradient(#0b102ecc,#0b102ef2 30%)}.play{padding-top:56px}.play .box{padding:30px 18px 20px;border-radius:22px}.play ul{grid-template-columns:1fr 1fr}}
+
 /* what it replaces */
 .swap{padding:72px 0 40px}
 .swap .wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:center}
@@ -260,6 +266,7 @@ html,body{overflow-x:clip}
       <div class="actions">
         <a class="btn go" href="#sports">Start your club</a>
         <a class="btn ghost" href="#books">See what's inside</a>
+        <a class="btn ghost" href="/play">Play the free games</a>
       </div>
       <div class="now">
         <span>Now for</span>
@@ -302,6 +309,11 @@ html,body{overflow-x:clip}
     </div>
   </div>
 
+  <!-- free games (scripts/play_build.py) -->
+  <section class="play" id="play"><div class="wrap"><div class="box"><img src="/play/img/kickademy-city.webp?v=1" srcset="/play/img/kickademy-city-s.webp?v=1 600w, /play/img/kickademy-city.webp?v=1 1200w" sizes="(max-width:1200px) 100vw, 1180px" width="1200" height="800" alt="" loading="lazy" decoding="async">
+    <h2>Kids play here. Free.</h2><p>79 free 3D sports games that run in the browser. No download, no ads, no sign-up. Most of them teach a real skill.</p><a class="btn go" href="/play">See all free games</a>
+    <ul><li><a href="/play/soccer"><img src="/play/img/stadium-league.webp?v=12" srcset="/play/img/stadium-league-s.webp?v=12 640w, /play/img/stadium-league.webp?v=12 1200w" sizes="(max-width:620px) 45vw, 160px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span>Soccer games</span></a></li><li><a href="/play/basketball"><img src="/play/img/basketball-court-kings-3x3.webp?v=1" srcset="/play/img/basketball-court-kings-3x3-s.webp?v=1 600w, /play/img/basketball-court-kings-3x3.webp?v=1 1200w" sizes="(max-width:620px) 45vw, 160px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span>Basketball games</span></a></li><li><a href="/play/karate"><img src="/play/img/karate-dojo-clash.webp?v=1" srcset="/play/img/karate-dojo-clash-s.webp?v=1 600w, /play/img/karate-dojo-clash.webp?v=1 1200w" sizes="(max-width:620px) 45vw, 160px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span>Karate games</span></a></li><li><a href="/play/hockey"><img src="/play/img/hockey-ice-cup.webp?v=1" srcset="/play/img/hockey-ice-cup-s.webp?v=1 600w, /play/img/hockey-ice-cup.webp?v=1 1200w" sizes="(max-width:620px) 45vw, 160px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span>Hockey games</span></a></li><li><a href="/play/baseball"><img src="/play/img/baseball-home-run-derby.webp?v=1" srcset="/play/img/baseball-home-run-derby-s.webp?v=1 600w, /play/img/baseball-home-run-derby.webp?v=1 1200w" sizes="(max-width:620px) 45vw, 160px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span>Baseball games</span></a></li><li><a href="/play/flag-football"><img src="/play/img/flag-football-flag-cup.webp?v=1" srcset="/play/img/flag-football-flag-cup-s.webp?v=1 600w, /play/img/flag-football-flag-cup.webp?v=1 1200w" sizes="(max-width:620px) 45vw, 160px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span>Flag football games</span></a></li><li><a href="/play/swimming"><img src="/play/img/swimming-race.webp?v=1" srcset="/play/img/swimming-race-s.webp?v=1 600w, /play/img/swimming-race.webp?v=1 1200w" sizes="(max-width:620px) 45vw, 160px" width="1200" height="800" alt="" loading="lazy" decoding="async"><span>Swimming games</span></a></li></ul>
+  </div></div></section><!-- /free games -->
   <section class="swap" aria-label="What Kickademy replaces">
     <div class="wrap">
       <div class="old"><span>Group chats</span><span>Spreadsheets</span><span>Paper registers</span><span>Chasing e-transfers</span></div>
@@ -526,7 +538,7 @@ html,body{overflow-x:clip}
   <div class="wrap">
     <div class="col"><img src="/media/logo.webp" alt="Kickademy" width="173" height="30" loading="lazy" style="height:26px;width:auto;margin-bottom:10px"><span>Run the club. Not the paperwork.</span><span>Made by InfraAI, 214 Stegman Road, Holland Landing, ON</span><a href="tel:+14163169202">(416) 316-9202</a></div>
     <div class="col"><b>Sports</b><a href="/soccer">Kickademy for soccer</a><a href="/swim">Kickademy for swimming</a><a href="/basketball">Kickademy for basketball</a><a href="/karate">Kickademy for karate</a><a href="/baseball">Kickademy for baseball</a><a href="/flag-football">Kickademy for flag football</a><a href="/hockey">Kickademy for hockey</a></div>
-    <div class="col"><b>Play</b><a href="/play">Free soccer games for kids</a><a href="/play/pitch-crew">Pitch Crew</a><a href="/play/street-3v3">Street 3v3</a><a href="/play/keep-ball">Keep Ball</a><a href="/news">Football scores for kids</a><a href="/players">100+ football players</a><a href="/basketball/stories">Basketball stories</a><a href="/karate/stories">Karate stories</a><a href="/baseball/stories">Baseball stories</a><a href="/flag-football/stories">Flag football stories</a><a href="/hockey/stories">Hockey stories</a></div>
+    <div class="col"><b>Play</b><a href="/play">Free sports games for kids</a><a href="/play/soccer">Soccer games</a><a href="/play/basketball">Basketball games</a><a href="/play/karate">Karate games</a><a href="/play/hockey">Hockey games</a><a href="/play/baseball">Baseball games</a><a href="/play/flag-football">Flag football games</a><a href="/play/swimming">Swimming games</a><a href="/news">Football scores for kids</a><a href="/players">100+ football players</a><a href="/basketball/stories">Basketball stories</a><a href="/karate/stories">Karate stories</a><a href="/baseball/stories">Baseball stories</a><a href="/flag-football/stories">Flag football stories</a><a href="/hockey/stories">Hockey stories</a></div>
     <div class="col"><b>Learn</b><a href="/learn">Learn soccer by playing</a><a href="/learn/rules">Soccer rules for kids</a><a href="/learn/offside">Offside, explained</a><a href="/blog">Blog</a><a href="/manual/coaches">Coaches' guide</a><a href="/manual/parents">Parents' guide</a><a href="/manual/coaches-fa" lang="fa" dir="rtl">راهنمای مربیان</a><a href="/manual/parents-fa" lang="fa" dir="rtl">راهنمای والدین</a></div>
     <div class="col"><b>The app</b><a href="/app" data-signin>Sign in</a><a href="#sports">Start your club</a></div>
   </div>

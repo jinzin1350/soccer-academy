@@ -4,7 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s), KEY = "kickademy.play", HERO = { kian: "Kian", zuri: "Zuri", mika: "Mika", ruby: "Ruby" };
   const ADJ = "Fast Brave Lucky Mighty Golden Turbo Magic Clever Cosmic Happy Super Rapid Silver Sunny Bold Electric Royal Swift Mega Jolly Fearless Flying Daring Epic Frosty Stormy Shiny Speedy Wild Quick".split(" ");
   const NOUN = "Fox Tiger Eagle Comet Rocket Moose Beaver Otter Raccoon Falcon Panda Wolf Lynx Dolphin Cheetah Hawk Dragon Penguin Koala Shark Owl Bison Gecko Turtle Puma Phoenix Rhino Zebra Husky Maple".split(" ");
-  const GAMES = window.KICK_GAMES;   // id -> [title, address], written by play_build.py
+  const GAMES = window.KICK_GAMES;   // id -> [title, address], in games.js, written by scripts/play_build.py
   const PIC = [["Ball", '<circle cx="24" cy="24" r="19" fill="#fff" stroke="#17213f" stroke-width="4"/><path d="M24 15l8 6-3 9H19l-3-9z" fill="#17213f"/><path d="M24 15V6M32 21l9-3M29 30l5 8M19 30l-5 8M16 21l-9-3" stroke="#17213f" stroke-width="3.4"/>'],
     ["Star", '<path d="M24 4l6 13 14 2-10 10 2 14-12-7-12 7 2-14L4 19l14-2z" fill="#ffb300" stroke="#a86a00" stroke-width="3" stroke-linejoin="round"/>'],
     ["Rocket", '<path d="M24 3c9 7 11 17 9 27H15C13 20 15 10 24 3z" fill="#fff" stroke="#17213f" stroke-width="3.4"/><circle cx="24" cy="18" r="4.6" fill="#1fa2ff"/><path d="M15 24l-8 9 8 1M33 24l8 9-8 1" fill="#ff4a3d" stroke="#17213f" stroke-width="3" stroke-linejoin="round"/><path d="M19 33l5 12 5-12z" fill="#ffc23a"/>'],
@@ -69,7 +69,7 @@
   // ---- a game on the whole screen
   let live = null;
   function open(id) {
-    if (live || !GAMES[id]) return;
+    const first = id; if (live || !GAMES[id]) return;
     const me = who(), stage = document.createElement("div"); let port = null, won = 0, chain = Promise.resolve();
     try { localStorage.setItem("kickademy.player", me); } catch { /* private window */ }
     stage.className = "stage turn"; stage.setAttribute("role", "dialog"); stage.setAttribute("aria-modal", "true"); stage.setAttribute("aria-label", GAMES[id][0]);
@@ -93,6 +93,7 @@
     }); };
     f.onload = () => {
       if (!f.contentWindow) return;
+      let id = first; try { id = (f.contentWindow.location.pathname.match(/\/game\/([a-z0-9-]+)\//) || [])[1] || first; } catch { /* fine */ }   // a door in the city opens another game in the same frame
       try { f.contentDocument.documentElement.style.touchAction = "pan-x pan-y"; } catch { /* fine */ }
       const c = new MessageChannel(); port?.close(); port = c.port1;
       port.onmessage = (e) => { const d = e.data; if (d === "close") return shut(); if (!d || typeof d !== "object") return;
@@ -113,7 +114,7 @@
     if (innerHeight > innerWidth && innerWidth <= 820) { const t = Object.assign(document.createElement("div"), { className: "tip", textContent: "Turn your phone sideways" }); stage.append(t); setTimeout(() => t.remove(), 3400); }
     f.src = GAMES[id][1]; stage.append(f); document.body.append(stage); document.body.classList.add("on"); $("[data-x]", stage).focus({ preventScroll: true });
   }
-  const MOST = { "pitch-crew": 8, "road-to-glory": 5 };
+  const MOST = { "pitch-crew": 8, "road-to-glory": 5, "draw-the-play": 5, "dream-draft": 1 }; for (const g of ["hoops-3x3", "karate-tower", "karate-city", "karate-clash", "karate-robots", "karate-team", "karate-giants", "karate-spar", "karate-cup", "base-cup", "flag-cup", "ice-cup", "swim-race"]) MOST[g] = 5;
   function guestWin(game, ref) { S.wins ||= []; const l = S.wins.filter((w) => w.game === game); if (ref && l.some((w) => w.ref === ref) || l.length >= (MOST[game] || 3) || S.wins.length >= 25) return 0; S.wins.push({ game, ref, points: 20 }); keep(); return 20; }
 
   // ---- sheets
@@ -181,6 +182,12 @@
 
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-play],[data-period],#me,[data-name]"); if (!b) return; if (b.dataset.play) { e.preventDefault(); open(b.dataset.play); } else if (b.dataset.period) board(b.dataset.period); else if (S.token && S.me) meSheet(); else nameSheet(guestPoints()); });
   document.addEventListener("visibilitychange", () => { if (document.hidden) sync(); });
+  // the hall: choose a sport or type a name
+  const find = $("#find"); if (find) {
+    let sport = ""; const groups = [...document.querySelectorAll("[data-group]")];
+    const show = () => { const q = find.value.trim().toLowerCase().split(/\s+/).filter(Boolean); let n = 0; for (const g of groups) { let k = 0; for (const t of g.querySelectorAll("[data-t]")) { const ok = (!sport || g.dataset.group === sport) && q.every((w) => t.dataset.t.includes(w)); t.hidden = !ok; if (ok) k++; } g.hidden = !k; n += k; } $("#nogame").hidden = n > 0; };
+    find.oninput = show; document.querySelectorAll("[data-sport]").forEach((b) => b.onclick = () => { sport = b.dataset.sport; document.querySelectorAll("[data-sport]").forEach((x) => x.setAttribute("aria-pressed", x === b)); show(); });
+  }
   paint(); board("week");
   (async () => {
     const card = (location.hash.match(/^#card=([0-9a-f]{40})$/) || [])[1];
