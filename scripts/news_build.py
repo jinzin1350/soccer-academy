@@ -63,7 +63,7 @@ def page(path, title, desc, body, section, og_image, ld, og_type="article", prel
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
-<title>{e(title)} | Kickademy</title>
+<title>{e(title)}{" | Kickademy" if len(title) < 54 else ""}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">

@@ -16,11 +16,12 @@
   "assets": {
     "directory": "./app/src/main/assets",
     "binding": "ASSETS",
-    // academy links like /join/northside-fc and /app are opened by the app itself
-    "not_found_handling": "single-page-application",
+    // an address without a file goes to worker/index.js: the app's own addresses (/app, /admin, /kid,
+    // /join/...) get the app, anything else a real "404 not found" page (404.html)
+    "not_found_handling": "none",
     // the front page, each academy's own app (/a/<academy>/ and its /join/ link) and the
     // training videos go through the router; everything else is served directly
-    "run_worker_first": ["/", "/a/*", "/join/*", "/api/*", "/v/*", "/blog", "/blog/*", "/app", "/index.html", "/kid/app.webmanifest", "/news", "/news/*"]
+    "run_worker_first": ["/", "/a/*", "/join/*", "/api/*", "/v/*", "/blog", "/blog/*", "/app", "/admin", "/kid", "/index.html", "/kid/app.webmanifest", "/news", "/news/*"]
   },
   // training videos: a private bucket only this worker can reach
   // push notifications: each minute the worker sends the reminders that are due

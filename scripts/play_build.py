@@ -135,7 +135,7 @@ def page(path, title, desc, hero, graph, main, sport=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{esc(title)}</title>
+<title>{esc(title if len(title) < 66 else title.replace(" | Kickademy", ""))}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{u}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
@@ -266,6 +266,9 @@ for s in ORDER: wr(f"play/{s}.html", sport(s))
 for g in COPY: wr(f"play/{slug(g)}.html", game(g))
 for k in GUIDES: wr(f"play/{k}.html", guide(k))
 
+# an address that doesn't exist (sent by worker/index.js with status 404)
+x = page("/404", "Page not found | Kickademy", "This page isn't here. Pick a free sports game, or go back to the front page.", "penalty-duel", [], heroart("penalty-duel", "That one went wide", "This page isn't here. The address may be old or mistyped.", "Or play a penalty now.") + '<section class="sec court"><div class="w"><h2>Where do you want to go?</h2><p class="links" style="margin:0 0 44px"><a class="btn" href="/play">All free games</a><a class="btn q" href="/learn">Learn soccer</a><a class="btn q" href="/app">Open the club app</a><a class="btn q" href="/">Kickademy for clubs</a></p>' + doors(ORDER) + "</div></section>")
+x = re.sub(r'<link rel="canonical"[^>]*>\n', "", x).replace('content="index,follow,max-image-preview:large,max-snippet:-1"', 'content="noindex"'); wr("404.html", x)
 # ------------------------------------------------------------------ the pages that were here before: same bar, footer and games list, and links to the new ones
 def patch(p, more=None):
     t = rd(p); t = re.sub(r'<nav aria-label="Main">[\s\S]*?</nav>', f'<nav aria-label="Main">{NAV}</nav>', t, count=1); t = re.sub(r"<footer>[\s\S]*?</footer>", lambda m: FOOTER, t, count=1)
@@ -321,4 +324,16 @@ for s in ORDER:
     g1 += ["", f"## Free {LOVE[s]} games", f"- [{SP[s]['h']}]({SITE}/play/{s}): {SP[s]['a']}"] + [firsttext[g] if g in FIRST else f"- [{name(g)}]({SITE}/play/{slug(g)}): {COPY[g][4]}" for g in SP[s]["games"]]
 t = re.sub(r"## Free (?:soccer|sports) games\n[\s\S]*?(?=## Learn soccer by playing)", lambda m: "\n".join(g1) + "\n\n", t, count=1)
 t = re.sub(r"> Kickademy \(kickademy\.ca\)[^\n]*", f"> Kickademy (kickademy.ca) is a collection of {TOTAL} free 3D sports games for kids that run in the browser, in soccer, basketball, karate, hockey, baseball, flag football and swimming. It also has free soccer lessons, and a club app for small and medium youth sports clubs in Ontario, Canada. Made by InfraAI in Holland Landing, Ontario.", t, count=1)
-wr("llms.txt", t); print("pages", 1 + len(ORDER) + len(COPY) + len(GUIDES), "games", TOTAL)
+full = f"- [Everything on one page]({SITE}/llms-full.txt): all games with how to play, what kids practise and questions\n"
+if "llms-full.txt" not in t: t = t.replace("## Free sports games\n", "## Free sports games\n" + full, 1)
+wr("llms.txt", t)
+# llms-full.txt: the words of every game, sport and guide page, and of the lessons
+import html as H
+def words(p):
+    x = re.search(r"<main[^>]*>([\s\S]*?)</main>", rd(p)); x = x[1] if x else ""
+    x = re.sub(r"<section class=\"sec court(?: b)?\" id=\"(?:games|top)\">[\s\S]*?</section>", "", x); x = re.sub(r"<(script|style|svg|button|figure|form)[\s\S]*?</\1>|<p class=\"(?:crumb|links|none)\"[\s\S]*?</p>|<section class=\"sec coach\">[\s\S]*?</section>|<article class=\"tile\"[\s\S]*?</article>|<div class=\"(?:doors|find)\"[\s\S]*?</div>", "", x)
+    x = re.sub(r"<h1[^>]*>", "\n\n# ", x); x = re.sub(r"<h2[^>]*>", "\n\n## ", x); x = re.sub(r"<(?:h3|summary)[^>]*>", "\n\n### ", x); x = re.sub(r"<li[^>]*>", "\n- ", x); x = re.sub(r"</dt>", ": ", x); x = re.sub(r"</?(?:p|dt|tr|div|ul|ol|section|details)[^>]*>|</h\d>|</summary>", "\n", x); x = re.sub(r"</t[hd]>", " | ", x)
+    x = H.unescape(re.sub(r"<[^>]+>", "", x)); x = re.sub(r"[ \t]+", " ", x); x = re.sub(r" *\n *", "\n", x); x = re.sub(r"\n-\n+", "\n- ", x); x = re.sub(r"(?m)^#+ (?:More free .*|Similar games in other sports|All sports|Games in other sports|See it in play)$", "", x); return re.sub(r"\n{3,}", "\n\n", x).strip()
+F = ["play.html"] + [f"play/{s}.html" for s in ORDER] + [f"play/{k}.html" for k in GUIDES] + [f"play/{slug(g)}.html" for g in ALL] + ["play/safety.html", "learn.html"] + sorted("learn/" + f for f in os.listdir(os.path.join(A, "learn")) if f.endswith(".html"))
+wr("llms-full.txt", re.search(r"^# [\s\S]*?(?=\n## )", t)[0] + "\n\nThis file holds the full text of the free games and the free soccer lessons. The short list of pages is at " + SITE + "/llms.txt\n\n" + "\n\n".join(f"<!-- {SITE}/{p[:-5]} -->\n\n{words(p)}" for p in F) + "\n")
+print("pages", 1 + len(ORDER) + len(COPY) + len(GUIDES), "games", TOTAL)

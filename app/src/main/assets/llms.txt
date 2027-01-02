@@ -5,6 +5,7 @@
 The games are free, with no ads, no purchases, no download, no sign-up, no chat and no contact with strangers. They work on iPad, Android tablets, phones, Chromebooks and computers, and suit ages 6 to 14. A child can choose a made-up player name (no email, real name or age) to keep points and appear on a public leaderboard.
 
 ## Free sports games
+- [Everything on one page](https://kickademy.ca/llms-full.txt): all games with how to play, what kids practise and questions
 - [All 79 free games](https://kickademy.ca/play): every game, the leaderboard and answers for parents
 - [Kickademy City](https://kickademy.ca/play/kickademy-city): Kickademy City is a free 3D open-world sports game for kids that runs in the browser. You walk or ride the tram through one big city with a soccer hill, a basketball quarter, a snowy mountain with an ice rink, a karate district and a harbour. Step onto a field and a match starts right there.
 - [Free sports games for Chromebook, iPad and phone](https://kickademy.ca/play/chromebook): All Kickademy games run in a normal browser, so a Chromebook, an iPad, a phone or an old family computer is enough. Nothing is installed and no account is needed.

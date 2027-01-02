@@ -54,6 +54,10 @@ const CORS = {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // one address for every page: https, and without www (only pages; the APIs answer as they are asked)
+    const page = (request.method === "GET" || request.method === "HEAD") && !/^\/(api|v)\//.test(url.pathname);
+    if (page && url.protocol === "http:" && url.hostname.endsWith("kickademy.ca")) { url.protocol = "https:"; return Response.redirect(url.href, 301); }
+    if (page && url.hostname === "www.kickademy.ca" && /^\/($|blog|news)/.test(url.pathname)) { url.hostname = "kickademy.ca"; return Response.redirect(url.href, 301); }
     // Tornado Soccer Academy's own site, on its own address
     if (url.hostname === "tornado.kickademy.ca") {
       if (url.pathname === "/" || url.pathname === "/index.html") { url.pathname = "/tornado-site/"; return env.ASSETS.fetch(new Request(url, request)); }
@@ -76,7 +80,7 @@ export default {
     }
     if (url.pathname.startsWith("/a/") || url.pathname.startsWith("/join/")) {
       try { return await academyPage(request, env, url); }
-      catch (e) { console.log("academy page error", e && e.stack || e); return env.ASSETS.fetch(request); }
+      catch (e) { console.log("academy page error", e && e.stack || e); return appShell(request, env); }
     }
     // football scores for kids (worker/news.js, worker/scores.js)
     if (url.pathname === "/news" || url.pathname.startsWith("/news/")) {
@@ -122,7 +126,9 @@ export default {
         return json({ error: e instanceof HttpError ? e.message : "server_error" }, status);
       }
     }
-    return env.ASSETS.fetch(request);
+    if (/^\/(app|admin|kid|join)\/?$/.test(url.pathname)) return appShell(request, env);
+    const file = await env.ASSETS.fetch(request);
+    return file.status === 404 ? notFound(request, env) : file;
   },
 
   // every minute: the reminders and coach news that are due go out as push notifications
@@ -401,10 +407,21 @@ async function brandInfo(env, slug, wantTag) {
   return info;
 }
 
+// the app itself (index.html), for the addresses that have no file of their own
+function appShell(request, env) {
+  return env.ASSETS.fetch(new Request(new URL("/", request.url), { method: request.method === "HEAD" ? "HEAD" : "GET", headers: request.headers }));
+}
+// a page that isn't there: says so with a real 404, so search engines don't keep wrong addresses
+async function notFound(request, env) {
+  if (!/text\/html|^$|\*\/\*/.test(request.headers.get("accept") || "") || /\.[a-z0-9]{2,11}$/i.test(new URL(request.url).pathname)) return new Response("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
+  const p = await env.ASSETS.fetch(new Request(new URL("/404", request.url)));
+  return new Response(request.method === "HEAD" ? null : p.body, { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-robots-tag": "noindex" } });
+}
+
 async function academyPage(request, env, url) {
   const p = url.pathname.split("/").filter(Boolean);
   const slug = decodeURIComponent(p[1] || "").toLowerCase();
-  if (!SLUG.test(slug) || !(request.method === "GET" || request.method === "HEAD")) return env.ASSETS.fetch(request);
+  if (!SLUG.test(slug) || !(request.method === "GET" || request.method === "HEAD")) return appShell(request, env);
   const base = `/a/${slug}/`;
   if (p[0] === "a") {
     if (p.length === 2 && !url.pathname.endsWith("/")) return Response.redirect(`${url.origin}${base}${url.search}`, 301);
@@ -454,9 +471,9 @@ async function academyPage(request, env, url) {
   const info = await brandInfo(env, slug);
   if (!info) {
     if (p[0] === "a") return Response.redirect(`${url.origin}/app`, 302);
-    return env.ASSETS.fetch(request);        // the app says the link is not right
+    return appShell(request, env);        // the app says the link is not right
   }
-  const page = await env.ASSETS.fetch(new Request(`${url.origin}/app`));
+  const page = await env.ASSETS.fetch(new Request(`${url.origin}/`));
   const v = info.brand.tag;
   const look = SPORT_LOOK[info.sport];
   const out = new Response(page.body, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
