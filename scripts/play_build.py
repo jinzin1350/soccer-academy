@@ -63,19 +63,25 @@ SP = {
   start=[("swim-free","if you are learning front crawl"),("swim-race","if you want to race"),("aqua-rush","if you like to explore")],
   q=[("Can a child learn to swim with a game?","No. A game helps them understand and remember what the teacher says. Swimming is learned in the water, with a teacher and with an adult watching."),("Which stroke comes first?","Most swim schools begin with freestyle and backstroke. Breaststroke and butterfly come later, and our games follow that."),("Are there games about breath holding?","No. We never reward holding the breath under water, because that is dangerous.")],
   more=[("/blog/swim-skills-level-by-level","Swim skills, level by level"),("/play/learn-the-rules","Games that teach a sport from zero")]),
+"fitness": dict(n="Fitness", h="Free fitness games for kids", t="Free fitness games for kids: squats, jumps, push-ups | Kickademy", club="/", clubn="sports", hero="strong-squat", games="strong-squat strong-eye".split(),
+  d="Two free 3D fitness games for kids: learn a good squat and a soft landing, and spot mistakes like a coach. In the browser, no download, no ads, nothing about weight.",
+  a="Kickademy has two free 3D fitness games for kids that run in the browser. In one you learn to squat, jump and land softly together with a coach. In the other you are the coach, and you find the mistake in squats, lunges, push-ups, planks and jumps. They are about moving well, never about weight or looks.",
+  start=[("strong-squat","if you want to move along with a coach"),("strong-eye","if you like to look closely and give advice")],
+  q=[("Are these games about losing weight or building muscles?","No. There is nothing about weight, calories or looks. Points are only for moving the right way."),("Can my child do the exercises while playing?","Yes, they use only the body. Take a clear, flat spot and go slowly. Stop if anything hurts, and ask a coach or a doctor if you are unsure."),("Which one comes first?","Squat School. After it, the mistakes in Coach's Eye are easier to see.")],
+  more=[("/play/by-age","Which game for which age?"),("/play/learn-the-rules","Games that teach a sport from zero")]),
 }
-ORDER = ["soccer", "basketball", "karate", "hockey", "baseball", "flag-football", "swimming"]
+ORDER = ["soccer", "basketball", "karate", "hockey", "baseball", "flag-football", "swimming", "fitness"]
 SPORT = {g: s for s in ORDER for g in SP[s]["games"]}; SPORT["city"] = "city"
-LOVE = {"soccer": "soccer", "basketball": "basketball", "karate": "karate", "hockey": "hockey", "baseball": "baseball", "flag-football": "flag football", "swimming": "swimming", "city": "sports"}
+LOVE = {"soccer": "soccer", "basketball": "basketball", "karate": "karate", "hockey": "hockey", "baseball": "baseball", "flag-football": "flag football", "swimming": "swimming", "fitness": "fitness", "city": "sports"}
 slug = lambda g: COPY[g][0] if g in COPY else g
 name = lambda g: COPY[g][1] if g in COPY else FIRST[g][0]
 line = lambda g: COPY[g][3] if g in COPY else FIRST[g][1]
 trains = lambda g: COPY[g][5] if g in COPY else FIRST[g][2] + "."
 # games of other sports with the same idea, so a child finds them and every page is linked from several others
-KIN = [["hoops-eye", "karate-eye", "base-eye", "flag-eye", "ice-eye", "coach-eye"], ["karate-rules", "base-rules", "flag-rules", "ice-rules", "swim-iq", "keep-ball"],
+KIN = [["hoops-eye", "karate-eye", "base-eye", "flag-eye", "ice-eye", "coach-eye", "strong-eye"], ["karate-rules", "base-rules", "flag-rules", "ice-rules", "swim-iq", "keep-ball"],
  ["stadium-league", "hoops-3x3", "karate-cup", "base-cup", "flag-cup", "ice-cup", "swim-medley"], ["hoops-pass", "ice-pass", "flag-throw", "base-throw", "draw-the-play"],
  ["hoops-defense", "flag-pull", "ice-defend", "karate-blocks", "ice-goalie"], ["hoops-cross", "flag-run", "ice-handle", "skill-runner", "hoops-dribble", "base-run"],
- ["hoops-shot", "ice-shot", "base-bat", "karate-strikes", "karate-kicks", "swim-free"], ["penalty-duel", "ice-deke", "base-derby", "hoops-spots", "karate-boards", "road-to-glory"],
+ ["hoops-shot", "ice-shot", "base-bat", "karate-strikes", "karate-kicks", "swim-free", "strong-squat"], ["penalty-duel", "ice-deke", "base-derby", "hoops-spots", "karate-boards", "road-to-glory"],
  ["city", "pitch-crew", "aqua-rush", "karate-city", "karate-tower"], ["dream-draft", "flag-read", "base-field", "flag-plays", "swim-coach", "karate-kata"],
  ["karate-clash", "street-3v3", "karate-team", "swim-relay", "karate-giants", "karate-robots", "swim-race"], ["flag-routes", "karate-onestep", "base-fly", "flag-catch", "hoops-rebound", "swim-turns", "base-pitch", "karate-combo", "ice-skate", "hoops-layup", "karate-spar", "swim-back", "swim-breast", "swim-fly"]]
 def kin(g):
@@ -86,12 +92,14 @@ def kin(g):
 def mates(g):
     l = SP[SPORT[g]]["games"] if SPORT[g] in SP else []
     if not l: return ["pitch-crew", "hoops-3x3", "ice-cup", "karate-clash"]
-    i = l.index(g); return [l[(i + k) % len(l)] for k in (1, 2, 3, 4)]
+    i = l.index(g)
+    if len(l) < 5: return [x for x in l if x != g] + ["karate-kicks", "hoops-rebound", "swim-free", "ice-skate"][:5 - len(l)]
+    return [l[(i + k) % len(l)] for k in (1, 2, 3, 4)]
 
 # ------------------------------------------------------------------ addresses of the games, as the app has them
 app = rd("index.html"); SRC = {}
 for g in list(SPORT):
-    m = re.search(r'/game/%s/index\.html\?v=(\d+)' % re.escape(g), app); SRC[g] = int(m[1]) if m else None
+    m = re.search(r'/game/%s/index\.html\?v=(\d+)' % re.escape(g), app); SRC[g] = int(m[1]) if m else 1 if g.startswith("strong-") else None
 for m in re.finditer(r'\["((?:karate|base|flag|ice)-[a-z]+)", "[^"]*", "[^"]*"(?:, (\d+))?(?:, (\d+))?\]', app): SRC[m[1]] = int(m[3] or (10 if m[1].startswith("karate") else 1))
 bad = [g for g, v in SRC.items() if v is None or not os.path.exists(os.path.join(A, "game", g, "index.html"))]; assert not bad, bad
 PLAIN = lambda g: "&a=-&c=-" if g == "city" or SPORT[g] == "soccer" else ""   # no academy's own shop sign or coach on the public pages
@@ -101,7 +109,8 @@ wr("site/js/games.js", "// every free game: id -> [title, address]. Written by s
 IMG = os.path.join(A, "play/img")
 def pictures(shots):
     from PIL import Image, ImageOps
-    for g in COPY:
+    only = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else COPY
+    for g in only:
         s = slug(g); c = os.path.join(A, "game", g, "cover.webp"); own = os.path.join(shots, f"{g}-cover.jpg")
         im = Image.open(own if os.path.exists(own) else c).convert("RGB")
         ImageOps.fit(im, (1200, 800)).save(f"{IMG}/{s}.webp", quality=74, method=6); ImageOps.fit(im, (600, 400)).save(f"{IMG}/{s}-s.webp", quality=72, method=6)
@@ -122,7 +131,7 @@ NAV = '<a class="keep" href="/play">Games</a><a href="/learn">Learn soccer</a><a
 HEADER = f'<header class="top"><div class="w"><a class="logo" href="/play"><img src="/media/logo.webp" alt="Kickademy" width="173" height="30"></a>\n<nav aria-label="Main">{NAV}</nav>\n<button class="me" id="me" type="button">Pick a player name</button></div></header>'
 FOOTER = ('<footer><div class="w">' + "".join(f'<a href="/play/{s}">{SP[s]["n"]} games</a>' for s in ORDER) + '<a href="/play/kickademy-city">Kickademy City</a><a href="/play/chromebook">Games for Chromebook</a><a href="/play/by-age">Games by age</a><a href="/play/learn-the-rules">Learn the rules</a><a href="/learn">Learn soccer</a><a href="/news">Football scores for kids</a><a href="/players">100+ players</a><a href="/play/safety">Safety and privacy</a><a href="/">Kickademy for clubs</a><a href="/blog">Blog</a>\n'
  '<p>Free sports games by Kickademy, made by InfraAI in Holland Landing, Ontario, Canada.</p></div></footer>')
-SCRIPTS = '<script src="/site/js/games.js?v=%d" defer></script>\n<script src="/site/js/play.js?v=4" defer></script>' % V
+SCRIPTS = '<script src="/site/js/games.js?v=2" defer></script>\n<script src="/site/js/play.js?v=4" defer></script>'
 faq = lambda q: {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in q]}
 crumbs = lambda l: {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": SITE + u} for i, (n, u) in enumerate([("Kickademy", "/"), ("Free games", "/play")] + l, 1)]}
 items = lambda l: {"@type": "ItemList", "numberOfItems": len(l), "itemListElement": [{"@type": "ListItem", "position": i, "name": name(g), "url": f"{SITE}/play/{slug(g)}"} for i, g in enumerate(l, 1)]}
@@ -145,7 +154,7 @@ def page(path, title, desc, hero, graph, main, sport=""):
 <meta name="theme-color" content="#0b102e">
 <link rel="icon" type="image/png" href="/favicon-64.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/play/app.webmanifest"><meta name="apple-mobile-web-app-title" content="Kickademy games">
 <link rel="preload" as="image" href="/play/img/{slug(hero)}.webp?v={q}" imagesrcset="/play/img/{slug(hero)}-s.webp?v={q} {640 if hero in FIRST else 600}w, /play/img/{slug(hero)}.webp?v={q} 1200w" imagesizes="100vw" fetchpriority="high"><link rel="preload" as="font" type="font/woff2" href="/game/street-3v3/lilita.woff2" crossorigin>
-<link rel="stylesheet" href="/site/play.css?v=3">
+<link rel="stylesheet" href="/site/play.css?v=4">
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": [ORG] + graph}, ensure_ascii=False, separators=(",", ":"))}</script>
 </head>
 <body{f' class="s-{sport}"' if sport else ""}>
@@ -166,7 +175,7 @@ def heroart(g, h1, p, note, crumb="", button=True):
     return (f'<section class="hero">{pic(g, "100vw", f"{name(g)}, a free 3D game by Kickademy", False, " class=" + chr(34) + "art" + chr(34))}<div class="w">{crumb}<h1>{esc(h1)}</h1><p>{esc(p)}</p>'
             f'<div class="go"><button class="kick" type="button" data-play="{g}" aria-label="Play {esc(name(g))}">PLAY</button><p>{esc(note)}</p></div></div></section>')
 def coach(s):
-    if s in SP: return f'<section class="sec coach"><div class="w"><div><h2>Run a {SP[s]["clubn"]} club?</h2><p>With Kickademy your members get these games with your club\'s own leaderboard and your coaches\' comments. You also get registers, skill reports, chat with parents and the club\'s books.</p></div><a class="btn" href="{SP[s]["club"]}">See Kickademy for {SP[s]["clubn"]} clubs</a></div></section>'
+    if s in SP and SP[s]["club"] != "/": return f'<section class="sec coach"><div class="w"><div><h2>Run a {SP[s]["clubn"]} club?</h2><p>With Kickademy your members get these games with your club\'s own leaderboard and your coaches\' comments. You also get registers, skill reports, chat with parents and the club\'s books.</p></div><a class="btn" href="{SP[s]["club"]}">See Kickademy for {SP[s]["clubn"]} clubs</a></div></section>'
     return '<section class="sec coach"><div class="w"><div><h2>Run a youth sports club?</h2><p>With Kickademy your members get these games with your club\'s own leaderboard. You also get registers, skill reports, chat with parents and the club\'s books.</p></div><a class="btn" href="/">See Kickademy for clubs</a></div></section>'
 
 # ------------------------------------------------------------------ one page per game
@@ -199,14 +208,14 @@ def game(g):
         m += f'<div class="w parts"><h2>{f"The {lv} {unit}" if lv > 12 else f"All {lv} {unit}"}</h2><div class="pgrid">' + "".join((f"<div><h3>{esc(a)}</h3>" if a else "<div>") + "<p>" + esc(", ".join(b)) + "</p></div>" for a, b in parts) + "</div></div>"
     m += "</section>\n"
     mt, kn = mates(g), kin(g)
-    m += f'<section class="sec court b"><div class="w"><h2>More free {LOVE[sp] + " " if S else "sports "}games</h2>{tiles(mt)}' + (f'<h2 class="h2b">Similar games in other sports</h2>{tiles(kn)}' if kn else "") + '<p class="links">' + (f'<a class="btn q" href="/play/{sp}">All {len(S["games"])} {LOVE[sp]} games</a>' if S else "") + '<a class="btn q" href="/play">All free games</a></p></div></section>\n' + coach(sp)
+    m += f'<section class="sec court b"><div class="w"><h2>More free {LOVE[sp] + " " if S and len(S["games"]) > 4 else "sports "}games</h2>{tiles(mt)}' + (f'<h2 class="h2b">Similar games in other sports</h2>{tiles(kn)}' if kn else "") + '<p class="links">' + (f'<a class="btn q" href="/play/{sp}">{"All" if len(S["games"]) > 2 else "Both"} {str(len(S["games"])) + " " if len(S["games"]) > 2 else ""}{LOVE[sp]} games</a>' if S else "") + '<a class="btn q" href="/play">All free games</a></p></div></section>\n' + coach(sp)
     return page("/play/" + s, title, desc, g, graph, m, sp if S else "")
 
 # ------------------------------------------------------------------ one page per sport
 def sport(s):
     S = SP[s]; l = S["games"]
     m = heroart(S["hero"], S["h"], f"{len(l)} games that open right in the browser. No download, no ads, no sign-up.", f"Start with {name(S['hero'])}.", f'<p class="crumb"><a href="/play">Free games</a> / {S["n"]}</p>')
-    m += f'\n<section class="sec court"><div class="w"><h2>All {len(l)} {LOVE[s]} games</h2>{tiles(l)}</div></section>\n'
+    m += f'\n<section class="sec court"><div class="w"><h2>{"All " if len(l) > 4 else ""}{len(l)} {LOVE[s]} games</h2>{tiles(l)}</div></section>\n'
     m += f'<section class="sec paper"><div class="w two"><div class="prose"><h2 style="margin-top:0">{esc(S["h"])}, in short</h2><p>{esc(S["a"])}</p><h2>Where to start</h2><ul>' + "".join(f'<li><a href="/play/{slug(g)}">{esc(name(g))}</a> {esc(w)}</li>' for g, w in S["start"]) + "</ul><h2>More to read</h2><ul>" + "".join(f'<li><a href="{u}">{esc(t)}</a></li>' for u, t in S["more"]) + f'</ul></div><div><h2 style="font-size:34px;margin-bottom:10px">Questions</h2>{details(S["q"] + COMMON)}</div></div>'
     m += f'<div class="w parts"><h2>Which {LOVE[s]} game teaches what?</h2><div class="tw"><table><thead><tr><th scope="col">Game</th><th scope="col">What kids practise</th></tr></thead><tbody>' + "".join(f'<tr><th scope="row"><a href="/play/{slug(g)}">{esc(name(g))}</a></th><td>{esc(trains(g))}</td></tr>' for g in l) + "</tbody></table></div></div></section>\n"
     m += '<section class="sec court b"><div class="w"><h2>Games in other sports</h2>' + doors([x for x in ORDER if x != s]) + "</div></section>\n" + coach(s)
@@ -223,16 +232,16 @@ HQ = [("What are the best free sports games for kids on this page?", "It depends
 def hall():
     old = rd("play.html"); board = re.search(r'<section class="sec court b" id="top">[\s\S]*?</section>', old)[0].replace("Every win earns 20 points, and every right answer in Keep Ball earns 10.", "A win or a new level earns 20 points, and every right answer in Keep Ball earns 10.")
     chips = '<div class="find" role="search"><div class="chips" role="group" aria-label="Choose a sport"><button type="button" data-sport="" aria-pressed="true">All</button>' + "".join(f'<button type="button" data-sport="{s}" aria-pressed="false">{SP[s]["n"]}</button>' for s in ORDER) + '</div><input id="find" type="search" placeholder="Find a game" aria-label="Find a game" autocomplete="off"></div>'
-    m = heroart("city", "Free 3D sports games for kids", f"{TOTAL} games in seven sports, right in the browser. No download, no ads, no sign-up.", "Start in Kickademy City: a whole city full of sports.")
+    m = heroart("city", "Free 3D sports games for kids", f"{TOTAL} games in eight sports, right in the browser. No download, no ads, no sign-up.", "Start in Kickademy City: a whole city full of sports.")
     m += f'\n<section class="sec court" id="games"><div class="w"><h2>Pick a game</h2>{chips}<p class="none" id="nogame" hidden>No game with that name. Try another word.</p>'
     for s in ORDER:
         l = (["city"] if s == "soccer" else []) + SP[s]["games"]
         m += f'<div class="group" data-group="{s}"><div class="gh"><h2><a href="/play/{s}">{SP[s]["n"]} games</a></h2><a href="/play/{s}">About our {LOVE[s]} games</a></div>{tiles(l, show=True)}</div>'
     m += "</div></section>\n" + board + "\n"
-    m += '<section class="sec paper"><div class="w two"><div class="prose"><h2 style="margin-top:0">For parents, in short</h2><p>Kickademy is a collection of free 3D sports games for children aged about 6 to 14, in soccer, basketball, karate, hockey, baseball, flag football and swimming. We built them for the young players of sports clubs, and opened them to everyone. Most of them teach a real skill: how to bend a free kick, when to pass, how to block, what offside is.</p><ul><li>No ads and nothing to buy</li><li>No chat and no strangers</li><li>No email, real name, age or photo</li><li>Short levels, so it is easy to stop</li></ul><p><a href="/play/safety">What we keep, and how to delete it</a></p><h2>Help to choose</h2><ul><li><a href="/play/by-age">Which game for which age?</a></li><li><a href="/play/chromebook">Sports games for Chromebook, iPad and phone</a></li><li><a href="/play/learn-the-rules">Games that teach the rules of a sport</a></li></ul></div>'
+    m += '<section class="sec paper"><div class="w two"><div class="prose"><h2 style="margin-top:0">For parents, in short</h2><p>Kickademy is a collection of free 3D sports games for children aged about 6 to 14, in soccer, basketball, karate, hockey, baseball, flag football, swimming and fitness. We built them for the young players of sports clubs, and opened them to everyone. Most of them teach a real skill: how to bend a free kick, when to pass, how to block, what offside is.</p><ul><li>No ads and nothing to buy</li><li>No chat and no strangers</li><li>No email, real name, age or photo</li><li>Short levels, so it is easy to stop</li></ul><p><a href="/play/safety">What we keep, and how to delete it</a></p><h2>Help to choose</h2><ul><li><a href="/play/by-age">Which game for which age?</a></li><li><a href="/play/chromebook">Sports games for Chromebook, iPad and phone</a></li><li><a href="/play/learn-the-rules">Games that teach the rules of a sport</a></li></ul></div>'
     m += f'<div><h2 style="font-size:34px;margin-bottom:14px">Questions</h2>{details(HQ)}</div></div></section>\n' + coach("")
-    graph = [{"@type": "WebSite", "@id": SITE + "/#site", "name": "Kickademy", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}}, {"@type": "CollectionPage", "@id": SITE + "/play#page", "name": "Free 3D sports games for kids", "url": SITE + "/play", "description": f"{TOTAL} free 3D sports games for kids in soccer, basketball, karate, hockey, baseball, flag football and swimming. They run in the browser without download, ads or sign-up.", "inLanguage": "en", "isAccessibleForFree": True, "publisher": {"@id": SITE + "/#org"}, "dateModified": DAY, "mainEntity": items(ALL)}, faq(HQ), {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kickademy", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Free games", "item": SITE + "/play"}]}]
-    return page("/play", f"Free 3D sports games for kids: {TOTAL} to play online | Kickademy", f"{TOTAL} free 3D sports games for kids: soccer, basketball, karate, hockey, baseball, flag football and swimming. Play in the browser. No download, no ads, no sign-up.", "city", graph, m)
+    graph = [{"@type": "WebSite", "@id": SITE + "/#site", "name": "Kickademy", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}}, {"@type": "CollectionPage", "@id": SITE + "/play#page", "name": "Free 3D sports games for kids", "url": SITE + "/play", "description": f"{TOTAL} free 3D sports games for kids in soccer, basketball, karate, hockey, baseball, flag football, swimming and fitness. They run in the browser without download, ads or sign-up.", "inLanguage": "en", "isAccessibleForFree": True, "publisher": {"@id": SITE + "/#org"}, "dateModified": DAY, "mainEntity": items(ALL)}, faq(HQ), {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kickademy", "item": SITE + "/"}, {"@type": "ListItem", "position": 2, "name": "Free games", "item": SITE + "/play"}]}]
+    return page("/play", f"Free 3D sports games for kids: {TOTAL} to play online | Kickademy", f"{TOTAL} free 3D sports games for kids: soccer, basketball, karate, hockey, baseball, flag football, swimming and fitness. Play in the browser. No download, no ads, no sign-up.", "city", graph, m)
 
 # ------------------------------------------------------------------ three guides for questions people ask
 GUIDES = {
@@ -243,7 +252,7 @@ GUIDES = {
         ("At school", ["There are no ads, no sign-up, no chat and no links out of the games.", "Whether a school network allows the site is up to the school. A teacher can ask for kickademy.ca/play."])],
   lists=[("Light games for a Chromebook or an older tablet", ["karate-kicks", "penalty-duel", "base-derby", "hoops-shot", "swim-iq", "ice-shot", "keep-ball", "flag-catch"]), ("Bigger games for a newer device", ["city", "stadium-league", "pitch-crew", "karate-city"])],
   q=[("Can I play with a keyboard and a mouse?", "Yes. Most games take both, and everything you tap on a tablet can be clicked."), ("Do I have to install an app?", "No. Open the page and press PLAY. If you like, you can add the page to the home screen."), ("Do the games work offline?", "No. They need the internet to open.")]),
-"by-age": dict(t="Free sports games by age: 6-8, 9-11 and 12-14 | Kickademy", h="Which free sports game for which age?", d="Free sports games for kids by age: what suits a 6, 8, 10 or 12 year old, picked from Kickademy's free 3D games in seven sports. No ads, no sign-up, in the browser.", hero="karate-robots",
+"by-age": dict(t="Free sports games by age: 6-8, 9-11 and 12-14 | Kickademy", h="Which free sports game for which age?", d="Free sports games for kids by age: what suits a 6, 8, 10 or 12 year old, picked from Kickademy's free 3D games in eight sports. No ads, no sign-up, in the browser.", hero="karate-robots",
   lead="Every child is different, so take this as a starting point. All games are free, have no ads and need no account. If one is too hard, go one step back.",
   body=[("Ages 6 to 8", ["One button, one idea, quick success.", "Most games show text, so read the first hint together. Many also speak it."]), ("Ages 9 to 11", ["Short matches, adventures and the skill schools.", "This is a good age to learn rules and names."]), ("Ages 12 to 14", ["Tactics, longer cups and games that need patience."])],
   lists=[("Good first games, about 6 to 8", ["base-derby", "penalty-duel", "karate-robots", "hoops-cross", "aqua-rush", "skill-runner", "karate-boards", "ice-deke"]), ("About 9 to 11", ["pitch-crew", "street-3v3", "karate-kicks", "hoops-shot", "flag-read", "ice-cup", "karate-city", "swim-race"]), ("About 12 to 14", ["stadium-league", "draw-the-play", "flag-plays", "karate-tower", "dream-draft", "karate-kata", "hoops-3x3", "base-field"])],
@@ -272,7 +281,7 @@ x = re.sub(r'<link rel="canonical"[^>]*>\n', "", x).replace('content="index,foll
 # ------------------------------------------------------------------ the pages that were here before: same bar, footer and games list, and links to the new ones
 def patch(p, more=None):
     t = rd(p); t = re.sub(r'<nav aria-label="Main">[\s\S]*?</nav>', f'<nav aria-label="Main">{NAV}</nav>', t, count=1); t = re.sub(r"<footer>[\s\S]*?</footer>", lambda m: FOOTER, t, count=1)
-    t = re.sub(r'<script>window\.KICK_GAMES=[\s\S]*?</script>\s*<script src="/site/js/play\.js\?v=\d+" defer></script>', SCRIPTS, t); t = re.sub(r'<script src="/site/js/games\.js\?v=\d+" defer></script>\s*<script src="/site/js/play\.js\?v=\d+" defer></script>', SCRIPTS, t); t = re.sub(r"/site/play\.css\?v=\d+", "/site/play.css?v=3", t)
+    t = re.sub(r'<script>window\.KICK_GAMES=[\s\S]*?</script>\s*<script src="/site/js/play\.js\?v=\d+" defer></script>', SCRIPTS, t); t = re.sub(r'<script src="/site/js/games\.js\?v=\d+" defer></script>\s*<script src="/site/js/play\.js\?v=\d+" defer></script>', SCRIPTS, t); t = re.sub(r"/site/play\.css\?v=\d+", "/site/play.css?v=4", t)
     if more: t = more(t)
     wr(p, t)
 def first(g):
@@ -323,7 +332,7 @@ g1.append(firsttext.get("safety", f"- [Safety and privacy]({SITE}/play/safety): 
 for s in ORDER:
     g1 += ["", f"## Free {LOVE[s]} games", f"- [{SP[s]['h']}]({SITE}/play/{s}): {SP[s]['a']}"] + [firsttext[g] if g in FIRST else f"- [{name(g)}]({SITE}/play/{slug(g)}): {COPY[g][4]}" for g in SP[s]["games"]]
 t = re.sub(r"## Free (?:soccer|sports) games\n[\s\S]*?(?=## Learn soccer by playing)", lambda m: "\n".join(g1) + "\n\n", t, count=1)
-t = re.sub(r"> Kickademy \(kickademy\.ca\)[^\n]*", f"> Kickademy (kickademy.ca) is a collection of {TOTAL} free 3D sports games for kids that run in the browser, in soccer, basketball, karate, hockey, baseball, flag football and swimming. It also has free soccer lessons, and a club app for small and medium youth sports clubs in Ontario, Canada. Made by InfraAI in Holland Landing, Ontario.", t, count=1)
+t = re.sub(r"> Kickademy \(kickademy\.ca\)[^\n]*", f"> Kickademy (kickademy.ca) is a collection of {TOTAL} free 3D sports games for kids that run in the browser, in soccer, basketball, karate, hockey, baseball, flag football, swimming and fitness. It also has free soccer lessons, and a club app for small and medium youth sports clubs in Ontario, Canada. Made by InfraAI in Holland Landing, Ontario.", t, count=1)
 full = f"- [Everything on one page]({SITE}/llms-full.txt): all games with how to play, what kids practise and questions\n"
 if "llms-full.txt" not in t: t = t.replace("## Free sports games\n", "## Free sports games\n" + full, 1)
 wr("llms.txt", t)

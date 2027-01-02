@@ -1,12 +1,12 @@
 # Kickademy
 
-> Kickademy (kickademy.ca) is a collection of 79 free 3D sports games for kids that run in the browser, in soccer, basketball, karate, hockey, baseball, flag football and swimming. It also has free soccer lessons, and a club app for small and medium youth sports clubs in Ontario, Canada. Made by InfraAI in Holland Landing, Ontario.
+> Kickademy (kickademy.ca) is a collection of 81 free 3D sports games for kids that run in the browser, in soccer, basketball, karate, hockey, baseball, flag football, swimming and fitness. It also has free soccer lessons, and a club app for small and medium youth sports clubs in Ontario, Canada. Made by InfraAI in Holland Landing, Ontario.
 
 The games are free, with no ads, no purchases, no download, no sign-up, no chat and no contact with strangers. They work on iPad, Android tablets, phones, Chromebooks and computers, and suit ages 6 to 14. A child can choose a made-up player name (no email, real name or age) to keep points and appear on a public leaderboard.
 
 ## Free sports games
 - [Everything on one page](https://kickademy.ca/llms-full.txt): all games with how to play, what kids practise and questions
-- [All 79 free games](https://kickademy.ca/play): every game, the leaderboard and answers for parents
+- [All 81 free games](https://kickademy.ca/play): every game, the leaderboard and answers for parents
 - [Kickademy City](https://kickademy.ca/play/kickademy-city): Kickademy City is a free 3D open-world sports game for kids that runs in the browser. You walk or ride the tram through one big city with a soccer hill, a basketball quarter, a snowy mountain with an ice rink, a karate district and a harbour. Step onto a field and a match starts right there.
 - [Free sports games for Chromebook, iPad and phone](https://kickademy.ca/play/chromebook): All Kickademy games run in a normal browser, so a Chromebook, an iPad, a phone or an old family computer is enough. Nothing is installed and no account is needed.
 - [Which free sports game for which age?](https://kickademy.ca/play/by-age): Every child is different, so take this as a starting point. All games are free, have no ads and need no account. If one is too hard, go one step back.
@@ -111,6 +111,11 @@ The games are free, with no ads, no purchases, no download, no sign-up, no chat 
 - [Swim IQ](https://kickademy.ca/play/swimming-swim-iq): Swim IQ is a free swimming quiz for kids. You look at a picture of a swimmer, find the mistake and choose the answer. After each question a 30-second video shows how it is done. Eight skills of freestyle are covered, from the head position to the end of the pull.
 - [Coach's Eye: Swimming](https://kickademy.ca/play/swimming-coachs-eye): Coach's Eye: Swimming is a free 3D game in which kids are the swim coach. You watch a swimmer from the side, from the front and under water, find what is wrong in one of the four strokes, and choose how to fix it. It runs in the browser.
 - [Be the Coach](https://kickademy.ca/play/swimming-be-the-coach): Be the Coach is a free 3D swimming game with a small career. You choose a swimmer, plan three days of training, and then stand by the pool and call out what you see. It goes from a club race to the Canada Games. It runs in the browser.
+
+## Free fitness games
+- [Free fitness games for kids](https://kickademy.ca/play/fitness): Kickademy has two free 3D fitness games for kids that run in the browser. In one you learn to squat, jump and land softly together with a coach. In the other you are the coach, and you find the mistake in squats, lunges, push-ups, planks and jumps. They are about moving well, never about weight or looks.
+- [Squat School](https://kickademy.ca/play/squat-school): Squat School is a free 3D fitness game for kids. You hold a button to go down and let go to come up, together with a coach. Soon the body starts to make the usual mistakes, and you put them right: knees out, chest up, long back, heels down. One part is about jumping and landing softly. It has 50 levels and runs in the browser.
+- [Coach's Eye: Strong](https://kickademy.ca/play/fitness-coachs-eye): Coach's Eye: Strong is a free 3D game in which kids coach. You watch a squat, a lunge, a push-up, a plank or a jump, find what is wrong and choose the right advice. Sometimes two players do the same move and only one is right. It has 50 levels and runs in the browser.
 
 ## Learn soccer by playing
 - [Learn soccer](https://kickademy.ca/learn): ten free lessons for kids aged 6 to 14, each with match moments to decide, steps, common mistakes, a home exercise and a game

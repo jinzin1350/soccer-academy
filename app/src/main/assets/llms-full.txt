@@ -1,6 +1,6 @@
 # Kickademy
 
-> Kickademy (kickademy.ca) is a collection of 79 free 3D sports games for kids that run in the browser, in soccer, basketball, karate, hockey, baseball, flag football and swimming. It also has free soccer lessons, and a club app for small and medium youth sports clubs in Ontario, Canada. Made by InfraAI in Holland Landing, Ontario.
+> Kickademy (kickademy.ca) is a collection of 81 free 3D sports games for kids that run in the browser, in soccer, basketball, karate, hockey, baseball, flag football, swimming and fitness. It also has free soccer lessons, and a club app for small and medium youth sports clubs in Ontario, Canada. Made by InfraAI in Holland Landing, Ontario.
 
 The games are free, with no ads, no purchases, no download, no sign-up, no chat and no contact with strangers. They work on iPad, Android tablets, phones, Chromebooks and computers, and suit ages 6 to 14. A child can choose a made-up player name (no email, real name or age) to keep points and appear on a public leaderboard.
 
@@ -11,13 +11,13 @@ This file holds the full text of the free games and the free soccer lessons. The
 
 # Free 3D sports games for kids
 
-79 games in seven sports, right in the browser. No download, no ads, no sign-up.
+81 games in eight sports, right in the browser. No download, no ads, no sign-up.
 
 Start in Kickademy City: a whole city full of sports.
 
 ## For parents, in short
 
-Kickademy is a collection of free 3D sports games for children aged about 6 to 14, in soccer, basketball, karate, hockey, baseball, flag football and swimming. We built them for the young players of sports clubs, and opened them to everyone. Most of them teach a real skill: how to bend a free kick, when to pass, how to block, what offside is.
+Kickademy is a collection of free 3D sports games for children aged about 6 to 14, in soccer, basketball, karate, hockey, baseball, flag football, swimming and fitness. We built them for the young players of sports clubs, and opened them to everyone. Most of them teach a real skill: how to bend a free kick, when to pass, how to block, what offside is.
 
 - No ads and nothing to buy
 - No chat and no strangers
@@ -576,6 +576,60 @@ Swim IQ | The details of freestyle: where to look, how to breathe out, where the
 Coach's Eye: Swimming | What good technique looks like from head to toes, in all four strokes. |
 
 Be the Coach | Planning, choosing what to train, and giving short, clear advice. |
+
+<!-- https://kickademy.ca/play/fitness -->
+
+# Free fitness games for kids
+
+2 games that open right in the browser. No download, no ads, no sign-up.
+
+Start with Squat School.
+
+## 2 fitness games
+
+## Free fitness games for kids, in short
+
+Kickademy has two free 3D fitness games for kids that run in the browser. In one you learn to squat, jump and land softly together with a coach. In the other you are the coach, and you find the mistake in squats, lunges, push-ups, planks and jumps. They are about moving well, never about weight or looks.
+
+## Where to start
+
+- Squat School if you want to move along with a coach
+- Coach's Eye: Strong if you like to look closely and give advice
+
+## More to read
+
+- Which game for which age?
+- Games that teach a sport from zero
+
+## Questions
+
+### Are these games about losing weight or building muscles?
+
+No. There is nothing about weight, calories or looks. Points are only for moving the right way.
+
+### Can my child do the exercises while playing?
+
+Yes, they use only the body. Take a clear, flat spot and go slowly. Stop if anything hurts, and ask a coach or a doctor if you are unsure.
+
+### Which one comes first?
+
+Squat School. After it, the mistakes in Coach's Eye are easier to see.
+
+### Is it free?
+
+Yes. No price, no ads, nothing to buy and no trial that runs out.
+
+### Do I need to download anything or sign up?
+
+No. It opens in the browser on a phone, tablet, Chromebook or computer. A player name is optional and only keeps your points.
+
+## Which fitness game teaches what?
+
+Game | What kids practise |
+
+Squat School | How a good squat and a soft landing look: feet flat, knees over the toes, long back. |
+
+Coach's Eye: Strong | Seeing the key points of a squat, a lunge, a push-up, a plank and a landing. |
 
 <!-- https://kickademy.ca/play/chromebook -->
 
@@ -6742,6 +6796,168 @@ It helps to understand a lesson. Children swim only with a teacher or an adult w
 ## All 8 meets
 
 Club race, Back night, School cup, City heat, Butterfly day, City final, Province cup, Canada Games
+
+<!-- https://kickademy.ca/play/squat-school -->
+
+# Squat School
+
+Down, stop, up. Learn the move that every sport needs. Free, in your browser.
+
+No download. No sign-up.
+
+## What is Squat School?
+
+Squat School is a free 3D fitness game for kids. You hold a button to go down and let go to come up, together with a coach. Soon the body starts to make the usual mistakes, and you put them right: knees out, chest up, long back, heels down. One part is about jumping and landing softly. It has 50 levels and runs in the browser.
+
+Price: Free, no ads, nothing to buy
+Ages: About 6 to 14
+Length: 50 short levels in 5 parts
+Plays on: iPad, Android tablet, phone, Chromebook, PC and Mac, in the browser
+Controls: Touch on a phone or tablet, mouse or keys on a computer
+Players: One player
+
+## What kids practise
+
+How a good squat and a soft landing look: feet flat, knees over the toes, long back.
+
+## Tips from the coach
+
+- Sit back, then stand up tall. That is a squat.
+- Knees over the toes, never falling in.
+- Chest up and a long back keep you strong.
+- A soft landing bends the knees and makes no noise.
+- Heels down, knees out, chest up. Good squats look easy.
+
+## How to play
+
+- Hold to go down. Follow the coach's marker, slowly.
+
+- Let go to come up. Stand up tall at the end.
+
+- Fix the mistake. Tap what the body needs, such as KNEES OUT.
+
+- Land like a cat. Let go to jump, hold again to land with soft knees.
+
+## Questions
+
+### What are the key points of a squat for kids?
+
+Feet flat, knees looking where the toes look, chest up and a long back. Sit back as if there is a chair behind you.
+
+### Do kids need weights for this?
+
+No. The game uses no weights at all, only the body.
+
+### Is it free?
+
+Yes. No price, no ads, nothing to buy and no trial that runs out.
+
+### Do I need to download anything or sign up?
+
+No. It opens in the browser on a phone, tablet, Chromebook or computer. A player name is optional and only keeps your points.
+
+## The 50 levels
+
+### Down and up
+
+Sit down, stand up, Like on a chair, Slow and steady, Stop at the bottom, Side view, Ten little seconds, No coach, Slower still, Change the speed, Sitting test
+
+### Knees
+
+Knees look at toes, Both knees, From the front, Keep them there, Slow knees, Quick eyes, No coach, Wobbly day, Strong knees, Knee test
+
+### Back and chest
+
+Chest up, Show your shirt, A long back, Which one is it?, From the side, Slow back, No coach, Tired back, Proud back, Back test
+
+### Jump and land
+
+Bend and jump, Land like a cat, Quiet feet, Higher, Soft knees, Jump again, Street jumps, Sunset jumps, Hardly a sound, Landing test
+
+### All together
+
+Heels stay down, Three things, Coach is watching, Knees and heels, Everything at once, Slow and right, No coach, Ten good ones, The big hall, Squat licence
+
+<!-- https://kickademy.ca/play/fitness-coachs-eye -->
+
+# Coach's Eye: Strong
+
+You are the coach: find the mistake and say how to fix it. Free, in your browser.
+
+No download. No sign-up.
+
+## What is Coach's Eye: Strong?
+
+Coach's Eye: Strong is a free 3D game in which kids coach. You watch a squat, a lunge, a push-up, a plank or a jump, find what is wrong and choose the right advice. Sometimes two players do the same move and only one is right. It has 50 levels and runs in the browser.
+
+Price: Free, no ads, nothing to buy
+Ages: About 6 to 14
+Length: 50 short levels in 5 parts
+Plays on: iPad, Android tablet, phone, Chromebook, PC and Mac, in the browser
+Controls: Touch on a phone or tablet, mouse or keys on a computer
+Players: One player
+
+## What kids practise
+
+Seeing the key points of a squat, a lunge, a push-up, a plank and a landing.
+
+## Tips from the coach
+
+- Heels down, knees out, chest up: look for these three.
+- A long step, a tall body, the knee over the toes.
+- From head to heels one straight line.
+- A good landing is soft and quiet, with bent knees.
+- If you can see the mistake, you can fix your own.
+
+## How to play
+
+- Watch. Look at the feet, the knees and the back.
+
+- Say what to fix. Pick the advice. Sometimes everything is good.
+
+- Compare two. Tap the one who does it right.
+
+- Become head coach. At the end you see every exercise mixed.
+
+## Questions
+
+### What should a plank look like?
+
+One straight line from the head to the heels, with the hips neither hanging nor high up.
+
+### Can teachers use it?
+
+Yes. Play a level on the big screen and let the class call out what to fix.
+
+### Is it free?
+
+Yes. No price, no ads, nothing to buy and no trial that runs out.
+
+### Do I need to download anything or sign up?
+
+No. It opens in the browser on a phone, tablet, Chromebook or computer. A player name is optional and only keeps your points.
+
+## The 50 levels
+
+### The squat
+
+First look, Who is right?, Feet and knees, Look at the back, Two squatters, Quick look, From behind, Which one now?, No slow motion, Squat coach
+
+### The lunge
+
+One step back, Who is right?, The front knee, Tall or tipped?, Two lungers, Quick look, From behind, Which one now?, No slow motion, Lunge coach
+
+### Push-up and plank
+
+A straight line, Who is right?, Hips up or down?, Elbows and head, Two on the mat, Quick look, From behind, Which one now?, No slow motion, Floor coach
+
+### Jump and land
+
+Cat or elephant?, Who is right?, Knees that land, Listen to the feet, Two jumpers, Quick look, From behind, Which one now?, No slow motion, Landing coach
+
+### Head coach
+
+First class, Look at everything, Two at a time, Busy gym, Sharp eyes, Half time, The big class, Last minute, The final, Head coach
 
 <!-- https://kickademy.ca/play/safety -->
 

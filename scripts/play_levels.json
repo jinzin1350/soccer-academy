@@ -5244,5 +5244,177 @@
 "Backstroke is a good place to rest your breath.",
 "Silver Cup! Only one more stroke to go."
 ]
+},
+"strong-squat": {
+"parts": [
+[
+"Down and up",
+[
+"Sit down, stand up",
+"Like on a chair",
+"Slow and steady",
+"Stop at the bottom",
+"Side view",
+"Ten little seconds",
+"No coach",
+"Slower still",
+"Change the speed",
+"Sitting test"
+]
+],
+[
+"Knees",
+[
+"Knees look at toes",
+"Both knees",
+"From the front",
+"Keep them there",
+"Slow knees",
+"Quick eyes",
+"No coach",
+"Wobbly day",
+"Strong knees",
+"Knee test"
+]
+],
+[
+"Back and chest",
+[
+"Chest up",
+"Show your shirt",
+"A long back",
+"Which one is it?",
+"From the side",
+"Slow back",
+"No coach",
+"Tired back",
+"Proud back",
+"Back test"
+]
+],
+[
+"Jump and land",
+[
+"Bend and jump",
+"Land like a cat",
+"Quiet feet",
+"Higher",
+"Soft knees",
+"Jump again",
+"Street jumps",
+"Sunset jumps",
+"Hardly a sound",
+"Landing test"
+]
+],
+[
+"All together",
+[
+"Heels stay down",
+"Three things",
+"Coach is watching",
+"Knees and heels",
+"Everything at once",
+"Slow and right",
+"No coach",
+"Ten good ones",
+"The big hall",
+"Squat licence"
+]
+]
+],
+"tips": [
+"Sit back, then stand up tall. That is a squat.",
+"Knees over the toes, never falling in.",
+"Chest up and a long back keep you strong.",
+"A soft landing bends the knees and makes no noise.",
+"Heels down, knees out, chest up. Good squats look easy."
+]
+},
+"strong-eye": {
+"parts": [
+[
+"The squat",
+[
+"First look",
+"Who is right?",
+"Feet and knees",
+"Look at the back",
+"Two squatters",
+"Quick look",
+"From behind",
+"Which one now?",
+"No slow motion",
+"Squat coach"
+]
+],
+[
+"The lunge",
+[
+"One step back",
+"Who is right?",
+"The front knee",
+"Tall or tipped?",
+"Two lungers",
+"Quick look",
+"From behind",
+"Which one now?",
+"No slow motion",
+"Lunge coach"
+]
+],
+[
+"Push-up and plank",
+[
+"A straight line",
+"Who is right?",
+"Hips up or down?",
+"Elbows and head",
+"Two on the mat",
+"Quick look",
+"From behind",
+"Which one now?",
+"No slow motion",
+"Floor coach"
+]
+],
+[
+"Jump and land",
+[
+"Cat or elephant?",
+"Who is right?",
+"Knees that land",
+"Listen to the feet",
+"Two jumpers",
+"Quick look",
+"From behind",
+"Which one now?",
+"No slow motion",
+"Landing coach"
+]
+],
+[
+"Head coach",
+[
+"First class",
+"Look at everything",
+"Two at a time",
+"Busy gym",
+"Sharp eyes",
+"Half time",
+"The big class",
+"Last minute",
+"The final",
+"Head coach"
+]
+]
+],
+"tips": [
+"Heels down, knees out, chest up: look for these three.",
+"A long step, a tall body, the knee over the toes.",
+"From head to heels one straight line.",
+"A good landing is soft and quiet, with bent knees.",
+"If you can see the mistake, you can fix your own."
+]
 }
 }

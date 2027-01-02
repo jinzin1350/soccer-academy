@@ -45,6 +45,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .poster .kick{position:absolute;right:18px;bottom:24px;z-index:1}
 /* many games: small cards, a colour for every sport */
 .s-basketball{--court:#a63c12;--court-2:#842c0a}.s-karate{--court:#9c1f2c;--court-2:#7a141f}.s-hockey{--court:#0f5f8f;--court-2:#0a4a72}.s-baseball{--court:#1d6b3a;--court-2:#14522b}.s-flag-football{--court:#5a2ab8;--court-2:#461f93}.s-swimming{--court:#086f86;--court-2:#065768}
+.s-fitness{--court:#a3401c;--court-2:#7f3013}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 20px}
 .tile{position:relative;display:flex;flex-direction:column}.tile[hidden],.group[hidden]{display:none}.tile img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:20px;background:var(--night)}.tile h3{font-size:22px;margin-top:12px}.tile h3 a{text-decoration:none}.tile h3 a:after{content:"";position:absolute;inset:0;border-radius:20px}.tile h3 a:focus-visible{outline:0}.tile h3 a:focus-visible:after{outline:4px solid var(--gold);outline-offset:4px}.tile:hover h3 a{text-decoration:underline}
 .tile p{font-size:16px;line-height:1.35;font-weight:600;color:#eef3ff;margin-top:5px}

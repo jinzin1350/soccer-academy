@@ -3,6 +3,17 @@ One entry: game folder: (slug, name, search words for the title, one line, what 
 Chapter names, level names and tips come from the games themselves (scripts/play_levels.json)."""
 E=lambda *a:a
 GAMES={
+# ---------------------------------------------------------------- fitness
+"strong-squat":E("squat-school","Squat School","free game to learn how to squat and land","Down, stop, up. Learn the move that every sport needs.",
+ "Squat School is a free 3D fitness game for kids. You hold a button to go down and let go to come up, together with a coach. Soon the body starts to make the usual mistakes, and you put them right: knees out, chest up, long back, heels down. One part is about jumping and landing softly. It has 50 levels and runs in the browser.",
+ "How a good squat and a soft landing look: feet flat, knees over the toes, long back.",
+ [("Hold to go down","Follow the coach's marker, slowly."),("Let go to come up","Stand up tall at the end."),("Fix the mistake","Tap what the body needs, such as KNEES OUT."),("Land like a cat","Let go to jump, hold again to land with soft knees.")],
+ [("What are the key points of a squat for kids?","Feet flat, knees looking where the toes look, chest up and a long back. Sit back as if there is a chair behind you."),("Do kids need weights for this?","No. The game uses no weights at all, only the body.")]),
+"strong-eye":E("fitness-coachs-eye","Coach's Eye: Strong","free game to spot exercise mistakes","You are the coach: find the mistake and say how to fix it.",
+ "Coach's Eye: Strong is a free 3D game in which kids coach. You watch a squat, a lunge, a push-up, a plank or a jump, find what is wrong and choose the right advice. Sometimes two players do the same move and only one is right. It has 50 levels and runs in the browser.",
+ "Seeing the key points of a squat, a lunge, a push-up, a plank and a landing.",
+ [("Watch","Look at the feet, the knees and the back."),("Say what to fix","Pick the advice. Sometimes everything is good."),("Compare two","Tap the one who does it right."),("Become head coach","At the end you see every exercise mixed.")],
+ [("What should a plank look like?","One straight line from the head to the heels, with the hips neither hanging nor high up."),("Can teachers use it?","Yes. Play a level on the big screen and let the class call out what to fix.")]),
 # ---------------------------------------------------------------- the city
 "city":E("kickademy-city","Kickademy City","free 3D sports city game for kids","A whole sports city to walk around in, with real matches on its fields.",
  "Kickademy City is a free 3D open-world sports game for kids that runs in the browser. You walk or ride the tram through one big city with a soccer hill, a basketball quarter, a snowy mountain with an ice rink, a karate district and a harbour. Step onto a field and a match starts right there.",
